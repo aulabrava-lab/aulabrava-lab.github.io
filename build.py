@@ -97,7 +97,7 @@ for i in biz[:300]:
     secs = ", ".join(i["sec"]) or "empresas en general"
     write(p, head(i["d"][:90] + " | Radar de ayudas", f"Convocatoria BDNS {i['n']}: {i['d'][:140]}", p) + f'<section><div class="w"><h1>{html.escape(i["d"])}</h1><p><b>Convocada por:</b> {html.escape(i["l2"])}{(" · "+html.escape(i["l3"])) if i["l3"] and i["l3"]!=i["l2"] else ""}<br><b>Publicada en la BDNS:</b> {i["f"]}<br><b>Sector:</b> {html.escape(secs)}<br><b>Nº de convocatoria:</b> {i["n"]}</p><p><a class="b" href="{OFFICIAL % i["n"]}" rel="nofollow noopener" target="_blank">Ver bases oficiales y plazo</a></p><p class="bd">Resumen automático a partir de los datos públicos de la BDNS. El plazo, los requisitos y la cuantía están en las bases oficiales: léelas antes de solicitar.</p></div></section><section style="background:#f7faf8"><div class="w"><h2>¿Te avisamos de ayudas parecidas?</h2>{formblock("a"+i["n"])}</div></section>' + foot)
 urls = "".join(f"<url><loc>{SITE}/{p if p!='index.html' else ''}</loc></url>" for p in pages)
-urls += "".join(f"<url><loc>{SITE}/{p}/</loc></url>" for p in ["navidad","reyes","amigo-invisible","nochevieja","mi-ano","adviento","papa-noel","suscripciones","licitaciones"])
+urls += "".join(f"<url><loc>{SITE}/{p}/</loc></url>" for p in ["navidad","reyes","amigo-invisible","nochevieja","mi-ano","adviento","papa-noel","cuenta-atras","suscripciones","licitaciones"])
 write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
 write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\nSitemap: {SITE}/licitaciones/sitemap.xml\n")
 print("ok", len(pages), "pages", nrows, nbiz)
