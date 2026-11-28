@@ -1,0 +1,28 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carta a los Reyes Magos y a Papá Noel personalizada gratis</title>
+<meta name="description" content="Crea la carta a los Reyes Magos o a Papá Noel con el nombre del niño y su lista de regalos. Comparte el enlace por WhatsApp o descarga la imagen. Gratis, sin registro.">
+<link rel="canonical" href="https://aulabrava-lab.github.io/reyes/">
+<style>*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;background:#0b1d3a;color:#fff;line-height:1.5}.w{max-width:700px;margin:0 auto;padding:20px}h1{font-size:2rem;line-height:1.2}.card{background:#fff;color:#14213d;border-radius:18px;padding:20px;margin:16px 0}input,select{width:100%;padding:12px;border:1px solid #c5d0ee;border-radius:10px;font-size:1rem;font-family:inherit;margin:5px 0}button,.btn{background:#ffc83d;color:#14213d;border:0;border-radius:10px;padding:12px 18px;font-weight:700;font-size:1rem;cursor:pointer;text-decoration:none;display:inline-block;margin:4px 4px 4px 0}.g{background:#25d366;color:#fff}.paper{background:#fbf1d6;color:#4a3515;border-radius:6px;padding:28px 22px;font-family:Georgia,serif;font-size:1.15rem;box-shadow:0 6px 24px rgba(0,0,0,.4);margin:14px 0}.paper h2{margin:0 0 12px;font-size:1.5rem}.paper li{margin:4px 0}footer{font-size:.8rem;color:#9db0d8;padding:20px 0}a{color:#ffc83d}.nav a{margin-right:12px}</style></head><body><div class="w">
+<div class="nav"><a href="/navidad/">Felicitaciones</a><a href="/amigo-invisible/">Amigo invisible</a></div>
+<h1>✉️ Carta a los Reyes Magos o a Papá Noel</h1>
+<div id="view" style="display:none"></div>
+<div class="card" id="mk"><h2>Escribe la carta</h2>
+<select id="who"><option value="los Reyes Magos">Para los Reyes Magos</option><option value="Papá Noel">Para Papá Noel</option></select>
+<input id="nm" placeholder="Nombre del niño o la niña (ej. Lucía)" maxlength="30">
+<input id="ag" placeholder="Edad (opcional)" maxlength="3" inputmode="numeric">
+<input class="w1" placeholder="Regalo 1" maxlength="50"><input class="w1" placeholder="Regalo 2" maxlength="50"><input class="w1" placeholder="Regalo 3" maxlength="50"><input class="w1" placeholder="Regalo 4 (opcional)" maxlength="50"><input class="w1" placeholder="Regalo 5 (opcional)" maxlength="50">
+<label><input type="checkbox" id="bn" checked style="width:auto"> Me he portado muy bien este año</label><br>
+<button onclick="mk()">Crear carta</button>
+<div id="out" style="display:none"><div id="pv"></div><a class="btn g" id="wa" target="_blank" rel="noopener">Enviar por WhatsApp</a><button onclick="cp()">Copiar enlace</button><button onclick="dl()">Descargar imagen</button></div></div>
+<footer>Gratis y sin registro. No guardamos nada: la carta va dentro del enlace.</footer></div>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));let cur;
+function data(){return{w:$("who").value,n:$("nm").value.trim()||"un niño muy ilusionado",a:$("ag").value.trim(),l:[...document.querySelectorAll(".w1")].map(x=>x.value.trim()).filter(Boolean),b:$("bn").checked}}
+function html(o){const L=o.l&&o.l.length?o.l:["Mucha ilusión"];return `<div class="paper"><h2>Queridos ${esc(o.w)}:</h2><p>Me llamo ${esc(o.n)}${o.a?` y tengo ${esc(o.a)} años`:""}. ${o.b?"Este año me he portado muy bien.":"Este año prometo portarme mejor."} Me gustaría pedir:</p><ul>${L.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p>Os dejaré algo de comer y beber. Muchas gracias.</p><p>Un abrazo,<br><b>${esc(o.n)}</b></p></div>`}
+function link(o){return location.origin+location.pathname+"#"+enc(o)}
+function mk(){cur=data();$("out").style.display="block";$("pv").innerHTML=html(cur);$("wa").href="https://wa.me/?text="+encodeURIComponent("✉️ Mira la carta: "+link(cur))}
+function cp(){navigator.clipboard.writeText(link(cur));alert("Enlace copiado")}
+function dl(){const c=document.createElement("canvas");c.width=1080;c.height=1350;const x=c.getContext("2d");x.fillStyle="#fbf1d6";x.fillRect(0,0,1080,1350);x.fillStyle="#4a3515";x.textAlign="left";x.font="bold 56px Georgia,serif";let y=140;x.fillText("Queridos "+cur.w+":",80,y);x.font="40px Georgia,serif";y+=80;const t="Me llamo "+cur.n+(cur.a?" y tengo "+cur.a+" años":"")+". "+(cur.b?"Este año me he portado muy bien.":"Este año prometo portarme mejor.")+" Me gustaría pedir:";let line="";for(const w of t.split(" ")){if(x.measureText(line+w).width>900){x.fillText(line,80,y);y+=56;line=""}line+=w+" "}x.fillText(line,80,y);y+=70;for(const g of(cur.l.length?cur.l:["Mucha ilusión"])){x.fillText("• "+g,100,y);y+=58}y+=50;x.fillText("Un abrazo,",80,y);x.font="bold 46px Georgia,serif";x.fillText(cur.n,80,y+60);const a=document.createElement("a");a.download="carta.png";a.href=c.toDataURL();a.click()}
+if(location.hash.length>2){try{const o=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(1)))));$("view").style.display="block";$("view").innerHTML=html(o)+`<p style="text-align:center"><b>¿Quieres hacer una carta? Es gratis ↓</b></p>`}catch(e){}}
+</script></body></html>
