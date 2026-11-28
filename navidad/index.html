@@ -1,0 +1,58 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Felicitación de Navidad personalizada gratis | Cuenta atrás y quiz</title>
+<meta name="description" content="Crea una felicitación de Navidad con tu nombre, comparte el enlace por WhatsApp y descarga la imagen. Cuenta atrás a Navidad y Reyes, y quiz navideño. Gratis, sin registro.">
+<link rel="canonical" href="https://aulabrava-lab.github.io/navidad/">
+<meta property="og:title" content="Felicitación de Navidad personalizada"><meta property="og:description" content="Crea la tuya en 10 segundos, gratis.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:#0b1d3a;color:#fff;line-height:1.5;min-height:100vh}
+canvas#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+.w{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:20px}
+h1{font-size:2rem;line-height:1.2;margin:10px 0}h2{margin:0 0 10px}
+.card{background:#fff;color:#14213d;border-radius:18px;padding:20px;margin:18px 0}
+.cd{display:flex;gap:10px;justify-content:center;text-align:center}.cd div{background:#c1121f;border-radius:12px;padding:12px;min-width:70px}.cd b{display:block;font-size:1.8rem}
+input,textarea,select{width:100%;padding:12px;border:1px solid #c5d0ee;border-radius:10px;font-size:1rem;margin:5px 0;font-family:inherit}
+button,.btn{background:#ffc83d;color:#14213d;border:0;border-radius:10px;padding:12px 18px;font-weight:700;font-size:1rem;cursor:pointer;text-decoration:none;display:inline-block;margin:4px 4px 4px 0}
+.btn.g{background:#25d366;color:#fff}.pv{border-radius:16px;padding:30px 20px;text-align:center;margin:12px 0}
+.pv h3{font-size:1.9rem;margin:0 0 8px}.pv p{font-size:1.15rem;white-space:pre-wrap}
+.t1{background:linear-gradient(135deg,#c1121f,#7a0b14);color:#fff}.t2{background:linear-gradient(135deg,#0f5132,#052e1b);color:#fff}.t3{background:linear-gradient(135deg,#1d4ed8,#0b1d3a);color:#fff}
+.q button{display:block;width:100%;text-align:left;background:#eef2fb;margin:6px 0}.q button.ok{background:#b7f0c0}.q button.ko{background:#f7b9b9}
+small{color:#9db0d8}a{color:#ffc83d}footer{font-size:.8rem;color:#9db0d8;padding:20px 0}
+</style></head><body><canvas id="snow"></canvas><div class="w">
+<h1>🎄 Felicitación de Navidad con tu nombre, en 10 segundos</h1>
+<div id="view" style="display:none"></div>
+<div class="card" style="background:transparent;color:#fff;padding:0"><div class="cd" id="cd1"></div><p style="text-align:center"><small>para Navidad · </small><span id="cd2"></span></p></div>
+<div class="card" id="make"><h2>Crea tu felicitación</h2>
+<input id="to" placeholder="Para quién (ej. Abuela María)" maxlength="30">
+<input id="from" placeholder="De parte de (tu nombre o 'toda la familia')" maxlength="30">
+<textarea id="msg" rows="3" maxlength="160" placeholder="Tu mensaje (opcional). Si lo dejas vacío, ponemos uno bonito."></textarea>
+<select id="th"><option value="t1">Rojo clásico</option><option value="t2">Verde bosque</option><option value="t3">Azul nevado</option></select>
+<button onclick="mk()">Crear felicitación</button>
+<div id="out" style="display:none"><div class="pv" id="pv"></div>
+<a class="btn g" id="wa" target="_blank" rel="noopener">Enviar por WhatsApp</a><button onclick="cp()">Copiar enlace</button><button onclick="dl()">Descargar imagen</button><p><small id="lk"></small></p></div></div>
+<div class="card q" id="quiz"><h2>Quiz navideño: ¿cuánto sabes?</h2><div id="qb"></div></div>
+<div class="card"><h2>Cuenta atrás a Reyes</h2><div class="cd" id="cd3" style="justify-content:flex-start"></div></div>
+<footer>Gratis y sin registro. No guardamos tu mensaje: va dentro del enlace. · <a href="/">Más herramientas</a></footer></div>
+<script>
+const $=id=>document.getElementById(id);
+function nxt(m,d){const n=new Date(),y=n.getFullYear();let t=new Date(y,m,d);if(t<n)t=new Date(y+1,m,d);return t}
+function box(ms){const s=Math.max(0,Math.floor(ms/1e3));return[["días",Math.floor(s/86400)],["horas",Math.floor(s/3600)%24],["min",Math.floor(s/60)%60],["seg",s%60]].map(x=>`<div><b>${x[1]}</b>${x[0]}</div>`).join("")}
+function tick(){const n=new Date();$("cd1").innerHTML=box(nxt(11,25)-n);$("cd3").innerHTML=box(nxt(0,6)-n);const d=Math.ceil((nxt(11,25)-n)/864e5);$("cd2").textContent="faltan "+d+" días"}
+tick();setInterval(tick,1000);
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const DEF="Que esta Navidad os traiga salud, risas y mucha mesa llena. ¡Felices fiestas!";
+function data(){return{t:$("to").value.trim()||"ti",f:$("from").value.trim(),m:$("msg").value.trim()||DEF,h:$("th").value}}
+function html(o){return `<h3>🎄 Feliz Navidad, ${esc(o.t)}</h3><p>${esc(o.m)}</p>${o.f?`<p>— ${esc(o.f)}</p>`:""}`}
+function link(o){return location.origin+location.pathname+"#"+btoa(unescape(encodeURIComponent(JSON.stringify(o))))}
+let cur;
+function mk(){cur=data();$("out").style.display="block";$("pv").className="pv "+cur.h;$("pv").innerHTML=html(cur);const l=link(cur);$("lk").textContent=l;$("wa").href="https://wa.me/?text="+encodeURIComponent("🎄 Te he hecho una felicitación: "+l)}
+function cp(){navigator.clipboard.writeText(link(cur));alert("Enlace copiado")}
+function dl(){const c=document.createElement("canvas");c.width=1080;c.height=1080;const x=c.getContext("2d");const g=x.createLinearGradient(0,0,1080,1080);const col={t1:["#c1121f","#7a0b14"],t2:["#0f5132","#052e1b"],t3:["#1d4ed8","#0b1d3a"]}[cur.h];g.addColorStop(0,col[0]);g.addColorStop(1,col[1]);x.fillStyle=g;x.fillRect(0,0,1080,1080);x.fillStyle="#fff";x.textAlign="center";x.font="bold 70px sans-serif";x.fillText("🎄 Feliz Navidad",540,260);x.font="bold 64px sans-serif";x.fillText(cur.t,540,350);x.font="44px sans-serif";let y=480,line="";for(const w of cur.m.split(" ")){if(x.measureText(line+w).width>880){x.fillText(line,540,y);y+=62;line=""}line+=w+" "}x.fillText(line,540,y);if(cur.f){x.font="italic 46px sans-serif";x.fillText("— "+cur.f,540,y+110)}const a=document.createElement("a");a.download="felicitacion-navidad.png";a.href=c.toDataURL();a.click()}
+if(location.hash.length>2){try{const o=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(1)))));const v=$("view");v.style.display="block";v.innerHTML=`<div class="pv ${["t1","t2","t3"].includes(o.h)?o.h:"t1"}">${html(o)}</div><p style="text-align:center"><b>¿Quieres hacer la tuya? Es gratis ↓</b></p>`}catch(e){}}
+const Q=[["¿En qué país nació la tradición del árbol de Navidad?",["Alemania","Italia","Estados Unidos"],0],["¿Cuántos Reyes Magos hay según la tradición?",["Tres","Cuatro","Dos"],0],["¿Cómo se llama el reno de la nariz roja?",["Rodolfo","Cometa","Trueno"],0],["¿Qué se come en España en Nochevieja?",["12 uvas","12 turrones","12 polvorones"],0],["¿Qué día se celebra el sorteo del Gordo?",["22 de diciembre","24 de diciembre","1 de enero"],0]];
+let qi=0,sc=0;function rq(){const b=$("qb");if(qi>=Q.length){b.innerHTML=`<p><b>Has acertado ${sc} de ${Q.length}.</b> ${sc>=4?"¡Eres un experto navideño!":"¡Casi! Prueba otra vez."}</p><button onclick="qi=0;sc=0;rq()">Repetir</button>`;return}const q=Q[qi];const idx=[0,1,2].sort(()=>Math.random()-.5);b.innerHTML=`<p><b>${q[0]}</b></p>`+idx.map(i=>`<button onclick="an(this,${i})">${q[1][i]}</button>`).join("")}
+function an(e,i){const ok=i===Q[qi][2];if(ok)sc++;e.className=ok?"ok":"ko";[...e.parentNode.querySelectorAll("button")].forEach(x=>x.disabled=true);setTimeout(()=>{qi++;rq()},900)}
+rq();
+const cv=$("snow"),cx=cv.getContext("2d");let P=[];function rs(){cv.width=innerWidth;cv.height=innerHeight}rs();addEventListener("resize",rs);
+for(let i=0;i<70;i++)P.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2.5+1,v:Math.random()+.4});
+(function f(){cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle="rgba(255,255,255,.8)";P.forEach(p=>{p.y+=p.v;p.x+=Math.sin(p.y/30)*.4;if(p.y>cv.height){p.y=-5;p.x=Math.random()*cv.width}cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()});requestAnimationFrame(f)})();
+</script></body></html>
