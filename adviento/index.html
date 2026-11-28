@@ -62,7 +62,7 @@ function link(o){return location.origin+location.pathname+"#"+enc(o)}
 let cur;function upd(){cur={t:$("to").value.trim(),f:$("fr").value.trim(),p:$("pk").value};$("pv").innerHTML=PK[cur.p].m.map((m,i)=>`<div class="dr" style="pointer-events:none">${i+1}</div>`).join("");$("wa").href="https://wa.me/?text="+encodeURIComponent("🎄 Te han regalado un calendario de adviento: una puerta cada día. Ábrelo: "+link(cur))}
 document.querySelectorAll("#mk input,#mk select").forEach(e=>e.addEventListener("input",upd));upd();
 function cp(){navigator.clipboard.writeText(link(cur)).then(()=>alert("Enlace copiado"))}
-if(location.hash.length>2){try{const o=dec(location.hash.slice(1)),P=PK[o.p]||PK.f,K="adv_"+location.hash.slice(1,40);$("mk").style.display="none";$("view").style.display="block";
+if(location.hash.length>2){try{const o=dec(location.hash.slice(1)),P=(Array.isArray(o.c)&&o.c.length===24)?{m:o.c.map(x=>String(x).slice(0,120))}:(PK[o.p]||PK.f),K="adv_"+location.hash.slice(1,40);$("mk").style.display="none";$("view").style.display="block";
 $("vt").textContent=(o.t?o.t+", t":"T")+"u calendario de adviento";$("vs").textContent=(o.f?"De parte de "+o.f+". ":"")+"Cada día, una puerta nueva.";
 const od=JSON.parse(localStorage.getItem(K)||"[]"),td=todayDay();
 function rc(){$("cv").innerHTML=P.m.map((m,i)=>{const d=i+1,op=od.includes(d),lk=d>td;return `<div class="dr ${op?"opened":""} ${lk?"lock":""} ${d===td?"today":""}" onclick="op(${d})">${op?m.slice(0,18)+"…":d}${lk?'<span class="ls">🔒</span>':""}</div>`}).join("")}
