@@ -1,0 +1,23 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amigo invisible online gratis: sorteo con enlaces privados</title>
+<meta name="description" content="Sorteo de amigo invisible gratis y sin registro. Cada persona recibe un enlace privado por WhatsApp con su amigo invisible. Nadie, ni tú, ve los resultados de los demás.">
+<link rel="canonical" href="https://aulabrava-lab.github.io/amigo-invisible/">
+<style>*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;background:#0b1d3a;color:#fff;line-height:1.5}.w{max-width:700px;margin:0 auto;padding:20px}h1{font-size:2rem;line-height:1.2}.card{background:#fff;color:#14213d;border-radius:18px;padding:20px;margin:16px 0}textarea,input{width:100%;padding:12px;border:1px solid #c5d0ee;border-radius:10px;font-size:1rem;font-family:inherit;margin:5px 0}button,.btn{background:#ffc83d;color:#14213d;border:0;border-radius:10px;padding:12px 18px;font-weight:700;font-size:1rem;cursor:pointer;text-decoration:none;display:inline-block}.g{background:#25d366;color:#fff}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #e3e8f5;padding:10px 0}.rev{background:linear-gradient(135deg,#c1121f,#7a0b14);color:#fff;border-radius:16px;padding:30px 20px;text-align:center}.rev h2{font-size:2.2rem;margin:6px 0}small{color:#6b7a99}footer{font-size:.8rem;color:#9db0d8;padding:20px 0}a{color:#ffc83d}</style></head><body><div class="w">
+<h1>🎁 Amigo invisible online, gratis y sin registro</h1>
+<div id="res" style="display:none"></div>
+<div class="card" id="mk"><h2>Haz el sorteo</h2><p>Escribe un nombre por línea (mínimo 3).</p>
+<textarea id="names" rows="6" placeholder="Ana&#10;Luis&#10;Marta&#10;Pablo"></textarea>
+<input id="gift" placeholder="Importe o regla (opcional, ej. máximo 15 €)" maxlength="60">
+<button onclick="go()">Sortear</button></div>
+<div class="card" id="links" style="display:none"><h2>Enlaces privados</h2><p><small>Envía a cada persona SU enlace. Solo ella verá a quién le toca. Tú no ves los resultados: no mires los enlaces y no sabrás nada.</small></p><div id="list"></div></div>
+<div class="card"><h2>Cómo funciona</h2><p>El sorteo se hace en tu móvil. No se guarda nada en ningún servidor: el resultado de cada persona va dentro de su enlace. Nadie se toca a sí mismo.</p><p><a href="/navidad/" style="color:#1d4ed8">Hacer una felicitación de Navidad</a></p></div>
+<footer>Gratis. Sin registro. Sin anuncios.</footer></div>
+<script>
+const $=id=>document.getElementById(id),esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+function go(){let n=[...new Set($("names").value.split("\n").map(s=>s.trim()).filter(Boolean))];if(n.length<3){alert("Mínimo 3 nombres distintos");return}
+let r;do{r=[...n].sort(()=>Math.random()-.5)}while(r.some((x,i)=>x===n[i]));
+const g=$("gift").value.trim();$("links").style.display="block";
+$("list").innerHTML=n.map((a,i)=>{const u=location.origin+location.pathname+"#"+enc({a:a,b:r[i],g:g});return `<div class="row"><b>${esc(a)}</b><a class="btn g" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent("🎁 Amigo invisible: este es tu enlace privado, no se lo enseñes a nadie: "+u)}">WhatsApp</a></div>`}).join("")}
+if(location.hash.length>2){try{const o=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(1)))));$("mk").style.display="none";$("res").style.display="block";$("res").innerHTML=`<div class="rev"><p>Hola, ${esc(o.a)}. Tu amigo invisible es...</p><h2 id="rv" style="cursor:pointer">👆 Toca para ver</h2>${o.g?`<p>Regalo: ${esc(o.g)}</p>`:""}<p><small style="color:#fff">Shh, es un secreto.</small></p></div><p style="text-align:center"><b>¿Organizas tú otro sorteo? Es gratis ↓</b></p>`;$("mk").style.display="block";$("rv").onclick=()=>{$("rv").textContent="🎁 "+o.b}}catch(e){}}
+</script></body></html>
