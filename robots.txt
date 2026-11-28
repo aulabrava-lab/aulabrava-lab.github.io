@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aulabrava-lab.github.io/sitemap.xml
