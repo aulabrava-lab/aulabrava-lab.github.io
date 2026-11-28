@@ -14,6 +14,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: python build.py
+      - run: python build_tenders.py
       - run: |
           git config user.name "radar-bot"
           git config user.email "radar-bot@users.noreply.github.com"
