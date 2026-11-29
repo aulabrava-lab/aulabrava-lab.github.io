@@ -49,4 +49,4 @@ function tot(){return D.g.reduce((a,r)=>a+(+r[1]||0),0)+D.c.reduce((a,v)=>a+(+v|
 function up(){sv();const t=tot();$("tt").textContent=t.toLocaleString("es-ES")+" €";const n=new Date(),y=new Date(n.getFullYear(),11,25),m=Math.max(1,Math.round((y-n)/2.6e9));$("ms").textContent=t?"Si empiezas hoy, son unos "+Math.ceil(t/m).toLocaleString("es-ES")+" € al mes durante "+m+(m==1?" mes.":" meses."):"Añade importes para ver el total."}
 function wa(){window.open("https://wa.me/?text="+encodeURIComponent("Mi presupuesto de Navidad: "+tot()+" €. Haz el tuyo: https://aulabrava-lab.github.io/presupuesto-navidad/"))}
 dr();up();
-</script></body></html>
+</script><script data-goatcounter="https://aulabrava.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>
