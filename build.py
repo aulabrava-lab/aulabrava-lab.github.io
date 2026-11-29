@@ -124,6 +124,9 @@ CAT.insert(0, ["Presupuesto familiar sin Excel", "PDF imprimible de 9 páginas: 
 CAT.insert(0, ["Planificador de oposiciones (PDF)", "12 páginas para organizar el estudio hasta el examen. 9 €.", "https://aulabrava.gumroad.com/l/mtrmn", "Tienda"])
 CAT.insert(0, ["Presupuesto familiar mensual (Excel)", "Hoja de Excel de 5 hojas: ingresos, gastos, resumen y ahorro con fórmulas. 8 €.", "https://aulabrava.gumroad.com/l/onmqwn", "Tienda"])
 CAT.insert(0, ["Planificador de mudanza (PDF)", "10 páginas: cuenta atrás de 8 semanas, inventario, cajas y presupuesto. 6 €.", "https://aulabrava.gumroad.com/l/qkovih", "Tienda"])
+CAT.insert(0, ["Informe de ayudas para pymes y autónomos (PDF)", "Convocatorias abiertas con plazo y enlace oficial. 5 €.", "https://aulabrava.gumroad.com/l/onfsnp", "Tienda"])
+CAT.insert(0, ["Pack de contratos y papeles del autónomo (PDF)", "7 modelos: presupuesto, encargo, factura, recibo, NDA y más. 12 €.", "https://aulabrava.gumroad.com/l/gdkfy", "Tienda"])
+CAT.insert(0, ["Lista de licitaciones adjudicadas (Excel)", "1.000 contratos adjudicados con comprador, ganador e importe. 19 €.", "https://aulabrava.gumroad.com/l/yaqacf", "Tienda"])
 CAT.insert(2, ["Planificador de oposiciones", "Calcula el ritmo semanal de estudio hasta tu examen.", "opositores/", "Estudio"])
 groups = {}
 for n, d, u, g in CAT: groups.setdefault(g, []).append((n, d, u))
