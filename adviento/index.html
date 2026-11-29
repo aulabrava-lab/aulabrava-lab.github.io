@@ -67,4 +67,4 @@ $("vt").textContent=(o.t?o.t+", t":"T")+"u calendario de adviento";$("vs").textC
 const od=JSON.parse(localStorage.getItem(K)||"[]"),td=todayDay();
 function rc(){$("cv").innerHTML=P.m.map((m,i)=>{const d=i+1,op=od.includes(d),lk=d>td;return `<div class="dr ${op?"opened":""} ${lk?"lock":""} ${d===td?"today":""}" onclick="op(${d})">${op?m.slice(0,18)+"…":d}${lk?'<span class="ls">🔒</span>':""}</div>`}).join("")}
 window.op=d=>{if(d>td){alert("Todavía no. Esta puerta se abre el "+d+" de diciembre.");return}if(!od.includes(d)){od.push(d);localStorage.setItem(K,JSON.stringify(od));confetti()}$("mn").textContent="Día "+d;$("mt").textContent=P.m[d-1];$("mg").classList.add("on");rc()};rc()}catch(e){}}
-</script></body></html>
+</script><script data-goatcounter="https://aulabrava.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>
