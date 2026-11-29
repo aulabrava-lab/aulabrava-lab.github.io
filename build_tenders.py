@@ -5,12 +5,12 @@ BASE = SITE + "/licitaciones"
 today = datetime.date.today()
 def post(page):
     body = json.dumps({"query": "organisation-country-buyer=ESP AND notice-type=cn-standard AND deadline-receipt-tender-date-lot>=%s" % today.strftime("%Y%m%d"),
-        "fields": ["notice-title", "publication-date", "buyer-name", "deadline-receipt-tender-date-lot", "publication-number", "main-classification-proc"],
+        "fields": ["notice-title", "publication-date", "buyer-name", "deadline-receipt-tender-date-lot", "publication-number", "main-classification-proc", "place-of-performance-subdiv-lot", "estimated-value-lot", "estimated-value-cur-lot"],
         "limit": 250, "page": page}).encode()
     req = urllib.request.Request("https://api.ted.europa.eu/v3/notices/search", body, {"Content-Type": "application/json"})
     return json.load(urllib.request.urlopen(req, timeout=60))
 notices = []; total = 0
-for p in range(1, 5):
+for p in range(1, 11):
     try:
         d = post(p)
     except Exception as e:
@@ -19,7 +19,8 @@ for p in range(1, 5):
     notices += d.get("notices", [])
     if len(notices) >= total: break
 if not notices: raise SystemExit("no data")
-CPV = {"45": "Obras y construcción", "72": "Informática y software", "79": "Servicios a empresas, consultoría y formación", "71": "Ingeniería y arquitectura", "50": "Mantenimiento y reparación", "90": "Limpieza, residuos y medio ambiente", "34": "Vehículos y transporte", "33": "Material sanitario", "30": "Equipos de oficina e informática", "15": "Alimentación", "55": "Hostelería y restauración", "80": "Educación y formación", "85": "Servicios sanitarios y sociales", "60": "Transporte", "39": "Mobiliario", "64": "Correos y telecomunicaciones", "92": "Cultura y ocio"}
+CPV = {"45": "Obras y construcción", "72": "Informática y software", "79": "Servicios a empresas, consultoría y formación", "71": "Ingeniería y arquitectura", "50": "Mantenimiento y reparación", "90": "Limpieza, residuos y medio ambiente", "34": "Vehículos y transporte", "33": "Material sanitario", "30": "Equipos de oficina e informática", "15": "Alimentación", "55": "Hostelería y restauración", "80": "Educación y formación", "85": "Servicios sanitarios y sociales", "60": "Transporte", "39": "Mobiliario", "64": "Correos y telecomunicaciones", "92": "Cultura y ocio", "09": "Energía y combustibles", "31": "Material eléctrico", "32": "Telecomunicaciones y audiovisual", "35": "Seguridad y defensa", "38": "Equipos de laboratorio", "42": "Maquinaria industrial", "44": "Materiales de construcción", "48": "Paquetes de software", "65": "Agua, gas y electricidad", "66": "Servicios financieros y seguros", "73": "Investigación y desarrollo", "75": "Administración pública", "77": "Agricultura y jardinería", "98": "Otros servicios", "03": "Agricultura y pesca", "18": "Ropa y calzado", "22": "Impresos y papel", "37": "Deporte e instrumentos"}
+NUTS = {"ES111": "A Coruña", "ES112": "Lugo", "ES113": "Ourense", "ES114": "Pontevedra", "ES120": "Asturias", "ES130": "Cantabria", "ES211": "Araba/Álava", "ES212": "Gipuzkoa", "ES213": "Bizkaia", "ES220": "Navarra", "ES230": "La Rioja", "ES241": "Huesca", "ES242": "Teruel", "ES243": "Zaragoza", "ES300": "Madrid", "ES411": "Ávila", "ES412": "Burgos", "ES413": "León", "ES414": "Palencia", "ES415": "Salamanca", "ES416": "Segovia", "ES417": "Soria", "ES418": "Valladolid", "ES419": "Zamora", "ES421": "Albacete", "ES422": "Ciudad Real", "ES423": "Cuenca", "ES424": "Guadalajara", "ES425": "Toledo", "ES431": "Badajoz", "ES432": "Cáceres", "ES511": "Barcelona", "ES512": "Girona", "ES513": "Lleida", "ES514": "Tarragona", "ES521": "Alicante / Alacant", "ES522": "Castellón / Castelló", "ES523": "Valencia / València", "ES531": "Eivissa y Formentera", "ES532": "Mallorca", "ES533": "Menorca", "ES611": "Almería", "ES612": "Cádiz", "ES613": "Córdoba", "ES614": "Granada", "ES615": "Huelva", "ES616": "Jaén", "ES617": "Málaga", "ES618": "Sevilla", "ES620": "Murcia", "ES630": "Ceuta", "ES640": "Melilla", "ES703": "El Hierro", "ES704": "Fuerteventura", "ES705": "Gran Canaria", "ES706": "La Gomera", "ES707": "La Palma", "ES708": "Lanzarote", "ES709": "Tenerife"}
 def pick(d, k="spa"):
     if isinstance(d, dict): return d.get(k) or next(iter(d.values()), "")
     return d or ""
@@ -29,7 +30,12 @@ for n in notices:
     buyer = pick(n.get("buyer-name")); buyer = buyer[0] if isinstance(buyer, list) and buyer else buyer
     dl = sorted(set(x[:10] for x in n.get("deadline-receipt-tender-date-lot", []) if x))
     cpv = (n.get("main-classification-proc") or [""])[0][:2]
-    items.append(dict(id=n["publication-number"], t=re.sub(r"\s+", " ", t).strip(), b=str(buyer), dl=dl[0] if dl else "", pub=n.get("publication-date", "")[:10], cat=CPV.get(cpv, "Otros")))
+    codes = [c for c in (n.get("place-of-performance-subdiv-lot") or []) if c in NUTS]
+    prov = collections.Counter(codes).most_common(1)[0][0] if codes else ""
+    cur = (n.get("estimated-value-cur-lot") or [""])[0]
+    try: val = round(sum(float(x) for x in (n.get("estimated-value-lot") or []))) if cur == "EUR" else 0
+    except Exception: val = 0
+    items.append(dict(prov=NUTS.get(prov, ""), val=val, id=n["publication-number"], t=re.sub(r"\s+", " ", t).strip(), b=str(buyer), dl=dl[0] if dl else "", pub=n.get("publication-date", "")[:10], cat=CPV.get(cpv, "Otros")))
 items.sort(key=lambda i: i["dl"] or "9999")
 def slug(s):
     s = unicodedata.normalize("NFKD", s.lower()).encode("ascii", "ignore").decode()
@@ -50,8 +56,8 @@ for i in items: cats[i["cat"]].append(i)
 catlinks = "".join(f'<li><a href="{BASE}/c/{slug(k)}.html">{html.escape(k)}</a> <small>({len(v)})</small></li>' for k, v in sorted(cats.items(), key=lambda kv: -len(kv[1])))
 idx = head("Radar de licitaciones públicas en España | Alertas para pymes", "Te avisamos de las licitaciones públicas abiertas que encajan con tu empresa. Alerta semanal gratis.", "") + f'''<div class="hero"><div class="w"><h1>Las licitaciones públicas que encajan con tu empresa, sin buscar</h1><p>Cada semana se abren cientos de contratos públicos. Te avisamos de los de tu zona y tu actividad, con el plazo y el enlace oficial.</p><p><a class="b" href="#alerta">Quiero la alerta semanal gratis</a> &nbsp; <a class="b o" href="#planes">Ver planes</a></p><div class="st"><div><b>{len(items)}</b>licitaciones abiertas hoy</div><div><b>{len(cats)}</b>categorías</div><div><b>{today.strftime("%d/%m/%Y")}</b>actualizado</div></div></div></div>
 <section><div class="w" id="alerta"><h2>Alerta semanal gratis</h2><p>Un email por semana con los contratos nuevos de tu actividad. Sin coste.</p>{form("f1")}</div></section>
-<section id="planes" style="background:#f7f9fe"><div class="w"><h2>Planes</h2><p class="bd">Estamos empezando. Los planes de pago abren cuando haya lista de espera suficiente: apuntarte no cuesta ni compromete nada, y los primeros tendrán precio de lanzamiento.</p><br><div class="g"><div class="p"><h3>Gratis</h3><div class="pr">0 €</div><ul><li>Resumen semanal</li><li>Tu zona y tu actividad</li><li>Enlace oficial</li></ul><a class="b o" href="#alerta">Empezar gratis</a></div><div class="p h"><span class="tag">Preventa</span><h3>Alerta diaria</h3><div class="pr">19 €<small> /mes (lanzamiento)</small></div><ul><li>Aviso el mismo día</li><li>Filtro por categoría, zona e importe</li><li>Recordatorio antes del plazo</li></ul><a class="b" href="#espera">Suscribirme (lista de espera)</a></div><div class="p"><h3>Informe de oportunidades</h3><div class="pr">49 €<small> pago único (lanzamiento)</small></div><ul><li>Contratos abiertos para tu actividad</li><li>Qué piden y cómo presentarte</li><li>Entrega en 3 días</li></ul><a class="b o" href="#espera">Reservar informe</a></div></div></div></section>
-<section><div class="w" id="espera"><h2>Lista de espera de los planes de pago</h2><p>Déjanos tu email y te escribimos cuando abra. No se cobra nada ahora.</p>{form("f2", "Lista de espera: alerta diaria o informe", '<select name="interes" required><option value="">Me interesa</option><option>Alerta diaria (19 €/mes)</option><option>Informe de oportunidades (49 €)</option><option>Las dos cosas</option></select>')}</div></section>
+<section id="planes" style="background:#f7f9fe"><div class="w"><h2>Planes</h2><p class="bd">Estamos empezando y los planes de pago aún no están abiertos. Apuntarte a la lista no cuesta ni compromete nada. Quien se apunte antes tendrá precio de lanzamiento.</p><br><div class="g"><div class="p"><h3>Gratis</h3><div class="pr">0 €</div><ul><li>Informe semanal de muestra en la web</li><li>Canal RSS por sector</li><li>Enlace oficial a cada anuncio</li></ul><a class="b o" href="{BASE}/informe-semanal/">Ver el informe</a></div><div class="p h"><span class="tag">Lista de espera</span><h3>Básico</h3><div class="pr">15 €<small> /mes</small></div><ul><li>Informe semanal por email de 1 sector y 1 provincia</li><li>Fecha límite y valor estimado de cada contrato</li></ul><a class="b" href="{BASE}/pymes/#espera">Apuntarme</a></div><div class="p"><span class="tag">Lista de espera</span><h3>Profesional</h3><div class="pr">30 €<small> /mes</small></div><ul><li>Hasta 3 sectores y varias provincias</li><li>Aviso diario y recordatorio antes del plazo</li><li>Exportación a Excel</li></ul><a class="b o" href="{BASE}/pymes/#espera">Apuntarme</a></div></div><p><a href="{BASE}/pymes/">Ver cómo funciona para pymes</a></p></div></section>
+<section><div class="w" id="espera"><h2>Lista de espera de los planes de pago</h2><p>Déjanos tu email y te escribimos cuando abra. No se cobra nada ahora.</p>{form("f2", "Lista de espera: alerta diaria o informe", '<select name="interes" required><option value="">Me interesa</option><option>Básico (15 €/mes)</option><option>Profesional (30 €/mes)</option></select>')}</div></section>
 <section style="background:#f7f9fe"><div class="w"><div class="g"><div><h2>Próximos plazos</h2><ul class="ls">{"".join(li(i) for i in items[:12])}</ul></div><div><h2>Por categoría</h2><ul class="ls">{catlinks}</ul></div></div></div></section>
 <section><div class="w"><h2>Qué puedes comprobar tú mismo</h2><p>Aún no tenemos opiniones de clientes porque acabamos de empezar. Cada licitación enlaza a su anuncio oficial en TED y los datos se actualizan cada día automáticamente.</p></div></section>''' + foot
 write("licitaciones/index.html", idx)
@@ -59,9 +65,48 @@ pages = ["licitaciones/"]
 for k, v in cats.items():
     p = f"licitaciones/c/{slug(k)}.html"; pages.append(p[:])
     write(p, head(f"Licitaciones abiertas: {k} | Radar de licitaciones", f"Licitaciones públicas abiertas de {k.lower()} en España.", f"c/{slug(k)}.html") + f'<section><div class="w"><h1>Licitaciones abiertas: {html.escape(k)}</h1><p>{len(v)} contratos con plazo abierto. Fuente: TED.</p><ul class="ls">{"".join(li(i) for i in v[:80])}</ul></div></section><section style="background:#f7f9fe"><div class="w"><h2>Recibe las nuevas por email</h2>{form("c"+slug(k)[:8])}</div></section>' + foot)
-for i in items[:400]:
+for i in (items[:400] + [x for x in items[400:] if x["pub"] >= (today - datetime.timedelta(days=7)).isoformat()]):
     p = f"licitaciones/l/{i['id']}.html"; pages.append(p)
     write(p, head(i["t"][:90] + " | Radar de licitaciones", f"Licitación {i['id']} en TED: {i['t'][:140]}", f"l/{i['id']}.html") + f'<section><div class="w"><h1>{html.escape(i["t"])}</h1><p><b>Organismo:</b> {html.escape(i["b"])}<br><b>Categoría:</b> {html.escape(i["cat"])}<br><b>Publicada:</b> {i["pub"]}<br><b>Plazo de presentación:</b> {i["dl"] or "ver anuncio"}<br><b>Nº de anuncio TED:</b> {i["id"]}</p><p><a class="b" href="https://ted.europa.eu/es/notice/{i["id"]}/html" rel="nofollow noopener" target="_blank">Ver anuncio oficial</a></p><p class="bd">Resumen automático a partir de datos públicos de TED. Requisitos, importe y plazos exactos: en el anuncio oficial.</p></div></section><section style="background:#f7f9fe"><div class="w"><h2>¿Te avisamos de contratos parecidos?</h2>{form("l"+i["id"].replace("-", ""))}</div></section>' + foot)
-urls = "".join(f"<url><loc>{SITE}/{p}</loc></url>" for p in pages)
+
+# ---- Radar pymes: informe semanal, feeds RSS, provincias, pagina de producto ----
+def eur(v): return f"{v:,.0f} €".replace(",", ".") if v else "valor no indicado"
+def li2(i):
+    return f'<li><b><a href="{BASE}/l/{i["id"]}.html">{html.escape(i["t"][:150])}</a></b><br><small>{html.escape(i["b"])} · {html.escape(i["prov"] or "ámbito no indicado")} · {eur(i["val"])} · plazo {i["dl"] or "ver anuncio"}</small></li>'
+week = (today - datetime.timedelta(days=7)).isoformat()
+newi = [i for i in items if i["pub"] >= week]
+bycat = collections.defaultdict(list)
+for i in newi: bycat[i["cat"]].append(i)
+rep = "".join(f'<h2>{html.escape(k)} <small>({len(v)} nuevas)</small></h2><ul class="ls">{"".join(li2(i) for i in v[:6])}</ul>' for k, v in sorted(bycat.items(), key=lambda kv: -len(kv[1])))
+pages.append("licitaciones/informe-semanal/")
+write("licitaciones/informe-semanal/index.html", head("Informe semanal de licitaciones públicas (muestra) | Radar de licitaciones", "Muestra real del informe semanal: licitaciones publicadas en la última semana por sector, con provincia, valor estimado y plazo.", "informe-semanal/") + f'<div class="hero"><div class="w"><h1>Informe semanal de licitaciones</h1><p>Muestra real, generada hoy ({today.isoformat()}) con datos de TED: {len(newi)} licitaciones nuevas en los últimos 7 días en España. Así sería el informe que recibirías por email.</p></div></div><section><div class="w"><p class="bd">Solo incluye contratos por encima del umbral europeo publicados en TED. No es la lista completa de contratación pública. Comprueba siempre el anuncio oficial.</p><br>{rep or "<p>Esta semana no hay licitaciones nuevas en los datos.</p>"}<p><a class="b" href="{BASE}/pymes/#espera">Quiero este informe de mi sector y provincia</a></p></div></section>' + foot)
+os.makedirs("licitaciones/feeds", exist_ok=True)
+def esc(x): return html.escape(x, quote=True)
+feedlinks = ""
+for k, v in cats.items():
+    fp = f"licitaciones/feeds/{slug(k)}.xml"; pages.append(fp)
+    latest = sorted(v, key=lambda i: i["pub"], reverse=True)[:40]
+    ents = "".join(f'<entry><title>{esc(i["t"][:160])}</title><link href="{BASE}/l/{i["id"]}.html"/><id>urn:ted:{i["id"]}</id><updated>{(i["pub"] or today.isoformat())}T00:00:00Z</updated><summary>{esc(i["b"])} · {esc(i["prov"] or "ámbito no indicado")} · plazo {i["dl"] or "ver anuncio"}</summary></entry>' for i in latest)
+    write(fp, f'<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom"><title>Licitaciones: {esc(k)}</title><id>{BASE}/feeds/{slug(k)}.xml</id><updated>{today.isoformat()}T00:00:00Z</updated><link rel="self" href="{BASE}/feeds/{slug(k)}.xml"/>{ents}</feed>')
+    feedlinks += f'<li><a href="{BASE}/feeds/{slug(k)}.xml">{esc(k)}</a> <small>({len(v)} abiertas)</small></li>'
+byprov = collections.defaultdict(list)
+for i in items:
+    if i["prov"]: byprov[i["prov"]].append(i)
+provlinks = ""
+for k, v in sorted(byprov.items(), key=lambda kv: -len(kv[1])):
+    pp = f"licitaciones/provincias/{slug(k)}.html"; pages.append(pp)
+    write(pp, head(f"Licitaciones abiertas en {k} | Radar de licitaciones", f"Licitaciones públicas abiertas en {k}: sector, valor estimado y plazo.", f"provincias/{slug(k)}.html") + f'<section><div class="w"><h1>Licitaciones abiertas en {html.escape(k)}</h1><p>{len(v)} contratos abiertos. Ordenados por plazo.</p><ul class="ls">{"".join(li2(i) for i in v[:150])}</ul></div></section>' + foot)
+    provlinks += f'<li><a href="{BASE}/provincias/{slug(k)}.html">{html.escape(k)}</a> <small>({len(v)})</small></li>'
+provopts = "".join(f"<option>{p}</option>" for p in sorted(set(NUTS.values())))
+secopts = "".join(f"<option>{c}</option>" for c in CPV.values())
+pf = f'<form action="https://api.web3forms.com/submit" method="POST" id="fp"><input type="hidden" name="access_key" value="{KEY}"><input type="hidden" name="subject" value="Radar pymes: lista de espera"><input type="checkbox" name="botcheck" style="display:none"><select name="plan" required><option value="">Plan</option><option>Básico (15 €/mes)</option><option>Profesional (30 €/mes)</option></select><select name="sector" required><option value="">Sector principal</option>{secopts}<option>Otros</option></select><select name="provincia" required><option value="">Provincia</option>{provopts}</select><input type="email" name="email" placeholder="Email de empresa" required><label class="k"><input type="checkbox" required style="width:auto"> Acepto que me escriban sobre este servicio y la <a href="{SITE}/privacidad.html">política de privacidad</a>. Sin compromiso ni cobro. Baja cuando quieras.</label><button class="b" type="submit">Apuntarme a la lista de espera</button></form>'
+pages.append("licitaciones/pymes/")
+write("licitaciones/pymes/index.html", head("Licitaciones para pymes: aviso semanal por sector y provincia | Radar de licitaciones", "Recibe cada semana las licitaciones públicas de tu sector y tu provincia, con plazo y valor estimado. Lista de espera, sin compromiso.", "pymes/") + f'''<div class="hero"><div class="w"><h1>Las licitaciones de tu sector y tu provincia, cada semana</h1><p>Si vendes servicios, obras o suministros, parte de tu mercado se contrata por licitación pública. Te lo resumimos: qué se abre, quién lo convoca, cuánto vale y hasta cuándo.</p><p><a class="b" href="#espera">Lista de espera</a> <a class="b o" href="{BASE}/informe-semanal/">Ver informe de muestra</a></p></div></div>
+<section><div class="w"><h2>Qué funciona hoy y qué no</h2><div class="g"><div class="c"><h3>Ya funciona</h3><ul><li>Datos reales de TED actualizados cada día</li><li><a href="{BASE}/informe-semanal/">Informe semanal de muestra</a></li><li>Canal RSS por sector (abajo)</li><li>Páginas por provincia</li></ul></div><div class="c"><h3>Abre con la lista de espera</h3><ul><li>Envío por email del informe a tu medida</li><li>Aviso diario y recordatorio de plazos</li><li>Exportación a Excel</li></ul></div></div><p class="bd">Aún no tenemos clientes ni opiniones. Cubrimos contratos por encima del umbral europeo (TED), no toda la contratación pública. No presentamos ofertas por ti.</p></div></section>
+<section style="background:#f7f9fe"><div class="w"><h2>Planes (aún no abiertos)</h2><div class="g"><div class="p h"><h3>Básico</h3><div class="pr">15 €<small> /mes</small></div><ul><li>Informe semanal por email</li><li>1 sector y 1 provincia</li><li>Plazo y valor estimado de cada contrato</li></ul></div><div class="p"><h3>Profesional</h3><div class="pr">30 €<small> /mes</small></div><ul><li>Hasta 3 sectores y varias provincias</li><li>Aviso diario y recordatorio antes del plazo</li><li>Exportación a Excel</li></ul></div></div><p><small>Precios orientativos de lanzamiento. No se cobra nada ahora.</small></p></div></section>
+<section><div class="w" id="espera"><h2>Lista de espera</h2>{pf}</div></section>
+<section style="background:#f7f9fe"><div class="w"><div class="g"><div><h2>Canal RSS por sector</h2><ul class="ls">{feedlinks}</ul></div><div><h2>Por provincia</h2><ul class="ls">{provlinks}</ul></div></div></div></section>''' + foot)
+
+urls = "".join(f"<url><loc>{SITE}/{p}</loc></url>" for p in pages if p.endswith("/") or p.endswith(".html"))
 write("licitaciones/sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
 print("ok", len(items), "licitaciones", len(pages), "pages")
