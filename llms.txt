@@ -1,0 +1,17 @@
+# Aulabrava
+
+> Herramientas gratuitas y guías en español para pymes y autónomos. Datos públicos con enlace a la fuente oficial. Prototipo.
+
+## Páginas principales
+
+- [Radar de ayudas para pymes y autónomos](https://aulabrava-lab.github.io/): últimas convocatorias de la Base de Datos Nacional de Subvenciones (BDNS), filtradas para negocio.
+- [Ayudas](https://aulabrava-lab.github.io/ayudas/): listado de ayudas.
+- [Ayudas por comunidad](https://aulabrava-lab.github.io/t/andalucia.html): una página por comunidad autónoma (ruta /t/), con el mismo formato.
+
+## Información legal
+
+- [Privacidad](https://aulabrava-lab.github.io/privacidad.html)
+
+## Notas
+
+- Fuente de los datos de ayudas: BDNS (Base de Datos Nacional de Subvenciones). Comprobar siempre la convocatoria oficial antes de actuar.
