@@ -143,3 +143,36 @@ def _cta_inject():
     print("cta injected", n)
 try: _cta_inject()
 except Exception as e: print("cta error", e)
+
+# --- MVP: pagina del Kit del autonomo (mide clics en comprar) ---
+def _kit_page():
+    U = "https://aulabrava.gumroad.com/l/%s?utm_source=web&utm_medium=mvp&utm_campaign=kit"
+    css = ("*{box-sizing:border-box}body{margin:0;background:#0f1115;color:#ece8df;font:18px/1.6 Georgia,serif}.w{max-width:760px;margin:0 auto;padding:0 22px}"
+           "a{color:#e8c872}h1{font-weight:400;font-size:clamp(34px,7vw,58px);line-height:1.1;margin:56px 0 12px}h2{font-weight:400;color:#e8c872;margin:40px 0 10px}"
+           ".b{display:inline-block;background:#e8c872;color:#111;text-decoration:none;padding:14px 26px;border-radius:4px;font:bold 18px Arial,sans-serif}"
+           "li{margin:8px 0}small,.n{color:#a8a396;font:14px/1.5 Arial,sans-serif}.p{font-size:34px;color:#e8c872}s{color:#8d887c}")
+    body = ('<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+            '<title>Kit del autónomo: contratos, IVA e IRPF trimestral y ayudas | Aulabrava</title>'
+            '<meta name="description" content="Tres packs para autónomos en España: contratos y papeles, control trimestral de IVA e IRPF en Excel e informe de ayudas. 24 € en lugar de 31 €.">'
+            '<link rel="canonical" href="https://aulabrava-lab.github.io/kit/"><style>' + css + '</style></head><body><div class="w">'
+            '<h1>Kit del autónomo</h1><p>Los papeles, el control trimestral y las ayudas abiertas, en un solo pack.</p>'
+            '<p class="p"><s>31 €</s> 24 €</p>'
+            '<p><a class="b" data-goatcounter-click="kit-comprar" data-goatcounter-title="Kit: clic en comprar" href="' + (U % "jouql") + '">Comprar el Kit (24 €)</a></p>'
+            '<p class="n">Código AULA30: 30 % de descuento hasta el 13 de diciembre. Pago y descarga en Gumroad.</p>'
+            '<h2>Qué incluye</h2><ul>'
+            '<li><b>Pack de contratos y papeles del autónomo (PDF, 9 páginas A4):</b> presupuesto, encargo de servicios, factura, recibo, NDA, reclamación de pago y acta de cierre. <a href="' + (U % "gdkfy") + '">Ver ficha</a></li>'
+            '<li><b>Control trimestral para autónomos (Excel, 7 hojas):</b> ingresos, gastos, IVA (modelo 303), IRPF (modelo 130) y resumen del año, con fórmulas. Funciona en Excel, LibreOffice y Google Sheets. <a href="' + (U % "vvawa") + '">Ver ficha</a></li>'
+            '<li><b>Informe de ayudas para pymes y autónomos (PDF):</b> convocatorias abiertas con plazo y enlace oficial. <a href="' + (U % "onfsnp") + '">Ver ficha</a></li></ul>'
+            '<p><a class="b" data-goatcounter-click="kit-comprar-2" data-goatcounter-title="Kit: clic en comprar (abajo)" href="' + (U % "jouql") + '">Comprar el Kit (24 €)</a></p>'
+            '<p class="n">Material informativo y modelos orientativos. No es asesoramiento legal ni fiscal: confirma siempre con tu gestor. <a href="https://aulabrava-lab.github.io/privacidad.html">Privacidad y contacto</a></p>'
+            '</div><script data-goatcounter="https://aulabrava.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>')
+    os.makedirs("kit", exist_ok=True)
+    open("kit/index.html", "w", encoding="utf-8").write(body)
+    try:
+        s = open("sitemap.xml", encoding="utf-8").read()
+        if "/kit/" not in s:
+            open("sitemap.xml", "w", encoding="utf-8").write(s.replace("</urlset>", "<url><loc>https://aulabrava-lab.github.io/kit/</loc></url></urlset>"))
+    except Exception as e: print("sitemap", e)
+    print("kit page ok")
+try: _kit_page()
+except Exception as e: print("kit error", e)
