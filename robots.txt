@@ -1,3 +1,16 @@
+# Aulabrava: permitir explícitamente a los rastreadores de buscadores con IA
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
 User-agent: *
 Allow: /
 Sitemap: https://aulabrava-lab.github.io/sitemap.xml
