@@ -110,3 +110,36 @@ write("licitaciones/pymes/index.html", head("Licitaciones para pymes: aviso sema
 urls = "".join(f"<url><loc>{SITE}/{p}</loc></url>" for p in pages if p.endswith("/") or p.endswith(".html"))
 write("licitaciones/sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
 print("ok", len(items), "licitaciones", len(pages), "pages")
+
+# --- CTAs hacia la tienda Gumroad (idempotente, con UTM) ---
+def _cta_inject():
+    G = "https://aulabrava.gumroad.com/l/%s?utm_source=web&utm_medium=cta&utm_campaign=%s"
+    AG = ("Agenda imprimible con planificador semanal, hábitos y gastos, por 5 €.", "agenda-habitos-gastos", 5)
+    D = {
+        "ayudas": ("¿Quieres las ayudas abiertas ya ordenadas por plazo y con enlace oficial? Informe en PDF por 5 €. Con el código AULA30, un 30 % menos hasta el 13 de diciembre.", "onfsnp", "ayudas"),
+        "licitaciones": ("¿Quieres saber quién gana los contratos de tu sector y por qué importe? Excel con 1.000 adjudicaciones recientes, filtrable, por 15 €. Código AULA30: -30 % hasta el 13 de diciembre.", "yaqacf", "licitaciones"),
+        "suscripciones": ("¿Quieres llevar el control cada mes en papel? Pack imprimible con presupuesto mensual, suscripciones, deudas y ahorro, por 5 €.", "nizypr", "suscripciones"),
+        "presupuesto-navidad": ("Lleva el presupuesto de tu casa todo el año con una hoja de Excel con fórmulas, por 9 €.", "onmqwn", "presupuesto-navidad"),
+        "reto-ahorro-52-semanas": ("El pack imprimible de presupuesto familiar incluye hojas de ahorro, suscripciones y deudas, por 5 €.", "nizypr", "reto-ahorro"),
+        "opositores": ("Planifica tu oposición en 12 semanas con un pack imprimible, por 7 €. Código AULA30: -30 % hasta el 13 de diciembre.", "mtrmn", "opositores"),
+    }
+    for p in ["navidad", "reyes", "amigo-invisible", "nochevieja", "adviento", "papa-noel", "cuenta-atras", "bingo-navidad"]:
+        D[p] = ("¿Organizamos tu 2027? " + AG[0], "agenda-habitos-gastos", "navidad2026")
+    D["mi-ano"] = ("¿Propósitos de año nuevo? " + AG[0], "agenda-habitos-gastos", "mi-ano")
+    D["ayudas/pymes"] = D["ayudas"]; D["ayudas/informe-semanal"] = D["ayudas"]
+    n = 0
+    for path, (txt, pid, camp) in D.items():
+        f = path + "/index.html"
+        if not os.path.exists(f): continue
+        s = open(f, encoding="utf-8").read()
+        if "<!--cta-->" in s or ("/l/" + pid) in s: continue
+        box = ('<!--cta--><div style="max-width:760px;margin:36px auto;padding:18px 22px;border:1px solid #d8c9a0;'
+               'background:#fffaf0;color:#222;border-radius:8px;font:16px/1.5 Arial,sans-serif">%s '
+               '<a style="color:#8a5a00;font-weight:bold" href="%s">Ver en la tienda</a></div>') % (txt, G % (pid, camp))
+        k = s.rfind("<script data-goatcounter")
+        if k < 0: k = s.rfind("</body>")
+        if k < 0: continue
+        open(f, "w", encoding="utf-8").write(s[:k] + box + s[k:]); n += 1
+    print("cta injected", n)
+try: _cta_inject()
+except Exception as e: print("cta error", e)
