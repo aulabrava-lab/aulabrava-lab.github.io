@@ -212,3 +212,36 @@ def _mvp_pages():
     print("mvps ok", len(MVPS))
 try: _mvp_pages()
 except Exception as e: print("mvp error", e)
+
+# --- Pagina: informes bajo demanda ---
+def _informes_page():
+    S = "https://aulabrava-lab.github.io"; E = html.escape
+    css = ("*{box-sizing:border-box}body{margin:0;background:#0f1115;color:#ece8df;font:18px/1.6 Georgia,serif}.w{max-width:760px;margin:0 auto;padding:0 22px}a{color:#e8c872}"
+           "h1{font-weight:400;font-size:clamp(32px,7vw,54px);line-height:1.1;margin:52px 0 12px}h2{font-weight:400;color:#e8c872;margin:38px 0 8px}li{margin:8px 0}"
+           "input,select,textarea,button{font:17px Arial,sans-serif;padding:13px;margin:6px 0;width:100%;border-radius:4px;border:1px solid #555;background:#1a1d24;color:#ece8df}"
+           "button{background:#e8c872;color:#111;font-weight:bold;border:0;cursor:pointer}.k{display:block;font:13px/1.4 Arial,sans-serif;color:#a8a396}.k input{width:auto;display:inline}small{color:#a8a396;font:14px/1.5 Arial,sans-serif}"
+           "details{border:1px solid #333;border-radius:6px;padding:10px 16px;margin:10px 0}summary{cursor:pointer;color:#e8c872}")
+    form = ('<form action="https://api.web3forms.com/submit" method="POST"><input type="hidden" name="access_key" value="%s"><input type="hidden" name="subject" value="Informe bajo demanda"><input type="hidden" name="redirect" value="%s/m/gracias.html"><input type="checkbox" name="botcheck" style="display:none">'
+            '<select name="formato" required><option value="">Formato de informe</option><option>Informe de mercado de un nicho</option><option>Comparativa de herramientas de IA</option><option>Resumen de normativa para pymes</option></select>'
+            '<textarea name="tema" rows="3" placeholder="Tema que necesitas (una frase)" required></textarea><input type="email" name="email" placeholder="Tu email" required>'
+            '<label class="k"><input type="checkbox" required> Acepto que usen mi email solo para responder a esta petición y la <a href="%s/privacidad.html">política de privacidad</a>.</label>'
+            '<button type="submit" data-goatcounter-click="mvp-informes-bajo-demanda">Pedir un informe</button></form>') % (KEY, S, S)
+    body = ('<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Informes de investigación bajo demanda | Aulabrava</title>'
+            '<meta name="description" content="Dinos qué necesitas saber. Preparamos un informe claro, con fuentes, en PDF."><link rel="canonical" href="%s/informes-bajo-demanda/"><style>%s</style></head><body><div class="w">'
+            '<h1>Informes de investigación bajo demanda</h1><p>Dinos qué necesitas saber. Preparamos un informe claro, con fuentes, en formato PDF.</p>'
+            '<h2>Tres formatos</h2><ol><li><b>Informe de mercado de un nicho:</b> quién compra, quién compite, huecos y 5 ideas de producto.</li>'
+            '<li><b>Comparativa de herramientas de IA para una tarea concreta:</b> límites del plan gratuito, pros y contras, recomendación.</li>'
+            '<li><b>Resumen de normativa para pymes:</b> qué obliga, a quién, pasos, con enlaces a la fuente oficial.</li></ol>'
+            '<h2>Pide el tuyo</h2>%s<p><small>Sin pago ahora. Te contestamos por email si podemos prepararlo y cuándo. Los plazos dependen del tema.</small></p>'
+            '<h2>Ejemplos resumidos</h2>'
+            '<details><summary>Muestra 1: mercado de planificadores para opositores</summary><p>Compran quienes estudian por su cuenta y pagan por ahorrar tiempo de organización. Hay academias (caras), plantillas sueltas (baratas, sin soporte) y apps genéricas. Huecos: planificación por convocatoria y calendario de repasos. Ideas: plantilla por oposición, calendario de repasos, simulacros con registro de fallos, agenda semanal y checklist de inscripción. Para validar: volumen de búsquedas, precios y quejas en reseñas. Es un ejemplo resumido.</p></details>'
+            '<details><summary>Muestra 2: comparativa para resumir PDFs largos con IA</summary><p>Criterios: tamaño máximo del archivo, límites del plan gratuito, idioma, privacidad y exportación. Cada dato se comprueba en la web oficial de la herramienta el día de publicación del informe; sin dato comprobado, no entra en la tabla.</p></details>'
+            '<details><summary>Muestra 3: registro de actividades de tratamiento (RGPD, art. 30)</summary><p>Es una lista de los tratamientos de datos personales de tu negocio. Con menos de 250 empleados hay una excepción, salvo que el tratamiento pueda entrañar riesgo para los derechos de las personas, no sea ocasional o incluya datos sensibles; en la práctica casi siempre se aplica la obligación. Contenido: finalidad, categorías de datos y de personas, destinatarios, plazos y medidas de seguridad. Pasos: listar tratamientos, anotar base legal y plazos, revisar proveedores, guardar y actualizar. '
+            'Fuentes: <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj?locale=es">Reglamento (UE) 2016/679 en EUR-Lex</a> y <a href="https://www.aepd.es/preguntas-frecuentes/2-tus-obligaciones-como-responsable-del-tratamiento/7-registro-de-actividades-de-tratamiento/FAQ-0249-estoy-obligado-a-elaborar-un-rat">AEPD</a> (consultadas el 30/11/2026).</p></details>'
+            '<p><small>Los informes son orientativos y no sustituyen asesoramiento legal, fiscal ni profesional. Cada informe cita sus fuentes y la fecha de consulta. Tu email solo se usa para responder a tu petición. <a href="%s/privacidad.html">Privacidad</a></small></p>'
+            '</div><script data-goatcounter="https://aulabrava.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>') % (S, css, form, S)
+    os.makedirs("informes-bajo-demanda", exist_ok=True)
+    open("informes-bajo-demanda/index.html", "w", encoding="utf-8").write(body)
+    print("informes ok")
+try: _informes_page()
+except Exception as e: print("informes error", e)
