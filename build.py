@@ -127,6 +127,10 @@ CAT.insert(0, ["Planificador de mudanza (PDF)", "10 páginas: cuenta atrás de 8
 CAT.insert(0, ["Informe de ayudas para pymes y autónomos (PDF)", "Convocatorias abiertas con plazo y enlace oficial. 5 €. Código AULA30: -30% hasta el 13 dic.", "https://aulabrava.gumroad.com/l/onfsnp", "Tienda"])
 CAT.insert(0, ["Pack de contratos y papeles del autónomo (PDF)", "7 modelos: presupuesto, encargo, factura, recibo, NDA y más. 14 €. Código AULA30: -30% hasta el 13 dic.", "https://aulabrava.gumroad.com/l/gdkfy", "Tienda"])
 CAT.insert(0, ["Lista de licitaciones adjudicadas (Excel)", "1.000 contratos adjudicados con comprador, ganador e importe. 15 €. Código AULA30: -30% hasta el 13 dic.", "https://aulabrava.gumroad.com/l/yaqacf", "Tienda"])
+CAT.insert(0, ["Notas y media del curso (Excel)", "Calcula tu nota media y la que necesitas en el siguiente examen. 6 €. Código AULA30: -30% hasta el 13 dic.", "https://aulabrava.gumroad.com/l/wspgue", "Tienda"])
+CAT.insert(0, ["Control de facturas y cobros (Excel)", "Emitidas, cobradas y pendientes, con aviso de vencidas. 9 €. Código AULA30: -30% hasta el 13 dic.", "https://aulabrava.gumroad.com/l/ecaabl", "Tienda"])
+CAT.insert(0, ["Control trimestral del autónomo (Excel)", "IVA e IRPF trimestral de un vistazo. 12 €. Código AULA30: -30% hasta el 13 dic.", "https://aulabrava.gumroad.com/l/vvawa", "Tienda"])
+CAT.insert(0, ["Agenda de hábitos y gastos (PDF)", "Agenda imprimible para hábitos y gasto diario. 5 €. Código AULA30: -30% hasta el 13 dic.", "https://aulabrava.gumroad.com/l/agenda-habitos-gastos", "Tienda"])
 CAT.insert(2, ["Planificador de oposiciones", "Calcula el ritmo semanal de estudio hasta tu examen.", "opositores/", "Estudio"])
 groups = {}
 for n, d, u, g in CAT: groups.setdefault(g, []).append((n, d, u))
