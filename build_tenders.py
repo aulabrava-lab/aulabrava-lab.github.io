@@ -176,3 +176,39 @@ def _kit_page():
     print("kit page ok")
 try: _kit_page()
 except Exception as e: print("kit error", e)
+
+# --- Plantilla de MVPs: una lista de datos genera cada pagina (lista de espera medida) ---
+MVPS = [
+ ("alerta-ayudas-autonomos","Alerta de ayudas para autónomos","Un email por semana con las subvenciones nuevas para autónomos de tu provincia.",["Fuente oficial: Base de Datos Nacional de Subvenciones","Plazo y enlace oficial en cada aviso","Gratis durante el lanzamiento"],"Alerta semanal gratis"),
+ ("planificador-tfg","Planificador de TFG y TFM","Calendario por semanas, lista de tareas y control de fuentes para llegar a la entrega sin agobios.",["Plan inverso desde la fecha de entrega","Registro de bibliografía y tutorías","PDF imprimible y Excel"],"Lista de espera"),
+ ("gestor-alquiler-propietarios","Gestor de alquiler para propietarios","Recibos, subidas de renta, fianzas y gastos de cada inquilino en un Excel.",["Control de cobros mes a mes","Aviso de revisión de renta","Resumen anual para la declaración"],"Lista de espera"),
+ ("presupuesto-boda","Presupuesto de boda","Lo presupuestado frente a lo pagado, por proveedor, con plazos de pago.",["Categorías típicas ya preparadas","Reparto de gastos entre dos personas","Excel y Google Sheets"],"Lista de espera"),
+ ("agenda-freelance-2027","Agenda del freelance 2027","Proyectos, horas, facturas y objetivos del año en un solo documento.",["Vista semanal y mensual","Horas por cliente","PDF imprimible"],"Lista de espera"),
+ ("plantillas-docentes","Plantillas para docentes","Programaciones, rúbricas y registros de evaluación editables.",["Rúbricas listas para adaptar","Registro de evaluación con media","Word y Excel"],"Lista de espera"),
+ ("pequetareas","PequeTareas","Tablero de tareas y recompensas para niños, imprimible.",["Rutinas de mañana y tarde","Tablas de recompensas","PDF A4"],"Lista de espera"),
+ ("guia-scorm-moodle","Guía de SCORM en Moodle","Cómo preparar, subir y comprobar un paquete SCORM sin errores.",["Paso a paso con lista de comprobación","Errores frecuentes y su solución","PDF corto"],"Lista de espera"),
+]
+def _mvp_pages():
+    S = "https://aulabrava-lab.github.io"
+    css = ("*{box-sizing:border-box}body{margin:0;background:#0f1115;color:#ece8df;font:18px/1.6 Georgia,serif}.w{max-width:720px;margin:0 auto;padding:0 22px}a{color:#e8c872}"
+           "h1{font-weight:400;font-size:clamp(32px,7vw,52px);line-height:1.1;margin:52px 0 12px}li{margin:8px 0}input,button{font:17px Arial,sans-serif;padding:13px;margin:6px 0;width:100%;border-radius:4px;border:1px solid #555;background:#1a1d24;color:#ece8df}"
+           "button{background:#e8c872;color:#111;font-weight:bold;border:0;cursor:pointer}.k{display:block;font:13px/1.4 Arial,sans-serif;color:#a8a396}.k input{width:auto;display:inline}small{color:#a8a396;font:14px Arial,sans-serif}")
+    def page(title, desc, canon, inner):
+        return ('<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%s | Aulabrava</title><meta name="description" content="%s"><link rel="canonical" href="%s/%s"><style>%s</style></head><body><div class="w">%s'
+                '<p><small>Aulabrava · <a href="%s/privacidad.html">Privacidad</a></small></p></div><script data-goatcounter="https://aulabrava.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>') % (html.escape(title), html.escape(desc), S, canon, css, inner, S)
+    links = ""
+    for slug_, t, d, bl, cta in MVPS:
+        lis = "".join("<li>%s</li>" % html.escape(b) for b in bl)
+        form = ('<form action="https://api.web3forms.com/submit" method="POST"><input type="hidden" name="access_key" value="%s"><input type="hidden" name="subject" value="MVP %s: %s"><input type="hidden" name="redirect" value="%s/m/gracias.html">'
+                '<input type="checkbox" name="botcheck" style="display:none"><input type="email" name="email" placeholder="Tu email" required>'
+                '<label class="k"><input type="checkbox" required> Acepto recibir un aviso cuando esté listo y la <a href="%s/privacidad.html">política de privacidad</a>. Puedes darte de baja cuando quieras.</label>'
+                '<button type="submit" data-goatcounter-click="mvp-%s">%s</button></form>') % (KEY, slug_, cta, S, S, slug_, "Avísame" if "gratis" in cta else "Quiero que me avisen")
+        inner = '<h1>%s</h1><p>%s</p><ul>%s</ul><p><small>En preparación. Apúntate y te avisamos cuando esté listo; sin compromiso de compra.</small></p>%s' % (html.escape(t), html.escape(d), lis, form)
+        os.makedirs("m/" + slug_, exist_ok=True)
+        open("m/%s/index.html" % slug_, "w", encoding="utf-8").write(page(t, d, "m/%s/" % slug_, inner))
+        links += '<li><a href="%s/m/%s/">%s</a></li>' % (S, slug_, html.escape(t))
+    open("m/index.html", "w", encoding="utf-8").write(page("Herramientas y plantillas en preparación", "Plantillas y herramientas de Aulabrava que estamos preparando.", "m/", "<h1>En preparación</h1><ul>%s</ul>" % links))
+    open("m/gracias.html", "w", encoding="utf-8").write(page("Gracias", "Gracias", "m/gracias.html", "<h1>Gracias</h1><p>Te avisaremos cuando esté listo.</p><p><a href='%s/'>Volver a la tienda</a></p>" % S))
+    print("mvps ok", len(MVPS))
+try: _mvp_pages()
+except Exception as e: print("mvp error", e)
