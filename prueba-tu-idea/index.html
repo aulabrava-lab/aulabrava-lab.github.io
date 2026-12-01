@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prueba tu idea contra 20 objeciones de clientes | Aulabrava</title>
+<meta name="description" content="Checklist gratis de 20 objeciones típicas de clientes para revisar una idea antes de crearla. Funciona en tu navegador, no guarda nada.">
+<style>
+:root{--bg:#14171F;--paper:#F3EFE6;--gold:#C9A24B;--grey:#8A8578;--ok:#3F8F6B;--no:#B5543F}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--paper);font:17px/1.6 "DejaVu Sans",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:2.5rem 1.2rem 5rem}
+h1{font:600 2rem/1.2 "DejaVu Serif",Georgia,serif;margin:0 0 .6rem}
+h2{font:600 1.15rem "DejaVu Serif",Georgia,serif;color:var(--gold);margin:2.2rem 0 .6rem}
+p{max-width:65ch}
+.muted{color:var(--grey);font-size:.92rem}
+label.idea{display:block;margin:1.4rem 0 .3rem}
+textarea{width:100%;min-height:5rem;background:#1d212b;color:var(--paper);border:1px solid #3a3f4c;border-radius:6px;padding:.7rem;font:inherit}
+.item{border-top:1px solid #2c313d;padding:1rem 0}
+.q{font-weight:600}.obj{color:var(--gold);font-style:italic;margin:.1rem 0}
+.opts{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem}
+.opts label{border:1px solid #3a3f4c;border-radius:6px;padding:.35rem .7rem;cursor:pointer}
+.opts input{margin-right:.4rem}
+.opts label:has(input:checked){border-color:var(--gold);background:#232836}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button{margin-top:1.6rem;background:var(--gold);color:#14171F;border:0;border-radius:6px;padding:.8rem 1.4rem;font:600 1rem inherit;cursor:pointer}
+button.sec{background:transparent;color:var(--paper);border:1px solid #3a3f4c;margin-left:.6rem}
+#res{margin-top:2rem;display:none;border:1px solid var(--gold);border-radius:8px;padding:1.2rem}
+#res .big{font:600 2.4rem "DejaVu Serif",Georgia,serif;color:var(--gold)}
+#gaps li{margin:.4rem 0}
+footer{margin-top:3rem}
+</style></head><body><main>
+<h1>Prueba tu idea contra 20 objeciones</h1>
+<p>Antes de crear un producto o una página, repasa las 20 dudas que suele poner un cliente. Marca si tu idea ya tiene respuesta. Al final verás qué huecos arreglar primero.</p>
+<p class="muted">Son objeciones típicas, no clientes reales ni una predicción de ventas. Sirve para ordenar tu trabajo, no para asegurar que algo funcionará. Todo ocurre en tu navegador: no se guarda ni se envía nada.</p>
+<label class="idea" for="idea">Tu idea en una frase</label>
+<textarea id="idea" placeholder="Ejemplo: plantilla imprimible para planificar una mudanza"></textarea>
+<form id="f">
+<div class="item"><div class="muted">Precio</div><div class="obj">"Es caro para lo que ofrece"</div><div class="q">¿Puedes explicar en una frase por qué vale lo que cuesta?</div>
+<div class="opts"><label><input type="radio" name="q1" value="si">Sí, la tengo</label><label><input type="radio" name="q1" value="no">Todavía no</label><label><input type="radio" name="q1" value="na">No aplica</label></div></div>
+<div class="item"><div class="muted">Precio</div><div class="obj">"Por qué pagar si hay algo gratis parecido"</div><div class="q">¿Sabes qué alternativa gratuita existe y en qué la mejoras?</div>
+<div class="opts"><label><input type="radio" name="q2" value="si">Sí, la tengo</label><label><input type="radio" name="q2" value="no">Todavía no</label><label><input type="radio" name="q2" value="na">No aplica</label></div></div>
+<div class="item"><div class="muted">Precio</div><div class="obj">"No sé si me compensa ahora"</div><div class="q">¿Hay una razón concreta para comprar hoy y no dentro de un mes?</div>
+<div class="opts"><label><input type="radio" name="q3" value="si">Sí, la tengo</label><label><input type="radio" name="q3" value="no">Todavía no</label><label><input type="radio" name="q3" value="na">No aplica</label></div></div>
+<div class="item"><div class="muted">Confianza</div><div class="obj">"No os conozco, no sé si fiarme"</div><div class="q">¿Hay prueba visible: muestra, ejemplos, fuentes, opiniones reales?</div>
+<div class="opts"><label><input type="radio" name="q4" value="si">Sí, la tengo</label><label><input type="radio" name="q4" value="no">Todavía no</label><label><input type="radio" name="q4" value="na">No aplica</label></div></div>
+<div class="item"><div class="muted">Confianza</div><div class="obj">"¿Y si no funciona como dices?"</div><div class="q">¿Dices solo lo que de verdad hace y puedes demostrarlo?</div>
+<div class="opts"><label><input type="radio" name="q5" value="si">Sí, la tengo</label><label><input type="radio" name="q5" value="no">Todavía no</label><label><input type="radio" name="q5" value="na">No aplica</label></div></div>
+<div class="item"><div class="muted">Confianza</div><div class="obj">"No veo quién está detrás"</div><div class="q">¿Hay forma clara de contactar o de saber cómo se tratan los datos?</div>
+<div class="opts"><label><input type="radio" name="q6" value="si">Sí, la tengo</label><label><input type="radio" name="q6" value="no">Todavía no</label><label><input type="radio" name="q6" value="na">No aplica</label></div></div>
+<div class="item"><div class="muted">Claridad</div><div class="obj">"No entiendo bien qué es"</div><div class="q">¿Se entiende qué es en menos de 10 segundos?</div>
+<div class="opts"><label><input type="radio" name="q7" value="si">Sí, la tengo</label><label><input type="radio" name="q7" value="no">Todavía no</label><label><input type="radio" name="q7" value="na">No aplica</label></div></div>
+<div class="item"><div class="muted">Claridad</div><div class="obj">"No sé si es para alguien como yo"</div><div class="q">¿Está claro a quién va dirigido y a quién no?</div>
+<div class="opts"><label><input type="radio" name="q8" value="si">Sí, la tengo</label><label><input type="radio" name="q8" value="no">Todavía no</label><label><input type="radio" name="q8" value="na">No aplica</label></div></div>
+<div class="item"><div class="muted">Claridad</div><div class="obj">"No sé qué recibo exactamente"</div><div class="q">¿Está descrito lo que se entrega: formato, páginas, qué incluye?</div>
+<div class="opts"><label><input type="radio" name="q9" value="si">Sí, la tengo</label><label><input type="radio" name="q9" value="no">Todavía no</label><label><input type="radio" name="q9" value="na">No aplica</label></div></div>
+<div class="item"><div class="muted">Esfuerzo</div><div class="obj">"Me parece complicado de usar"</div><div class="q">¿Alguien nuevo lo usaría sin instrucciones largas?</div>
+<div class="opts"><label><input type="radio" name="q10" value="si">Sí, la tengo</label><label><input type="radio" name="q10" value="no">Todavía no</label><label><input type="radio" name="q10" value="na">No aplica</label></div></div>
+<div class="item"><div class="muted">Esfuerzo</div><div class="obj">"No tengo tiempo para aprenderlo"</div><div class="q">¿Se obtiene valor en los primeros 10 minutos?</div>
+<div class="opts"><label><input type="radio" name="q11" value="si">Sí, la tengo</label><label><input type="radio" name="q11" value="no">Todavía no</label><label><input type="radio" name="q11" value="na">No aplica</label></div></div>
+<div class="item"><div class="muted">Esfuerzo</div><div class="obj">"Necesito programas que no tengo"</div><div class="q">¿Funciona con lo que la gente ya tiene (navegador, Excel, impresora)?</div>
+<div class="opts"><label><input type="radio" name="q12" value="si">Sí, la tengo</label><label><input type="radio" name="q12" value="no">Todavía no</label><label><input type="radio" name="q12" value="na">No aplica</label></div></div>
+<div class="item"><div class="muted">Alternativas</div><div class="obj">"Ya lo hago con una hoja mía o con papel"</div><div class="q">¿Qué ahorras frente a hacerlo uno mismo?</div>
+<div class="opts"><label><input type="radio" name="q13" value="si">Sí, la tengo</label><label><input type="radio" name="q13" value="no">Todavía no</label><label><input type="radio" name="q13" value="na">No aplica</label></div></div>
+<div class="item"><div class="muted">Alternativas</div><div class="obj">"Ya uso otra herramienta conocida"</div><div class="q">¿Por qué alguien cambiaría o la usaría a la vez?</div>
+<div class="opts"><label><input type="radio" name="q14" value="si">Sí, la tengo</label><label><input type="radio" name="q14" value="no">Todavía no</label><label><input type="radio" name="q14" value="na">No aplica</label></div></div>
+<div class="item"><div class="muted">Alternativas</div><div class="obj">"Lo busco más adelante en Google"</div><div class="q">¿Te encuentran por lo que buscan, con palabras que usan ellos?</div>
+<div class="opts"><label><input type="radio" name="q15" value="si">Sí, la tengo</label><label><input type="radio" name="q15" value="no">Todavía no</label><label><input type="radio" name="q15" value="na">No aplica</label></div></div>
+<div class="item"><div class="muted">Riesgo</div><div class="obj">"¿Y si me equivoco al usarlo?"</div><div class="q">¿Hay aviso claro de límites (no es asesoramiento legal o fiscal)?</div>
+<div class="opts"><label><input type="radio" name="q16" value="si">Sí, la tengo</label><label><input type="radio" name="q16" value="no">Todavía no</label><label><input type="radio" name="q16" value="na">No aplica</label></div></div>
+<div class="item"><div class="muted">Riesgo</div><div class="obj">"Mis datos, ¿adónde van?"</div><div class="q">¿Puedes decir con certeza dónde van los datos, o que no salen del navegador?</div>
+<div class="opts"><label><input type="radio" name="q17" value="si">Sí, la tengo</label><label><input type="radio" name="q17" value="no">Todavía no</label><label><input type="radio" name="q17" value="na">No aplica</label></div></div>
+<div class="item"><div class="muted">Riesgo</div><div class="obj">"Y si no me sirve, ¿qué pasa?"</div><div class="q">¿Hay política de devolución o prueba gratuita previa?</div>
+<div class="opts"><label><input type="radio" name="q18" value="si">Sí, la tengo</label><label><input type="radio" name="q18" value="no">Todavía no</label><label><input type="radio" name="q18" value="na">No aplica</label></div></div>
+<div class="item"><div class="muted">Momento</div><div class="obj">"No es la época"</div><div class="q">¿Tiene demanda ahora o depende de una temporada?</div>
+<div class="opts"><label><input type="radio" name="q19" value="si">Sí, la tengo</label><label><input type="radio" name="q19" value="no">Todavía no</label><label><input type="radio" name="q19" value="na">No aplica</label></div></div>
+<div class="item"><div class="muted">Momento</div><div class="obj">"Me lo pensaré y no vuelvo"</div><div class="q">¿Hay una forma de recordarlo o de guardarlo sin dar datos de más?</div>
+<div class="opts"><label><input type="radio" name="q20" value="si">Sí, la tengo</label><label><input type="radio" name="q20" value="no">Todavía no</label><label><input type="radio" name="q20" value="na">No aplica</label></div></div>
+<button type="button" id="go">Ver resultado</button><button type="button" class="sec" id="reset">Empezar de nuevo</button>
+</form>
+<div id="res" role="status" aria-live="polite"><div class="big" id="score"></div><p id="msg"></p><h2>Huecos a cerrar primero</h2><ol id="gaps"></ol></div>
+<footer class="muted">Herramienta informativa gratuita de Aulabrava. Actualizada el 2026-11-30.</footer>
+</main>
+<script>
+const O=[["Precio", "Es caro para lo que ofrece", "¿Puedes explicar en una frase por qué vale lo que cuesta?"], ["Precio", "Por qué pagar si hay algo gratis parecido", "¿Sabes qué alternativa gratuita existe y en qué la mejoras?"], ["Precio", "No sé si me compensa ahora", "¿Hay una razón concreta para comprar hoy y no dentro de un mes?"], ["Confianza", "No os conozco, no sé si fiarme", "¿Hay prueba visible: muestra, ejemplos, fuentes, opiniones reales?"], ["Confianza", "¿Y si no funciona como dices?", "¿Dices solo lo que de verdad hace y puedes demostrarlo?"], ["Confianza", "No veo quién está detrás", "¿Hay forma clara de contactar o de saber cómo se tratan los datos?"], ["Claridad", "No entiendo bien qué es", "¿Se entiende qué es en menos de 10 segundos?"], ["Claridad", "No sé si es para alguien como yo", "¿Está claro a quién va dirigido y a quién no?"], ["Claridad", "No sé qué recibo exactamente", "¿Está descrito lo que se entrega: formato, páginas, qué incluye?"], ["Esfuerzo", "Me parece complicado de usar", "¿Alguien nuevo lo usaría sin instrucciones largas?"], ["Esfuerzo", "No tengo tiempo para aprenderlo", "¿Se obtiene valor en los primeros 10 minutos?"], ["Esfuerzo", "Necesito programas que no tengo", "¿Funciona con lo que la gente ya tiene (navegador, Excel, impresora)?"], ["Alternativas", "Ya lo hago con una hoja mía o con papel", "¿Qué ahorras frente a hacerlo uno mismo?"], ["Alternativas", "Ya uso otra herramienta conocida", "¿Por qué alguien cambiaría o la usaría a la vez?"], ["Alternativas", "Lo busco más adelante en Google", "¿Te encuentran por lo que buscan, con palabras que usan ellos?"], ["Riesgo", "¿Y si me equivoco al usarlo?", "¿Hay aviso claro de límites (no es asesoramiento legal o fiscal)?"], ["Riesgo", "Mis datos, ¿adónde van?", "¿Puedes decir con certeza dónde van los datos, o que no salen del navegador?"], ["Riesgo", "Y si no me sirve, ¿qué pasa?", "¿Hay política de devolución o prueba gratuita previa?"], ["Momento", "No es la época", "¿Tiene demanda ahora o depende de una temporada?"], ["Momento", "Me lo pensaré y no vuelvo", "¿Hay una forma de recordarlo o de guardarlo sin dar datos de más?"]];
+const $=id=>document.getElementById(id);
+$("go").onclick=()=>{
+  let si=0,no=0,gaps=[],pend=0;
+  O.forEach((o,i)=>{const v=document.querySelector('input[name="q'+(i+1)+'"]:checked');
+    if(!v){pend++;return}
+    if(v.value==="si")si++;else if(v.value==="no"){no++;gaps.push(o)}});
+  const tot=si+no;
+  $("res").style.display="block";
+  if(tot===0){$("score").textContent="--";$("msg").textContent="Marca al menos una respuesta para ver el resultado.";$("gaps").innerHTML="";return}
+  $("score").textContent=si+" de "+tot+" respondidas";
+  let m=pend?("Te faltan "+pend+" por marcar. "):"";
+  m+= no===0?"No has marcado huecos. Pasa ahora a probar la idea con personas reales.":"Empieza por los primeros huecos de la lista: arreglar precio, claridad y confianza suele pesar más que pulir detalles.";
+  $("msg").textContent=m;
+  const order={"Claridad":0,"Confianza":1,"Precio":2,"Riesgo":3,"Esfuerzo":4,"Alternativas":5,"Momento":6};
+  gaps.sort((a,b)=>order[a[0]]-order[b[0]]);
+  $("gaps").innerHTML=gaps.map(g=>"<li><strong>"+g[0]+":</strong> "+g[2]+"</li>").join("");
+};
+$("reset").onclick=()=>{document.getElementById("f").reset();$("idea").value="";$("res").style.display="none"};
+</script><p style="margin-top:40px;font-size:13px;color:#a39b8b">Aulabrava · <a href="/" style="color:#c9a24b">Inicio</a> · <a href="/privacidad.html" style="color:#c9a24b">Privacidad</a></p><script data-goatcounter="https://aulabrava.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>
