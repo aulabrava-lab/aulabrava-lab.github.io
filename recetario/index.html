@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recetario de automatizaciones gratis: 4 recetas para ahorrar tiempo | Aulabrava</title>
+<meta name="description" content="4 automatizaciones gratis paso a paso: resumen de correos, recordatorios, facturas a Excel y agenda de mañana. Sin pagar nada, con límites claros.">
+<link rel="canonical" href="https://aulabrava-lab.github.io/recetario/">
+<style>
+:root{--bg:#0e0d0b;--card:#171512;--ink:#e9e4d8;--mut:#a39b8b;--gold:#c9a24b;--line:#2b2822}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Georgia,'Times New Roman',serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:48px 22px 72px}
+a{color:var(--gold)}
+.kicker{color:var(--gold);font:600 12px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+h1{font-size:clamp(26px,5vw,36px);line-height:1.2;margin:14px 0 16px;font-weight:600}
+.lead{color:var(--mut);font-size:18px;margin-bottom:10px}
+.rec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;margin:26px 0}
+h2{font-size:21px;margin:0 0 6px;font-weight:600}
+.estado{display:inline-block;font:600 12px system-ui,sans-serif;color:#14120e;background:var(--gold);border-radius:6px;padding:3px 10px;margin:4px 0 12px}
+.rec p{margin:8px 0;color:var(--mut)}
+.rec ol,.rec ul{margin:8px 0 8px 22px;color:var(--mut)}
+.rec li{margin:5px 0}
+pre{background:#0b0a09;border:1px solid var(--line);border-radius:9px;padding:14px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#d8cfb8;margin:10px 0}
+.lim{font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
+form{margin-top:14px}
+label{display:block;color:var(--mut);font-size:14px;margin:12px 0 6px}
+input[type=email]{width:100%;background:#0b0a09;border:1px solid var(--line);border-radius:9px;color:var(--ink);padding:13px 14px;font:16px system-ui,sans-serif}
+.priv{display:flex;gap:9px;align-items:flex-start;margin:14px 0;font-size:13px;color:var(--mut)}
+.priv input{margin-top:3px}
+button.sub{background:var(--gold);border:0;color:#14120e;font:600 15px system-ui,sans-serif;padding:13px 26px;border-radius:10px;cursor:pointer}
+footer{margin-top:56px;color:var(--mut);font-size:13px;border-top:1px solid var(--line);padding-top:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="kicker">Recetario · Gratis</p>
+<h1>4 automatizaciones gratis para quitarte trabajo repetido</h1>
+<p class="lead">Paso a paso, con plantilla y con los límites reales de cada plan gratuito (verificados el 30 de noviembre de 2026 en las páginas oficiales de Google, OpenAI y Zapier).</p>
+<p class="lead" style="font-size:15px">Aviso honesto: las plantillas de código de las recetas 1 y 4 y la configuración de la 3 aún no están probadas por nosotros. Léelas antes de activarlas; las marcamos en cada receta.</p>
+
+<div class="rec">
+<h2>1. Resumen diario de correos importantes (Google Apps Script)</h2>
+<span class="estado">Código sin probar</span>
+<p><b>Problema:</b> abres Gmail y pierdes 20 minutos filtrando.</p>
+<ol>
+<li>En Gmail, crea la etiqueta "Importante" y un filtro que la aplique a tus remitentes clave.</li>
+<li>En script.google.com, crea un proyecto nuevo y pega la plantilla.</li>
+<li>Ejecuta una vez y acepta los permisos.</li>
+<li>En Disparadores, añade uno: función <code>resumen</code>, basado en tiempo, diario entre 7 y 8 h.</li>
+</ol>
+<pre>function resumen(){
+  var h=GmailApp.search('label:importante newer_than:1d');
+  var t=h.map(function(x){return '- '+x.getFirstMessageSubject()}).join('\n');
+  MailApp.sendEmail(Session.getActiveUser().getEmail(),'Resumen de ayer',t||'Sin novedades');
+}</pre>
+<p class="lim">Límite gratuito: 6 min por ejecución, 90 min/día de disparadores, 100 destinatarios de email/día, 20 disparadores por script. Fuente: <a href="https://developers.google.com/apps-script/guides/services/quotas" rel="noopener">Google Apps Script quotas</a>.</p>
+</div>
+
+<div class="rec">
+<h2>2. Recordatorio diario de plazos con ChatGPT (tarea programada)</h2>
+<span class="estado">Sin código</span>
+<p><b>Problema:</b> olvidas revisar plazos (impuestos, revisiones, renovaciones).</p>
+<ol>
+<li>Escribe en ChatGPT: "Cada día a primera hora recuérdame los plazos de esta lista y dime cuáles vencen en 7 días".</li>
+<li>Pega tu lista con este formato: <code>AAAA-MM-DD | asunto | qué hacer</code></li>
+<li>Confirma la tarea en Tareas programadas.</li>
+<li>Actualiza la lista cuando cambie.</li>
+</ol>
+<p class="lim">Límite gratuito: plan Free, 3 tareas activas, cada una como máximo 1 vez al día y sin hora exacta. Plus: 5 tareas, hasta cada hora y con hora exacta. Fuente: <a href="https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt" rel="noopener">OpenAI Help</a>.</p>
+</div>
+
+<div class="rec">
+<h2>3. Facturas del correo a una hoja de cálculo (Zapier Free)</h2>
+<span class="estado">Configuración sin probar</span>
+<p><b>Problema:</b> copiar a mano importes y fechas de las facturas recibidas.</p>
+<ol>
+<li>En Gmail, crea la etiqueta "Facturas" con un filtro por remitente.</li>
+<li>En Zapier: disparador Gmail "New Labeled Email" y acción Google Sheets "Create Spreadsheet Row".</li>
+<li>Mapea asunto, fecha y remitente a columnas.</li>
+<li>Prueba y activa.</li>
+</ol>
+<p>Columnas de la hoja: <code>Fecha | Remitente | Asunto | Importe (manual) | Pagada</code></p>
+<p class="lim">Límite gratuito: 100 tareas/mes (1 por correo), comprobación cada 15 min, solo 2 pasos (1 disparador + 1 acción). Fuente: <a href="https://help.zapier.com/hc/en-us/articles/32337438839565-What-s-included-in-Zapier-s-Free-plan" rel="noopener">Zapier Help</a>.</p>
+</div>
+
+<div class="rec">
+<h2>4. Agenda de mañana por email cada tarde (Google Apps Script)</h2>
+<span class="estado">Código sin probar</span>
+<p><b>Problema:</b> no sabes qué tienes mañana hasta que miras el móvil.</p>
+<ol>
+<li>Como en la receta 1: proyecto nuevo en script.google.com y pega la plantilla.</li>
+<li>Ejecuta una vez y acepta los permisos de Calendar y Gmail.</li>
+<li>Disparador diario entre 20 y 21 h.</li>
+</ol>
+<pre>function agenda(){
+  var m=new Date(); m.setDate(m.getDate()+1); m.setHours(0,0,0,0);
+  var f=new Date(m.getTime()+86400000);
+  var e=CalendarApp.getDefaultCalendar().getEvents(m,f);
+  var t=e.map(function(x){return Utilities.formatDate(x.getStartTime(),'Europe/Madrid','HH:mm')+' '+x.getTitle()}).join('\n');
+  MailApp.sendEmail(Session.getActiveUser().getEmail(),'Agenda de mañana',t||'Nada programado');
+}</pre>
+<p class="lim">Límites gratuitos: los mismos de la receta 1 (6 min por ejecución, 90 min/día de disparadores, 100 destinatarios/día).</p>
+</div>
+
+<div class="rec">
+<h2>Avisos de recetas nuevas (opcional)</h2>
+<p>Si quieres que te avise cuando salga la siguiente tanda, deja tu correo. Sin spam: solo recetas nuevas, y te das de baja con un clic.</p>
+<form action="https://api.web3forms.com/submit" method="POST">
+<input type="hidden" name="access_key" value="ec8566a2-997e-42ec-95de-10b1a513db5e">
+<input type="hidden" name="subject" value="Lista de espera: recetario automatizaciones">
+<input type="hidden" name="from_name" value="Aulabrava recetario">
+<input type="hidden" name="redirect" value="https://aulabrava-lab.github.io/m/gracias.html">
+<label for="em">Tu correo</label>
+<input type="email" id="em" name="email" required placeholder="tucorreo@ejemplo.com">
+<div class="priv">
+<input type="checkbox" id="pv" required>
+<label for="pv" style="margin:0">He leído y acepto la <a href="/privacidad.html">política de privacidad</a>. Responsable: Radar de ayudas (Aulabrava Lab). Fin: enviarte las recetas que pides. Puedes darte de baja cuando quieras.</label>
+</div>
+<button class="sub" type="submit" data-goatcounter-click="mvp-recetario">Avisarme</button>
+</form>
+</div>
+
+<footer>
+<p>Radar de ayudas · Aulabrava Lab — <a href="/">Volver al inicio</a> · <a href="/privacidad.html">Privacidad</a></p>
+</footer>
+</div>
+<script data-goatcounter="https://aulabrava.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
