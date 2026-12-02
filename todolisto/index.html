@@ -248,6 +248,12 @@ footer.foot a{color:var(--muted)}
 
 .nearlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:0 0 16px}
 
+/* IA opcional */
+.aibox{margin-top:16px;padding:14px;border:1px dashed var(--line);border-radius:14px;background:var(--card)}
+.aibox .btn{margin:0}
+.aimsg{display:block;margin:8px 0 0;font-size:.86rem;color:var(--muted)}
+.aibanner{margin:12px 0 0;padding:10px 14px;border-radius:12px;background:var(--warn-soft);font-size:.94rem}
+
 </style></head><body>
 <header class="top"><div class="wrap"><a class="logo" href="#/" aria-label="Todo Listo, inicio"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0f5c5c"/><path d="M8 17l5 5 11-12" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="8" r="3" fill="#e8643c"/></svg><span>Todo Listo<small>por Aulabrava</small></span></a><span class="spacer"></span><a class="iconbtn instbtn" id="instBtn" href="#/instalar" hidden>📲 Instalar</a><a class="iconbtn" href="#/fuentes">Fuentes</a></div></header>
 <main id="app"></main>
@@ -1721,7 +1727,50 @@ function viewPhrase(q){
    ${near?`<p><b>${a.near.clues?'Las plantillas más cercanas a lo que has escrito:':'No he encontrado pistas claras en tu frase. Tres plantillas para empezar:'}</b></p>
    <div class="nearlist">${a.near.list.map(k=>`<button class="tcard" data-go="nuevo/${k}"><span class="em" aria-hidden="true">${TYPES[k].em}</span><b>${esc(TYPES[k].t)}</b><span class="d">${esc(TYPES[k].d)}</span></button>`).join('')}</div>`:''}
    <p>Prefiero decírtelo antes que inventar una lista sin fundamento. También puedes:</p>
-   <div class="acts"><button class="btn" data-go="nuevo/blanco">📝 Empezar una lista en blanco</button><a class="btn ghost" href="#/">Ver todos los planes</a></div></section></div>`;
+   <div class="acts"><button class="btn" data-go="nuevo/blanco">📝 Empezar una lista en blanco</button><a class="btn ghost" href="#/">Ver todos los planes</a></div>
+   <div class="aibox"><p style="margin:0 0 6px"><b>¿Quieres que lo intente una IA?</b></p>
+   <p class="hint" style="margin:0 0 10px">Al pulsar, tu frase se envía a un servicio de IA (Google) a través de nuestro servidor, solo para crear esta lista. No escribas nombres ni datos personales: nada más sale de tu móvil y no se guarda nada.</p>
+   <button class="btn" id="ai_try">✨ Probar con IA</button><span id="ai_msg" class="aimsg" role="status"></span></div></section></div>`;
+  const ab=$('#ai_try');if(ab)ab.onclick=()=>askAI(q,ab);
+}
+
+/* ---------- lista con IA (opcional, pide conexión) ---------- */
+const AI_URL='https://todolisto-ia.marcos-iatools.workers.dev/';
+async function askAI(q,btn){
+  const msg=$('#ai_msg');
+  const say=(t)=>{if(msg)msg.textContent=t};
+  if(!navigator.onLine){say('Necesitas conexión para esta opción.');return}
+  btn.disabled=true;btn.textContent='✨ Generando con IA…';say('Puede tardar unos segundos.');
+  const restore=()=>{btn.disabled=false;btn.textContent='✨ Probar con IA'};
+  try{
+    const r=await fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'lista',q})});
+    if(!r.ok){
+      let m='La IA no está disponible ahora. Prueba en un rato.';
+      try{const e=await r.json();if(e&&e.error==='demasiadas solicitudes')m='Demasiadas solicitudes seguidas: prueba en unos minutos.';else if(e&&e.error==='servicio lleno hoy')m='El servicio de IA está lleno por hoy: prueba mañana.';}catch(_){}
+      restore();say(m);return;
+    }
+    const d=await r.json();
+    const cats=Array.isArray(d&&d.cats)?d.cats:[];
+    const items=[];
+    cats.forEach(c=>{
+      const cn=(String((c&&c.name)||'').trim().slice(0,40))||'✨ IA';
+      (Array.isArray(c&&c.items)?c.items:[]).forEach(it=>{
+        const t=String((it&&it.t)||'').trim().slice(0,90);
+        if(t.length<2)return;
+        items.push({id:uid(),key:'c'+uid(),cat:cn,text:t,qty:null,unit:'',who:'',note:String((it&&it.n)||'').trim().slice(0,140),done:false,custom:true,edited:false});
+      });
+    });
+    if(!items.length){
+      restore();
+      say('La IA tampoco tiene base para esa frase. Las plantillas de arriba o la lista en blanco son tu mejor opción.');
+      return;
+    }
+    const name=(String((d&&d.name)||'').trim().slice(0,60))||'Lista con IA';
+    const l={id:uid(),type:'blanco',name,params:{},items,removed:[],view:'cat',hideDone:false,collapsed:{},created:Date.now(),updated:Date.now(),ai:true};
+    DB.lists.push(l);save();go('lista/'+l.id);toast('Lista creada con IA: revísala');
+  }catch(e){
+    restore();say('La IA no está disponible ahora. Prueba en un rato.');
+  }
 }
 /* ---------- enlace recibido ---------- */
 function viewShared(code){
@@ -1819,11 +1868,11 @@ function viewHome(){
      <div class="askrow"><input id="ask" class="text" maxlength="240" placeholder="Ej.: una semana en la nieve con dos niños de 5 y 9 años" enterkeyhint="go"><button class="btn accent" type="submit">Crear mi lista</button></div>
      <div class="askprev" id="askprev" aria-live="polite"></div>
      <div class="exs" aria-label="Ejemplos">${EXAMPLES.map(e=>`<button type="button" class="chip" data-ex="${esc(e)}">${esc(e)}</button>`).join('')}</div>
-     <p class="hint">Funciona con reglas locales, sin enviar nada a internet. Si no tiene base para algo, te lo dice y no se lo inventa.</p>
+     <p class="hint">Funciona con reglas locales, sin enviar nada a internet. Si no tiene base para algo, te lo dice y no se lo inventa; y solo si tú quieres, una IA puede intentarlo (te avisa antes de enviar tu frase).</p>
     </form>
     <ul class="pills"><li>✓ Sin registro</li><li>✓ Sin anuncios</li><li>✓ Funciona sin conexión</li><li>✓ Tus datos se quedan en tu dispositivo</li></ul>
    </section>
-   ${mine.length?`<h2 class="sec">Mis listas</h2><div class="mylists">${mine.map(l=>{const s=stats(l);return `<a class="mycard" href="#/lista/${l.id}"><span class="em" aria-hidden="true">${typeOf(l).em}</span><span class="mid"><span class="nm">${esc(l.name)}</span><span class="sub">${s.d} de ${s.t} hechos · ${s.pct} %${l.date&&daysTo(l)!=null?' · '+daysLabel(daysTo(l)):''}</span><span class="bar" role="presentation"><i style="width:${s.pct}%"></i></span></span></a>`}).join('')}</div>`:''}
+   ${mine.length?`<h2 class="sec">Mis listas</h2><div class="mylists">${mine.map(l=>{const s=stats(l);return `<a class="mycard" href="#/lista/${l.id}"><span class="em" aria-hidden="true">${typeOf(l).em}</span><span class="mid"><span class="nm">${esc(l.name)}</span><span class="sub">${l.ai?'✨ IA · ':''}${s.d} de ${s.t} hechos · ${s.pct} %${l.date&&daysTo(l)!=null?' · '+daysLabel(daysTo(l)):''}</span><span class="bar" role="presentation"><i style="width:${s.pct}%"></i></span></span></a>`}).join('')}</div>`:''}
    ${GROUPS.map(([g,ids])=>`<h2 class="sec">${g}</h2><div class="grid">${ids.map(id=>{const t=TYPES[id];return `<button class="tcard" data-go="nuevo/${id}"><span class="em" aria-hidden="true">${t.em}</span><b>${esc(t.t)}</b><span class="d">${esc(t.d)}</span></button>`}).join('')}</div>`).join('')}
    <h2 class="sec">Por qué te va a gustar</h2>
    <div class="values">
@@ -1973,6 +2022,7 @@ function viewList(id){
    <div class="crumb"><a href="#/">Inicio</a> › <span>Mis listas</span></div>
    <div class="lh"><div style="flex:1;min-width:200px"><h1>${t.em} ${esc(l.name)}</h1><div class="meta">${metaTags(l)}</div></div>
     <div class="row" style="gap:8px"><button class="btn small" data-act="share">Compartir</button><button class="iconbtn" data-act="menu" aria-label="Más opciones">⋯ Más</button></div></div>
+   ${l.ai?'<div class="aibanner" role="note">✨ <b>Generada con IA, revísala</b>: puede tener errores u omisiones.</div>':''}
    <div class="prog" id="prog"></div>
    <div class="addbar"><input id="addtxt" class="text" maxlength="90" placeholder="Añadir algo a la lista…" aria-label="Añadir un elemento"><button class="btn" data-act="addtop">Añadir</button></div>
    <div class="tools">
@@ -2186,7 +2236,7 @@ function buildPrint(l){
   const el=$('#pr');if(!el)return;
   const t=typeOf(l),st=stats(l);
   const date=new Date().toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'});
-  el.innerHTML=`<h1>${t.em} ${esc(l.name)}</h1><p class="pm">${esc(metaText(l))}${metaText(l)?' · ':''}${st.d} de ${st.t} hechos · ${date}</p><div class="cols">${groupsOf({...l,view:'cat'}).map(([n,items])=>`<div class="pc"><h2>${esc(n)}</h2><ul>${items.map(i=>`<li class="${i.done?'d':''}"><i></i><span>${esc(i.text)}${i.qty!=null?' <small>('+(i.unit?fmt(i.qty)+' '+unitFor(i.unit,i.qty):'×'+fmt(i.qty))+')</small>':''}</span></li>`).join('')}</ul></div>`).join('')}</div><div class="ft">Hecho con Todo Listo · Aulabrava</div>`;
+  el.innerHTML=`<h1>${t.em} ${esc(l.name)}</h1><p class="pm">${l.ai?'✨ Generada con IA, revísala · ':''}${esc(metaText(l))}${metaText(l)?' · ':''}${st.d} de ${st.t} hechos · ${date}</p><div class="cols">${groupsOf({...l,view:'cat'}).map(([n,items])=>`<div class="pc"><h2>${esc(n)}</h2><ul>${items.map(i=>`<li class="${i.done?'d':''}"><i></i><span>${esc(i.text)}${i.qty!=null?' <small>('+(i.unit?fmt(i.qty)+' '+unitFor(i.unit,i.qty):'×'+fmt(i.qty))+')</small>':''}</span></li>`).join('')}</ul></div>`).join('')}</div><div class="ft">Hecho con Todo Listo · Aulabrava</div>`;
 }
 function metaText(l){return metaTags(l).replace(/<\/span>/g,'|').replace(/<[^>]+>/g,'').split('|').filter(Boolean).join(' · ')}
 window.addEventListener('beforeprint',()=>{const l=curList();if(l)buildPrint(l)});
@@ -2320,7 +2370,7 @@ function viewInstall(){
    <section class="card${ios?' first':''}"><h2>🍎 iPhone y iPad</h2>${iosSteps}</section>
    <section class="card${ios?'':' first'}"><h2>🤖 Android</h2>${androidSteps}</section>
   </div>
-  <div class="card"><h2>¿Qué cambia al instalarla?</h2><ul class="plain"><li>Se abre desde su icono, sin barra de direcciones.</li><li>Funciona sin conexión: la app se guarda en tu dispositivo.</li><li>Tus listas siguen guardadas solo en tu dispositivo. No se envía nada a ningún servidor.</li><li>Cuando haya una versión nueva y tengas conexión, se actualiza sola.</li></ul>
+  <div class="card"><h2>¿Qué cambia al instalarla?</h2><ul class="plain"><li>Se abre desde su icono, sin barra de direcciones.</li><li>Funciona sin conexión: la app se guarda en tu dispositivo.</li><li>Tus listas siguen guardadas solo en tu dispositivo. No se envía nada a ningún servidor, salvo la frase que tú decidas mandar al botón de IA (siempre te avisa antes).</li><li>Cuando haya una versión nueva y tengas conexión, se actualiza sola.</li></ul>
   <p class="hint">Consejo: si cambias de móvil, usa «Guardar copia de seguridad» en la página de inicio para llevarte tus listas.</p></div></div>`;
 }
 document.addEventListener('click',async e=>{
