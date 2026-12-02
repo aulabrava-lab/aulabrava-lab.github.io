@@ -4,6 +4,12 @@
 <title>Todo Listo · Listas a tu medida para cada plan</title>
 <meta name="description" content="Listas de equipaje y de tareas para viajes, excursiones, bebés, mudanzas y más, con cantidades ajustadas a tu familia. Gratis, sin registro y sin conexión.">
 <meta name="theme-color" content="#0f5c5c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Todo Listo">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230f5c5c'/%3E%3Cpath d='M8 17l5 5 11-12' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -223,8 +229,25 @@ footer.foot a{color:var(--muted)}
 .ask .hint{font-size:.85rem;line-height:1.45}
 .kidrow .kidage{min-width:140px}
 
+/* instalar */
+.instbtn[hidden],.instlink[hidden]{display:none!important}
+.inst .instcta{background:var(--accent-soft);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:0 0 16px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.inst .instcta .hint{margin:0}
+.inst .okbox{background:var(--ok-soft);border-radius:var(--r);padding:14px 16px;margin:0 0 16px;font-weight:600}
+.instgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:0 0 14px}
+.inst .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.inst .card.first{border-color:var(--brand)}
+.inst .card h2{margin:0 0 10px;font-size:1.1rem}
+.inst .steps{margin:0;padding-left:20px}.inst .steps li{margin:8px 0}
+.inst .plain{margin:0 0 10px;padding-left:18px}.inst .plain li{margin:6px 0}
+@media (max-width:520px){.instbtn{padding:0 10px}}
+@media print{.instbtn{display:none!important}}
+.top .iconbtn{white-space:nowrap}
+.top .logo span{white-space:nowrap}
+@media (max-width:430px){.top .wrap{gap:8px}.top a.iconbtn[href="#/fuentes"]{display:none}}
+
 </style></head><body>
-<header class="top"><div class="wrap"><a class="logo" href="#/" aria-label="Todo Listo, inicio"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0f5c5c"/><path d="M8 17l5 5 11-12" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="8" r="3" fill="#e8643c"/></svg><span>Todo Listo<small>por Aulabrava</small></span></a><span class="spacer"></span><a class="iconbtn" href="#/fuentes">Fuentes</a></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="#/" aria-label="Todo Listo, inicio"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0f5c5c"/><path d="M8 17l5 5 11-12" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="8" r="3" fill="#e8643c"/></svg><span>Todo Listo<small>por Aulabrava</small></span></a><span class="spacer"></span><a class="iconbtn instbtn" id="instBtn" href="#/instalar" hidden>📲 Instalar</a><a class="iconbtn" href="#/fuentes">Fuentes</a></div></header>
 <main id="app"></main>
 <script>
 /* ===== Todo Listo · motor de listas ===== */
@@ -1665,6 +1688,7 @@ function route(){
   if(h[0]==='lista'&&getList(h[1]))return viewList(h[1]);
   if(h[0]==='ajustar'&&getList(h[1]))return viewWizard(getList(h[1]).type,getList(h[1]));
   if(h[0]==='fuentes')return viewSources();
+  if(h[0]==='instalar')return viewInstall();
   if(h[0]==='frase')return viewPhrase(h.slice(1).join('/'));
   if(h[0]==='enlace')return viewShared(h.slice(1).join('/'));
   viewHome();
@@ -1706,7 +1730,7 @@ function viewHome(){
     <div class="val"><b>🖨️ Imprime o comparte</b><p>Pásala por WhatsApp, imprímela o llévala en el móvil sin conexión. Se guarda sola.</p></div>
    </div>
    <footer class="foot">
-     <p>Una herramienta gratuita de <a href="https://aulabrava-lab.github.io/" rel="noopener">Aulabrava</a>. · <a href="#/fuentes">Fuentes y comprobaciones</a></p>
+     <p>Una herramienta gratuita de <a href="https://aulabrava-lab.github.io/" rel="noopener">Aulabrava</a>. · <a href="#/fuentes">Fuentes y comprobaciones</a> · <a href="#/instalar" class="instlink">Instalar en el móvil</a></p>
      <p><button class="btn ghost small" data-act="backup">Guardar copia de seguridad</button> <button class="btn ghost small" data-act="restore">Restaurar copia</button></p>
      <input type="file" id="fileIn" accept="application/json,.json" hidden>
    </footer>
@@ -2165,5 +2189,46 @@ document.addEventListener('keydown',e=>{
 });
 window.addEventListener('hashchange',route);
 load();route();
+
+
+/* ---------- instalar como app (PWA) ---------- */
+let deferredInstall=null;
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function syncInstallUI(){
+  const b=document.getElementById('instBtn');
+  if(b)b.hidden=isStandalone();
+  document.querySelectorAll('.instlink').forEach(x=>x.hidden=isStandalone());
+}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;if(location.hash.startsWith('#/instalar'))viewInstall();});
+window.addEventListener('appinstalled',()=>{deferredInstall=null;syncInstallUI();if(location.hash.startsWith('#/instalar'))viewInstall();});
+function viewInstall(){
+  document.title='Instalar Todo Listo · Todo Listo';
+  const done=isStandalone(),ios=isIOS();
+  const canNative=!!deferredInstall;
+  const androidSteps=`<ol class="steps"><li>Abre esta página en <b>Chrome</b>.</li><li>Pulsa el menú <b>⋮</b> (arriba a la derecha).</li><li>Elige <b>Instalar aplicación</b> o <b>Añadir a la pantalla de inicio</b>.</li><li>Confirma con <b>Instalar</b>. El icono aparece en tu pantalla de inicio.</li></ol>`;
+  const iosSteps=`<ol class="steps"><li>Abre esta página en <b>Safari</b> (en iPhone solo se puede instalar desde Safari).</li><li>Pulsa el botón <b>Compartir</b> (el cuadrado con la flecha hacia arriba).</li><li>Desliza el menú hacia arriba y elige <b>Añadir a pantalla de inicio</b>.</li><li>Pulsa <b>Añadir</b>. El icono aparece en tu pantalla de inicio.</li></ol>`;
+  root().innerHTML=`<div class="page wrap inst"><div class="crumb"><a href="#/">Inicio</a> › <span>Instalar</span></div>
+  <h1>Instala Todo Listo en tu móvil</h1>
+  <p class="lead">Se abre como una app, a pantalla completa y sin conexión. Es gratis y no ocupa casi nada.</p>
+  ${done?`<div class="okbox">✅ Ya estás usando Todo Listo como app instalada.</div>`:''}
+  ${!done&&canNative?`<div class="instcta"><button class="btn accent" data-act="doinstall">📲 Instalar en pantalla de inicio</button><p class="hint">Tu navegador permite instalarla con un toque.</p></div>`:''}
+  <div class="instgrid">
+   <section class="card${ios?' first':''}"><h2>🍎 iPhone y iPad</h2>${iosSteps}</section>
+   <section class="card${ios?'':' first'}"><h2>🤖 Android</h2>${androidSteps}</section>
+  </div>
+  <div class="card"><h2>¿Qué cambia al instalarla?</h2><ul class="plain"><li>Se abre desde su icono, sin barra de direcciones.</li><li>Funciona sin conexión: la app se guarda en tu dispositivo.</li><li>Tus listas siguen guardadas solo en tu dispositivo. No se envía nada a ningún servidor.</li><li>Cuando haya una versión nueva y tengas conexión, se actualiza sola.</li></ul>
+  <p class="hint">Consejo: si cambias de móvil, usa «Guardar copia de seguridad» en la página de inicio para llevarte tus listas.</p></div></div>`;
+}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-act="doinstall"]');if(!b||!deferredInstall)return;
+  deferredInstall.prompt();
+  try{await deferredInstall.userChoice}catch(_){}
+  deferredInstall=null;viewInstall();syncInstallUI();
+});
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+syncInstallUI();
 
 </script></body></html>
