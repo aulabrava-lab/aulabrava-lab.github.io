@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Menú semanal y lista de la compra | Aulabrava</title>
 <meta name="description" content="Genera tu menú semanal con lista de la compra y recetas paso a paso. Filtra alergias e intolerancias, dieta y presupuesto. Gratis, sin registro y funciona sin conexión.">
-<meta name="theme-color" content="#C65D3B">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23C65D3B'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
-<style>:root{--bg:#FAF6EE;--ink:#2B2622;--muted:#6E655B;--brand:#C65D3B;--brand-d:#A84828;--olive:#4F7140;--olive-bg:#E8F0E1;--card:#fff;--line:#E7DFD0;--soft:#F3ECDD;--warn:#9A5B00;--warn-bg:#FFF3D6;--r:14px;--sh:0 1px 2px rgba(60,40,20,.06),0 6px 18px rgba(60,40,20,.06)}
+<meta name="theme-color" content="#2E6FBA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%232E6FBA'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<style>:root{--bg:#F3F8FC;--ink:#17324D;--muted:#56708C;--brand:#2E6FBA;--brand-d:#245A91;--ok:#1E88A8;--ok-bg:#E3F1F8;--card:#fff;--line:#D5E3F0;--soft:#E6F0F9;--warn:#9A5B00;--warn-bg:#FFF3D6;--r:14px;--sh:0 1px 2px rgba(23,50,77,.06),0 6px 18px rgba(23,50,77,.07)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
@@ -22,7 +22,7 @@ header.top{padding:18px 0 6px}
 .hero h1{font-size:clamp(1.7rem,5.5vw,2.6rem);letter-spacing:-.01em}
 .hero p{color:var(--muted);max-width:60ch;margin:.6rem 0 0}
 .badges{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
-.badges li{background:var(--olive-bg);color:var(--olive);border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:600}
+.badges li{background:var(--ok-bg);color:var(--ok);border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:600}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:18px;margin:16px 0}
 .card h2{font-size:1.2rem;margin-bottom:4px}
 .card .hint{color:var(--muted);font-size:.9rem;margin:0 0 12px}
@@ -40,11 +40,11 @@ legend{font-weight:700;padding:0;margin-bottom:6px}
 .chip span{display:inline-block;padding:9px 14px;border:1.5px solid var(--line);border-radius:999px;background:#fff;cursor:pointer;font-size:.95rem;user-select:none}
 .chip input:checked+span{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
 .chip input:focus-visible+span{outline:3px solid #2B6CB0;outline-offset:2px}
-.chip.ok input:checked+span{background:var(--olive);border-color:var(--olive)}
+.chip.ok input:checked+span{background:var(--ok);border-color:var(--ok)}
 .radio-row{display:flex;flex-wrap:wrap;gap:8px}
 .num{display:flex;align-items:center;gap:8px}
 .num input{width:110px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-size:1.05rem}
-.num input:focus-visible,details summary:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #2B6CB0;outline-offset:2px}
+.num input:focus-visible,details summary:focus-visible,button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #2B6CB0;outline-offset:2px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;background:var(--brand);color:#fff;font-weight:700;padding:13px 22px;cursor:pointer;font-size:1.05rem;min-height:46px}
 .btn:hover{background:var(--brand-d)}
 .btn.sec{background:#fff;color:var(--ink);border:1.5px solid var(--line);font-weight:600}
@@ -58,6 +58,26 @@ legend{font-weight:700;padding:0;margin-bottom:6px}
 details.avoid summary{cursor:pointer;font-weight:600;padding:6px 0}
 .avoid-grid{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;max-height:230px;overflow:auto;padding:2px}
 .avoid-grid .chip span{padding:6px 11px;font-size:.88rem}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.dias-grid{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.dg-head,.dg-row{display:grid;grid-template-columns:minmax(84px,1.1fr) 1.4fr 1.4fr;align-items:center}
+.dg-head{background:var(--soft);font:700 .78rem system-ui,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.dg-head span{padding:8px 12px}
+.dg-row{border-top:1px solid var(--line)}
+.dg-dia{padding:10px 12px;font-weight:600}
+.dg-cell{display:flex;align-items:center;gap:8px;padding:7px 12px;border-left:1px solid var(--line);min-height:48px;min-width:0}
+.dg-cell input{width:20px;height:20px;accent-color:var(--brand);flex:none}
+.dg-cell select{border:1.5px solid var(--line);border-radius:8px;padding:5px 6px;font-size:.88rem;background:#fff;min-width:0}
+.dg-cell select:disabled{opacity:.45;cursor:not-allowed}
+.dg-cell.on{background:#EDF5FD}
+@media(max-width:560px){
+ .dg-head,.dg-row{grid-template-columns:minmax(74px,1.1fr) 1.35fr 1.35fr}
+ .dg-head span,.dg-dia,.dg-cell{padding-left:6px;padding-right:6px}
+ .dg-dia{font-size:.85rem}
+ .dg-cell{gap:4px}
+ .dg-cell select{font-size:.76rem;padding:4px 2px;width:100%}
+ .dg-cell input{width:18px;height:18px}
+}
 .tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;display:flex;gap:6px;border-bottom:1px solid var(--line)}
 .tabs button{flex:1;padding:11px 8px;border:1.5px solid var(--line);background:#fff;border-radius:10px;font-weight:700;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
@@ -73,18 +93,22 @@ details.avoid summary{cursor:pointer;font-weight:600;padding:6px 0}
 .slot:first-of-type{border-top:0}
 .slot .when{width:64px;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;padding-top:3px}
 .slot .main{flex:1;min-width:200px}
-.slot .name{font-weight:700;font-size:1.05rem;font-family:Georgia,serif}
-.slot .meta{font-size:.85rem;color:var(--muted);margin-top:2px}
+.dish{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.dish+.dish{border-top:1px dashed var(--line);margin-top:10px;padding-top:10px}
+.dish .info{flex:1;min-width:180px}
+.dish .rol{font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:var(--brand);font-weight:700}
+.dish .name{font-weight:700;font-size:1.05rem;font-family:Georgia,serif}
+.dish .meta{font-size:.85rem;color:var(--muted);margin-top:2px}
+.dish .acts{display:flex;gap:6px;flex-wrap:wrap}
 .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
-.tag{font-size:.75rem;background:var(--olive-bg);color:var(--olive);border-radius:999px;padding:2px 9px;font-weight:600}
+.tag{font-size:.75rem;background:var(--ok-bg);color:#1B5E7A;border-radius:999px;padding:2px 9px;font-weight:600}
 .tag.c{background:var(--soft);color:var(--muted)}
-.slot .acts{display:flex;gap:6px;flex-wrap:wrap}
 .sec-list{background:#fff;border:1px solid var(--line);border-radius:var(--r);margin:12px 0;overflow:hidden}
 .sec-list h3{font-size:1rem;padding:10px 16px;background:var(--soft);display:flex;justify-content:space-between;align-items:baseline}
 .sec-list h3 small{font:500 .8rem system-ui,sans-serif;color:var(--muted)}
 .item{display:flex;align-items:center;gap:12px;padding:10px 16px;border-top:1px solid var(--line);cursor:pointer}
 .item:first-of-type{border-top:0}
-.item input{width:22px;height:22px;accent-color:var(--olive);flex:none}
+.item input{width:22px;height:22px;accent-color:var(--ok);flex:none}
 .item .nm{flex:1}
 .item .qt{font-weight:700;white-space:nowrap}
 .item .pr{color:var(--muted);font-size:.85rem;min-width:62px;text-align:right}
@@ -107,7 +131,7 @@ details.avoid summary{cursor:pointer;font-weight:600;padding:6px 0}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:.92rem;z-index:20;box-shadow:var(--sh)}
 @media print{
  body{background:#fff;font-size:11pt}
- header.top .brand small,.hero .badges,#formulario,.tabs,.toolbar,.slot .acts,.btn,.toast,.avoid{display:none!important}
+ header.top .brand small,.hero .badges,#formulario,.tabs,.toolbar,.dish .acts,.btn,.toast,.avoid{display:none!important}
  .panel{display:block!important}
  #resultados .panel+.panel{page-break-before:always}
  .card,.day,.sec-list,.receta{box-shadow:none}
@@ -115,7 +139,6 @@ details.avoid summary{cursor:pointer;font-weight:600;padding:6px 0}
  .receta[open] ul{columns:2}
 }
 @media(prefers-reduced-motion:no-preference){.btn,.chip span{transition:background .15s,border-color .15s}}
-
 .grid2.steppers{grid-template-columns:1fr 1fr}
 </style>
 </head>
@@ -123,7 +146,7 @@ details.avoid summary{cursor:pointer;font-weight:600;padding:6px 0}
 <div class="wrap">
 <header class="top">
  <div class="brand">
-  <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#C65D3B"/><circle cx="32" cy="32" r="17" fill="none" stroke="#fff" stroke-width="4"/><path d="M32 22v20M26 22v8a6 6 0 0 0 12 0v-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+  <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#2E6FBA"/><circle cx="32" cy="32" r="17" fill="none" stroke="#fff" stroke-width="4"/><path d="M32 22v20M26 22v8a6 6 0 0 0 12 0v-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
   <span>Aulabrava</span><small>Herramientas para el día a día</small>
  </div>
  <div class="hero">
@@ -523,12 +546,255 @@ const RECETAS = [
  'Añade el arroz y sal, y cuece 15 minutos más. Si espesa demasiado, agrega un poco de agua caliente. Deja reposar 5 minutos.']]
 ];
 
+// Ingredientes y recetas adicionales (entrantes y platos)
+ING.brocoli=['Brócoli','g',FV,[],[],2.8];
+ING.lentejas_cocidas=['Lentejas cocidas (bote, escurridas)','g',PL,[],['legumbre'],2.6];
+ING.pan_duro=['Pan del día anterior','g',PA,['gluten'],[],2.4];
+// Roles: 'u' plato único o segundo plato, 'e' entrante, 'eu' sirve para ambos
+const ROLES = {crema_calabacin:'e',crema_calabaza:'e',sopa_verduras:'e',ensalada_cabra:'e',ensalada_completa:'e',hummus:'e',
+  ensalada_garbanzos:'eu',sopa_pollo:'eu',judias_patata_huevo:'eu',
+  ensalada_mixta:'e',gazpacho:'e',sopa_ajo:'e',crema_puerro:'e',crema_champis:'e',crema_zanahoria:'e',ensalada_arroz:'eu',ensalada_pasta:'eu',
+  champis_ajillo:'e',pimientos_asados:'e',verduras_plancha:'e',brocoli_ajo:'e',judias_jamon:'e',caprese:'e',coliflor_horno:'e',ensalada_lentejas:'eu',ensalada_zanahoria:'e'};
+RECETAS.push(
+['ensalada_mixta','Ensalada mixta','cn',10,1,'ensalada',[
+ ['lechuga',1],['tomate',300],['cebolla',60],['maiz',100],['zanahoria',100],['aceite',30],['vinagre',15],['sal',null]],[
+ 'Lava y trocea la lechuga. Corta el tomate en gajos y la cebolla en aros finos.',
+ 'Ralla la zanahoria.',
+ 'Mezcla todo en una fuente con el maíz escurrido.',
+ 'Aliña con el aceite, el vinagre y sal justo antes de servir.']],
+['gazpacho','Gazpacho andaluz','cn',15,1,'crema',[
+ ['tomate',1000],['pepino',1],['pimiento_verde',120],['ajo',1],['pan_duro',60],['aceite',60],['vinagre',20],['sal',null],['agua',100]],[
+ 'Trocea el tomate, el pepino pelado y el pimiento. Moja el pan en un poco de agua.',
+ 'Tritura todo con el ajo, el aceite, el vinagre, la sal y el agua hasta que quede muy fino.',
+ 'Pásalo por un colador si quieres una textura más suave.',
+ 'Enfría en la nevera al menos 2 horas y sirve bien frío.']],
+['sopa_ajo','Sopa de ajo con huevo','cn',30,1,'crema',[
+ ['ajo',6],['pan_duro',150],['pimenton',null,'1 cucharadita'],['huevo',4],['aceite',40],['sal',null],['agua',1000]],[
+ 'Lamina los ajos y dóralos con el aceite a fuego suave 2 minutos, sin que se quemen.',
+ 'Añade el pan en rebanadas finas y rehógalo 2 minutos.',
+ 'Retira del fuego, echa el pimentón, remueve rápido y vierte el agua caliente. Sala.',
+ 'Cuece 15 minutos a fuego suave, hasta que el pan se deshaga.',
+ 'Escalfa los huevos en la sopa 3 minutos o sírvelos batidos, removiendo hasta que cuajen en hebras.']],
+['crema_puerro','Crema de puerro y patata','cn',30,1,'crema',[
+ ['puerro',400],['patata',400],['cebolla',80],['aceite',30],['sal',null],['pimienta',null],['agua',900]],[
+ 'Limpia el puerro y córtalo en rodajas. Pela y trocea la patata.',
+ 'Rehoga el puerro y la cebolla picada con el aceite 8 minutos.',
+ 'Añade la patata y el agua. Sala y cuece 20 minutos.',
+ 'Tritura hasta obtener una crema fina. Pimienta al gusto.']],
+['crema_champis','Crema de champiñones','cn',30,1,'crema',[
+ ['champis',500],['patata',250],['cebolla',100],['ajo',1],['aceite',30],['sal',null],['pimienta',null],['agua',800]],[
+ 'Lamina los champiñones, pica la cebolla y el ajo, y pela y trocea la patata.',
+ 'Rehoga la cebolla y el ajo con el aceite 5 minutos. Añade los champiñones y cocina 8 minutos.',
+ 'Agrega la patata y el agua. Sala y cuece 15 minutos.',
+ 'Tritura hasta que quede fina y rectifica de sal y pimienta.']],
+['crema_zanahoria','Crema de zanahoria al comino','cn',35,1,'crema',[
+ ['zanahoria',600],['patata',200],['cebolla',100],['aceite',25],['comino',null,'½ cucharadita'],['sal',null],['agua',800]],[
+ 'Pela y trocea la zanahoria y la patata. Pica la cebolla.',
+ 'Rehoga la cebolla con el aceite 5 minutos. Añade las verduras, el comino y el agua. Sala.',
+ 'Cuece tapado 20 minutos, hasta que estén muy blandas.',
+ 'Tritura hasta obtener una crema lisa.']],
+['ensalada_arroz','Ensalada de arroz con atún y huevo','cn',30,1,'arroz',[
+ ['arroz',240],['atun',2],['maiz',120],['huevo',3],['tomate',200],['aceite',30],['vinagre',15],['sal',null],['agua',500]],[
+ 'Cuece el arroz en el agua con sal, tapado, 16 minutos a fuego bajo. Enfríalo bajo el grifo y escúrrelo bien.',
+ 'Cuece los huevos 10 minutos, enfríalos y pélalos.',
+ 'Mezcla el arroz con el atún, el maíz y el tomate en dados.',
+ 'Aliña con el aceite, el vinagre y sal, y adorna con los huevos en cuartos.']],
+['ensalada_pasta','Ensalada de pasta con atún y tomate','cn',25,1,'pasta',[
+ ['macarrones',240],['atun',2],['tomate',250],['maiz',100],['aceite',30],['oregano',null,'1 cucharadita'],['sal',null]],[
+ 'Cuece la pasta en agua con sal el tiempo del paquete. Escúrrela y enfríala bajo el grifo.',
+ 'Corta el tomate en dados y escurre el atún y el maíz.',
+ 'Mezcla todo en una fuente.',
+ 'Aliña con el aceite, el orégano y sal. Deja reposar 10 minutos antes de servir.']],
+['champis_ajillo','Champiñones al ajillo','cn',15,1,'verdura',[
+ ['champis',500],['ajo',4],['perejil',null,'un puñado'],['aceite',40],['sal',null]],[
+ 'Limpia los champiñones con un paño húmedo y córtalos por la mitad. Lamina los ajos.',
+ 'Dora los ajos en el aceite 1 minuto a fuego suave.',
+ 'Sube el fuego, añade los champiñones y saltéalos 8 minutos, hasta que se doren.',
+ 'Sala, espolvorea el perejil picado y sirve enseguida.']],
+['pimientos_asados','Pimientos asados con ajo','cn',55,1,'verdura',[
+ ['pimiento_rojo',600],['ajo',2],['aceite',30],['sal',null]],[
+ 'Calienta el horno a 200 °C. Lava los pimientos y colócalos enteros en una bandeja.',
+ 'Hornéalos 40 minutos, dándoles la vuelta a la mitad, hasta que la piel se ennegrezca.',
+ 'Tápalos con un paño 10 minutos, pélalos y quítales las semillas.',
+ 'Córtalos en tiras y aliña con el ajo laminado, el aceite y sal.']],
+['verduras_plancha','Verduras a la plancha','cn',25,1,'verdura',[
+ ['calabacin',300],['berenjena',250],['pimiento_rojo',150],['cebolla',100],['aceite',30],['sal',null]],[
+ 'Corta el calabacín y la berenjena en rodajas, el pimiento en tiras y la cebolla en aros gruesos.',
+ 'Pincela las verduras con un poco del aceite y sálalas.',
+ 'Cocínalas en una plancha o sartén bien caliente, por tandas, 3 o 4 minutos por lado, hasta que se doren.',
+ 'Sírvelas con un chorrito del aceite restante.']],
+['brocoli_ajo','Brócoli salteado con ajo','cn',20,1,'verdura',[
+ ['brocoli',600],['ajo',3],['aceite',30],['limon',1],['sal',null]],[
+ 'Separa el brócoli en ramilletes y cuécelo 4 minutos en agua con sal. Escúrrelo.',
+ 'Dora los ajos laminados en el aceite 1 minuto.',
+ 'Añade el brócoli y saltéalo 3 minutos.',
+ 'Sirve con unas gotas de limón.']],
+['judias_jamon','Judías verdes salteadas con jamón','cn',25,1,'verdura',[
+ ['judias_verdes',500],['jamon',60],['ajo',2],['aceite',25],['sal',null]],[
+ 'Limpia las judías, quítales los extremos y córtalas en dos o tres trozos.',
+ 'Cuécelas 12 minutos en agua con sal. Escúrrelas.',
+ 'Dora los ajos laminados en el aceite 1 minuto. Añade el jamón en tiras y saltea 1 minuto.',
+ 'Incorpora las judías y saltea 4 minutos. Prueba antes de salar: el jamón ya sala.']],
+['caprese','Ensalada caprese','cn',10,1,'ensalada',[
+ ['tomate',500],['mozzarella',200],['oregano',null,'1 cucharadita'],['aceite',20],['sal',null]],[
+ 'Corta el tomate en rodajas y la mozzarella en rodajas del mismo grosor.',
+ 'Colócalos alternados en una fuente.',
+ 'Aliña con el aceite, el orégano y sal.',
+ 'Deja reposar 10 minutos para que el tomate suelte su jugo y sirve fría.']],
+['coliflor_horno','Coliflor asada al pimentón','cn',40,1,'verdura',[
+ ['coliflor',800],['ajo',2],['pimenton',null,'1 cucharadita'],['aceite',35],['sal',null]],[
+ 'Calienta el horno a 210 °C. Separa la coliflor en ramilletes y lávala.',
+ 'Sécala bien: cuanta menos agua lleve, más se dora en el horno.',
+ 'Mézclala en una bandeja con el aceite, el pimentón, el ajo picado y sal.',
+ 'Hornea 30 minutos, removiendo a la mitad, hasta que esté dorada y tierna.']],
+['ensalada_lentejas','Ensalada de lentejas','cn',15,1,'legumbre',[
+ ['lentejas_cocidas',480],['tomate',200],['pimiento_verde',100],['cebolla',60],['aceite',30],['vinagre',15],['sal',null]],[
+ 'Escurre las lentejas y acláralas bajo el grifo.',
+ 'Corta el tomate, el pimiento y la cebolla en dados pequeños.',
+ 'Mezcla las lentejas con la verdura en un bol grande.',
+ 'Aliña con el aceite, el vinagre y sal, remueve y deja reposar 10 minutos. Sirve fría.']],
+['ensalada_zanahoria','Ensalada de zanahoria rallada y limón','cn',10,1,'ensalada',[
+ ['zanahoria',500],['limon',1],['aceite',20],['perejil',null,'un puñado'],['sal',null]],[
+ 'Pela la zanahoria y rállala con el rallador grueso.',
+ 'Ponla en un bol y aliña con el zumo del limón, el aceite y sal.',
+ 'Añade el perejil picado y mezcla bien.',
+ 'Deja reposar 5 minutos en la nevera para que se ablande un poco y sirve fría.']],
+// ---- platos nuevos ----
+['pollo_guisado','Pollo guisado con patatas y guisantes','c',60,2,'pollo',[
+ ['contramuslo',800],['patata',500],['guisantes',100],['cebolla',100],['ajo',2],['tomate_triturado',150],['pimenton',null,'1 cucharadita'],['laurel',null,'1 hoja'],['aceite',40],['sal',null],['agua',500]],[
+ 'Sala el pollo y dóralo en una cazuela con el aceite. Resérvalo.',
+ 'En la misma cazuela sofríe la cebolla picada y el ajo 8 minutos. Añade el pimentón y el tomate.',
+ 'Devuelve el pollo, añade el laurel y el agua. Cuece tapado 20 minutos.',
+ 'Agrega la patata en trozos y cuece 20 minutos más. Echa los guisantes 5 minutos antes del final.']],
+['pollo_tomate_pimientos','Pollo con tomate y pimientos y arroz','c',55,2,'pollo',[
+ ['contramuslo',800],['pimiento_rojo',200],['pimiento_verde',150],['cebolla',120],['tomate_triturado',300],['ajo',2],['arroz',240],['aceite',40],['sal',null],['agua',500]],[
+ 'Sala el pollo y dóralo en una sartén ancha con el aceite. Resérvalo.',
+ 'Sofríe la cebolla, los pimientos en tiras y el ajo 10 minutos. Añade el tomate.',
+ 'Vuelve a poner el pollo, tapa y cuece a fuego suave 30 minutos.',
+ 'Mientras, cuece el arroz en el agua con sal 16 minutos y deja reposar 5 minutos. Sirve el pollo sobre el arroz.']],
+['pastel_patata_carne','Pastel de patata y carne gratinado','c',65,2,'ternera',[
+ ['patata',800],['leche',150],['picada',400],['cebolla',100],['tomate_triturado',200],['queso_rallado',80],['aceite',30],['nuez_moscada',null,'una pizca'],['sal',null]],[
+ 'Pela las patatas, córtalas y cuécelas 20 minutos en agua con sal. Escúrrelas y haz un puré con la leche, sal y nuez moscada.',
+ 'Sofríe la cebolla picada con el aceite 6 minutos. Añade la carne y cocínala 8 minutos. Incorpora el tomate y cuece 8 minutos más.',
+ 'En una fuente pon la carne, cubre con el puré y reparte el queso.',
+ 'Gratina en el horno a 220 °C unos 12 minutos, hasta que se dore.']],
+['lomo_cebolla','Lomo de cerdo con cebolla y patatas','c',50,1,'cerdo',[
+ ['lomo',600],['cebolla',400],['patata',600],['aceite',50],['sal',null],['pimienta',null]],[
+ 'Corta las patatas en rodajas finas y la cebolla en tiras. Fríelas o saltéalas con la mitad del aceite 20 minutos, a fuego medio.',
+ 'Pocha aparte la cebolla con el resto del aceite 15 minutos, hasta que esté dorada y blanda.',
+ 'Sazona el lomo y hazlo a la plancha 3 minutos por lado, hasta que no quede rosado.',
+ 'Sirve el lomo con la cebolla por encima y las patatas.']],
+['salteado_pavo','Salteado de pavo con verduras y arroz','c',35,1,'pavo',[
+ ['pavo',600],['arroz',240],['pimiento_rojo',150],['zanahoria',150],['calabacin',150],['cebolla',100],['ajo',2],['aceite',40],['sal',null],['agua',500]],[
+ 'Cuece el arroz en el agua con sal, tapado, 16 minutos a fuego bajo. Reposa 5 minutos.',
+ 'Corta el pavo en tiras y las verduras en tiras finas.',
+ 'Saltea el pavo con la mitad del aceite 5 minutos. Resérvalo.',
+ 'Saltea la zanahoria 4 minutos y luego el resto de verduras con el ajo, 6 minutos.',
+ 'Une el pavo, sala y salta 2 minutos. Sirve con el arroz.']],
+['merluza_plancha','Merluza a la plancha con patatas y ensalada','c',35,1,'pescado',[
+ ['merluza',700],['patata',600],['lechuga',1],['tomate',200],['limon',1],['aceite',50],['perejil',null,'un puñado'],['sal',null]],[
+ 'Cuece las patatas peladas y troceadas 15 minutos en agua con sal. Escúrrelas y aliña con un poco de aceite y perejil.',
+ 'Prepara la ensalada de lechuga y tomate.',
+ 'Sazona la merluza y cocínala en una plancha con unas gotas de aceite, 3 minutos por lado.',
+ 'Sirve con el limón y las patatas.']],
+['merluza_verde','Merluza en salsa verde con guisantes','c',40,2,'pescado',[
+ ['merluza',700],['ajo',3],['perejil',null,'un manojo'],['harina',20],['guisantes',100],['patata',500],['aceite',50],['sal',null],['agua',300]],[
+ 'Cuece las patatas peladas y en rodajas 12 minutos en agua con sal. Escúrrelas.',
+ 'Dora los ajos laminados en el aceite, añade la harina y rehógala 1 minuto.',
+ 'Vierte el agua poco a poco removiendo. Añade el perejil picado y los guisantes y cuece 5 minutos.',
+ 'Pon la merluza salada en la salsa y cuece tapada 6 minutos, moviendo la cazuela. Añade las patatas y sirve.']],
+['salmon_plancha','Salmón a la plancha con verduras y patatas','cn',40,1,'pescado',[
+ ['salmon',600],['calabacin',300],['pimiento_rojo',150],['cebolla',100],['patata',400],['limon',1],['aceite',40],['sal',null]],[
+ 'Cuece las patatas peladas y troceadas 15 minutos en agua con sal. Escúrrelas.',
+ 'Saltea las verduras cortadas en tiras con la mitad del aceite 10 minutos.',
+ 'Sazona el salmón y hazlo a la plancha, empezando por la piel, 4 minutos por lado.',
+ 'Sirve con las verduras, las patatas y el limón.']],
+['huevos_flamenca','Huevos a la flamenca','cn',40,2,'huevo',[
+ ['huevo',8],['tomate_frito',300],['guisantes',120],['pimiento_rojo',100],['jamon',80],['patata',400],['aceite',40],['sal',null]],[
+ 'Calienta el horno a 200 °C. Corta la patata en rodajas finas y fríelas o saltéalas con el aceite 12 minutos. Pásalas a cuatro cazuelitas.',
+ 'Saltea el pimiento en tiras 5 minutos y mezcla con el tomate, los guisantes y el jamón en tiras. Reparte en las cazuelitas.',
+ 'Casca dos huevos en cada una y sálalos.',
+ 'Hornea 8 o 10 minutos, hasta que la clara cuaje.']],
+['patatas_pobre_huevo','Patatas a lo pobre con huevo','cn',50,1,'huevo',[
+ ['patata',800],['pimiento_verde',150],['cebolla',150],['huevo',4],['ajo',2],['aceite',80],['sal',null]],[
+ 'Corta las patatas en rodajas finas, el pimiento en tiras y la cebolla en tiras.',
+ 'Fríelas a fuego suave en el aceite, tapadas, 25 minutos, removiendo de vez en cuando. Añade el ajo laminado al final.',
+ 'Escurre el exceso de aceite y sala.',
+ 'Fríe los huevos aparte y sirve uno sobre cada ración.']],
+['tortilla_espinacas','Tortilla de espinacas con tomate','n',25,1,'huevo',[
+ ['huevo',6],['espinacas',300],['ajo',1],['tomate',200],['aceite',30],['sal',null]],[
+ 'Saltea el ajo laminado con la mitad del aceite 1 minuto. Añade las espinacas y cocina 3 minutos. Escurre el exceso de agua.',
+ 'Bate los huevos con sal y mézclalos con las espinacas.',
+ 'Cuaja la tortilla en una sartén con el resto del aceite, 3 minutos por lado.',
+ 'Sirve con el tomate en rodajas aliñado con sal y un poco de aceite.']],
+['macarrones_gratinados','Macarrones gratinados con tomate y queso','c',40,1,'pasta',[
+ ['macarrones',320],['tomate_frito',350],['mozzarella',150],['queso_rallado',40],['oregano',null,'1 cucharadita']],[
+ 'Calienta el horno a 210 °C. Cuece los macarrones en agua con sal 2 minutos menos de lo que indica el paquete.',
+ 'Mézclalos con el tomate frito y el orégano y pásalos a una fuente.',
+ 'Cubre con la mozzarella en trozos y el queso rallado.',
+ 'Gratina 12 minutos, hasta que el queso se dore.']],
+['garbanzos_calabaza','Garbanzos con calabaza y comino','cn',40,1,'legumbre',[
+ ['garbanzos',480],['calabaza',500],['cebolla',100],['ajo',2],['pimenton',null,'1 cucharadita'],['comino',null,'½ cucharadita'],['aceite',30],['sal',null],['agua',300]],[
+ 'Pela la calabaza y córtala en dados. Pica la cebolla y el ajo.',
+ 'Sofríe la cebolla y el ajo con el aceite 6 minutos. Añade el pimentón y el comino.',
+ 'Incorpora la calabaza y el agua. Cuece tapado 15 minutos.',
+ 'Añade los garbanzos escurridos y cuece 8 minutos más. Aplasta algo de calabaza para ligar el caldo.']],
+['albondigas_garbanzos','Albóndigas de garbanzos en salsa de tomate con arroz','c',55,2,'legumbre',[
+ ['garbanzos',480],['pan_rallado',60],['cebolla',80],['ajo',1],['perejil',null,'un puñado'],['comino',null,'½ cucharadita'],['tomate_triturado',400],['arroz',240],['aceite',50],['sal',null],['agua',500]],[
+ 'Tritura o aplasta los garbanzos escurridos con la cebolla muy picada, el ajo, el perejil, el comino, sal y el pan rallado. Reposa 10 minutos en la nevera.',
+ 'Forma bolitas y dóralas en una sartén con el aceite. Resérvalas.',
+ 'Calienta el tomate triturado con sal, añade las albóndigas y cuece 10 minutos a fuego suave.',
+ 'Cuece el arroz en el agua con sal 16 minutos y deja reposar 5 minutos. Sirve todo junto.']],
+['hamburguesas_lentejas','Hamburguesas de lentejas con ensalada','cn',40,2,'legumbre',[
+ ['lentejas_cocidas',480],['cebolla',100],['zanahoria',100],['ajo',1],['pan_rallado',80],['comino',null,'½ cucharadita'],['perejil',null,'un puñado'],['aceite',40],['lechuga',1],['tomate',200],['sal',null]],[
+ 'Ralla la zanahoria y pica fina la cebolla y el ajo. Sofríelas con una cucharada del aceite 8 minutos.',
+ 'Aplasta las lentejas escurridas con un tenedor y mézclalas con el sofrito, el pan rallado, el comino, el perejil picado y sal.',
+ 'Forma 4 hamburguesas y déjalas reposar 10 minutos en la nevera.',
+ 'Dóralas en una sartén con el resto del aceite, 4 minutos por lado. Sirve con ensalada de lechuga y tomate.']],
+['pimientos_rellenos_arroz','Pimientos rellenos de arroz y champiñones','c',70,2,'arroz',[
+ ['pimiento_rojo',800],['arroz',240],['tomate_triturado',300],['cebolla',100],['champis',200],['ajo',1],['aceite',40],['sal',null],['agua',480]],[
+ 'Calienta el horno a 190 °C. Corta la parte de arriba de los pimientos y vacíalos de semillas.',
+ 'Sofríe la cebolla, el ajo y los champiñones picados con el aceite 8 minutos. Añade el arroz y rehógalo 1 minuto.',
+ 'Agrega la mitad del tomate y el agua. Cuece 10 minutos. El arroz queda a medio hacer, acabará en el horno.',
+ 'Rellena los pimientos, colócalos en una fuente con el resto del tomate y hornea 35 minutos.']],
+['menestra','Menestra de verduras con jamón','c',45,2,'verdura',[
+ ['judias_verdes',300],['guisantes',150],['zanahoria',200],['patata',400],['jamon',80],['cebolla',80],['ajo',1],['aceite',35],['sal',null],['agua',400]],[
+ 'Pela y corta la zanahoria y la patata en trozos. Trocea las judías.',
+ 'Rehoga la cebolla y el ajo picados con el aceite 5 minutos. Añade el jamón en tiras 1 minuto.',
+ 'Incorpora la zanahoria, la patata, las judías y el agua. Cuece tapado 20 minutos.',
+ 'Añade los guisantes y cuece 5 minutos más. Prueba antes de salar.']],
+['pasta_tomate_mozzarella','Espaguetis con tomate y mozzarella','cn',25,1,'pasta',[
+ ['espaguetis',320],['tomate_triturado',400],['mozzarella',150],['ajo',2],['oregano',null,'1 cucharadita'],['aceite',30],['sal',null]],[
+ 'Sofríe el ajo laminado con el aceite 1 minuto. Añade el tomate, el orégano y sal. Cuece 12 minutos a fuego medio.',
+ 'Cuece los espaguetis en agua con sal según el paquete y escúrrelos.',
+ 'Mézclalos con la salsa en la olla, fuera del fuego.',
+ 'Añade la mozzarella en trozos pequeños y remueve hasta que se funda. Sirve al momento.']],
+['arroz_atun_tomate','Arroz con atún y tomate','c',35,1,'arroz',[
+ ['arroz',300],['atun',2],['tomate_frito',250],['guisantes',100],['pimiento_verde',100],['cebolla',100],['aceite',30],['sal',null],['agua',700]],[
+ 'Sofríe la cebolla y el pimiento picados con el aceite 8 minutos.',
+ 'Añade el tomate frito y rehoga 2 minutos. Echa el arroz y remueve un minuto.',
+ 'Vierte el agua caliente, añade los guisantes y sala. Cuece 16 minutos sin remover.',
+ 'Incorpora el atún escurrido, tapa y deja reposar 5 minutos.']],
+['pechuga_rellena','Pechuga rellena de jamón y mozzarella con patatas','c',60,2,'pollo',[
+ ['pechuga',600],['jamon',80],['mozzarella',100],['patata',600],['lechuga',1],['aceite',50],['sal',null],['pimienta',null]],[
+ 'Calienta el horno a 200 °C. Corta las patatas en gajos, mézclalas con la mitad del aceite y sal y hornéalas 40 minutos.',
+ 'Abre las pechugas en libro, sálalas y rellénalas con el jamón y la mozzarella. Ciérralas con palillos.',
+ 'Dóralas en una sartén con el resto del aceite 3 minutos por lado y pásalas al horno 12 minutos.',
+ 'Sirve con las patatas y una ensalada de lechuga.']],
+['bacalao_horno','Bacalao al horno con patatas y pimiento','c',60,1,'pescado',[
+ ['bacalao',600],['patata',600],['pimiento_rojo',150],['cebolla',100],['ajo',2],['aceite',50],['sal',null]],[
+ 'Calienta el horno a 200 °C. Corta la patata en rodajas finas, el pimiento en tiras y la cebolla en aros.',
+ 'Ponlos en una fuente con la mitad del aceite y hornea 30 minutos.',
+ 'Coloca encima el bacalao desalado, el ajo laminado y el resto del aceite.',
+ 'Hornea 12 minutos más. El bacalao desalado ya lleva sal: prueba antes de añadir más.']]
+);
+
 // Motor: filtrado, planificación, lista de la compra. Sin dependencias del DOM.
 const DIAS = ['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
 const FACTOR_NINO = 0.6;
 const MEDIAS_UD = ['lechuga','pepino','limon'];
 const RECIPES = RECETAS.map(function(r){
-  return {id:r[0],nombre:r[1],momento:r[2],min:r[3],dif:r[4],cat:r[5],ings:r[6].map(function(i){return {id:i[0],q:i[1],nota:i[2]||''};}),pasos:r[7]};
+  return {id:r[0],nombre:r[1],momento:r[2],min:r[3],dif:r[4],cat:r[5],rol:ROLES[r[0]]||'u',ings:r[6].map(function(i){return {id:i[0],q:i[1],nota:i[2]||''};}),pasos:r[7]};
 });
 const RMAP = {}; RECIPES.forEach(function(r){RMAP[r.id]=r;});
 
@@ -540,10 +806,11 @@ function recipeTags(r){
 }
 RECIPES.forEach(function(r){ r.alerg = recipeAllergens(r); r.tags = recipeTags(r); });
 
-// Perfil por defecto
+// Selección de comidas: sel['0-c']=2 significa lunes, comida, dos platos. Sin clave = no se planifica.
 function defaultState(){
+  const sel={}; for(let d=0;d<7;d++){ sel[d+'-c']=2; sel[d+'-n']=1; }
   return {adultos:2,ninos:0,alergias:[],dieta:'todo',sinCerdo:false,sinLegumbres:false,evitar:[],presupuesto:0,
-    dias:[0,1,2,3,4],comida:true,cena:true,fruta:true,pan:true,seed:1,plan:{},bloqueados:{}};
+    sel:sel,fruta:true,pan:true,seed:1,plan:{},bloqueados:{}};
 }
 function raciones(st){ return Math.max(0.6, st.adultos + FACTOR_NINO*st.ninos); }
 
@@ -560,11 +827,29 @@ function elegible(r, st){
 }
 function elegibles(st){ return RECIPES.filter(function(r){return elegible(r,st);}); }
 
+// Comidas seleccionadas, ordenadas (día, comida antes que cena)
 function slotsDe(st){
-  const out=[]; st.dias.slice().sort(function(a,b){return a-b;}).forEach(function(d){
-    if(st.comida) out.push(d+'-c'); if(st.cena) out.push(d+'-n'); }); return out;
+  return Object.keys(st.sel||{}).filter(function(k){return st.sel[k]>0;}).sort(function(a,b){
+    const pa=a.split('-'), pb=b.split('-'); if(pa[0]!==pb[0]) return +pa[0]-+pb[0]; return pa[1]==='c'?-1:1; });
 }
-function encaja(r, slot){ const m=slot.split('-')[1]; return r.momento.indexOf(m)>=0; }
+// Platos: cada comida tiene un plato principal (clave 'd-m') y, si son dos platos, un entrante ('d-me')
+function platosDe(st){
+  const out=[]; slotsDe(st).forEach(function(s){ if(st.sel[s]===2) out.push(s+'e'); out.push(s); }); return out;
+}
+function esEntrante(key){ return key.charAt(key.length-1)==='e'; }
+function slotDe(key){ return esEntrante(key)?key.slice(0,-1):key; }
+function encaja(r, key){
+  const m=slotDe(key).split('-')[1];
+  if(r.momento.indexOf(m)<0) return false;
+  return esEntrante(key)? r.rol.indexOf('e')>=0 : r.rol.indexOf('u')>=0;
+}
+function candidatasPara(st, key, pool){
+  const c=(pool||elegibles(st)).filter(function(r){return encaja(r,key);});
+  if(c.length) return c;
+  const m=slotDe(key).split('-')[1];
+  const c2=(pool||elegibles(st)).filter(function(r){return r.momento.indexOf(m)>=0&&(esEntrante(key)?r.rol.indexOf('e')>=0:true);});
+  return c2.length?c2:(pool||elegibles(st));
+}
 
 // Lista de la compra
 function ceilTo(x,n){ return Math.ceil(x/n-1e-9)*n; }
@@ -589,9 +874,9 @@ function precioLinea(id,q){
 }
 function construirLista(st, plan){
   const eq=raciones(st), f=eq/4, tot={};
-  Object.keys(plan).forEach(function(slot){
-    const r=RMAP[plan[slot]]; if(!r) return;
-    r.ings.forEach(function(i){ if(!tot[i.id]) tot[i.id]=0; if(i.q!==null) tot[i.id]+=i.q*f; else tot[i.id]=tot[i.id]; });
+  Object.keys(plan).forEach(function(key){
+    const r=RMAP[plan[key]]; if(!r) return;
+    r.ings.forEach(function(i){ if(!(i.id in tot)) tot[i.id]=0; if(i.q!==null) tot[i.id]+=i.q*f; });
   });
   extrasDe(st).forEach(function(e){ tot[e.id]=(tot[e.id]||0)+e.q; });
   const secciones={}; let total=0;
@@ -638,7 +923,7 @@ function fmtCantidad(id,q,modo){
 }
 function ingredientesEscalados(r, st){
   const f=raciones(st)/4;
-  return r.ings.filter(function(i){return ING[i.id][1]!=='gusto'||true;}).map(function(i){
+  return r.ings.map(function(i){
     const ing=ING[i.id];
     let cant = i.q===null ? (i.nota||'al gusto') : fmtCantidad(i.id,i.q*f,'receta');
     if(i.q!==null && i.nota) cant+=' ('+i.nota+')';
@@ -651,54 +936,67 @@ function rng(seed){ let a=seed>>>0; return function(){ a=(a+0x6D2B79F5)>>>0; let
 
 // Puntuación de un plan: menor es mejor
 function puntuar(st, plan, lista){
-  let s=0; const slots=slotsDe(st), cnt={}, cats={};
-  slots.forEach(function(sl,idx){
-    const id=plan[sl]; if(!id) return; cnt[id]=(cnt[id]||0)+1;
-    const c=RMAP[id].cat; cats[c]=(cats[c]||0)+1;
-    if(idx>0 && plan[slots[idx-1]] && RMAP[plan[slots[idx-1]]].cat===c) s+=6;
-    if(idx>1 && plan[slots[idx-2]]===id) s+=50;
+  let s=0; const keys=platosDe(st), cnt={}, cats={}; let prevMain=null;
+  keys.forEach(function(k){
+    const id=plan[k]; if(!id) return; cnt[id]=(cnt[id]||0)+1;
+    const c=RMAP[id].cat;
+    if(!esEntrante(k)){
+      cats[c]=(cats[c]||0)+1;
+      if(prevMain && RMAP[prevMain].cat===c) s+=6;
+      prevMain=id;
+      const ent=plan[k+'e']; if(ent && RMAP[ent].cat===c) s+=15;
+      if(ent && RMAP[ent].cat==='crema' && RMAP[id].tags.legumbre===undefined && false) s+=0;
+    }
   });
-  Object.keys(cnt).forEach(function(k){ if(cnt[k]>1) s+=60*(cnt[k]-1); });
-  const lim={huevo:3,verdura:3,ensalada:2,legumbre:3,pollo:3,pasta:3,arroz:3,ternera:2,cerdo:1,pescado:3,marisco:1,tofu:2,queso:2,pavo:1};
+  Object.keys(cnt).forEach(function(k){ if(cnt[k]>1) s+=(RMAP[k].rol==='e'?25:60)*(cnt[k]-1); });
+  const lim={huevo:3,verdura:3,ensalada:2,legumbre:3,pollo:3,pasta:3,arroz:3,ternera:2,cerdo:1,pescado:3,marisco:1,tofu:2,queso:2,pavo:1,crema:2};
   Object.keys(cats).forEach(function(c){ const l=lim[c]||2; if(cats[c]>l) s+=12*(cats[c]-l); });
   if(st.presupuesto>0 && lista.total>st.presupuesto) s+=2000+(lista.total-st.presupuesto)*20;
   return s;
 }
 function generarPlan(st){
-  const R=rng(st.seed*7919+13), slots=slotsDe(st), pool=elegibles(st);
+  const R=rng(st.seed*7919+13), keys=platosDe(st), pool=elegibles(st);
   const plan={}; const bloq=st.bloqueados||{};
   const libres=[];
-  slots.forEach(function(sl){ if(bloq[sl] && st.plan[sl] && RMAP[st.plan[sl]] && elegible(RMAP[st.plan[sl]],st)) plan[sl]=st.plan[sl]; else libres.push(sl); });
+  keys.forEach(function(k){ if(bloq[k] && st.plan[k] && RMAP[st.plan[k]] && elegible(RMAP[st.plan[k]],st)) plan[k]=st.plan[k]; else libres.push(k); });
   if(!pool.length) return {plan:{},aviso:'sin-recetas',lista:construirLista(st,{})};
-  function candidatas(sl){ const c=pool.filter(function(r){return encaja(r,sl);}); return c.length?c:pool; }
+  const cand={}; keys.forEach(function(k){cand[k]=candidatasPara(st,k,pool);});
   function aleatorio(){
     const p=Object.assign({},plan);
-    libres.forEach(function(sl){ const c=candidatas(sl); p[sl]=c[Math.floor(R()*c.length)].id; });
+    libres.forEach(function(k){ const c=cand[k]; p[k]=c[Math.floor(R()*c.length)].id; });
     return p;
   }
   let mejor=null, mejorS=Infinity;
   function probar(p){ const l=construirLista(st,p), s=puntuar(st,p,l); if(s<mejorS){mejorS=s;mejor=p;} return s; }
   for(let i=0;i<150;i++) probar(aleatorio());
-  for(let i=0;i<500 && libres.length;i++){
+  for(let i=0;i<600 && libres.length;i++){
     const p=Object.assign({},mejor); const n=1+Math.floor(R()*2);
-    for(let k=0;k<n;k++){ const sl=libres[Math.floor(R()*libres.length)], c=candidatas(sl); p[sl]=c[Math.floor(R()*c.length)].id; }
+    for(let k=0;k<n;k++){ const sl=libres[Math.floor(R()*libres.length)], c=cand[sl]; p[sl]=c[Math.floor(R()*c.length)].id; }
     probar(p);
   }
   const lista=construirLista(st,mejor);
   return {plan:mejor,lista:lista,aviso:(st.presupuesto>0&&lista.total>st.presupuesto)?'presupuesto':'' };
 }
-function cambiarSlot(st, slot){
-  const pool=elegibles(st).filter(function(r){return encaja(r,slot);});
-  const base=pool.length?pool:elegibles(st);
-  const R=rng(st.seed*104729+slot.charCodeAt(0)*31+Date.now()%1000);
-  const actual=st.plan[slot];
+function cambiarPlato(st, key){
+  const base=candidatasPara(st,key);
+  const R=rng(st.seed*104729+key.charCodeAt(0)*31+Date.now()%1000);
+  const actual=st.plan[key];
   const res=base.filter(function(r){return r.id!==actual;}).map(function(r){
-    const p=Object.assign({},st.plan); p[slot]=r.id; const l=construirLista(st,p);
+    const p=Object.assign({},st.plan); p[key]=r.id; const l=construirLista(st,p);
     return {id:r.id,s:puntuar(st,p,l)+R()*8};
   }).sort(function(a,b){return a.s-b.s;});
   if(!res.length) return null;
   const top=res.slice(0,Math.min(3,res.length));
   return top[Math.floor(R()*top.length)].id;
+}
+// Al cambiar de 1 a 2 platos (o al revés) hay que completar o quitar el entrante
+function sincronizarPlan(st){
+  const keys=platosDe(st), nuevo={};
+  keys.forEach(function(k){ if(st.plan[k] && RMAP[st.plan[k]]) nuevo[k]=st.plan[k]; });
+  st.plan=nuevo;
+  const faltan=keys.filter(function(k){return !nuevo[k];});
+  Object.keys(st.bloqueados||{}).forEach(function(k){ if(keys.indexOf(k)<0) delete st.bloqueados[k]; });
+  return faltan;
 }
 function listaTexto(st, lista){
   let t='🛒 Lista de la compra\n';
@@ -710,11 +1008,12 @@ function listaTexto(st, lista){
   return t;
 }
 function menuTexto(st){
-  let t='🍽️ Menú semanal\n'; const dias=st.dias.slice().sort(function(a,b){return a-b;});
-  dias.forEach(function(d){
-    t+='\n*'+DIAS[d]+'*\n';
-    if(st.comida&&st.plan[d+'-c']) t+='Comida: '+RMAP[st.plan[d+'-c']].nombre+'\n';
-    if(st.cena&&st.plan[d+'-n']) t+='Cena: '+RMAP[st.plan[d+'-n']].nombre+'\n';
+  let t='🍽️ Menú semanal\n'; let dia=-1;
+  slotsDe(st).forEach(function(s){
+    const p=s.split('-'), d=+p[0];
+    if(d!==dia){ t+='\n*'+DIAS[d]+'*\n'; dia=d; }
+    const nombres=[]; if(st.plan[s+'e']) nombres.push(RMAP[st.plan[s+'e']].nombre); if(st.plan[s]) nombres.push(RMAP[st.plan[s]].nombre);
+    t+=(p[1]==='c'?'Comida: ':'Cena: ')+nombres.join(' + ')+'\n';
   });
   return t;
 }
@@ -738,7 +1037,23 @@ function h(tag,attrs,kids){
 }
 function guardar(){ try{ localStorage.setItem(KEY,JSON.stringify({st:st,marcados:marcados,tab:tab})); }catch(e){} }
 function cargar(){
-  try{ var d=JSON.parse(localStorage.getItem(KEY)||'null'); if(d&&d.st){ st=Object.assign(defaultState(),d.st); marcados=d.marcados||{}; tab=d.tab||'menu'; return true; } }catch(e){}
+  try{
+    var d=JSON.parse(localStorage.getItem(KEY)||'null');
+    if(d&&d.st){
+      st=Object.assign(defaultState(),d.st);
+      // Migración desde la versión anterior (días + comida/cena sueltos, sin sel)
+      if(!st.sel){
+        st.sel={};
+        var ds=(st.dias&&st.dias.length)?st.dias:[0,1,2,3,4,5,6];
+        ds.forEach(function(dd){
+          if(st.comida!==false) st.sel[dd+'-c']=2;
+          if(st.cena!==false) st.sel[dd+'-n']=1;
+        });
+      }
+      delete st.dias; delete st.comida; delete st.cena;
+      marcados=d.marcados||{}; tab=d.tab||'menu'; return true;
+    }
+  }catch(e){}
   return false;
 }
 function toast(msg){ var t=h('div',{class:'toast',role:'status',text:msg}); document.body.appendChild(t); setTimeout(function(){t.remove();},2200); }
@@ -798,25 +1113,69 @@ function construirFormulario(){
     h('h2',{text:'4. Presupuesto semanal'}),
     h('p',{class:'hint',id:'pres-h',text:'Opcional. Buscamos un menú que quepa dentro de esa cantidad para la compra de todos los días elegidos. Los precios son medias orientativas de supermercado en España y no incluyen aceite, sal ni especias.'}),
     h('div',{class:'num'},[pres,h('span',{text:'€ a la semana'})])]));
-  var dias=h('div',{class:'chips',role:'group','aria-label':'Días'});
-  DIAS.forEach(function(d,i){ dias.appendChild(chip('dia',i,d.slice(0,3),st.dias.indexOf(i)>=0,'',function(e){
-    var k=st.dias.indexOf(i); if(e.target.checked&&k<0) st.dias.push(i); if(!e.target.checked&&k>=0) st.dias.splice(k,1); actualizarEstado(); })); });
   f.appendChild(h('div',{class:'card'},[
     h('h2',{text:'5. Días y comidas'}),
-    h('p',{class:'hint',text:'¿Para qué días quieres menú? Las comidas más contundentes van al mediodía y las ligeras, a la cena.'}),dias,
-    h('div',{class:'chips',style:'margin-top:12px'},[
-      chip('comida','1','Comidas',st.comida,'ok',function(e){st.comida=e.target.checked;actualizarEstado();}),
-      chip('cena','1','Cenas',st.cena,'ok',function(e){st.cena=e.target.checked;actualizarEstado();}),
+    h('p',{class:'hint',text:'Elige qué comidas quieres planificar y si cada una lleva un plato o dos (entrante y principal). Las comidas más contundentes van al mediodía y las ligeras, a la cena.'}),
+    h('div',{class:'presets',role:'group','aria-label':'Selecciones rápidas'},[
+      preset('Toda la semana',function(){ var o={}; for(var d=0;d<7;d++){ o[d+'-c']=st.sel[d+'-c']||2; o[d+'-n']=st.sel[d+'-n']||1; } return o; }),
+      preset('Laborables',function(){ var o={}; for(var d=0;d<5;d++){ o[d+'-c']=st.sel[d+'-c']||2; o[d+'-n']=st.sel[d+'-n']||1; } return o; }),
+      preset('Fin de semana',function(){ var o={}; for(var d=5;d<7;d++){ o[d+'-c']=st.sel[d+'-c']||2; o[d+'-n']=st.sel[d+'-n']||1; } return o; }),
+      preset('Solo comidas',function(){ var o={}; for(var d=0;d<7;d++){ o[d+'-c']=st.sel[d+'-c']||2; } return o; }),
+      preset('Solo cenas',function(){ var o={}; for(var d=0;d<7;d++){ o[d+'-n']=st.sel[d+'-n']||1; } return o; }),
+      preset('Limpiar',function(){ return {}; })
+    ]),
+    h('div',{class:'dias-wrap',id:'dias-wrap'}),
+    h('div',{class:'chips',style:'margin-top:14px'},[
       chip('fruta','1','Fruta de postre',st.fruta,'ok',function(e){st.fruta=e.target.checked;actualizarEstado();}),
       chip('pan','1','Pan en las comidas',st.pan,'ok',function(e){st.pan=e.target.checked;actualizarEstado();})])]));
+  pintarDias();
   f.appendChild(h('div',{class:'card'},[
     h('button',{type:'button',class:'btn',id:'generar',onclick:function(){generar(true);},text:'Generar mi menú'}),
     h('p',{class:'status',id:'estado','aria-live':'polite'})]));
 }
+function preset(txt,fn){
+  return h('button',{type:'button',class:'btn sm sec',onclick:function(){ st.sel=fn(); trasCambiarSel(); },text:txt});
+}
+function pintarDias(){
+  var w=$('#dias-wrap'); if(!w) return; w.innerHTML='';
+  var grid=h('div',{class:'dias-grid',role:'group','aria-label':'Días y comidas a planificar'});
+  grid.appendChild(h('div',{class:'dg-head'},[h('span',{text:'Día'}),h('span',{text:'Comida'}),h('span',{text:'Cena'})]));
+  DIAS.forEach(function(d,i){
+    grid.appendChild(h('div',{class:'dg-row'},[
+      h('span',{class:'dg-dia',text:d}),
+      celdaDia(i,'c','Comida del '+d.toLowerCase()),
+      celdaDia(i,'n','Cena del '+d.toLowerCase())]));
+  });
+  w.appendChild(grid);
+}
+function celdaDia(d,m,nombre){
+  var k=d+'-'+m, n=st.sel[k]||0;
+  var sel=h('select',{'aria-label':'Platos en la '+nombre.toLowerCase(),onchange:function(e){ st.sel[k]=+e.target.value; trasCambiarSel(); }},[
+    h('option',{value:'1',text:'1 plato'}),h('option',{value:'2',text:'2 platos'})]);
+  if(n===2) sel.value='2';
+  if(n===0) sel.disabled=true;
+  var cb=h('input',{type:'checkbox','aria-label':nombre,onchange:function(e){
+    if(e.target.checked){ st.sel[k]=st.sel[k]||1; } else { delete st.sel[k]; }
+    trasCambiarSel(); }});
+  if(n>0) cb.checked=true;
+  return h('div',{class:'dg-cell'+(n>0?' on':' off')},[cb,sel]);
+}
+// Tras cambiar la selección de días/comidas: recorta el plan y rellena lo que falte
+function trasCambiarSel(){
+  sincronizarPlan(st);
+  if(Object.keys(st.plan).length){
+    platosDe(st).forEach(function(k){
+      if(!st.plan[k]){ var id=cambiarPlato(st,k); if(id) st.plan[k]=id; }
+    });
+    lista=construirLista(st,st.plan);
+  }
+  guardar(); pintarDias(); actualizarEstado();
+  var R=$('#resultados'); if(R&&!R.classList.contains('hidden')&&Object.keys(st.plan).length) pintar('');
+}
 function actualizarEstado(){
   var n=elegibles(st).length, e=$('#estado'), b=$('#generar'); if(!e) return;
   var slots=slotsDe(st).length, msg='', bad=false;
-  if(!st.dias.length||(!st.comida&&!st.cena)){ msg='Elige al menos un día y una comida (comida o cena).'; bad=true; }
+  if(!slots){ msg='Elige al menos una comida o una cena en la tabla de días.'; bad=true; }
   else if(n===0){ msg='Con esas restricciones no queda ninguna receta. Prueba a quitar alguna preferencia.'; bad=true; }
   else { msg=n+' de '+RECIPES.length+' recetas son compatibles con lo que has marcado.'; if(n<Math.min(slots,6)) msg+=' Son pocas: algunos platos se repetirán durante la semana.'; }
   e.textContent=msg; e.style.color=bad?'#9A5B00':''; b.disabled=bad;
@@ -826,25 +1185,25 @@ function actualizarEstado(){
 // ---------- Resultados ----------
 function generar(nuevo){
   if(nuevo){ st.seed=Math.floor(Math.random()*1e9)+1; st.bloqueados={}; marcados={}; }
-  var r=generarPlan(st); st.plan=r.plan; lista=r.lista; guardar(); pintar(r.aviso); 
+  var r=generarPlan(st); st.plan=r.plan; lista=r.lista; guardar(); pintar(r.aviso);
   if(nuevo) $('#resultados').scrollIntoView({behavior:'smooth',block:'start'});
 }
-function otroMenu(){ st.seed=Math.floor(Math.random()*1e9)+1; marcados={}; var r=generarPlan(st); st.plan=r.plan; lista=r.lista; guardar(); pintar(r.aviso); toast('Menú nuevo (las comidas fijadas se mantienen)'); }
-function cambiar(slot){
-  var id=cambiarSlot(st,slot); if(!id){ toast('No hay otra receta compatible'); return; }
-  st.plan[slot]=id; delete st.bloqueados[slot]; marcados={}; lista=construirLista(st,st.plan); guardar(); pintar(''); }
-function fijar(slot){ st.bloqueados[slot]=!st.bloqueados[slot]; if(!st.bloqueados[slot]) delete st.bloqueados[slot]; guardar(); pintar(); }
+function otroMenu(){ st.seed=Math.floor(Math.random()*1e9)+1; marcados={}; var r=generarPlan(st); st.plan=r.plan; lista=r.lista; guardar(); pintar(r.aviso); toast('Menú nuevo (los platos fijados se mantienen)'); }
+function cambiar(key){
+  var id=cambiarPlato(st,key); if(!id){ toast('No hay otra receta compatible'); return; }
+  st.plan[key]=id; delete st.bloqueados[key]; marcados={}; lista=construirLista(st,st.plan); guardar(); pintar(''); }
+function fijar(key){ st.bloqueados[key]=!st.bloqueados[key]; if(!st.bloqueados[key]) delete st.bloqueados[key]; guardar(); pintar(); }
 function pintar(aviso){
   var R=$('#resultados'); R.classList.remove('hidden'); R.innerHTML='';
   lista=construirLista(st,st.plan);
-  var eq=raciones(st), nPlatos=Object.keys(st.plan).length, tot=lista.total, over=st.presupuesto>0&&tot>st.presupuesto;
+  var eq=raciones(st), nComidas=slotsDe(st).length, tot=lista.total, over=st.presupuesto>0&&tot>st.presupuesto;
   var tabs=h('div',{class:'tabs',role:'tablist'});
   [['menu','Menú'],['compra','Compra'],['recetas','Recetas']].forEach(function(t){
     tabs.appendChild(h('button',{type:'button',role:'tab','aria-selected':tab===t[0]?'true':'false',id:'tab-'+t[0],onclick:function(){tab=t[0];guardar();pintar();window.scrollTo({top:R.offsetTop-4});},text:t[1]}));
   });
   R.appendChild(tabs);
   var sum=h('div',{class:'summary'},[
-    h('div',{class:'stat'},[h('b',{text:String(nPlatos)}),h('span',{text:'comidas planificadas'})]),
+    h('div',{class:'stat'},[h('b',{text:String(nComidas)}),h('span',{text:nComidas===1?'comida planificada':'comidas planificadas'})]),
     h('div',{class:'stat'},[h('b',{text:numEs(eq,1)}),h('span',{text:'raciones de adulto por plato'})]),
     h('div',{class:'stat'+(over?' over':'')},[h('b',{text:'≈ '+eur(tot)}),h('span',{text:st.presupuesto>0?('de '+eur(st.presupuesto)+' de presupuesto'):'compra estimada'})])]);
   R.appendChild(sum);
@@ -864,23 +1223,32 @@ function pintarMenu(P){
     h('button',{type:'button',class:'btn sm',onclick:otroMenu,text:'↻ Otro menú'}),
     h('button',{type:'button',class:'btn sm sec',onclick:function(){copiar(menuTexto(st));},text:'Copiar menú'}),
     h('button',{type:'button',class:'btn sm sec',onclick:function(){window.print();},text:'Imprimir / PDF'})]));
-  st.dias.slice().sort(function(a,b){return a-b;}).forEach(function(d){
-    var D=h('div',{class:'day'},[h('h3',{text:DIAS[d]})]);
-    [['c','Comida',st.comida],['n','Cena',st.cena]].forEach(function(m){
-      if(!m[2]) return; var slot=d+'-'+m[0], r=RMAP[st.plan[slot]]; if(!r) return;
-      var lock=!!st.bloqueados[slot];
-      D.appendChild(h('div',{class:'slot'},[
-        h('div',{class:'when',text:m[1]}),
-        h('div',{class:'main'},[h('div',{class:'name',text:r.nombre}),
-          h('div',{class:'meta',text:'⏱ '+r.min+' min · '+['','Fácil','Media','Elaborada'][r.dif]}),
-          h('div',{class:'tags'},sinTags(r))]),
-        h('div',{class:'acts'},[
-          h('button',{type:'button',class:'btn sm sec','aria-label':'Ver receta de '+r.nombre,onclick:function(){verReceta(r.id);},text:'Receta'}),
-          h('button',{type:'button',class:'btn sm sec','aria-label':'Cambiar '+m[1].toLowerCase()+' del '+DIAS[d],onclick:function(){cambiar(slot);},text:'Cambiar'}),
-          h('button',{type:'button',class:'btn sm sec','aria-pressed':lock?'true':'false',title:'Si fijas un plato, no cambia al pedir otro menú',onclick:function(){fijar(slot);},text:lock?'🔒 Fijado':'Fijar'})])]));
-    });
-    P.appendChild(D);
+  var dia=-1, D=null;
+  slotsDe(st).forEach(function(slot){
+    var d=+slot.split('-')[0], m=slot.split('-')[1];
+    if(d!==dia){ D=h('div',{class:'day'},[h('h3',{text:DIAS[d]})]); P.appendChild(D); dia=d; }
+    var S=h('div',{class:'slot'},[h('div',{class:'when',text:m==='c'?'Comida':'Cena'})]);
+    var caja=h('div',{class:'main'});
+    if(st.sel[slot]===2 && st.plan[slot+'e']) caja.appendChild(platoHtml(slot+'e','Entrante'));
+    if(st.plan[slot]) caja.appendChild(platoHtml(slot,st.sel[slot]===2?'Principal':null));
+    S.appendChild(caja);
+    D.appendChild(S);
   });
+}
+function platoHtml(key,etiqueta){
+  var r=RMAP[st.plan[key]]; if(!r) return h('div');
+  var lock=!!st.bloqueados[key];
+  var kids=[];
+  if(etiqueta) kids.push(h('div',{class:'rol',text:etiqueta}));
+  kids.push(h('div',{class:'name',text:r.nombre}));
+  kids.push(h('div',{class:'meta',text:'⏱ '+r.min+' min · '+['','Fácil','Media','Elaborada'][r.dif]}));
+  kids.push(h('div',{class:'tags'},sinTags(r)));
+  return h('div',{class:'dish'},[
+    h('div',{class:'info'},kids),
+    h('div',{class:'acts'},[
+      h('button',{type:'button',class:'btn sm sec','aria-label':'Ver receta de '+r.nombre,onclick:function(){verReceta(r.id);},text:'Receta'}),
+      h('button',{type:'button',class:'btn sm sec','aria-label':'Cambiar '+r.nombre,onclick:function(){cambiar(key);},text:'Cambiar'}),
+      h('button',{type:'button',class:'btn sm sec','aria-pressed':lock?'true':'false',title:'Si fijas un plato, no cambia al pedir otro menú',onclick:function(){fijar(key);},text:lock?'🔒 Fijado':'Fijar'})])]);
 }
 function verReceta(id){ tab='recetas'; guardar(); pintar(); var el=document.getElementById('r-'+id); if(el){ el.open=true; el.scrollIntoView({block:'start'}); } }
 function pintarCompra(P){
@@ -905,16 +1273,19 @@ function pintarCompra(P){
     P.appendChild(S);
   });
   P.appendChild(h('div',{class:'total'},[h('span',{text:'Total estimado'}),h('span',{text:'≈ '+eur(lista.total)})]));
-  P.appendChild(h('p',{class:'hint',style:'font-size:.85rem;color:#6E655B;margin-top:8px',text:'Precios medios orientativos; la cesta real depende del supermercado, la marca y las ofertas. Las cantidades se redondean a lo que se vende habitualmente.'}));
+  P.appendChild(h('p',{class:'hint',style:'font-size:.85rem;color:#56708C;margin-top:8px',text:'Precios medios orientativos; la cesta real depende del supermercado, la marca y las ofertas. Las cantidades se redondean a lo que se vende habitualmente.'}));
 }
 function pintarRecetas(P){
-  var vistos={}, orden=[]; slotsDe(st).forEach(function(s){ var id=st.plan[s]; if(id){ if(!vistos[id]){vistos[id]=[];orden.push(id);} vistos[id].push(s); } });
-  P.appendChild(h('p',{class:'hint',style:'margin:12px 0 0;color:#6E655B',text:'Cantidades ajustadas a '+numEs(raciones(st),1)+' raciones de adulto ('+st.adultos+(st.adultos===1?' adulto':' adultos')+(st.ninos?' y '+st.ninos+(st.ninos===1?' niño':' niños'):'')+').'}));
+  var vistos={}, orden=[]; platosDe(st).forEach(function(k){ var id=st.plan[k]; if(id){ if(!vistos[id]){vistos[id]=[];orden.push(id);} vistos[id].push(k); } });
+  P.appendChild(h('p',{class:'hint',style:'margin:12px 0 0;color:#56708C',text:'Cantidades ajustadas a '+numEs(raciones(st),1)+' raciones de adulto ('+st.adultos+(st.adultos===1?' adulto':' adultos')+(st.ninos?' y '+st.ninos+(st.ninos===1?' niño':' niños'):'')+').'}));
   orden.forEach(function(id){
     var r=RMAP[id], ul=h('ul'), ol=h('ol');
     ingredientesEscalados(r,st).forEach(function(i){ ul.appendChild(h('li',null,[h('b',{text:i.nombre+': '}),i.cant])); });
     r.pasos.forEach(function(p){ ol.appendChild(h('li',{text:p})); });
-    var dondes=vistos[id].map(function(s){var p=s.split('-'); return DIAS[+p[0]].toLowerCase()+(p[1]==='c'?' (comida)':' (cena)');}).join(', ');
+    var dondes=vistos[id].map(function(k){
+      var p=slotDe(k).split('-'), base=DIAS[+p[0]].toLowerCase()+(p[1]==='c'?' (comida)':' (cena)');
+      return esEntrante(k)? base+', entrante' : base;
+    }).join('; ');
     var cont=r.alerg.length? 'Contiene: '+r.alerg.map(function(a){return SIN[a];}).join(', ')+'.' : 'No contiene ninguno de los 14 alérgenos de declaración obligatoria.';
     var d=h('details',{class:'receta',id:'r-'+id},[h('summary',{text:r.nombre}),
       h('p',{class:'meta',text:'⏱ '+r.min+' min · '+['','Fácil','Media','Elaborada'][r.dif]+' · '+dondes}),
