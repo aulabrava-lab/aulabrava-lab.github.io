@@ -1,0 +1,1529 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Todo Listo · Listas a tu medida para cada plan</title>
+<meta name="description" content="Listas de equipaje y de tareas para viajes, excursiones, bebés, mudanzas y más, con cantidades ajustadas a tu familia. Gratis, sin registro y sin conexión.">
+<meta name="theme-color" content="#0f5c5c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230f5c5c'/%3E%3Cpath d='M8 17l5 5 11-12' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f7f3ea; --card:#ffffff; --ink:#1d2b2b; --muted:#5d6b6a; --line:#e4ddcc;
+  --brand:#0f5c5c; --brand-2:#0b4747; --accent:#e8643c; --accent-soft:#fde6dc;
+  --ok:#2f8f5b; --ok-soft:#e1f3e8; --warn:#b7791f; --warn-soft:#fdf1d6;
+  --shadow:0 1px 2px rgba(20,40,40,.06),0 6px 20px rgba(20,40,40,.07);
+  --r:16px;
+  --font:ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#10191a;--card:#182324;--ink:#eef3f1;--muted:#a3b3b0;--line:#2a3a3b;--brand:#4cc2b5;--brand-2:#7fd8cd;--accent:#ff8a65;--accent-soft:#3a2620;--ok:#5fd08c;--ok-soft:#173326;--warn:#f0c060;--warn-soft:#352b12;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.3)}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:60px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:1.15rem;letter-spacing:-.01em}
+.logo svg{width:32px;height:32px;flex:none}
+.logo small{display:block;font-weight:600;font-size:.68rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;line-height:1}
+.spacer{flex:1}
+.iconbtn{border:1px solid var(--line);background:var(--card);border-radius:12px;min-width:44px;height:44px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600}
+.iconbtn:hover{border-color:var(--brand)}
+
+/* buttons */
+.btn{border:0;border-radius:14px;padding:12px 20px;min-height:48px;font-weight:700;background:var(--brand);color:#fff;display:inline-flex;gap:8px;align-items:center;justify-content:center;text-decoration:none}
+@media (prefers-color-scheme:dark){.btn{color:#07211f}}
+.btn:hover{background:var(--brand-2)}
+.btn.accent{background:var(--accent);color:#fff}
+.btn.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
+.btn.danger{background:transparent;color:#c0392b;border:1.5px solid #c0392b}
+.btn.small{min-height:40px;padding:8px 14px;font-size:.92rem;border-radius:12px}
+
+/* hero */
+.hero{padding:34px 0 10px}
+.hero h1{font-size:clamp(1.9rem,5.6vw,3rem);line-height:1.08;margin:0 0 12px;letter-spacing:-.025em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{font-size:1.08rem;color:var(--muted);max-width:640px;margin:0 0 18px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px;padding:0;list-style:none}
+.pills li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.88rem;font-weight:600}
+
+h2.sec{font-size:1.25rem;margin:30px 0 12px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.tcard{display:flex;flex-direction:column;gap:6px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow);transition:transform .15s,border-color .15s;min-height:128px}
+.tcard:hover{transform:translateY(-2px);border-color:var(--brand)}
+.tcard .em{font-size:2rem;line-height:1}
+.tcard b{font-size:1.05rem}
+.tcard span.d{color:var(--muted);font-size:.9rem;line-height:1.35}
+
+/* my lists */
+.mylists{display:grid;gap:10px}
+.mycard{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;text-decoration:none;color:inherit;box-shadow:var(--shadow)}
+.mycard:hover{border-color:var(--brand)}
+.mycard .em{font-size:1.8rem}
+.mycard .mid{flex:1;min-width:0}
+.mycard .nm{display:block;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mycard .sub{display:block;margin-top:2px;font-size:.86rem;color:var(--muted)}
+.mycard .bar{display:block;height:6px;border-radius:6px;background:var(--line);margin-top:8px;overflow:hidden}
+.mycard .bar i{display:block;height:100%;background:var(--ok,var(--brand))}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--ok));border-radius:99px;transition:width .3s}
+.empty{border:2px dashed var(--line);border-radius:var(--r);padding:22px;text-align:center;color:var(--muted)}
+
+.values{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:10px}
+.val{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.val b{display:block;margin-bottom:4px}
+.val p{margin:0;color:var(--muted);font-size:.93rem}
+
+footer.foot{margin:44px 0 30px;color:var(--muted);font-size:.88rem;text-align:center}
+footer.foot a{color:var(--muted)}
+
+/* wizard */
+.page{padding-top:22px;padding-bottom:120px}
+.crumb{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.92rem;margin-bottom:6px}
+.crumb a{color:var(--muted)}
+.page h1{margin:0 0 4px;font-size:clamp(1.5rem,4.5vw,2.1rem);letter-spacing:-.02em}
+.page .lead{color:var(--muted);margin:0 0 18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin:0 0 14px;box-shadow:var(--shadow)}
+.panel h3{margin:0 0 12px;font-size:1.02rem;display:flex;gap:8px;align-items:center}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.field{display:flex;flex-direction:column;gap:6px}
+.field>label,.lab{font-weight:600;font-size:.9rem;color:var(--muted)}
+.text{border:1.5px solid var(--line);border-radius:12px;background:var(--bg);padding:10px 12px;min-height:46px;width:100%}
+.text:focus{outline:none;border-color:var(--brand)}
+.stepper{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.stepper button{width:46px;height:46px;border:0;background:transparent;font-size:1.4rem;font-weight:700;color:var(--brand)}
+.stepper button:hover{background:var(--accent-soft)}
+.stepper output{min-width:46px;text-align:center;font-weight:800;font-size:1.1rem}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:9px 15px;min-height:44px;font-weight:600;display:inline-flex;align-items:center;gap:7px}
+.chip[aria-pressed=true],.chip[aria-checked=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+@media (prefers-color-scheme:dark){.chip[aria-pressed=true],.chip[aria-checked=true]{color:#07211f}}
+.kidrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.kidrow .text{width:auto;flex:1;min-width:120px}
+.kidrow select{width:auto;min-width:130px}
+.xbtn{border:0;background:transparent;font-size:1.3rem;color:var(--muted);width:44px;height:44px;border-radius:12px}
+.xbtn:hover{background:var(--accent-soft);color:#c0392b}
+.hint{font-size:.86rem;color:var(--muted);margin:8px 0 0}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:15;background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:12px 0 calc(12px + env(safe-area-inset-bottom))}
+.sticky .wrap{display:flex;gap:12px;align-items:center}
+.sticky .cnt{flex:1;font-size:.92rem;color:var(--muted)}
+.sticky .cnt b{color:var(--ink);font-size:1.05rem}
+
+/* list view */
+.lh{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;margin-bottom:12px}
+.lh h1{flex:1;min-width:200px;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
+.tag{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:.8rem;font-weight:600;color:var(--muted)}
+.prog{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:12px;box-shadow:var(--shadow)}
+.prog .t{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:700}
+.prog .t span{font-weight:500;color:var(--muted);font-size:.92rem}
+.prog.done{background:var(--ok-soft);border-color:var(--ok)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
+.tools .seg{gap:0;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.tools .seg button{border:0;background:transparent;padding:0 14px;min-height:42px;font-weight:600;font-size:.92rem}
+.tools .seg button[aria-pressed=true]{background:var(--brand);color:#fff}
+@media (prefers-color-scheme:dark){.tools .seg button[aria-pressed=true]{color:#07211f}}
+.addbar{display:flex;gap:8px;margin-bottom:14px}
+.addbar .text{flex:1;background:var(--card)}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:12px;overflow:hidden;box-shadow:var(--shadow)}
+.cat>header{display:flex;align-items:center;gap:10px;padding:0;width:100%;border:0;background:transparent;text-align:left}
+.cat>header button.ct{flex:1;display:flex;align-items:center;gap:10px;border:0;background:transparent;text-align:left;padding:13px 16px;min-height:52px;font-weight:800;font-size:1.02rem}
+.cat .cn{font-weight:600;color:var(--muted);font-size:.85rem;margin-left:auto;white-space:nowrap}
+.cat .chev{transition:transform .2s;color:var(--muted)}
+.cat.closed .chev{transform:rotate(-90deg)}
+.cat.closed .items,.cat.closed .catadd{display:none}
+.cat.complete>header .cn{color:var(--ok)}
+.items{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.it{display:flex;align-items:center;gap:6px;padding:2px 8px 2px 4px;border-bottom:1px solid var(--line)}
+.it:last-child{border-bottom:0}
+.it label.ck{flex:1;display:flex;gap:12px;align-items:flex-start;padding:10px 6px;cursor:pointer;min-width:0}
+.it input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;width:26px;height:26px;border:2px solid var(--muted);border-radius:8px;margin:1px 0 0;display:grid;place-content:center;background:var(--bg);cursor:pointer;transition:.12s}
+.it input[type=checkbox]::after{content:"";width:12px;height:7px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(-45deg) scale(0);margin-top:-3px;transition:.12s}
+.it input[type=checkbox]:checked{background:var(--ok);border-color:var(--ok)}
+.it input[type=checkbox]:checked::after{transform:rotate(-45deg) scale(1)}
+.it .tx{display:block;min-width:0}
+.it .nm{overflow-wrap:anywhere}
+.it .nt{display:block;font-size:.84rem;color:var(--muted);line-height:1.35;margin-top:1px}
+.it .who{display:inline-block;font-size:.72rem;font-weight:700;color:var(--brand);background:color-mix(in srgb,var(--brand) 12%,transparent);border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:1px}
+.it.done .nm{text-decoration:line-through;color:var(--muted)}
+.it.done .nt{opacity:.6}
+.it .qty{flex:none;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;min-width:48px;height:36px;padding:0 9px;font-weight:800;font-size:.92rem;color:var(--ink)}
+.it .qty:hover{border-color:var(--brand)}
+.it .more{flex:none;border:0;background:transparent;width:40px;height:40px;border-radius:10px;color:var(--muted);font-size:1.2rem}
+.it .more:hover{background:var(--bg)}
+.it.hot .nm{font-weight:600}
+.badge{font-size:.7rem;font-weight:800;color:var(--warn);background:var(--warn-soft);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:1px}
+.catadd{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg) 60%,transparent)}
+.catadd input{flex:1;border:1.5px dashed var(--line);border-radius:10px;background:transparent;padding:8px 12px;min-height:42px}
+.catadd input:focus{outline:none;border-style:solid;border-color:var(--brand)}
+.catadd button{border:0;background:var(--brand);color:#fff;border-radius:10px;padding:0 14px;font-weight:700}
+@media (prefers-color-scheme:dark){.catadd button{color:#07211f}}
+.allclear{text-align:center;padding:26px;color:var(--muted)}
+
+/* sheet / modal */
+.ov{position:fixed;inset:0;background:rgba(10,20,20,.5);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+@media(min-width:640px){.ov{align-items:center}}
+.sheet{background:var(--card);width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+@media(min-width:640px){.sheet{border-radius:22px}}
+.sheet h3{margin:0 0 14px;font-size:1.15rem}
+.sheet .field{margin-bottom:12px}
+.sheet .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.menu{display:grid;gap:6px}
+.menu button{display:flex;gap:12px;align-items:center;border:0;background:var(--bg);border-radius:12px;padding:12px 14px;min-height:50px;text-align:left;font-weight:600}
+.menu button:hover{background:var(--accent-soft)}
+.menu button.dg{color:#c0392b}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1d2b2b;color:#fff;border-radius:14px;padding:12px 16px;z-index:60;display:flex;gap:14px;align-items:center;box-shadow:var(--shadow);max-width:92vw}
+.toast button{background:transparent;border:0;color:#ffb59c;font-weight:800;padding:4px 6px}
+.src ul{padding-left:18px}
+.src li{margin:7px 0;font-size:.95rem}
+.src .u{font-size:.8rem;color:var(--muted);word-break:break-all}
+
+.printonly{display:none}
+@media print{
+  @page{margin:12mm}
+  body{background:#fff;color:#000;font-size:11pt}
+  .top,.page,.hero,.home,.sticky,.ov,.toast,footer.foot{display:none!important}
+  .printonly{display:block!important}
+  .pr h1{font-size:18pt;margin:0 0 2pt}
+  .pr .pm{color:#444;font-size:9.5pt;margin:0 0 8pt}
+  .pr .cols{columns:2;column-gap:20pt}
+  .pr .pc{break-inside:avoid;margin:0 0 10pt}
+  .pr h2{font-size:11.5pt;margin:0 0 3pt;border-bottom:1.5px solid #000;padding-bottom:2pt}
+  .pr ul{list-style:none;margin:0;padding:0}
+  .pr li{display:flex;gap:7pt;padding:2.2pt 0;font-size:10.5pt;line-height:1.25}
+  .pr li i{flex:none;width:10pt;height:10pt;border:1.3pt solid #000;border-radius:2pt;margin-top:1.5pt}
+  .pr li.d{color:#666;text-decoration:line-through}
+  .pr li.d i{background:#000}
+  .pr li small{color:#555}
+  .pr .ft{margin-top:8pt;font-size:8.5pt;color:#666;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:520px){.it .qty{min-width:44px}.hero{padding-top:22px}}
+
+</style></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="#/" aria-label="Todo Listo, inicio"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0f5c5c"/><path d="M8 17l5 5 11-12" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="8" r="3" fill="#e8643c"/></svg><span>Todo Listo<small>por Aulabrava</small></span></a><span class="spacer"></span><a class="iconbtn" href="#/fuentes">Fuentes</a></div></header>
+<main id="app"></main>
+<script>
+/* ===== Todo Listo · motor de listas ===== */
+const AGES=[[0,'0–5 meses'],[0.5,'6–11 meses'],[1,'1 año']];
+for(let a=2;a<=17;a++)AGES.push([a,a+' años']);
+function ageLabel(a){const f=AGES.find(x=>x[0]===+a);return f?f[1]:a+' años'}
+const plural=(n,s,p)=>n===1?s:p;
+const ceil=Math.ceil, min=Math.min, max=Math.max;
+
+/* Tipos de plan: campos del asistente y valores iniciales */
+const TYPES={
+ familia:{em:'🧳',t:'Viaje en familia',d:'Vacaciones de varios días con adultos, peques y bebés.',fields:['people','nights','climate','transport','lodging','extras','wash'],
+   def:{adults:2,kids:[{name:'',age:6}],nights:7,climate:'calor',transport:['coche'],lodging:'apartamento',extras:['playa'],wash:true}},
+ escapada:{em:'🏞️',t:'Escapada de fin de semana',d:'Dos o tres días fuera, con lo justo.',fields:['people','nights','climate','transport','lodging','extras','wash'],
+   def:{adults:2,kids:[],nights:2,climate:'templado',transport:['coche'],lodging:'hotel',extras:['ciudad'],wash:false}},
+ cabina:{em:'🎒',t:'Solo equipaje de cabina',d:'Viaja ligero en avión y no factures nada.',fields:['people','nights','climate','transport','lodging','extras'],
+   def:{adults:1,kids:[],nights:4,climate:'templado',transport:['avion'],lodging:'hotel',extras:['ciudad'],wash:true,cabin:true}},
+ camping:{em:'⛺',t:'Camping',d:'Tienda, cocina, dormir y todo lo del campamento.',fields:['people','nights','climate','transport','extras'],
+   def:{adults:2,kids:[{name:'',age:8}],nights:3,climate:'templado',transport:['coche'],lodging:'camping',extras:['senderismo'],wash:true}},
+ nieve:{em:'⛷️',t:'Viaje a la nieve',d:'Esquí, snowboard o un día de trineo.',fields:['people','nights','transport','lodging','extras','wash'],
+   def:{adults:2,kids:[{name:'',age:9}],nights:3,climate:'muyfrio',transport:['coche'],lodging:'apartamento',extras:['nieve'],wash:true}},
+ playa:{em:'🏖️',t:'Día de playa o piscina',d:'Sombra, agua, crema y lo que no puede faltar.',fields:['people','extras'],
+   def:{adults:2,kids:[{name:'',age:5}],extras:['comida']}},
+ excursion:{em:'🥾',t:'Excursión de un día',d:'Ruta a pie por el monte, el río o la costa.',fields:['people','hours','climate','extras'],
+   def:{adults:2,kids:[{name:'',age:9}],hours:5,climate:'templado',extras:[]}},
+ picnic:{em:'🧺',t:'Picnic o barbacoa',d:'Comida al aire libre para el grupo.',fields:['people','extras'],
+   def:{adults:4,kids:[{name:'',age:6},{name:'',age:8}],extras:[]}},
+ coche:{em:'🚗',t:'Viaje largo en coche',d:'Revisión, seguridad, niños y entretenimiento en ruta.',fields:['people','extras'],
+   def:{adults:2,kids:[{name:'',age:5}],extras:[]}},
+ mascota:{em:'🐕',t:'Viaje con mascota',d:'Perro o gato: documentos, transporte y cuidados.',fields:['pet'],
+   def:{species:'perro',pets:1,nights:4,transport:['coche'],extras:[]}},
+ bebesalida:{em:'🍼',t:'Salir de casa con un bebé',d:'La bolsa para el paseo, la comida o el día entero.',fields:['babyout'],
+   def:{age:0.5,hours:4,extras:['biberon','cochecito']}},
+ hospital:{em:'🏥',t:'Bolsa del hospital (parto)',d:'Para ti, para el bebé y para quien te acompaña.',fields:['hospital'],
+   def:{birth:'vaginal',extras:['lactancia','acompanante']}},
+ cumple:{em:'🎂',t:'Cumpleaños infantil',d:'Fiesta con invitados, tarta, juegos y bolsas.',fields:['party'],
+   def:{guests:10,parents:6,age:6,extras:['tarta','merienda','bolsas']}},
+ cole:{em:'🎒',t:'Vuelta al cole',d:'Material, ropa, trámites y rutinas por curso.',fields:['school'],
+   def:{kids:[{name:'',age:7}],extras:['comedor']}},
+ mudanza:{em:'📦',t:'Mudanza',d:'Cuenta atrás, cajas, trámites y primer día.',fields:['move'],
+   def:{adults:2,kids:[{name:'',age:7}],rooms:3,dist:'misma',extras:['empresa']}},
+ casa:{em:'🏠',t:'Dejar la casa lista para irte',d:'Para cerrar con tranquilidad antes de viajar.',fields:['home'],
+   def:{nights:7,climate:'calor',extras:['plantas']}},
+ blanco:{em:'📝',t:'Lista en blanco',d:'Empieza de cero con tus propias categorías.',fields:[],def:{}}
+};
+
+/* Opciones del asistente */
+const OPT={
+ climate:[['calor','☀️ Calor'],['templado','⛅ Templado'],['frio','🧥 Frío'],['muyfrio','❄️ Muy frío']],
+ transport:[['coche','🚗 Coche'],['avion','✈️ Avión'],['tren','🚆 Tren o bus'],['otro','🚶 Otro']],
+ lodging:[['hotel','🏨 Hotel'],['apartamento','🏡 Apartamento o casa'],['camping','⛺ Camping'],['familia','👪 Casa de familiares']],
+ extras_travel:[['playa','🏖️ Playa'],['piscina','🏊 Piscina'],['senderismo','🥾 Senderismo'],['ciudad','🏙️ Turismo urbano'],['nieve','⛷️ Nieve'],['lluvia','🌧️ Posible lluvia'],['trabajo','💻 Voy a trabajar'],['mascota','🐕 Viaja una mascota'],['extranjero','🇪🇺 Viaje al extranjero (UE)'],['fuera_ue','🌍 Fuera de la UE o Reino Unido']],
+ extras_nieve:[['esqui','⛷️ Esquí o snow'],['nieve','🛷 Solo disfrutar de la nieve'],['lluvia','🌧️ Posible lluvia'],['trabajo','💻 Voy a trabajar'],['mascota','🐕 Viaja una mascota'],['extranjero','🇪🇺 Viaje al extranjero (UE)']],
+ extras_camping:[['senderismo','🥾 Senderismo'],['playa','🏖️ Playa o río'],['lluvia','🌧️ Posible lluvia'],['mascota','🐕 Viaja una mascota'],['barbacoa','🔥 Cocinar con fuego o hornillo'],['extranjero','🇪🇺 Viaje al extranjero (UE)']],
+ extras_playa:[['comida','🥪 Comemos allí'],['snorkel','🤿 Snorkel'],['perro','🐕 Viene el perro'],['hamaca','⛱️ Sombrilla grande o toldo']],
+ extras_excursion:[['exigente','⛰️ Ruta exigente o con desnivel'],['agua','💧 Zona de agua (río, charca, playa)'],['lluvia','🌧️ Posible lluvia'],['perro','🐕 Viene el perro']],
+ extras_picnic:[['barbacoa','🔥 Barbacoa'],['playa','🏖️ Cerca del agua'],['sol','☀️ Mucho sol'],['frio','🧥 Hace fresco']],
+ extras_coche:[['extranjero','🇪🇺 Viaje al extranjero'],['nieve','❄️ Posible nieve o hielo'],['mascota','🐕 Viaja una mascota'],['remolque','🚙 Maleta de techo o portabicis']],
+ extras_pet:[['extranjero','🇪🇺 Viaje a otro país de la UE'],['fuera_ue','🌍 Fuera de la UE'],['calor','☀️ Hace calor'],['frio','🧥 Hace frío']],
+ extras_babyout:[['biberon','🍼 Toma biberón'],['pecho','🤱 Toma pecho'],['solidos','🥣 Come purés o sólidos'],['cochecito','🛒 Cochecito'],['coche','🚗 En coche'],['calor','☀️ Hace calor'],['frio','🧥 Hace frío'],['lluvia','🌧️ Lluvia']],
+ extras_hospital:[['lactancia','🤱 Quiero dar el pecho'],['acompanante','👤 Mi acompañante se queda'],['gemelos','👶 Embarazo múltiple'],['primerizo','🌱 Primer bebé']],
+ extras_party:[['tarta','🎂 Tarta'],['merienda','🥪 Merienda o comida'],['bolsas','🎁 Bolsas de regalo'],['pinata','🪅 Piñata'],['juegos','🎲 Juegos organizados'],['exterior','🌳 Al aire libre'],['tema','🎨 Decoración temática']],
+ extras_school:[['comedor','🍽️ Comedor'],['transporte','🚌 Transporte escolar'],['deporte','⚽ Educación física o deporte'],['uniforme','👔 Uniforme'],['extra','🎻 Extraescolares'],['mascarilla','🧴 Botiquín escolar']],
+ extras_move:[['empresa','🚚 Contrato empresa de mudanzas'],['mascota','🐕 Mascotas'],['obra','🔨 Hay obras o pintura'],['trastero','🗄️ Trastero o garaje'],['ascensor','🛗 Sin ascensor en alguno de los dos pisos']],
+ extras_home:[['plantas','🪴 Plantas'],['mascota','🐕 Mascota en casa'],['buzon','📬 Buzón'],['calor','☀️ Verano'],['frio','🧥 Invierno']]
+};
+
+/* Contexto común */
+function mkctx(type,p){
+  const kids=(p.kids||[]).map((k,i)=>({...k,i,label:(k.name&&k.name.trim()?k.name.trim():'Peque '+(i+1))+' ('+ageLabel(k.age)+')'}));
+  const ad=p.adults||0, N=max(0,+p.nights||0), D=N+1;
+  let n=p.wash===false?D:min(D,7);
+  if(p.cabin||type==='cabina') n=min(n,5);
+  const climate=p.climate||'templado';
+  return {p,type,ad,kids,N,D,n,climate,x:new Set(p.extras||[]),tr:new Set(p.transport||[]),
+    total:ad+kids.length,hot:climate==='calor',cold:climate==='frio'||climate==='muyfrio',
+    baby:kids.filter(k=>k.age<2),tod:kids.filter(k=>k.age>=2&&k.age<5),kid:kids.filter(k=>k.age>=2&&k.age<13),teen:kids.filter(k=>k.age>=13),
+    small:kids.filter(k=>k.age<8),
+    cabin:!!(p.cabin||type==='cabina'),lodging:p.lodging||'hotel',wash:p.wash!==false};
+}
+function R(){
+  const out=[];
+  const f=(cat,text,qty,o)=>{o=o||{};if(qty===0)return;out.push({cat,text,qty:qty==null?null:qty,unit:o.unit||'',who:o.who||'',note:o.note||'',hot:!!o.hot})};
+  f.out=out;return f;
+}
+/* cantidad por persona -> total y nota */
+function pp(f,cat,text,per,count,who,note,o){
+  if(!count||!per)return;
+  const n=(count>1&&per>=1)?per+' por persona'+(note?'. '+note:''):(note||'');
+  f(cat,text,per*count,Object.assign({who,note:n},o||{}));
+}
+const nap=a=>a<0.5?8:a<1?6:a<2?5:a<3?4:0; /* pañales por día, orientativo */
+
+/* ===== bloques ===== */
+function blkCar(c,f,cat){
+  const kidsSri=c.kids.filter(k=>k.age<12).length;
+  f(cat,'Baliza V-16 conectada, comprobada y a mano',1,{hot:1,note:'Obligatoria desde el 1 de enero de 2026: ha sustituido a los triángulos. Guárdala en un sitio accesible.'});
+  f(cat,'Chaleco reflectante dentro del habitáculo',1,{note:'Ponértelo siempre al bajar en carretera o arcén. Que no quede en el maletero.'});
+  f(cat,'Rueda de repuesto o kit antipinchazos, gato y llave',1,{note:'Mira que la rueda de repuesto tenga presión.'});
+  f(cat,'Permiso de conducir, permiso de circulación, ITV y seguro',1,{note:'Revisa que la ITV y el seguro estén en vigor.'});
+  f(cat,'Presión de neumáticos (también la rueda de repuesto)',null,{note:'Con el coche cargado, como indica el fabricante.'});
+  f(cat,'Niveles: aceite, anticongelante, líquido de frenos y limpiaparabrisas',null);
+  f(cat,'Luces, limpiaparabrisas y frenos revisados',null);
+  if(kidsSri)f(cat,'Sillita o alzador homologado y bien instalado',kidsSri,{hot:1,note:'Obligatorio hasta 135 cm de altura. Que sea adecuado al peso y la talla de cada niño.'});
+  f(cat,'Plan de pausas: parar cada 2 horas o 200 km',null,{note:'Recomendación de la DGT para evitar la fatiga. Con niños, mejor una parada para estirar y jugar.'});
+  f(cat,'Ruta y mapas descargados sin conexión',null);
+  f(cat,'Cargador de coche y soporte para el móvil',1);
+  f(cat,'Agua fresca en el habitáculo',ceil(c.total*0.5),{unit:'L',note:'Orientativo. Mejor en botella pequeña que dentro de una nevera inaccesible.'});
+  f(cat,'Snacks sin migas ni azúcar pegajoso',null,{note:'Fruta, galletas simples, frutos secos solo para mayores de 4 años, bocadillos pequeños.'});
+  f(cat,'Toallitas, pañuelos y bolsas de basura',null);
+  if(c.kids.some(k=>k.age>=2&&k.age<13))f(cat,'Bolsas para mareos y una muda de ropa a mano',null,{note:'Los mareos suelen afectar sobre todo a niños a partir de 3 años. Conducción suave y ventilación ayudan.'});
+  if(c.kids.length)f(cat,'Entretenimiento: audiolibros, música, juegos de viaje',null);
+  f(cat,'Parasol o cortinillas para las ventanas traseras',null,{note:'Nunca dejes a niños ni a mascotas solos en el coche, ni cinco minutos.'});
+  if(c.hot)f(cat,'Gafas de sol de cada conductor',null);
+  if(c.cold||c.x.has('nieve'))f(cat,'Cadenas o fundas textiles para nieve',1,{note:'Pruébalas en casa antes: en la nieve no es el momento.'});
+  if(c.cold||c.x.has('nieve'))f(cat,'Rasqueta y líquido anticongelante, mantas',null);
+  if(c.x.has('extranjero')||c.x.has('fuera_ue'))f(cat,'Requisitos de conducción del país de destino',null,{note:'Cada país exige su propio equipamiento (por ejemplo, triángulo o chaleco) y tiene sus propios peajes. Compruébalo antes de salir.'});
+  if(c.x.has('remolque'))f(cat,'Carga bien sujeta y peso dentro de los límites',null,{note:'Repasa también la altura si llevas maleta de techo.'});
+}
+function blkAir(c,f,cat){
+  f(cat,'Tarjetas de embarque (móvil y copia por si falla)',c.total,{note:'Haz el check-in online y descárgalas.'});
+  f(cat,'Medidas y peso del equipaje de tu tarifa',null,{hot:1,note:'Cada aerolínea y tarifa cambia. Ejemplo: Ryanair y Vueling incluyen una pieza pequeña de 40×30×20 cm bajo el asiento; la maleta de cabina grande suele costar aparte.'});
+  f(cat,'Neceser con líquidos en envases de 100 ml como máximo',c.total,{note:'Todos dentro de una bolsa transparente de 1 litro, una por persona. Algunos aeropuertos con escáner nuevo relajan la norma, pero no cuentes con ello.'});
+  f(cat,'Baterías externas y dispositivos con litio en la cabina',null,{note:'No se pueden facturar.'});
+  f(cat,'Botella vacía para llenar después del control',c.total);
+  f(cat,'Auriculares y descargas sin conexión',null);
+  f(cat,'Margen de tiempo para llegar al aeropuerto',null,{note:'Mira la recomendación de tu aerolínea y suma el trayecto al aeropuerto.'});
+  if(c.kids.length)f(cat,'Algo para masticar o chupar en despegue y aterrizaje',null,{note:'Ayuda a los oídos de los peques: chupete, biberón, chicle (a mayores de 6 años) o caramelos blandos.'});
+  if(c.kids.length)f(cat,'Libro de familia, por si la aerolínea lo pide',1,{note:'En vuelos nacionales los menores de 14 años no necesitan DNI, pero la compañía puede pedir el libro de familia.'});
+  if(c.baby.length){
+    f(cat,'Cochecito y sillita de coche: consulta cómo facturarlos',null,{note:'Muchas compañías los transportan gratis. Pregunta si se entregan en la puerta del avión.'});
+    f(cat,'Alimentos y líquidos del bebé en cantidad para el viaje',null,{note:'Se permiten en cabina en la cantidad necesaria. Pueden pedirte probarlos.'});
+  }
+}
+function blkDocs(c,f,cat){
+  f(cat,'DNI o pasaporte en vigor de cada persona',c.total,{hot:1,note:'Los bebés también necesitan su propio documento para salir de España. Comprueba la caducidad.'});
+  f(cat,'Tarjeta sanitaria',c.total,{note:'La de tu comunidad o mutualidad.'});
+  if(c.x.has('extranjero')||c.x.has('fuera_ue'))f(cat,'Tarjeta Sanitaria Europea',c.total,{note:'Cubre la asistencia en la sanidad pública de la UE. Pídela con tiempo.'});
+  if(c.x.has('extranjero')||c.x.has('fuera_ue'))f(cat,'Seguro de viaje contratado',1,{note:'Asistencia médica, cancelación y equipaje. Fuera de la UE es especialmente importante.'});
+  if((c.x.has('extranjero')||c.x.has('fuera_ue'))&&c.kids.length)f(cat,'Autorización de viaje para menores, si uno de los progenitores no viaja',null,{note:'La Policía Nacional tiene un trámite para esto. Mejor revisarlo con antelación.'});
+  f(cat,'Reservas y billetes con copia sin conexión',null,{note:'Captura de pantalla o PDF por si no hay cobertura.'});
+  if(c.tr.has('coche'))f(cat,'Carnet de conducir y documentación del coche',1);
+  f(cat,'Tarjetas de pago (mejor dos distintas) y algo de efectivo',null);
+  if(c.kids.length)f(cat,'Cartilla o tarjeta de vacunación de los menores',null,{note:'Útil ante una urgencia médica.'});
+  if(c.x.has('ciudad'))f(cat,'Entradas y reservas de museos y actividades',null);
+}
+function blkMedic(c,f,cat){
+  f(cat,'Medicación habitual con receta o informe',null,{hot:1,note:'Para todos los días del viaje y dos de margen. En la cabina, no en la maleta facturada.'});
+  f(cat,'Analgésico y antitérmico para adultos',null);
+  if(c.kids.length)f(cat,'Antitérmico pediátrico',null,{note:'La dosis depende del peso: pídele al pediatra la pauta por escrito antes de viajar.'});
+  f(cat,'Termómetro',1);
+  f(cat,'Suero fisiológico y sales de rehidratación oral',null);
+  f(cat,'Tiritas, gasas, antiséptico y pinzas',null);
+  f(cat,'Crema para picaduras o antihistamínico',null);
+  f(cat,'Protector solar',max(1,ceil(c.total/3)),{note:'SPF 30 o más; en niños SPF 50 y reaplicar cada 2 horas y tras el baño.'});
+  if(c.hot||c.x.has('playa')||c.x.has('piscina'))f(cat,'Crema para después del sol',1);
+  if(c.hot||c.x.has('senderismo')||c.lodging==='camping')f(cat,'Repelente de mosquitos',1,{note:'Los productos para niños tienen indicaciones por edad: lee la etiqueta.'});
+  if(c.baby.length)f(cat,'Crema para el culito y suero para la nariz del bebé',null);
+}
+function blkHigiene(c,f,cat){
+  f(cat,'Cepillos de dientes',c.total);
+  f(cat,'Pasta de dientes',1);
+  f(cat,'Champú y gel',1,{note:'Mira si el alojamiento los ofrece.'});
+  f(cat,'Desodorante',c.ad);
+  f(cat,'Peines y cepillos',1);
+  f(cat,'Gafas, lentillas y líquido de repuesto',null);
+  f(cat,'Productos de higiene íntima',null);
+  f(cat,'Maquinilla y cosmética personal',null);
+  if(c.lodging!=='hotel')f(cat,'Toallas de baño',c.total,{note:'Los apartamentos y los camping no suelen incluirlas. Confírmalo con el alojamiento.'});
+}
+function blkTech(c,f,cat){
+  f(cat,'Móvil y cargador',c.ad+c.teen.length);
+  f(cat,'Batería externa cargada',1);
+  f(cat,'Auriculares',c.ad+c.kid.filter(k=>k.age>=3).length+c.teen.length);
+  if(c.x.has('fuera_ue'))f(cat,'Adaptador de enchufe',1,{note:'Reino Unido y otros países usan enchufes distintos a los europeos.'});
+  if(c.lodging==='camping')f(cat,'Regleta y alargador compatible con la toma del camping',1);
+  if(c.kid.some(k=>k.age>=3)||c.teen.length)f(cat,'Tablet o consola con contenido descargado',null,{note:'Ponla en modo avión durante el viaje y con control parental activo.'});
+  if(c.x.has('trabajo'))f(cat,'Portátil, cargador y ratón',1);
+  f(cat,'Cámara o espacio libre en el móvil',null);
+}
+function adultClothes(c,f,cat,count,who,adultlike){
+  const n=c.n, cl=c.climate;
+  const tops=cl==='calor'?n:cl==='templado'?ceil(n*0.8):ceil(n*0.6);
+  pp(f,cat,'Ropa interior',n+1,count,who);
+  pp(f,cat,'Calcetines',n+1,count,who);
+  pp(f,cat,'Camisetas o camisas',tops,count,who);
+  if(cl==='calor'){pp(f,cat,'Pantalones cortos o faldas',ceil(n/2),count,who);pp(f,cat,'Pantalón largo ligero',1,count,who,'Para noches y sitios con aire acondicionado.');pp(f,cat,'Sudadera o chaqueta fina',1,count,who);}
+  else{pp(f,cat,'Pantalones largos',ceil(n/3)+1,count,who);pp(f,cat,'Jerséis o sudaderas',cl==='templado'?min(2,ceil(n/3)+1):min(4,ceil(n/2)+1),count,who);}
+  if(cl==='templado')pp(f,cat,'Chaqueta o cortavientos',1,count,who,'Mejor varias capas finas que una gruesa.');
+  if(c.cold){pp(f,cat,'Abrigo',1,count,who);pp(f,cat,'Gorro, bufanda y guantes',1,count,who);pp(f,cat,'Ropa térmica (camiseta y leggings)',min(n,3),count,who);}
+  pp(f,cat,'Pijama',n>5?2:1,count,who);
+  if(!c.cabin)pp(f,cat,'Ropa cómoda para estar por el alojamiento',1,count,who);
+  if(c.x.has('playa')||c.x.has('piscina'))pp(f,cat,'Bañador',n>=4?2:1,count,who);
+  pp(f,cat,cl==='calor'?'Sandalias y zapatillas cómodas':cl==='templado'?'Zapatillas cómodas para caminar':'Botas o calzado de abrigo',cl==='calor'?2:1,count,who,cl==='calor'?'Un par abierto y otro cerrado.':(c.cabin?'Llévalas puestas en el aeropuerto para ahorrar espacio.':''));
+  if(c.x.has('playa')||c.x.has('piscina')||c.hot)pp(f,cat,'Chanclas',1,count,who);
+  if(cl==='calor'||c.x.has('playa')||c.x.has('senderismo'))pp(f,cat,'Gorra o sombrero y gafas de sol',1,count,who);
+  if(c.x.has('lluvia'))pp(f,cat,'Chubasquero o paraguas plegable',1,count,who);
+  if(c.x.has('senderismo'))pp(f,cat,'Calzado de montaña',1,count,who);
+}
+function kidClothes(c,f,k){
+  if(k.age>=13)return adultClothes(c,f,'👕 Ropa · '+k.label,1,k.label,true);
+  const cat='👕 Ropa · '+k.label, n=c.n, cl=c.climate, w=k.label;
+  if(k.age<2){
+    const bod=min(n*2,c.wash?8:14);
+    f(cat,'Bodies o camisetas',bod,{who:w,note:'Dos al día por posibles regurgitaciones y cambios.'});
+    f(cat,'Pijamas o peleles',min(n,c.wash?4:7),{who:w});
+    f(cat,'Pantalones o conjuntos',min(n,c.wash?4:7),{who:w});
+    f(cat,'Calcetines',min(n+1,c.wash?5:8),{who:w});
+    f(cat,'Muda completa extra para la mochila de mano',2,{who:w,note:'Por si hay un escape en el viaje.'});
+    if(c.hot){f(cat,'Gorro o sombrero con protección solar',1,{who:w});f(cat,'Ropa ligera de algodón',min(n,4),{who:w});}
+    if(cl==='templado')f(cat,'Chaqueta o chaleco ligero',1,{who:w});
+    if(c.cold){f(cat,'Mono de abrigo o buzo',1,{who:w});f(cat,'Gorro, manoplas y calcetines gruesos',1,{who:w});f(cat,'Capa de lluvia o cubrepiés para el cochecito',1,{who:w});}
+    if(c.x.has('playa')||c.x.has('piscina')){f(cat,'Bañador o pañal de agua',2,{who:w});f(cat,'Camiseta con protección UV',1,{who:w});}
+    f(cat,'Zapatos o patucos',1,{who:w});
+    return;
+  }
+  const mess=k.age<5?1.5:1.2;
+  f(cat,'Ropa interior y calcetines (pares)',n+1+(k.age<6?2:0),{who:w,note:k.age<6?'Con dos de más por si hay accidentes.':''});
+  f(cat,'Camisetas',min(ceil(n*mess),n+3),{who:w});
+  if(cl==='calor'){f(cat,'Pantalones cortos o faldas',ceil(n/2)+1,{who:w});f(cat,'Pantalón largo ligero',1,{who:w});f(cat,'Sudadera o chaqueta fina',1,{who:w});}
+  else{f(cat,'Pantalones largos',ceil(n/2)+1,{who:w});f(cat,'Jerséis o sudaderas',cl==='templado'?2:min(4,ceil(n/2)+1),{who:w});}
+  if(cl==='templado')f(cat,'Chaqueta o cortavientos',1,{who:w});
+  if(c.cold){f(cat,'Abrigo',1,{who:w});f(cat,'Gorro, bufanda y guantes',1,{who:w});f(cat,'Ropa térmica (camiseta y leggings)',min(n,3),{who:w});}
+  f(cat,'Pijama',n>5?2:1,{who:w});
+  if(k.age<6)f(cat,'Muda extra de ropa para la mochila de mano',2,{who:w});
+  if(c.x.has('playa')||c.x.has('piscina')){f(cat,'Bañador',n>=4?2:1,{who:w});f(cat,'Camiseta con protección UV',1,{who:w});}
+  f(cat,cl==='calor'?'Sandalias y zapatillas':cl==='templado'?'Zapatillas':'Botas o calzado de abrigo',cl==='calor'?2:1,{who:w});
+  if(c.x.has('playa')||c.x.has('piscina')||c.hot)f(cat,'Chanclas o escarpines',1,{who:w});
+  if(cl==='calor'||c.x.has('playa')||c.x.has('senderismo'))f(cat,'Gorra o sombrero y gafas de sol',1,{who:w});
+  if(c.x.has('lluvia'))f(cat,'Chubasquero o botas de agua',1,{who:w});
+  if(c.x.has('senderismo'))f(cat,'Calzado de montaña',1,{who:w});
+}
+function babyGear(c,f,cat){
+  c.baby.forEach(k=>{
+    const r=nap(k.age), w=k.label;
+    if(r)f(cat,'Pañales',ceil(r*c.D*1.2),{who:w,note:'Calculado con unos '+r+' al día y un 20 % de margen. Si dudas, llévate un paquete pequeño y compra allí.'});
+    f(cat,'Paquetes de toallitas',ceil(c.D/3)+1,{who:w});
+    f(cat,'Cartilla de salud y tarjeta sanitaria',1,{who:w});
+  });
+  f(cat,'Chupetes y sujetachupetes',3,{note:'Si los usa. Mejor tener repuesto en la mochila de mano.'});
+  f(cat,'Muselinas o gasas',4);
+  f(cat,'Baberos',min(c.D,5));
+  f(cat,'Mantita o arrullo',1);
+  f(cat,'Cambiador de viaje y bolsas para pañales usados',1);
+  f(cat,'Biberones, tetinas y cepillo de limpieza (si toma)',null);
+  f(cat,'Leche, potitos o comida del bebé para todos los días',null,{note:'Calcula tomas por día × días + un día de margen. Lleva extra en la mochila de mano por si hay retrasos.'});
+  f(cat,'Cuna de viaje o cuna pedida al alojamiento',1,{note:'Confírmala por escrito con el alojamiento.'});
+  f(cat,'Saco de dormir o sábanas para la cuna',2);
+  f(cat,'Cochecito o mochila de porteo',1);
+  if(c.tr.has('coche'))f(cat,'Silla de coche adecuada (grupo/i-Size) bien instalada',1,{hot:1});
+  if(c.lodging!=='hotel')f(cat,'Trona portátil o elevador',1);
+  f(cat,'Mordedor y un par de juguetes de siempre',null);
+  f(cat,'Luz nocturna enchufable y, si lo usas, vigilabebés',null);
+  if(c.hot)f(cat,'Sombrilla o parasol para el cochecito',1,{note:'En menores de 6 meses evita el sol directo y consulta al pediatra sobre el protector solar.'});
+}
+function kidStuff(c,f,cat){
+  const ks=c.kids.filter(k=>k.age>=2);
+  if(!ks.length)return;
+  f(cat,'Peluche u objeto favorito para dormir',ks.filter(k=>k.age<9).length||0,{note:'Que no se quede olvidado: es lo primero que se busca por la noche.'});
+  f(cat,'Libros, cuadernos para colorear y lápices',ks.length);
+  f(cat,'Juegos de viaje (cartas, dominó, pegatinas)',null);
+  f(cat,'Mochila propia con sus cosas para el trayecto',ks.filter(k=>k.age>=4).length||0);
+  if(ks.some(k=>k.age>=3))f(cat,'Tablet con series y juegos descargados y auriculares',null);
+  if(c.x.has('playa')||c.x.has('piscina')){
+    if(ks.some(k=>k.age<10))f(cat,'Cubo, palas y juguetes de agua',1);
+    const nad=ks.filter(k=>k.age<7).length;
+    if(nad)f(cat,'Manguitos, flotador o chaleco homologado',nad,{note:'Ayudan, pero no sustituyen la vigilancia constante de un adulto.'});
+  }
+}
+function blkHome(c,f,cat,N){
+  f(cat,'Cerrar la llave del agua',N>=2?1:0,{note:'Si te vas varios días, evita sustos.'});
+  if(N>=3)f(cat,'Cerrar la llave del gas',1);
+  f(cat,'Apagar luces, aire acondicionado o calefacción',null);
+  f(cat,'Desenchufar aparatos que no necesitas',null,{note:'Televisor, cafetera, cargadores. Deja conectada la nevera si no la vacías.'});
+  f(cat,'Sacar la basura',1,{note:'Sobre todo la orgánica.'});
+  f(cat,'Cerrar ventanas y bajar persianas',null);
+  f(cat,'Comprobar cartera, móvil, llaves y documentos',null,{hot:1});
+  f(cat,'Cerrar con llave y avisar a un vecino de confianza',null);
+}
+
+/* ===== constructores por tipo ===== */
+function build(type,p){
+  const c=mkctx(type,p),f=R();
+  const B=BUILD[type];
+  if(B)B(c,f);
+  return f.out.map(it=>Object.assign(it,{key:hash(it.cat+'|'+it.text+'|'+it.who)}));
+}
+function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return 'k'+(h>>>0).toString(36)}
+
+const BUILD={
+ familia:travel,escapada:travel,cabina:travel,camping:travel,nieve:travel,
+
+ playa(c,f){
+  const cat='🏖️ Playa o piscina',cm='👕 Ropa y complementos';
+  f(cat,'Toallas',c.total,{note:'Una por persona, mejor las que no retienen la arena.'});
+  f(cat,'Sombrilla o toldo',1,{hot:1,note:'Evita las horas centrales del día, aunque lleves sombra.'});
+  f(cat,'Esterillas o tumbonas',max(1,c.ad),{});
+  f(cat,'Protector solar (SPF 30 o más, SPF 50 para niños)',max(1,ceil(c.total/3)),{note:'Reaplica cada 2 horas y siempre después del baño.'});
+  f(cat,'Crema para después del sol',1);
+  f(cat,'Agua',ceil(c.total*1.5),{unit:'L',note:'Orientativo: 1,5 L por persona para un día entero.'});
+  f(cat,'Nevera portátil con bloques de hielo',c.x.has('comida')?1:0,{});
+  if(c.x.has('comida')){f(cat,'Bocadillos, fruta y snacks',null,{note:'Mantén en frío lo perecedero y no lo dejes al sol.'});f(cat,'Servilletas, bolsas de basura y toallitas',null);}
+  f(cat,'Bolsa para la basura: nos llevamos todo',1);
+  f(cat,'Bolsa para la ropa y las toallas mojadas',1);
+  f(cat,'Bolsa estanca o funda para el móvil',1);
+  f(cat,'Dinero o tarjeta y llaves en un sitio seguro',null);
+  f(cat,'Comprobar la bandera de la playa antes de bañarse',null,{note:'Verde, amarilla o roja: respeta siempre el aviso.'});
+  pp(f,cm,'Bañadores (uno de recambio por persona)',1,c.total,'');
+  pp(f,cm,'Chanclas o escarpines',1,c.total,'');
+  pp(f,cm,'Gorra o sombrero',1,c.total,'');
+  pp(f,cm,'Gafas de sol',1,c.total,'');
+  pp(f,cm,'Camiseta seca para después',1,c.total,'');
+  if(c.kids.length)f(cm,'Camisetas con protección UV para los peques',c.kids.length);
+  if(c.kid.length||c.tod.length){
+    f('🧸 Peques','Cubo, palas y juguetes de arena',1);
+    const nad=c.kids.filter(k=>k.age>=2&&k.age<7).length;
+    if(nad)f('🧸 Peques','Manguitos o chaleco homologado',nad,{note:'No sustituyen la vigilancia constante de un adulto.'});
+    f('🧸 Peques','Muda de ropa seca por niño',c.kids.length);
+  }
+  if(c.baby.length){
+    f('🍼 Bebé','Pañales y toallitas para todo el día',null,{note:'Unos 6 pañales para una jornada completa, más dos de reserva.'});
+    f('🍼 Bebé','Bañador-pañal',c.baby.length*2);
+    f('🍼 Bebé','Sombrilla con protección y ropa de manga larga ligera',1,{note:'En menores de 6 meses evita el sol directo y consulta al pediatra sobre el protector solar.'});
+    f('🍼 Bebé','Biberón, comida o agua según edad',null);
+    f('🍼 Bebé','Cambiador portátil',1);
+  }
+  if(c.x.has('snorkel'))f('🤿 Extras','Gafas y tubo de snorkel',c.ad+c.kids.filter(k=>k.age>=6).length);
+  if(c.x.has('perro')){f('🐕 Perro','Agua y cuenco plegable',1);f('🐕 Perro','Bolsas para excrementos',null);f('🐕 Perro','Comprobar que la playa admite perros',null,{note:'Muchas playas los prohíben en temporada.'});}
+  f('🎾 Ocio','Palas, pelota, cartas o libro',null);
+ },
+
+ excursion(c,f){
+  const h=+c.p.hours||5, cat='🥾 Ruta', ex=c.x.has('exigente');
+  const perAd=min(2.5,max(0.75,h*0.4))*(c.hot?1.25:1), perKid=perAd*0.7;
+  const water=Math.ceil((perAd*c.ad+perKid*c.kids.length)*2)/2;
+  f('📅 Antes de salir','Mirar la previsión del tiempo y el estado de la ruta',null,{hot:1,note:'Revisa también el aviso meteorológico de la zona.'});
+  f('📅 Antes de salir','Avisar a alguien de la ruta y la hora estimada de vuelta',null,{hot:1});
+  f('📅 Antes de salir','Ruta o track descargado sin conexión',null,{note:'El móvil sin cobertura sigue dando posición GPS si has descargado el mapa.'});
+  f('📅 Antes de salir','Cargar el móvil y llevar batería externa',null);
+  f(cat,'Mochila de día cómoda',c.ad+c.kids.filter(k=>k.age>=6).length);
+  f(cat,'Agua',water,{unit:'L',hot:1,note:'Orientativo según horas y calor. Lleva más si el camino no tiene fuentes.'});
+  f(cat,'Comida: bocadillos, fruta y frutos secos',null,{note:'Frutos secos enteros solo para mayores de 4 años. Algo dulce para animar a los peques.'});
+  f(cat,'Calzado adecuado y cómodo, ya probado',c.total,{note:ex?'Botas o zapatillas de trekking con buena suela.':'Zapatillas con suela de agarre.'});
+  f(cat,'Gorra, gafas de sol y protector solar',null);
+  f(cat,c.cold?'Capa de abrigo, gorro y guantes':'Capa extra ligera o cortavientos',c.total,{note:'En montaña la temperatura baja con la altura y con el viento.'});
+  if(c.x.has('lluvia')||c.climate==='templado'||c.cold)f(cat,'Chubasquero o capa de lluvia',c.total);
+  f(cat,'Botiquín pequeño: tiritas, apósitos para ampollas, antiséptico, manta térmica',1);
+  f(cat,'Bolsa de basura: nos llevamos todo',1,{note:'Incluye la basura orgánica.'});
+  f(cat,'Pañuelos o papel higiénico',null);
+  f(cat,'Repelente y crema para picaduras',null);
+  if(h>=6||ex)f(cat,'Linterna frontal con pilas',max(1,c.ad),{note:'Por si la vuelta se alarga y se hace de noche.'});
+  if(ex){f(cat,'Bastones',c.ad);f(cat,'Calcetines de repuesto',c.ad+c.kids.length);f(cat,'Silbato y mapa en papel de la zona',1);}
+  if(c.x.has('agua'))f(cat,'Toalla pequeña, bañador y ropa seca',c.total,{note:'Comprueba que el baño esté permitido y es seguro.'});
+  if(c.kids.length){
+    f('🧒 Peques','Snacks y premios para el camino',null);
+    f('🧒 Peques','Juego para la ruta (buscar animales, hojas, huellas)',null,{note:'Alarga el tiempo que aguantan caminando.'});
+    f('🧒 Peques','Muda de ropa y calcetines en la mochila',c.kids.filter(k=>k.age<8).length||0);
+  }
+  if(c.baby.length)f('🧒 Peques','Mochila de porteo, pañales y toallitas',1,{note:'Comprueba que la ruta es apta para llevar a un bebé.'});
+  if(c.x.has('perro')){f('🐕 Perro','Agua y cuenco plegable',1);f('🐕 Perro','Correa y bolsas',1);f('🐕 Perro','Comprobar la normativa de perros del espacio natural',null);}
+  f('🚨 Emergencias','Teléfono 112 y aplicación ALERTCOPS instalada',null,{note:'Con la app puedes pedir ayuda y mandar tu ubicación a la policía.'});
+ },
+
+ picnic(c,f){
+  const p=c.total, cat='🧺 Para sentarse y comer';
+  f('📅 Antes de ir','Comprobar que el lugar permite comer o hacer fuego',null,{hot:1,note:'Fuera de las zonas habilitadas, el fuego puede estar prohibido o ser sancionable.'});
+  f('📅 Antes de ir','Mirar el tiempo y el índice de riesgo de incendios',null);
+  f(cat,'Manta o mantel impermeable',1);
+  f(cat,'Mesa y sillas plegables',max(1,p)-0,{note:'Una silla por persona. Opcional si hay mesas.'});
+  f(cat,'Platos',p,{note:'Reutilizables si puedes.'});
+  f(cat,'Vasos',p);
+  f(cat,'Cubiertos (juego completo)',p);
+  f(cat,'Servilletas y rollo de cocina',1);
+  f(cat,'Cuchillo, tabla y abrelatas o abridor',1);
+  f('🥪 Comida y bebida','Agua',ceil(p*1),{unit:'L',note:'1 litro por persona como mínimo. Más con calor.'});
+  f('🥪 Comida y bebida','Refrescos o zumos',null);
+  f('🥪 Comida y bebida','Comida principal, pan y fruta',null);
+  f('🥪 Comida y bebida','Nevera con bloques de hielo',1,{note:'No dejes perecederos fuera de la nevera más de 2 horas (1 hora si hace mucho calor).'});
+  f('🥪 Comida y bebida','Postre o algo dulce',null);
+  if(c.x.has('barbacoa')){
+    f('🔥 Barbacoa','Barbacoa portátil o parrilla',1);
+    f('🔥 Barbacoa','Carbón o leña y pastillas de encendido',null);
+    f('🔥 Barbacoa','Pinzas, guantes y cubierta',1);
+    f('🔥 Barbacoa','Cubo con agua o arena para apagar',1,{hot:1,note:'Nunca dejes un fuego sin apagar del todo ni sin vigilar.'});
+    f('🔥 Barbacoa','Encendedor largo',1);
+    f('🔥 Barbacoa','Carne y verduras en recipientes separados',null,{note:'Mantén la carne cruda lejos de lo que se come sin cocinar.'});
+  }
+  f('🧴 Salud y limpieza','Bolsas de basura',2,{note:'Nos llevamos todo lo que traemos.'});
+  f('🧴 Salud y limpieza','Gel hidroalcohólico y toallitas',null);
+  f('🧴 Salud y limpieza','Botiquín básico',1);
+  f('🧴 Salud y limpieza','Repelente de mosquitos',1);
+  if(c.x.has('sol')||c.x.has('playa'))f('🧴 Salud y limpieza','Protector solar y sombrilla',null);
+  if(c.x.has('frio'))f('🧴 Salud y limpieza','Mantas y una capa de abrigo extra',max(1,ceil(p/2)));
+  f('🎾 Ocio','Pelota, cartas, juegos',null);
+  if(c.baby.length){f('🍼 Bebé','Pañales, toallitas y cambiador',null);f('🍼 Bebé','Comida y agua del bebé',null);}
+ },
+
+ coche(c,f){
+  f('📅 Antes de salir','Revisar el coche con tiempo',null,{note:'Mejor una semana antes que el mismo día.'});
+  f('📅 Antes de salir','Repostar o cargar',null);
+  f('📅 Antes de salir','Comprobar el tráfico y las obras en la ruta',null);
+  f('📅 Antes de salir','Dormir bien antes de conducir',null);
+  blkCar(c,f,'🚗 Coche y seguridad');
+ },
+
+ mascota(c,f){
+  const sp=c.p.species==='gato'?'gato':'perro', x=new Set(c.p.extras||[]), tr=new Set(c.p.transport||[]);
+  const k=+c.p.pets||1, N=+c.p.nights||1, abr=x.has('extranjero')||x.has('fuera_ue');
+  const cat='📄 Documentos y sanidad';
+  f(cat,'Microchip legible y datos actualizados en el registro',k,{hot:1,note:'Es obligatorio para viajar en la UE. Pide al veterinario que lo lea.'});
+  f(cat,'Pasaporte europeo para animales de compañía',k,{hot:abr,note:'Si viajas a otro país de la UE. Comprueba que esté al día.'});
+  f(cat,'Vacuna antirrábica en vigor',k,{hot:abr,note:'Debe ponerse con 12 semanas o más y haber pasado al menos 21 días desde la vacuna.'});
+  if(x.has('fuera_ue'))f(cat,'Certificado sanitario y requisitos del país de destino',null,{hot:1,note:'Fuera de la UE cada país tiene sus condiciones. Consulta a tu veterinario oficial y a la embajada con semanas de antelación.'});
+  if(x.has('extranjero')||x.has('fuera_ue'))f(cat,'Comprobar si el país exige un tratamiento antiparasitario',null);
+  f(cat,'Máximo 5 animales por desplazamiento no comercial',null,{note:'Para viajar entre países de la UE como mascota.'});
+  f(cat,'Cita con el veterinario antes del viaje',null,{note:'Revisión, antiparasitarios y consejos si tu mascota se marea.'});
+  f(cat,'Alojamiento que admite mascotas, confirmado por escrito',null,{hot:1,note:'Pregunta por suplementos, razas y número de animales.'});
+  const g='🎒 Equipaje de '+(sp==='perro'?'tu perro':'tu gato');
+  f(g,'Transportín homologado y bien ventilado',k,{note:sp==='gato'?'Acostumbra al gato dejándolo abierto en casa unas semanas.':'Que pueda levantarse, girarse y tumbarse.'});
+  f(g,'Collar con placa de contacto y arnés o correa',k);
+  if(sp==='perro'){f(g,'Bolsas para excrementos',ceil(N*3*k),{note:'Unas tres al día por perro.'});f(g,'Bozal, si el transporte o la raza lo exige',null);}
+  else{f(g,'Bandeja y arena para el viaje',k);f(g,'Rascador o manta con su olor',1);}
+  f(g,'Comida para todos los días',N+3,{unit:'raciones',note:'Los días del viaje más tres de margen. Evita cambiar de marca estos días.'});
+  f(g,'Cuenco de agua plegable y garrafa de agua',k);
+  f(g,'Premios y juguetes de siempre',null);
+  f(g,'Cama o manta conocida',k);
+  f(g,'Toalla y cepillo',1);
+  f(g,'Antiparasitarios y medicación habitual',null);
+  f(g,'Botiquín básico: gasas, suero, antiséptico',1);
+  f(g,'Foto reciente de tu mascota en el móvil',null,{note:'Para localizarla si se pierde.'});
+  if(tr.has('coche')){
+    const c2='🚗 En coche';
+    f(c2,'Sujeción: arnés homologado o transportín fijado',k,{hot:1,note:'La mascota no debe molestar la conducción ni salir despedida en un frenazo.'});
+    f(c2,'Parar cada 2 horas: agua, paseo y baño',null);
+    f(c2,'Nunca dejar al animal solo en el coche',null,{hot:1,note:'Con poco más de 20 °C fuera, el interior del coche puede superar los 40 °C.'});
+    f(c2,'Parasol y ventilación',null);
+    f(c2,'Comer ligero unas horas antes para evitar mareos',null);
+  }
+  if(tr.has('avion')){
+    const c3='✈️ En avión';
+    f(c3,'Condiciones de tu aerolínea para mascotas',null,{hot:1,note:'Cabina o bodega, peso máximo con transportín y plazas limitadas por vuelo. Resérvalo con antelación.'});
+    f(c3,'Transportín con las medidas que pide la compañía',k);
+    f(c3,'Documentación impresa de cada animal',k);
+  }
+  if(tr.has('tren')){
+    f('🚆 En tren o autobús','Condiciones del operador para mascotas',null,{hot:1,note:'Cambian según la compañía: tamaño, billete para el animal y bozal.'});
+  }
+  if(x.has('calor'))f('🌡️ Clima','Agua fresca y sombra siempre disponibles',null,{note:'Evita paseos en las horas de más calor y cuida el asfalto caliente en las almohadillas.'});
+  if(x.has('frio'))f('🌡️ Clima','Abrigo para mascotas de pelo corto y calzado si hay sal',null);
+ },
+
+ bebesalida(c,f){
+  const age=+c.p.age, h=+c.p.hours||4, x=new Set(c.p.extras||[]), r=nap(age)||4, cat='🍼 Bolsa del bebé';
+  f(cat,'Pañales',ceil(r*h/24)+2,{note:'Calculado para '+h+' horas, más dos de reserva.',hot:1});
+  f(cat,'Toallitas',1,{unit:'paquete'});
+  f(cat,'Cambiador portátil',1);
+  f(cat,'Crema para el culito',1);
+  f(cat,'Bolsas para pañales usados',3);
+  f(cat,'Muda completa de ropa',h>=4?2:1,{note:'Body, pantalón, calcetines. Un escape siempre llega en el peor momento.'});
+  f(cat,'Muselina o gasa',2);
+  f(cat,'Chupete y sujetachupetes (si lo usa)',2);
+  f(cat,'Mordedor o juguete',1);
+  f(cat,'Tarjeta sanitaria del bebé',1);
+  f(cat,'Gel hidroalcohólico para tus manos',1);
+  if(x.has('biberon')){f('🍼 Comida','Biberón preparado o leche en polvo dosificada',ceil(h/3)+1,{note:'Una toma cada 3 horas aproximadamente, más una de reserva.'});f('🍼 Comida','Termo con agua a temperatura segura',1,{note:'Para preparar en el momento; no guardes leche preparada más de 2 horas.'});}
+  if(x.has('pecho')){f('🍼 Comida','Cubretetas o muselina grande',1);f('🍼 Comida','Discos de lactancia',2);f('🍼 Comida','Un sitio tranquilo localizado antes de salir',null);}
+  if(x.has('solidos')&&age>=0.5){f('🍼 Comida','Puré o fruta en envase',ceil(h/4),{note:'Alimentación complementaria a partir de los 6 meses.'});f('🍼 Comida','Cucharas, babero y toallita',1);}
+  if(x.has('solidos')&&age>=1)f('🍼 Comida','Snack seguro (sin frutos secos enteros)',null);
+  f('🍼 Comida','Agua para el bebé si ya la toma',null);
+  if(x.has('cochecito')){f('🛒 Paseo','Cochecito con freno comprobado',1);f('🛒 Paseo','Mantita',1);if(x.has('lluvia'))f('🛒 Paseo','Capa de lluvia para el cochecito',1);if(x.has('calor'))f('🛒 Paseo','Parasol y ventilador pequeño para el cochecito',1,{note:'Nunca cubras el cochecito con una tela que impida la ventilación.'});}
+  else f('🛒 Paseo','Mochila de porteo',1);
+  if(x.has('coche'))f('🚗 Coche','Silla de coche instalada y homologada',1,{hot:1,note:'Obligatoria hasta 135 cm de altura. Que no quede el bebé en la silla horas seguidas sin pausa.'});
+  if(x.has('calor')){f('☀️ Calor','Gorro o sombrero y ropa ligera de algodón',1);f('☀️ Calor','Agua o toma extra, según edad',null);f('☀️ Calor','Evitar el sol directo en menores de 6 meses',null,{note:'Consulta al pediatra sobre protector solar. Busca sombra.'});}
+  if(x.has('frio'))f('🥶 Frío','Capas de ropa, gorro, manoplas y calcetines',null,{note:'Mejor varias capas finas. Comprueba la nuca: si suda, quita una.'});
+  f('📱 Tú','Móvil cargado, cartera, llaves y pañuelos',null);
+ },
+
+ hospital(c,f){
+  const x=new Set(c.p.extras||[]), ces=c.p.birth==='cesarea', lact=x.has('lactancia'), mult=x.has('gemelos')?2:1;
+  f('📅 Cuándo prepararla','Dejar la bolsa preparada hacia las semanas 34 a 36',null,{hot:1,note:'Cada embarazo es distinto. Tu matrona te dirá si conviene adelantarla.'});
+  f('📅 Cuándo prepararla','Preguntar al hospital qué proporciona y qué no',null,{note:'Algunos dan pañales, camisón o productos de higiene. Evitas llevar de más.'});
+  f('📅 Cuándo prepararla','Dejar la bolsa en un sitio accesible y avisar a tu acompañante',null);
+  f('📄 Documentos','DNI y tarjeta sanitaria',1,{hot:1});
+  f('📄 Documentos','Informe o cartilla del embarazo con analíticas y ecografías',1,{hot:1});
+  f('📄 Documentos','Plan de parto, si lo tienes',null);
+  f('📄 Documentos','Datos del seguro médico o la mutua',null);
+  f('📄 Documentos','Libro de familia y datos para el registro del bebé',null,{note:'Pregunta al hospital qué trámite hacen ellos.'});
+  const m='👩 Para ti';
+  f(m,'Camisones o pijamas abiertos por delante',3,{note:ces||lact?'Facilitan el pecho y las curas.':''});
+  f(m,'Bata o chaqueta de punto',1);
+  f(m,'Zapatillas cómodas que se pongan sin agacharte',1);
+  f(m,'Chanclas para la ducha',1);
+  f(m,'Bragas cómodas y altas, de algodón o desechables',ces?6:5,{note:ces?'Mejor que no rocen la cicatriz.':''});
+  f(m,'Compresas postparto',2,{unit:'paquetes',note:'Pregunta a tu matrona cuáles te convienen.'});
+  if(lact){f(m,'Sujetadores de lactancia',2);f(m,'Discos absorbentes',1,{unit:'caja'});f(m,'Crema para pezones',1);}
+  f(m,'Neceser con cepillo de dientes, peine y gomas de pelo',1);
+  f(m,'Toalla y gel suave',1);
+  f(m,'Ropa cómoda y holgada para volver a casa',1,{note:ces?'Pantalón de talle alto y flexible, nada que apriete la herida.':'Tu cuerpo seguirá teniendo barriga unos días: no cuentes con tus vaqueros.'});
+  f(m,'Cargador del móvil con cable largo',1);
+  f(m,'Agua, algo de picar y tus labiales o cremas',null);
+  f(m,'Tapones y antifaz para dormir',1);
+  const b='👶 Para el bebé';
+  f(b,'Bodies de manga larga',3*mult,{note:'Talla 0 a 1 mes, de algodón.'});
+  f(b,'Peleles o pijamas',3*mult);
+  f(b,'Gorrito',1*mult);
+  f(b,'Calcetines o patucos',2*mult);
+  f(b,'Manoplas antiarañazos',1*mult);
+  f(b,'Mantita o arrullo',1*mult);
+  f(b,'Conjunto para el alta: ropa cómoda de la estación',1*mult,{note:'Ropa holgada y abierta por delante; piensa en la temperatura del día.'});
+  f(b,'Pañales de recién nacido',20*mult,{note:'Si el hospital no los da. Unos 8 a 12 al día al inicio.'});
+  f(b,'Toallitas sin perfume',1,{unit:'paquete'});
+  f(b,'Chupetes (si decides usarlos)',2,{note:'Tu matrona puede orientarte sobre el momento de introducirlos.'});
+  f(b,'Silla de coche homologada, instalada y probada',mult,{hot:1,note:'Obligatoria para salir del hospital en coche. Instálala días antes y practica con el cinturón.'});
+  if(!lact)f(b,'Biberones y leche de inicio, si no vas a dar el pecho',null,{note:'Pregunta al hospital qué usan.'});
+  if(x.has('acompanante')){
+    const a='👤 Acompañante';
+    f(a,'Ropa cómoda y un jersey (en el hospital hace calor o frío según el día)',2);
+    f(a,'Cargador del móvil y batería externa',1);
+    f(a,'Comida, agua y algo de picar',null);
+    f(a,'Cartera con efectivo y monedas para máquinas',null);
+    f(a,'Cámara o móvil con espacio libre',null);
+    f(a,'Lista de personas a avisar',null);
+    f(a,'Neceser básico',1);
+  }
+  f('🏠 En casa','Cuna o moisés listo, con sábanas lavadas',null);
+  f('🏠 En casa','Compra básica en la nevera para los primeros días',null);
+  f('🏠 En casa','Ropa del bebé lavada con detergente suave',null);
+ },
+
+ cumple(c,f){
+  const g=+c.p.guests||0, par=+c.p.parents||0, tot=g+par+1, x=c.x, age=+c.p.age||5;
+  f('📅 Una semana antes','Confirmar invitados, lugar y hora',null,{hot:1,note:'Pregunta por alergias e intolerancias a los padres.'});
+  f('📅 Una semana antes','Enviar las invitaciones con dirección y hora de recogida',null);
+  f('📅 Una semana antes','Pedir o encargar la tarta',x.has('tarta')?1:0);
+  f('📅 Una semana antes','Preparar la lista de música y juegos',null);
+  f('📅 Una semana antes','Comprobar el tiempo si es al aire libre',x.has('exterior')?1:0);
+  f('🎈 Decoración','Globos',g*3,{note:'Unos 3 por niño, más algunos de reserva.'});
+  f('🎈 Decoración','Guirnaldas, mantel y velas',null);
+  f('🎈 Decoración','Cinta adhesiva y tijeras',1);
+  if(x.has('tema'))f('🎈 Decoración','Decoración y disfraces del tema elegido',null);
+  if(x.has('tarta')){f('🎂 Tarta','Tarta con raciones para todos',tot,{unit:'raciones',note:'Una ración por persona, niños y adultos.'});f('🎂 Tarta','Velas y mechero o cerillas',1);f('🎂 Tarta','Cuchillo para cortar y espátula',1);}
+  if(x.has('merienda')){f('🥪 Comida y bebida','Bocadillos, sándwiches o pizza',ceil(g*1.5),{unit:'raciones',note:'Una ración y media por niño aproximadamente.'});f('🥪 Comida y bebida','Bebidas para niños',g,{unit:'unidades'});f('🥪 Comida y bebida','Café y refrescos para los adultos',par);f('🥪 Comida y bebida','Aperitivos: patatas, fruta cortada, palitos',null,{note:'Evita frutos secos enteros en niños menores de 5 años.'});}
+  f('🍽️ Mesa','Platos',tot+3);
+  f('🍽️ Mesa','Vasos',tot+3);
+  f('🍽️ Mesa','Servilletas',tot*2);
+  f('🍽️ Mesa','Cubiertos o palitos',tot);
+  f('🍽️ Mesa','Pajitas de papel',g);
+  f('🍽️ Mesa','Bolsas de basura',2);
+  if(x.has('bolsas'))f('🎁 Regalos','Bolsas de detalle para los invitados',g,{note:'Pequeños regalos útiles: mejor que muchas chuches.'});
+  f('🎁 Regalos','Regalos para el cumpleañero guardados fuera de su vista',null);
+  f('🎁 Regalos','Libreta para apuntar quién regaló qué (para las gracias)',1);
+  if(x.has('pinata')){f('🪅 Piñata','Piñata, cuerda y palo',1);f('🪅 Piñata','Caramelos y pequeños premios para rellenar',null);f('🪅 Piñata','Un sitio seguro donde colgarla',null,{note:'Con espacio alrededor para que nadie reciba un golpe.'});}
+  if(x.has('juegos')){f('🎲 Juegos','Lista de 3 a 5 juegos con las reglas apuntadas',null,{note:'Alterna juegos activos y tranquilos.'});f('🎲 Juegos','Premios o pegatinas para todos los participantes',g);f('🎲 Juegos','Altavoz y música',1);}
+  f('🧰 Imprevistos','Botiquín, tiritas y toallitas',1);
+  f('🧰 Imprevistos','Teléfono de los padres de cada niño',null,{hot:1});
+  f('🧰 Imprevistos','Cámara cargada o móvil con espacio',null);
+  f('🧰 Imprevistos','Cargador y alargador',null);
+  f('🧹 Después','Bolsas para dar el resto de tarta',g);
+  f('🧹 Después','Recoger, ventilar y pensar en las notas de agradecimiento',null);
+  if(age<=3)f('🧸 Para los más pequeños','Zona tranquila con alfombra y juguetes blandos',1);
+ },
+
+ cole(c,f){
+  const x=c.x;
+  f('📅 Antes de empezar','Comprobar el calendario escolar y los horarios',null);
+  f('📅 Antes de empezar','Pedir la lista de material al centro',null,{hot:1,note:'Las cantidades de abajo son orientativas: manda siempre la lista de tu cole.'});
+  f('📅 Antes de empezar','Revisar el calendario de vacunas y la revisión médica',null);
+  f('📅 Antes de empezar','Volver poco a poco a los horarios de sueño',null,{note:'Una semana antes, acostarse 15 minutos antes cada noche.'});
+  f('📅 Antes de empezar','Revisar autorizaciones, datos médicos y teléfonos de contacto',null);
+  f('📅 Antes de empezar','Apuntar teléfonos de emergencia y quién recoge a cada niño',null);
+  c.kids.forEach(k=>{
+    const cat='🎒 '+k.label, w=k.label, a=k.age;
+    const stage=a<6?'infantil':a<12?'primaria':a<16?'ESO':'bachillerato';
+    f(cat,'Mochila de tamaño adecuado',1,{who:w,note:stage==='infantil'?'Ligera y fácil de abrir, que pueda llevar solo.':'Que pese poco y se ajuste bien a la espalda; reparte el peso entre ambos hombros.'});
+    f(cat,stage==='infantil'?'Babi o bata':'Estuche completo',1,{who:w});
+    if(a>=12)f(cat,'Bolígrafos azul, negro y rojo, y rotuladores fluorescentes',1,{who:w});
+    f(cat,'Botella o cantimplora reutilizable',1,{who:w});
+    f(cat,'Fiambrera o bolsa para la merienda y el almuerzo',x.has('comedor')?0:1,{who:w});
+    f(cat,'Etiquetar mochila, ropa y material con su nombre',null,{who:w,note:'Se recupera casi todo lo que se pierde.'});
+    f(cat,'Muda de ropa interior y camiseta en la mochila',a<7?1:0,{who:w});
+    f(cat,'Lápices del número 2 (HB)',stage==='infantil'?2:4,{who:w});f(cat,'Gomas de borrar',2,{who:w});
+    if(a<12){f(cat,'Sacapuntas con depósito',1,{who:w});f(cat,'Pegamento de barra',2,{who:w});f(cat,'Tijeras de punta redonda',1,{who:w});f(cat,'Colores de madera y rotuladores',1,{who:w,unit:'caja'});}
+    if(a>=6)f(cat,'Regla de 20 a 30 cm',1,{who:w});
+    if(a>=6)f(cat,'Cuadernos',a<9?4:6,{who:w,note:'Del tamaño y la cuadrícula que pida el profesor.'});
+    if(a>=10)f(cat,'Calculadora, compás y escuadra (si los piden)',null,{who:w});
+    if(a>=12)f(cat,'Agenda o planificador',1,{who:w});
+    if(a>=12)f(cat,'Auriculares y dispositivo del centro, si lo usan',null,{who:w});
+    if(x.has('uniforme'))f(cat,'Uniforme o ropa del cole',a<7?3:2,{who:w,unit:'juegos',note:'Revisa tallas: los niños crecen mucho en verano.'});
+    if(x.has('deporte'))f(cat,'Chándal, camiseta de repuesto y zapatillas deportivas',1,{who:w,unit:'equipo',note:'Etiquetado y en bolsa de tela.'});
+    f(cat,'Zapatos del cole en buen estado',1,{who:w});
+  });
+  if(x.has('comedor')){f('🍽️ Comedor','Avisar al cole de alergias o dietas especiales',null,{hot:1});f('🍽️ Comedor','Revisar el menú mensual y planificar la cena en casa',null);}
+  if(x.has('transporte')){f('🚌 Transporte','Confirmar ruta, parada y horario de recogida',null);f('🚌 Transporte','Enseñar el recorrido al niño y practicar el trayecto',null);}
+  if(x.has('extra')){f('🎻 Extraescolares','Inscripción y horarios en el calendario familiar',null);f('🎻 Extraescolares','Material específico de cada actividad',null);}
+  if(x.has('mascarilla'))f('🩹 Botiquín escolar','Termómetro, tiritas y medicación con informe médico en el cole',null,{note:'Si toma medicación en horario escolar, el centro pide autorización y receta.'});
+  f('🧠 Rutinas','Preparar la mochila la noche anterior',null);
+  f('🧠 Rutinas','Despertador y plan de mañana (desayuno, ropa, salida)',null);
+  f('🧠 Rutinas','Hablar con ellos sobre cómo se sienten con el nuevo curso',null,{note:'Escuchar ayuda más que tranquilizar.'});
+ },
+
+ mudanza(c,f){
+  const r=+c.p.rooms||2, x=c.x, boxes=30+25*r, tape=ceil(boxes/15), long=c.p.dist==='otra';
+  const w8='📅 8 semanas antes', w4='📅 4 semanas antes', w2='📅 2 semanas antes', w1='📅 La última semana', d1='📅 El día anterior', dm='🚚 El día de la mudanza', after='🏠 Después de llegar';
+  f(w8,'Fijar fecha, presupuesto y quién ayuda',null,{hot:1});
+  f(w8,'Pedir presupuestos a varias empresas de mudanzas',x.has('empresa')?3:0,{note:'Pide el seguro y qué incluye antes de firmar.'});
+  f(w8,'Avisar al casero o gestionar la entrega del piso',null,{hot:1,note:'Revisa el plazo de preaviso de tu contrato.'});
+  f(w8,'Decidir qué te llevas, qué vendes y qué donas',null);
+  f(w4,'Reservar ascensor, aparcamiento y permiso de carga si hace falta',null,{note:'En muchos ayuntamientos hay que pedir permiso para reservar espacio en la calle.'});
+  f(w4,'Empezar a embalar lo que no usas cada día',null);
+  f(w4,'Anotar bajas y altas de luz, agua, gas e internet',null,{hot:1,note:'Pide con tiempo la instalación de internet en el nuevo hogar.'});
+  if(c.kids.length)f(w4,'Avisar al colegio y a la guardería del cambio',null);
+  f(w2,'Comunicar el cambio de dirección a banco, seguros y trabajo',null);
+  f(w2,'Contratar el reenvío de correo a la nueva dirección',null,{note:'Correos tiene un servicio de cambio de domicilio.'});
+  f(w2,'Pedir cajas y material de embalaje',null);
+  f(w2,'Revisar la limpieza y el estado del piso para la fianza',null);
+  f(w1,'Descongelar la nevera y el congelador (24 a 48 h antes)',null);
+  f(w1,'Embalar la ropa por habitación y por persona',null);
+  f(w1,'Preparar una caja o maleta de “primer día”',1,{hot:1,note:'Debe ir contigo, no en el camión: llaves, papeles, cargadores, medicinas y lo básico del baño.'});
+  f(w1,'Apuntar las lecturas de contadores de luz, agua y gas',1);
+  f(w1,'Fotografiar el estado del piso y de los muebles',null);
+  f(d1,'Terminar de embalar y etiquetar todas las cajas',null);
+  f(d1,'Desmontar y proteger muebles voluminosos',null);
+  f(d1,'Dejar sin embalar solo lo del último día',null);
+  f(d1,'Comprobar baterías de móviles y llevar efectivo',null);
+  f(dm,'Estar presente con el responsable de la mudanza',null,{hot:1});
+  f(dm,'Revisar cada habitación al terminar de cargar',null,{note:'Cajones, armarios, balcón, trastero y garaje.'});
+  f(dm,'Cerrar agua, gas y luz y entregar llaves',null);
+  f(dm,'Fotografiar lecturas finales de los contadores',null);
+  f(after,'Comprobar que no falta ninguna caja y que no hay daños',null,{note:'Anota las roturas el mismo día y en el albarán.'});
+  f(after,'Probar enchufes, grifos, luz y calefacción',null);
+  f(after,'Empadronarte en el nuevo ayuntamiento',null);
+  f(after,'Cambiar de centro de salud y de colegio si procede',null);
+  f(after,'Comunicar el cambio de domicilio a Hacienda y a Tráfico',null);
+  f(after,'Presentarte a los vecinos',null);
+  const cm='📦 Material de embalaje';
+  f(cm,'Cajas medianas',boxes,{note:'Estimación orientativa para '+r+' dormitorio'+(r>1?'s':'')+' con salón y cocina. Mejor pedir un 10 % más.'});
+  f(cm,'Rollos de cinta de embalar',tape,{note:'Aproximadamente uno cada 15 cajas.'});
+  f(cm,'Papel de burbujas o papel de embalar',ceil(boxes/40),{unit:'rollos'});
+  f(cm,'Bolsas grandes para ropa de cama y almohadas',r*3);
+  f(cm,'Cajas para libros, pequeñas y resistentes',ceil(r*3),{note:'Los libros pesan mucho: no mezcles con otros objetos.'});
+  f(cm,'Cajas de ropa colgada o fundas de armario',r*2);
+  f(cm,'Rotuladores gruesos y etiquetas',1);
+  f(cm,'Mantas y plásticos para proteger muebles',r*2);
+  f(cm,'Guantes de trabajo',2);
+  f(cm,'Bolsas de basura grandes',10);
+  f('🧰 Herramientas','Destornilladores, alicates y llave inglesa',1);
+  f('🧰 Herramientas','Bolsitas para tornillos, etiquetadas por mueble',1);
+  f('🧰 Herramientas','Carro de carga o diablo',x.has('ascensor')?1:0);
+  f('🧰 Herramientas','Cuerdas, cintas o correas',2);
+  f('🧰 Herramientas','Linterna',1);
+  if(c.kids.length){f('👧 Niños','Mochila con juguetes y libros favoritos',c.kids.length);f('👧 Niños','Explicarles el cambio y enseñarles su nueva habitación',null,{note:'Ayuda a que lo vivan con ilusión.'});f('👧 Niños','Dejarlos con alguien durante la carga si son pequeños',null);}
+  if(x.has('mascota'))f('🐕 Mascotas','Dejar a la mascota en un lugar seguro durante la mudanza',null,{note:'Con comida, agua y su transportín en un cuarto cerrado, o con alguien de confianza.'});
+  if(x.has('obra'))f('🔨 Obras','Pintura y reparaciones antes de entrar con los muebles',null);
+  if(long)f(dm,'Calcular el viaje, paradas y alojamiento si es de varios días',null);
+  if(long)f(dm,'Contrato de seguro de la mudanza para el transporte',null);
+ },
+
+ casa(c,f){
+  const N=+c.p.nights||1, x=c.x;
+  f('🔌 Antes de salir','Repasar las llaves, accesos y quién tiene copia',null,{hot:1});
+  f('🔌 Antes de salir','Vaciar o consumir la comida perecedera',N>=3?1:0);
+  f('🔌 Antes de salir','Limpiar y dejar fregado el fregadero',null);
+  f('🔌 Antes de salir','Programar luces o dejar una persiana a medias',N>=3?1:0,{note:'Una casa con señales de vida disuade más.'});
+  if(x.has('plantas'))f('🪴 Plantas','Regarlas bien o dejarlas con riego automático o botella',N>=3?1:0);
+  if(x.has('plantas'))f('🪴 Plantas','Pedir a alguien que las riegue si te vas más de dos semanas',N>=14?1:0);
+  if(x.has('mascota'))f('🐕 Mascota','Cuidador, residencia o plan de visitas confirmado',1,{hot:1});
+  if(x.has('mascota'))f('🐕 Mascota','Comida, arena y medicación para todos los días',null);
+  if(x.has('buzon'))f('📬 Correo','Vaciar el buzón y pedir a un vecino que lo revise',null);
+  if(x.has('calor')){f('☀️ Verano','Cerrar persianas y ventanas durante el día',null);f('☀️ Verano','Dejar el aire acondicionado apagado',null);}
+  if(x.has('frio')){f('🥶 Invierno','Dejar la calefacción baja para evitar heladas en las tuberías',null,{note:'Si hay riesgo de helada, no la apagues del todo.'});f('🥶 Invierno','Purgar o proteger tuberías exteriores',null);}
+  blkHome(c,f,'🏠 Al cerrar la puerta',N);
+ },
+
+ blanco(c,f){}
+};
+
+/* ===== viajes ===== */
+function travel(c,f){
+  const {ad,kids,N,x,tr,total}=c;
+  const abroad=x.has('extranjero')||x.has('fuera_ue');
+  const w1='📅 Una semana antes';
+  f(w1,'Confirmar todas las reservas',null,{note:'Alojamiento, transporte y actividades. Guarda una copia sin conexión.'});
+  f(w1,'Mirar la previsión del tiempo del destino',null);
+  f(w1,'Revisar la caducidad de DNI y pasaportes de todos',abroad||tr.has('avion')?1:0,{note:'Para viajar al extranjero, muchos países piden al menos tres meses de validez.'});
+  f(w1,'Reponer medicación y pedir recetas',null);
+  if(c.x.has('extranjero')||c.x.has('fuera_ue'))f(w1,'Contratar el seguro de viaje',1);
+  f(w1,'Avisar a un vecino o familiar y dejar una llave',N>=3?1:0);
+  f(w1,'Descargar mapas, series y juegos sin conexión',null);
+  if(tr.has('coche'))f(w1,'Revisar el coche: neumáticos, aceite, líquidos y luces',null);
+  if(c.x.has('mascota'))f(w1,'Revisar la documentación y las vacunas de la mascota',null,{note:'Consulta el plan «Viaje con mascota» para el detalle.'});
+  f(w1,'Lavar y secar la ropa que vas a llevar',null);
+  blkDocs(c,f,'📄 Documentos y dinero');
+  if(ad)adultClothes(c,f,'👕 Ropa · Adultos',ad,'Adultos');
+  kids.forEach(k=>kidClothes(c,f,k));
+  if(c.cabin){
+    const cb='🎒 Solo cabina';
+    f(cb,'Sistema de capas: lleva puesto lo más voluminoso',null,{hot:1,note:'Abrigo, botas y chaqueta pesan y abultan: póntelos en el aeropuerto.'});
+    f(cb,'Bolsa para cada persona dentro de las medidas de su tarifa',total,{hot:1,note:'Mide y pesa la bolsa en casa. Revisa la pieza gratuita y la pieza de pago de tu compañía.'});
+    f(cb,'Colores que combinan entre sí',null,{note:'Con una paleta de 2 o 3 colores, cada prenda combina con todas.'});
+    f(cb,'Ropa que se lave en el lavabo y se seque pronto',null);
+    f(cb,'Bolsas de compresión o cubos de organización',null);
+    f(cb,'Jabón en sobres o tira para lavar ropa',null);
+    f(cb,'Revisar si hay lavandería o lavadora donde te alojas',null);
+  }
+  blkHigiene(c,f,'🧴 Aseo');
+  blkMedic(c,f,'💊 Botiquín');
+  if(kids.length)kidStuff(c,f,'🧸 Peques');
+  if(c.baby.length)babyGear(c,f,'👶 Bebé');
+  blkTech(c,f,'🔌 Tecnología');
+  if(tr.has('coche'))blkCar(c,f,'🚗 Coche');
+  if(tr.has('avion'))blkAir(c,f,'✈️ Avión y aeropuerto');
+  if(tr.has('tren')){
+    f('🚆 Tren o autobús','Billetes y asientos reservados, con copia sin conexión',null);
+    f('🚆 Tren o autobús','Equipaje identificable con tu nombre y teléfono',total);
+    f('🚆 Tren o autobús','Un cargador y algo de entretenimiento para el trayecto',null);
+    f('🚆 Tren o autobús','Agua y comida para el viaje',null);
+    if(c.baby.length)f('🚆 Tren o autobús','Cochecito plegable y espacio reservado para él',null);
+  }
+  if(x.has('playa')||x.has('piscina')){
+    const pc='🏖️ Playa y piscina';
+    f(pc,'Toallas de playa',total);
+    f(pc,'Sombrilla o toldo',x.has('playa')&&kids.length?1:0);
+    f(pc,'Bolsa para playa y nevera pequeña',1);
+    f(pc,'Bolsa para la ropa mojada',1);
+    f(pc,'Comprobar la bandera de la playa antes de bañarse',null,{note:'Verde, amarilla o roja: respeta siempre el aviso.'});
+    f(pc,'Hinchables, palas y balón',null);
+  }
+  if(x.has('senderismo')){
+    const sc='🥾 Senderismo';
+    f(sc,'Mochila de día cómoda',ad);
+    f(sc,'Bastones',null);
+    f(sc,'Cantimplora o botella reutilizable',total);
+    f(sc,'Mapa o track descargado y batería externa',null);
+    f(sc,'Avisar a alguien de la ruta y la hora de vuelta',null);
+    f(sc,'Frontal con pilas',ad);
+  }
+  if(x.has('ciudad')){
+    const cc='🏙️ Turismo';
+    f(cc,'Mochila pequeña para el día',1);
+    f(cc,'Botella reutilizable',total);
+    f(cc,'Mapa offline y plan de transporte',null);
+    f(cc,'Paraguas plegable',x.has('lluvia')?1:0);
+    f(cc,'Tarjeta de transporte o forma de pago local',null);
+    f(cc,'Candado para la mochila o maleta',1);
+  }
+  if(x.has('nieve')||c.p.extras?.includes('esqui')||c.type==='nieve'){
+    const nc='❄️ Nieve';
+    f(nc,'Forfaits o entradas, y alquiler de material reservado',null,{hot:1,note:'Reserva esquís, botas y clases con antelación en temporada alta.'});
+    f(nc,'Casco',total,{hot:1,note:'Recomendado para todos. En varias comunidades y estaciones es obligatorio para menores: confírmalo.'});
+    f(nc,'Gafas o máscara de esquí',total);
+    f(nc,'Pantalón y chaqueta de nieve impermeables',total);
+    f(nc,'Guantes (dos pares por persona) y manoplas para los peques',total*2,{note:'Los guantes se mojan. Un par seco en la mochila lo cambia todo.'});
+    f(nc,'Calcetines técnicos',total*2);
+    f(nc,'Protector solar y bálsamo labial',total,{note:'En la nieve el sol refleja y quema también.'});
+    f(nc,'Braga o buff para el cuello',total);
+    f(nc,'Mochila para las comidas y las capas',1);
+    f(nc,'Bolsa para ropa mojada',1);
+    f(nc,'Calentadores de manos y pies',null);
+  }
+  if(c.lodging==='camping'||c.type==='camping')campGear(c,f);
+  if(x.has('mascota')){
+    const pc='🐕 Mascota';
+    f(pc,'Pasaporte, vacunas y chip al día',1,{hot:1});
+    f(pc,'Comida, cuencos y bolsas',null);
+    f(pc,'Transportín o arnés, correa y placa con teléfono',1);
+    f(pc,'Alojamiento que admite mascotas, confirmado por escrito',1);
+  }
+  if(x.has('trabajo')){
+    f('💻 Trabajo','Portátil, cargador y ratón',1);
+    f('💻 Trabajo','Auriculares con micrófono',1);
+    f('💻 Trabajo','Comprobar la conexión wifi del alojamiento',1);
+    f('💻 Trabajo','Documentos o accesos que necesitas sin conexión',null);
+  }
+  if(c.lodging==='apartamento'){
+    f('🏡 Apartamento o casa','Preguntar qué hay: sábanas, toallas, menaje, lavadora',null);
+    f('🏡 Apartamento o casa','Productos básicos: bolsas de basura, estropajo, detergente, papel higiénico',null);
+    f('🏡 Apartamento o casa','Aceite, sal y café del primer día',null);
+    f('🏡 Apartamento o casa','Hora de entrada y cómo recoger las llaves',null,{hot:1,note:'Confirma la hora de llegada con el anfitrión.'});
+    f('🏡 Apartamento o casa','Fotografiar el estado al llegar',null,{note:'Ayuda a recuperar la fianza.'});
+  }
+  if(c.lodging==='hotel')f('🏨 Hotel','Hora de entrada y de salida, y si guardan equipaje',null);
+  f('🗓️ La víspera','Check-in online y tarjetas de embarque',tr.has('avion')?1:0);
+  f('🗓️ La víspera','Cargar móviles, baterías y tablets',null);
+  f('🗓️ La víspera','Dejar la bolsa de mano con lo imprescindible a mano',null);
+  f('🗓️ La víspera','Fijar la alarma y preparar la ropa del viaje',null);
+  f('🗓️ La víspera','Sacar efectivo si lo necesitas',null);
+  f('🗓️ La víspera','Poner una lavadora y vaciar el lavavajillas',N>=3?1:0);
+  f('🗓️ La víspera','Regar las plantas',N>=4?1:0);
+  f('🗓️ La víspera','Vaciar la nevera de lo que se estropee',N>=4?1:0);
+  blkHome(c,f,'🏠 Al salir de casa',N);
+  if(c.baby.length)f('🏠 Al salir de casa','Comprobar mochila del bebé: pañales, biberón, chupete, muda',null,{hot:1});
+}
+function campGear(c,f){
+  const cat='⛺ Material de camping', p=c.total, ad=c.ad;
+  f(cat,'Tienda de campaña montada una vez en casa',1,{hot:1,note:'Comprueba piquetas, varillas y que no falte nada.'});
+  f(cat,'Esterillas o colchones',p);
+  f(cat,'Sacos de dormir adecuados a la temperatura nocturna',p,{note:'Mira la temperatura de confort del saco y compárala con la mínima prevista.'});
+  f(cat,'Almohadas o ropa para improvisarlas',p);
+  f(cat,'Mazo, piquetas de repuesto y cuerdas',1);
+  f(cat,'Hinchador o bomba para colchones',1);
+  f(cat,'Linternas o frontales con pilas de repuesto',ad+c.kids.filter(k=>k.age>=5).length);
+  f(cat,'Farol o luz de mesa',1);
+  f(cat,'Sillas plegables',p);
+  f(cat,'Mesa plegable',1);
+  f(cat,'Mosquitera y repelente',1);
+  f(cat,'Lona o toldo extra por si llueve',1);
+  f(cat,'Cinta americana y kit de reparación',1,{note:'Sirve para tienda, colchones y casi cualquier cosa.'});
+  const k='🍳 Cocina de campamento';
+  f(k,'Hornillo y cartuchos de gas',1,{note:'El gas no se puede llevar en avión. Revisa la conexión y las normas del camping.'});
+  f(k,'Encendedor o cerillas',2);
+  if(c.x.has('barbacoa'))f(k,'Parrilla y carbón solo si el camping lo permite',null,{note:'Pregunta en recepción: muchos campings prohíben las barbacoas por el riesgo de incendio.'});
+  f(k,'Cazo, sartén y olla',1);
+  f(k,'Platos, vasos y cubiertos',p);
+  f(k,'Cuchillo, tabla, abrelatas y abridor',1);
+  f(k,'Nevera con bloques de hielo',1);
+  f(k,'Garrafa o bidón de agua',1);
+  f(k,'Jabón biodegradable, estropajo y trapo',1);
+  f(k,'Bolsas de basura',5);
+  f(k,'Comida no perecedera de reserva',null);
+  f(k,'Mantel y servilletas',null);
+  f(k,'Café, azúcar, sal, aceite y especias',null);
+  f('🧭 Normas del camping','Comprobar horarios de silencio y normas de fuego',null,{note:'Fuera de zonas habilitadas, encender fuego puede estar prohibido o ser sancionable.'});
+  f('🧭 Normas del camping','Adaptador o alargador para la toma de corriente',1);
+  f('🧭 Normas del camping','Candado para la tienda y los objetos de valor',1);
+}
+
+/* ===== Todo Listo · interfaz ===== */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
+const fmt=n=>(+n).toLocaleString('es-ES',{maximumFractionDigits:1});
+const SKEY='aulabrava.todolisto.v1';
+let DB={v:1,lists:[]}, canSave=true;
+const memStore={};
+function load(){
+  try{const r=localStorage.getItem(SKEY);if(r){const d=JSON.parse(r);if(d&&Array.isArray(d.lists))DB=d;}}
+  catch(e){canSave=false}
+}
+let saveT=null;
+function save(){
+  clearTimeout(saveT);
+  saveT=setTimeout(()=>{try{localStorage.setItem(SKEY,JSON.stringify(DB));canSave=true}catch(e){canSave=false;showSaveWarn()}},120);
+}
+function showSaveWarn(){if(!$('#savewarn')){const d=document.createElement('div');d.id='savewarn';d.className='toast';d.style.bottom='80px';d.innerHTML='Tu navegador no deja guardar en este dispositivo. Usa «Exportar copia» para no perder la lista.';document.body.appendChild(d);setTimeout(()=>d.remove(),7000)}}
+
+const root=()=>$('#app');
+const getList=id=>DB.lists.find(l=>l.id===id);
+const typeOf=l=>TYPES[l.type]||TYPES.blanco;
+function stats(l){const t=l.items.length,d=l.items.filter(i=>i.done).length;return{t,d,pct:t?Math.round(d*100/t):0}}
+
+/* ---------- router ---------- */
+function route(){
+  const h=location.hash.replace(/^#\/?/,'').split('/');
+  closeOv();
+  window.scrollTo(0,0);
+  if(h[0]==='nuevo'&&TYPES[h[1]])return viewWizard(h[1]);
+  if(h[0]==='lista'&&getList(h[1]))return viewList(h[1]);
+  if(h[0]==='ajustar'&&getList(h[1]))return viewWizard(getList(h[1]).type,getList(h[1]));
+  if(h[0]==='fuentes')return viewSources();
+  viewHome();
+}
+function go(p){location.hash='#/'+p}
+
+/* ---------- inicio ---------- */
+const GROUPS=[
+ ['Viajes',['familia','escapada','cabina','camping','nieve','coche','mascota']],
+ ['Un día fuera',['playa','excursion','picnic']],
+ ['Familia y hogar',['bebesalida','hospital','cumple','cole','mudanza','casa','blanco']]
+];
+function viewHome(){
+  document.title='Todo Listo · Listas a tu medida para cada plan';
+  const mine=[...DB.lists].sort((a,b)=>b.updated-a.updated);
+  root().innerHTML=`
+  <div class="home wrap">
+   <section class="hero">
+    <h1>Todo listo para tu <em>próximo plan</em>.</h1>
+    <p>Dinos quién va, cuántos días y qué tiempo hará. Te preparamos la lista con las cantidades ajustadas a cada persona, y tú la cambias como quieras.</p>
+    <ul class="pills"><li>✓ Sin registro</li><li>✓ Sin anuncios</li><li>✓ Funciona sin conexión</li><li>✓ Tus datos se quedan en tu dispositivo</li></ul>
+   </section>
+   ${mine.length?`<h2 class="sec">Mis listas</h2><div class="mylists">${mine.map(l=>{const s=stats(l);return `<a class="mycard" href="#/lista/${l.id}"><span class="em" aria-hidden="true">${typeOf(l).em}</span><span class="mid"><span class="nm">${esc(l.name)}</span><span class="sub">${s.d} de ${s.t} hechos · ${s.pct} %</span><span class="bar" role="presentation"><i style="width:${s.pct}%"></i></span></span></a>`}).join('')}</div>`:''}
+   ${GROUPS.map(([g,ids])=>`<h2 class="sec">${g}</h2><div class="grid">${ids.map(id=>{const t=TYPES[id];return `<button class="tcard" data-go="nuevo/${id}"><span class="em" aria-hidden="true">${t.em}</span><b>${esc(t.t)}</b><span class="d">${esc(t.d)}</span></button>`}).join('')}</div>`).join('')}
+   <h2 class="sec">Por qué te va a gustar</h2>
+   <div class="values">
+    <div class="val"><b>🎯 Cantidades que tienen sentido</b><p>La ropa se calcula por noches y por persona, y los pañales, el agua o las cajas, según tu plan. Todo lo puedes editar.</p></div>
+    <div class="val"><b>👨‍👩‍👧 Pensada para familias</b><p>Cada peque tiene sus cosas según su edad, desde bebés de pocos meses hasta adolescentes.</p></div>
+    <div class="val"><b>✅ Datos comprobados</b><p>Las normas que aparecen (DGT, aerolíneas, mascotas) están revisadas y enlazadas en la página de <a href="#/fuentes">fuentes</a>.</p></div>
+    <div class="val"><b>🖨️ Imprime o comparte</b><p>Pásala por WhatsApp, imprímela o llévala en el móvil sin conexión. Se guarda sola.</p></div>
+   </div>
+   <footer class="foot">
+     <p>Una herramienta gratuita de <a href="https://aulabrava-lab.github.io/" rel="noopener">Aulabrava</a>. · <a href="#/fuentes">Fuentes y comprobaciones</a></p>
+     <p><button class="btn ghost small" data-act="backup">Guardar copia de seguridad</button> <button class="btn ghost small" data-act="restore">Restaurar copia</button></p>
+     <input type="file" id="fileIn" accept="application/json,.json" hidden>
+   </footer>
+  </div>`;
+}
+
+/* ---------- asistente ---------- */
+let form=null;
+const EXTRAKEY={familia:'travel',escapada:'travel',cabina:'travel',camping:'camping',nieve:'nieve',playa:'playa',excursion:'excursion',picnic:'picnic',coche:'coche',mascota:'pet',bebesalida:'babyout',hospital:'hospital',cumple:'party',cole:'school',mudanza:'move',casa:'home'};
+const clone=o=>JSON.parse(JSON.stringify(o));
+function autoName(type,p){
+  const t=TYPES[type];let s=t.t;
+  if(['familia','escapada','cabina','camping','nieve'].includes(type)&&p.nights!=null)s+=' · '+p.nights+' '+plural(+p.nights,'noche','noches');
+  if(type==='mascota')s='Viaje con '+(p.species==='gato'?'gato':'perro')+' · '+p.nights+' '+plural(+p.nights,'noche','noches');
+  if(type==='mudanza')s='Mudanza · '+p.rooms+' '+plural(+p.rooms,'dormitorio','dormitorios');
+  if(type==='cumple')s='Cumpleaños · '+p.age+' '+plural(+p.age,'año','años');
+  return s;
+}
+function viewWizard(type,existing){
+  const t=TYPES[type];
+  document.title=t.t+' · Todo Listo';
+  form={type,id:existing?existing.id:null,name:existing?existing.name:'',p:clone(existing?existing.params:t.def)};
+  root().innerHTML=`
+  <div class="page wrap">
+   <div class="crumb"><a href="#/">Inicio</a> › <span>${existing?'Ajustar plan':'Nueva lista'}</span></div>
+   <h1>${t.em} ${esc(t.t)}</h1>
+   <p class="lead">${existing?'Cambia los datos y la lista se ajusta. Lo que ya marcaste y lo que añadiste se conserva.':'Responde lo justo. Después podrás cambiar, añadir o quitar lo que quieras.'}</p>
+   <div class="panel"><div class="field"><label for="wname">Nombre de la lista</label><input id="wname" class="text" maxlength="60" autocomplete="off" placeholder="${esc(autoName(type,form.p))}" value="${esc(form.name)}"></div></div>
+   <div id="wizBody"></div>
+   ${type==='blanco'?'':''}
+  </div>
+  <div class="sticky"><div class="wrap"><div class="cnt" id="wcnt"></div><button class="btn accent" data-act="create">${existing?'Guardar cambios':'Crear mi lista'}</button></div></div>`;
+  paintWizard();
+  $('#wname').addEventListener('input',e=>{form.name=e.target.value});
+}
+function stepper(key,val,mn,mx,fid,label,stepBy){
+  return `<div class="field"><span class="lab" id="l_${key}">${label}</span><div class="stepper" role="group" aria-labelledby="l_${key}"><button type="button" data-act="step" data-k="${key}" data-d="-1" data-min="${mn}" data-max="${mx}" aria-label="Menos ${label.toLowerCase()}" data-fid="${fid}-">−</button><output aria-live="polite">${val}</output><button type="button" data-act="step" data-k="${key}" data-d="1" data-min="${mn}" data-max="${mx}" aria-label="Más ${label.toLowerCase()}" data-fid="${fid}+">+</button></div></div>`;
+}
+function segHtml(key,opts,val,multi){
+  return `<div class="seg" role="${multi?'group':'radiogroup'}">${opts.map(([v,l])=>{const on=multi?(val||[]).includes(v):val===v;return `<button type="button" class="chip" aria-pressed="${on}" data-act="${multi?'multi':'seg'}" data-k="${key}" data-v="${v}" data-fid="${key}_${v}">${l}</button>`}).join('')}</div>`;
+}
+function kidsHtml(kids,minAge,maxAge,addLabel){
+  const opts=AGES.filter(a=>a[0]>=minAge&&a[0]<=maxAge);
+  return `${kids.map((k,i)=>`<div class="kidrow"><input class="text kidname" data-i="${i}" maxlength="24" placeholder="Nombre (opcional)" aria-label="Nombre del niño ${i+1}" value="${esc(k.name||'')}"><select class="text kidage" data-i="${i}" aria-label="Edad del niño ${i+1}">${opts.map(([v,l])=>`<option value="${v}" ${+k.age===v?'selected':''}>${l}</option>`).join('')}</select><button type="button" class="xbtn" data-act="rmkid" data-i="${i}" aria-label="Quitar niño ${i+1}">✕</button></div>`).join('')}<button type="button" class="btn ghost small" data-act="addkid" data-min="${minAge}" data-max="${maxAge}" data-fid="addkid">＋ ${addLabel}</button>`;
+}
+function paintWizard(){
+  const {type,p}=form, t=TYPES[type], ek=EXTRAKEY[type];
+  const fl=t.fields, has=k=>fl.includes(k);
+  let h='';
+  const extras=(title,key)=>`<section class="panel"><h3>${title}</h3>${segHtml('extras',OPT['extras_'+key],p.extras,true)}</section>`;
+  if(has('people')){
+    h+=`<section class="panel"><h3>👪 ¿Quiénes vais?</h3><div class="row">${stepper('adults',p.adults,type==='cabina'||type==='coche'?1:0,12,'ad','Adultos')}</div>
+    <div style="margin-top:14px"><span class="lab">Niños y bebés (indica la edad de cada uno para ajustar las cantidades)</span>${kidsHtml(p.kids||[],0,17,'Añadir niño o bebé')}</div></section>`;
+  }
+  if(has('nights'))h+=`<section class="panel"><h3>📆 ¿Cuánto dura?</h3>${stepper('nights',p.nights,1,60,'ni','Noches')}<p class="hint">Si es una escapada de 2 noches, la lista será más corta. Con más de 7 se calcula que podrás lavar ropa, salvo que lo cambies abajo.</p></section>`;
+  if(has('climate'))h+=`<section class="panel"><h3>🌡️ ¿Qué tiempo hará?</h3>${segHtml('climate',OPT.climate,p.climate)}</section>`;
+  if(has('transport'))h+=`<section class="panel"><h3>🚦 ¿Cómo viajáis?</h3>${segHtml('transport',OPT.transport,p.transport,true)}<p class="hint">Puedes marcar varias opciones.</p></section>`;
+  if(has('lodging'))h+=`<section class="panel"><h3>🛏️ ¿Dónde dormís?</h3>${segHtml('lodging',OPT.lodging,p.lodging)}</section>`;
+  if(has('hours'))h+=`<section class="panel"><h3>⏱️ ¿Cuánto dura la ruta?</h3>${segHtml('hours',[[2,'Hasta 3 horas'],[5,'Media jornada'],[8,'Jornada completa']],+p.hours)}</section>`;
+  if(has('pet'))h+=`<section class="panel"><h3>🐾 ¿Quién viaja?</h3>${segHtml('species',[['perro','🐕 Perro'],['gato','🐈 Gato']],p.species)}<div class="row" style="margin-top:14px">${stepper('pets',p.pets,1,5,'pt','Animales')}${stepper('nights',p.nights,1,60,'ni','Noches')}</div></section><section class="panel"><h3>🚦 Transporte</h3>${segHtml('transport',OPT.transport.slice(0,3),p.transport,true)}</section>`;
+  if(has('babyout'))h+=`<section class="panel"><h3>👶 ¿Qué edad tiene?</h3><div class="field"><select class="text" id="babyage" aria-label="Edad del bebé">${AGES.filter(a=>a[0]<=3).map(([v,l])=>`<option value="${v}" ${+p.age===v?'selected':''}>${l}</option>`).join('')}</select></div></section><section class="panel"><h3>⏱️ ¿Cuánto tiempo vais a estar fuera?</h3>${segHtml('hours',[[2,'Un rato (2 h)'],[4,'Mañana o tarde (4 h)'],[8,'Día entero (8 h)']],+p.hours)}</section>`;
+  if(has('hospital'))h+=`<section class="panel"><h3>🏥 ¿Cómo prevés el parto?</h3>${segHtml('birth',[['vaginal','Parto vaginal'],['cesarea','Cesárea programada']],p.birth||'vaginal')}<p class="hint">Es solo para ajustar la ropa. Tu equipo médico decidirá lo que corresponda.</p></section>`;
+  if(has('party'))h+=`<section class="panel"><h3>🎈 ¿Cuántos sois?</h3><div class="row">${stepper('guests',p.guests,1,60,'gu','Niños invitados')}${stepper('parents',p.parents,0,40,'pa','Adultos')}</div><div class="field" style="margin-top:14px"><label for="partyage">¿Cuántos años cumple?</label><select class="text" id="partyage">${AGES.filter(a=>a[0]>=1&&a[0]<=16).map(([v,l])=>`<option value="${v}" ${+p.age===v?'selected':''}>${l}</option>`).join('')}</select></div></section>`;
+  if(has('school'))h+=`<section class="panel"><h3>🎒 ¿Quiénes vuelven al cole?</h3>${kidsHtml(p.kids||[],3,17,'Añadir niño')}</section>`;
+  if(has('move'))h+=`<section class="panel"><h3>👪 ¿Quiénes os mudáis?</h3><div class="row">${stepper('adults',p.adults,1,12,'ad','Adultos')}</div><div style="margin-top:14px"><span class="lab">Niños</span>${kidsHtml(p.kids||[],0,17,'Añadir niño')}</div></section><section class="panel"><h3>🏠 ¿Qué tamaño tiene?</h3><div class="row">${stepper('rooms',p.rooms,0,8,'ro','Dormitorios')}</div><p class="hint">Con 0 contamos un estudio. Usamos esto para estimar cajas y material.</p><div style="margin-top:12px"><span class="lab">Distancia</span>${segHtml('dist',[['misma','En la misma ciudad'],['otra','A otra ciudad']],p.dist)}</div></section>`;
+  if(has('home'))h+=`<section class="panel"><h3>📆 ¿Cuántos días te vas?</h3>${stepper('nights',p.nights,1,90,'ni','Días')}</section>`;
+  if(ek)h+=extras(ek==='travel'||ek==='camping'||ek==='nieve'?'✨ ¿Qué más hay en el plan?':'✨ Detalles que cambian la lista',ek);
+  if(has('wash'))h+=`<section class="panel"><h3>🧺 Ropa</h3><button type="button" class="chip" role="switch" aria-checked="${p.wash!==false}" data-act="toggle" data-k="wash" data-fid="wash">Podré lavar ropa durante el viaje</button><p class="hint">Si puedes lavar, llevarás menos ropa (hasta 7 días de ropa como máximo).</p></section>`;
+  if(type==='blanco')h+=`<section class="panel"><p style="margin:0">Se creará una lista vacía. Podrás añadir elementos y categorías cuando quieras.</p></section>`;
+  $('#wizBody').innerHTML=h;
+  updCount();
+}
+function updCount(){
+  const n=build(form.type,form.p).length;
+  $('#wcnt').innerHTML=form.type==='blanco'?'Lista vacía':`Tu lista tendrá <b>${n}</b> elementos`;
+}
+function repaint(fid){
+  const y=window.scrollY;paintWizard();window.scrollTo(0,y);
+  if(fid){const e=$(`[data-fid="${fid}"]`);if(e)e.focus({preventScroll:true})}
+}
+function createFromForm(){
+  const {type,p}=form;
+  const items=build(type,p).map(i=>({...i,id:uid(),done:false}));
+  const name=(form.name||'').trim()||autoName(type,p);
+  if(form.id){
+    const l=getList(form.id);regen(l,p);l.name=name;l.updated=Date.now();save();return go('lista/'+l.id);
+  }
+  const l={id:uid(),type,name,params:clone(p),items,removed:[],view:'cat',hideDone:false,collapsed:{},created:Date.now(),updated:Date.now()};
+  DB.lists.push(l);save();go('lista/'+l.id);
+}
+function regen(l,p){
+  const gen=build(l.type,p),old=l.items,rm=new Set(l.removed||[]);
+  const oldBy=new Map(old.filter(i=>!i.custom).map(i=>[i.key,i]));
+  const next=[];
+  gen.forEach(g=>{
+    if(rm.has(g.key))return;
+    const o=oldBy.get(g.key);
+    if(o)next.push(o.edited?o:{...g,id:o.id,done:o.done});
+    else next.push({...g,id:uid(),done:false});
+  });
+  old.filter(i=>i.custom).forEach(i=>next.push(i));
+  l.items=next;l.params=clone(p);
+}
+
+/* ---------- lista ---------- */
+const FIL={q:''};
+function groupsOf(l){
+  const g=new Map();
+  const keyOf=i=>l.view==='who'?(i.who||'Todos'):i.cat;
+  l.items.forEach(i=>{const k=keyOf(i);if(!g.has(k))g.set(k,[]);g.get(k).push(i)});
+  let arr=[...g.entries()];
+  if(l.view==='who'){const rank=k=>k==='Adultos'?0:k==='Todos'?99:1;arr.sort((a,b)=>rank(a[0])-rank(b[0]))}
+  return arr;
+}
+function unitFor(u,q){
+  if(!u)return'';
+  const S={rollos:'rollo',paquetes:'paquete',raciones:'ración',unidades:'ud.',juegos:'juego',paquete:'paquete',caja:'caja',equipo:'equipo',L:'L'};
+  const P={rollo:'rollos',paquete:'paquetes',ración:'raciones','ud.':'uds.',juego:'juegos',caja:'cajas',equipo:'equipos',L:'L'};
+  const s=S[u]||u;return q===1?s:(P[s]||u);
+}
+function qtyLabel(i){return i.qty==null?'＋':(i.unit?fmt(i.qty)+' '+unitFor(i.unit,i.qty):'×'+fmt(i.qty))}
+function itemHtml(i,l){
+  const showWho=l.view==='cat'&&i.who&&!i.cat.includes(i.who);
+  return `<li class="it${i.done?' done':''}${i.hot?' hot':''}" data-id="${i.id}">
+   <label class="ck"><input type="checkbox" data-act="chk" ${i.done?'checked':''} aria-label="${esc(i.text)}"><span class="tx"><span class="nm">${esc(i.text)}${showWho?`<span class="who">${esc(i.who)}</span>`:''}${i.hot&&!i.done?'<span class="badge">Importante</span>':''}</span>${i.note?`<span class="nt">${esc(i.note)}</span>`:''}</span></label>
+   <button class="qty" data-act="edit" title="Cantidad" aria-label="${i.qty==null?'Añadir cantidad o editar':'Cantidad '+fmt(i.qty)+'. Editar'}">${qtyLabel(i)}</button>
+   <button class="more" data-act="edit" aria-label="Editar o eliminar">⋯</button>
+  </li>`;
+}
+function viewList(id){
+  const l=getList(id);document.title=l.name+' · Todo Listo';
+  const t=typeOf(l);
+  root().innerHTML=`
+  <div class="page wrap" id="lv" data-id="${l.id}">
+   <div class="crumb"><a href="#/">Inicio</a> › <span>Mis listas</span></div>
+   <div class="lh"><div style="flex:1;min-width:200px"><h1>${t.em} ${esc(l.name)}</h1><div class="meta">${metaTags(l)}</div></div>
+    <div class="row" style="gap:8px"><button class="btn small" data-act="share">Compartir</button><button class="iconbtn" data-act="menu" aria-label="Más opciones">⋯ Más</button></div></div>
+   <div class="prog" id="prog"></div>
+   <div class="addbar"><input id="addtxt" class="text" maxlength="90" placeholder="Añadir algo a la lista…" aria-label="Añadir un elemento"><button class="btn" data-act="addtop">Añadir</button></div>
+   <div class="tools">
+     <div class="seg" role="group" aria-label="Vista"><button data-act="view" data-v="cat" aria-pressed="${l.view!=='who'}">Por categoría</button><button data-act="view" data-v="who" aria-pressed="${l.view==='who'}">Por persona</button></div>
+     <button class="chip" data-act="hidedone" aria-pressed="${!!l.hideDone}">Ocultar hechos</button>
+     <button class="chip" data-act="foldall">Plegar todo</button>
+     <input id="srch" class="text" type="search" placeholder="Buscar…" aria-label="Buscar en la lista" style="max-width:200px;min-height:42px" value="${esc(FIL.q)}">
+   </div>
+   <div id="cats"></div>
+  </div>
+  <div class="printonly pr" id="pr"></div>`;
+  paintCats();paintProg();
+}
+function metaTags(l){
+  const p=l.params,out=[];
+  const T=(x)=>out.push(`<span class="tag">${esc(x)}</span>`);
+  if(p.adults!=null)T(p.adults+' '+plural(p.adults,'adulto','adultos'));
+  if(p.kids&&p.kids.length)T(p.kids.length+' '+plural(p.kids.length,'niño','niños')+' ('+p.kids.map(k=>ageLabel(k.age)).join(', ')+')');
+  if(p.nights!=null&&l.type!=='casa')T(p.nights+' '+plural(+p.nights,'noche','noches'));
+  if(l.type==='casa')T(p.nights+' días fuera');
+  if(p.climate&&OPT.climate.find(c=>c[0]===p.climate)&&['familia','escapada','cabina','camping','excursion'].includes(l.type))T(OPT.climate.find(c=>c[0]===p.climate)[1]);
+  if(p.hours&&l.type==='excursion')T(p.hours+' h de ruta');
+  if(l.type==='mascota')T((p.pets||1)+' '+(p.species==='gato'?plural(p.pets,'gato','gatos'):plural(p.pets,'perro','perros')));
+  return out.join('');
+}
+function paintProg(){
+  const l=getList($('#lv').dataset.id),s=stats(l),el=$('#prog');
+  el.className='prog'+(s.pct===100&&s.t?' done':'');
+  el.innerHTML=`<div class="t">${s.pct===100&&s.t?'¡Todo listo! 🎉':s.pct+' % preparado'}<span>${s.d} de ${s.t}</span></div><div class="bar" role="progressbar" aria-valuenow="${s.pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso"><i style="width:${s.pct}%"></i></div>`;
+}
+function paintCats(){
+  const l=getList($('#lv').dataset.id),q=FIL.q.trim().toLowerCase();
+  let out='';
+  groupsOf(l).forEach(([name,items])=>{
+    let vis=items;
+    if(l.hideDone)vis=vis.filter(i=>!i.done);
+    if(q)vis=vis.filter(i=>(i.text+' '+i.note+' '+i.who).toLowerCase().includes(q));
+    if((l.hideDone||q)&&!vis.length)return;
+    const d=items.filter(i=>i.done).length,closed=!!l.collapsed[name]&&!q;
+    out+=`<section class="cat${closed?' closed':''}${d===items.length?' complete':''}" data-g="${esc(name)}"><header><button class="ct" data-act="fold" aria-expanded="${!closed}"><span>${esc(name)}</span><span class="cn">${d}/${items.length}</span><span class="chev" aria-hidden="true">▾</span></button></header><ul class="items">${vis.map(i=>itemHtml(i,l)).join('')}</ul><div class="catadd"><input data-add placeholder="Añadir a esta categoría" aria-label="Añadir a ${esc(name)}" maxlength="90"><button data-act="addcat">＋</button></div></section>`;
+  });
+  if(!out)out=`<div class="empty">${l.items.length?(q?'No hay resultados.':'¡Nada pendiente! 🎉'):'Esta lista está vacía. Empieza a añadir elementos arriba.'}</div>`;
+  $('#cats').innerHTML=out;
+}
+function patchCounts(){
+  const l=getList($('#lv').dataset.id);
+  groupsOf(l).forEach(([name,items])=>{
+    const sec=$$('.cat').find(s=>s.dataset.g===name);if(!sec)return;
+    const d=items.filter(i=>i.done).length;
+    $('.cn',sec).textContent=d+'/'+items.length;sec.classList.toggle('complete',d===items.length);
+  });
+  paintProg();
+}
+function curList(){const e=$('#lv');return e?getList(e.dataset.id):null}
+function touch(l){l.updated=Date.now();save()}
+function addItem(l,cat,text){
+  text=text.trim();if(!text)return;
+  const who='';
+  l.items.push({id:uid(),key:'c'+uid(),cat:cat||'➕ Añadido por ti',text,qty:null,unit:'',who,note:'',done:false,custom:true,edited:true});
+  touch(l);
+}
+
+/* ---------- hojas ---------- */
+let ovEl=null,lastFocus=null;
+function openOv(html,cls){
+  closeOv();lastFocus=document.activeElement;
+  const o=document.createElement('div');o.className='ov';o.innerHTML=`<div class="sheet ${cls||''}" role="dialog" aria-modal="true">${html}</div>`;
+  o.addEventListener('click',e=>{if(e.target===o)closeOv()});
+  document.body.appendChild(o);ovEl=o;
+  const f=$('input,textarea,button',o);if(f&&!matchMedia('(pointer:coarse)').matches)f.focus();
+  return o;
+}
+function closeOv(){if(ovEl){ovEl.remove();ovEl=null;if(lastFocus&&document.contains(lastFocus))try{lastFocus.focus({preventScroll:true})}catch(e){}}}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeOv()});
+function toast(msg,undo){
+  $$('.toast').forEach(t=>t.remove());
+  const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');
+  t.innerHTML=`<span>${esc(msg)}</span>${undo?'<button>Deshacer</button>':''}`;
+  document.body.appendChild(t);
+  if(undo)$('button',t).onclick=()=>{undo();t.remove()};
+  setTimeout(()=>t.remove(),undo?6000:2600);
+}
+let edit=null;
+function openEdit(l,it){
+  const cats=[...new Set(l.items.map(i=>i.cat))],whos=[...new Set(l.items.map(i=>i.who).filter(Boolean))];
+  edit={id:it.id,qty:it.qty};
+  const step=it.unit==='L'?0.5:1;
+  openOv(`<h3>Editar elemento</h3>
+   <div class="field"><label for="e_t">Nombre</label><input id="e_t" class="text" maxlength="90" value="${esc(it.text)}"></div>
+   <div class="field"><span class="lab" id="e_ql">Cantidad${it.unit?' ('+esc(unitFor(it.unit,2))+')':''}</span><div class="row"><div class="stepper" role="group" aria-labelledby="e_ql"><button type="button" id="e_m" aria-label="Menos">−</button><output id="e_q" aria-live="polite">${it.qty==null?'–':fmt(it.qty)}</output><button type="button" id="e_p" aria-label="Más">+</button></div><button type="button" class="btn ghost small" id="e_n">Sin cantidad</button></div></div>
+   <div class="field"><label for="e_n2">Nota</label><textarea id="e_n2" class="text" rows="2" maxlength="300">${esc(it.note||'')}</textarea></div>
+   <div class="field"><label for="e_w">Para quién</label><select id="e_w" class="text"><option value="">Todos o sin asignar</option>${whos.map(w=>`<option ${w===it.who?'selected':''}>${esc(w)}</option>`).join('')}</select></div>
+   ${it.custom?`<div class="field"><label for="e_c">Categoría</label><select id="e_c" class="text">${cats.map(c=>`<option ${c===it.cat?'selected':''}>${esc(c)}</option>`).join('')}</select></div>`:''}
+   <div class="acts"><button class="btn" id="e_s">Guardar</button><button class="btn ghost" id="e_x">Cancelar</button><button class="btn danger" id="e_d" style="margin-left:auto">Eliminar</button></div>`);
+  const q=$('#e_q');const show=()=>q.textContent=edit.qty==null?'–':fmt(edit.qty);
+  $('#e_p').onclick=()=>{edit.qty=+(((edit.qty||0)+step)).toFixed(1);show()};
+  $('#e_m').onclick=()=>{edit.qty=edit.qty==null?null:Math.max(0,+(edit.qty-step).toFixed(1));if(edit.qty===0)edit.qty=null;show()};
+  $('#e_n').onclick=()=>{edit.qty=null;show()};
+  $('#e_x').onclick=closeOv;
+  $('#e_s').onclick=()=>{
+    const t=$('#e_t').value.trim();if(!t){$('#e_t').focus();return}
+    const ch=t!==it.text||edit.qty!==it.qty||$('#e_n2').value.trim()!==(it.note||'')||$('#e_w').value!==(it.who||'');
+    it.text=t;it.qty=edit.qty;it.note=$('#e_n2').value.trim();it.who=$('#e_w').value;
+    if($('#e_c'))it.cat=$('#e_c').value;
+    if(ch)it.edited=true;
+    touch(l);closeOv();paintCats();paintProg();
+  };
+  $('#e_d').onclick=()=>{
+    const idx=l.items.indexOf(it);l.items.splice(idx,1);
+    if(!it.custom){l.removed=l.removed||[];l.removed.push(it.key)}
+    touch(l);closeOv();paintCats();paintProg();
+    toast('Elemento eliminado',()=>{l.items.splice(idx,0,it);if(!it.custom)l.removed=l.removed.filter(k=>k!==it.key);touch(l);paintCats();paintProg()});
+  };
+}
+function listText(l,onlyPending){
+  const t=typeOf(l);let s=t.em+' '+l.name+'\n';const st=stats(l);s+=st.d+' de '+st.t+' hechos\n';
+  groupsOf({...l,view:'cat'}).forEach(([n,items])=>{
+    const its=onlyPending?items.filter(i=>!i.done):items;if(!its.length)return;
+    s+='\n'+n+'\n';
+    its.forEach(i=>{s+=(i.done?'✅ ':'⬜ ')+i.text+(i.qty!=null?' ('+(i.unit?fmt(i.qty)+' '+unitFor(i.unit,i.qty):'×'+fmt(i.qty))+')':'')+(l.view==='who'||!i.who||i.cat.includes(i.who)?'':' · '+i.who)+'\n'});
+  });
+  return s+'\nHecho con Todo Listo, de Aulabrava';
+}
+function openShare(l){
+  const o=openOv(`<h3>Compartir la lista</h3><div class="menu">
+   ${navigator.share?'<button data-s="native">📤 Compartir…</button>':''}
+   <button data-s="wa">💬 Enviar por WhatsApp</button>
+   <button data-s="mail">✉️ Enviar por correo</button>
+   <button data-s="copy">📋 Copiar como texto</button>
+   <button data-s="copyp">📋 Copiar solo lo pendiente</button>
+   <button data-s="x">Cerrar</button></div>`);
+  o.addEventListener('click',async e=>{
+    const b=e.target.closest('button[data-s]');if(!b)return;
+    const k=b.dataset.s;const txt=listText(l,k==='copyp');
+    if(k==='x')return closeOv();
+    if(k==='native'){try{await navigator.share({title:l.name,text:txt})}catch(_){}return closeOv()}
+    if(k==='wa'){window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener');return closeOv()}
+    if(k==='mail'){location.href='mailto:?subject='+encodeURIComponent(l.name)+'&body='+encodeURIComponent(txt);return closeOv()}
+    copyText(txt).then(ok=>{closeOv();toast(ok?'Lista copiada':'No se pudo copiar')});
+  });
+}
+async function copyText(t){
+  try{await navigator.clipboard.writeText(t);return true}catch(e){}
+  try{const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}catch(e){return false}
+}
+function openMenu(l){
+  const o=openOv(`<h3>Opciones de la lista</h3><div class="menu">
+   <button data-m="print">🖨️ Imprimir</button>
+   <button data-m="adjust">🎛️ Ajustar el plan (personas, noches, tiempo…)</button>
+   <button data-m="rename">✏️ Cambiar nombre</button>
+   <button data-m="reset">↺ Desmarcar todo para reutilizarla</button>
+   <button data-m="dup">⧉ Duplicar la lista</button>
+   <button data-m="export">⬇️ Exportar copia (archivo)</button>
+   <button data-m="del" class="dg">🗑️ Eliminar la lista</button>
+   <button data-m="x">Cerrar</button></div>`);
+  o.addEventListener('click',e=>{
+    const b=e.target.closest('button[data-m]');if(!b)return;
+    const k=b.dataset.m;
+    if(k==='x')return closeOv();
+    if(k==='print'){closeOv();return doPrint(l)}
+    if(k==='adjust'){closeOv();return go('ajustar/'+l.id)}
+    if(k==='rename'){closeOv();return openRename(l)}
+    if(k==='reset'){l.items.forEach(i=>i.done=false);touch(l);closeOv();paintCats();paintProg();return toast('Lista desmarcada')}
+    if(k==='dup'){const c=clone(l);c.id=uid();c.name=l.name+' (copia)';c.created=c.updated=Date.now();c.items.forEach(i=>{i.id=uid();i.done=false});DB.lists.push(c);save();closeOv();return go('lista/'+c.id)}
+    if(k==='export'){closeOv();return download('todo-listo-'+slug(l.name)+'.json',JSON.stringify({todolisto:1,lists:[l]}))}
+    if(k==='del'){closeOv();return openDelete(l)}
+  });
+}
+function openRename(l){
+  openOv(`<h3>Cambiar nombre</h3><div class="field"><input id="rn" class="text" maxlength="60" value="${esc(l.name)}" aria-label="Nombre"></div><div class="acts"><button class="btn" id="rn_s">Guardar</button><button class="btn ghost" id="rn_x">Cancelar</button></div>`);
+  $('#rn_x').onclick=closeOv;
+  const ok=()=>{const v=$('#rn').value.trim();if(!v)return;l.name=v;touch(l);closeOv();viewList(l.id)};
+  $('#rn_s').onclick=ok;$('#rn').addEventListener('keydown',e=>{if(e.key==='Enter')ok()});
+}
+function openDelete(l){
+  openOv(`<h3>¿Eliminar «${esc(l.name)}»?</h3><p>No se puede deshacer. Si quieres conservarla, antes exporta una copia.</p><div class="acts"><button class="btn danger" id="dl_y">Sí, eliminar</button><button class="btn ghost" id="dl_n">Cancelar</button></div>`);
+  $('#dl_n').onclick=closeOv;
+  $('#dl_y').onclick=()=>{DB.lists=DB.lists.filter(x=>x.id!==l.id);save();closeOv();go('')};
+}
+const slug=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'lista';
+function download(name,text){
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
+}
+function doPrint(l){buildPrint(l);setTimeout(()=>window.print(),50)}
+function buildPrint(l){
+  const el=$('#pr');if(!el)return;
+  const t=typeOf(l),st=stats(l);
+  const date=new Date().toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'});
+  el.innerHTML=`<h1>${t.em} ${esc(l.name)}</h1><p class="pm">${esc(metaText(l))}${metaText(l)?' · ':''}${st.d} de ${st.t} hechos · ${date}</p><div class="cols">${groupsOf({...l,view:'cat'}).map(([n,items])=>`<div class="pc"><h2>${esc(n)}</h2><ul>${items.map(i=>`<li class="${i.done?'d':''}"><i></i><span>${esc(i.text)}${i.qty!=null?' <small>('+(i.unit?fmt(i.qty)+' '+unitFor(i.unit,i.qty):'×'+fmt(i.qty))+')</small>':''}</span></li>`).join('')}</ul></div>`).join('')}</div><div class="ft">Hecho con Todo Listo · Aulabrava</div>`;
+}
+function metaText(l){return metaTags(l).replace(/<\/span>/g,'|').replace(/<[^>]+>/g,'').split('|').filter(Boolean).join(' · ')}
+window.addEventListener('beforeprint',()=>{const l=curList();if(l)buildPrint(l)});
+
+/* ---------- fuentes ---------- */
+function viewSources(){
+  document.title='Fuentes y comprobaciones · Todo Listo';
+  const S=[
+   ['Baliza V-16 obligatoria desde el 1 de enero de 2026 (sustituye a los triángulos)','https://www.dgt.es/comunicacion/notas-de-prensa/20251125-dgt-recuerda-la-obligacion-de-disponer-de-la-baliza-v-16-para-senalizar-averias-y-accidentes-en-carretera','DGT'],
+   ['Sillita infantil obligatoria hasta 135 cm de altura','https://www.dgt.es/muevete-con-seguridad/viaja-seguro/con-ninos','DGT'],
+   ['Chaleco reflectante y equipamiento del coche','https://portal-cec.consumo.gob.es/es/informacion-general/conducir-en-espana','Centro Europeo del Consumidor España'],
+   ['Descanso cada dos horas o 200 km','https://revista.dgt.es/es/reportajes/2018/06JUNIO/0627preparar-el-viaje.shtml','Revista DGT'],
+   ['Golpe de calor: niños y mascotas solos en el coche','https://revista.dgt.es/es/noticias/nacional/2016/07JULIO/0718-golpe-calor-ninos.shtml','Revista DGT'],
+   ['Mareos de los niños en el coche','https://revista.dgt.es/es/noticias/nacional/2020/07JULIO/0724ninos-mareo-coches-viajes-consejos.shtml','Revista DGT'],
+   ['Equipaje gratuito de Ryanair: 40 × 30 × 20 cm','https://help.ryanair.com/hc/es-es/articles/12888036565521-Pol%C3%ADtica-de-equipaje-de-Ryanair','Ryanair'],
+   ['Equipaje de mano de Vueling','https://help.vueling.com/hc/es/articles/19798835176081-Equipaje-de-mano-Maletas-de-mano','Vueling'],
+   ['Líquidos en cabina: envases de 100 ml en bolsa de 1 litro','https://europa.eu/youreurope/citizens/travel/carry/luggage-restrictions/index_es.htm','Tu Europa (UE)'],
+   ['Qué se puede llevar en el equipaje de mano (incluye alimentos para bebé)','https://www.aena.es/es/pasajeros/equipajes-controles/equipaje-mano.html','Aena'],
+   ['Documentación de menores en vuelos nacionales (menores de 14 años)','https://www.aena.es/es/pasajeros/viajeros/personas-con-necesidades-especiales/bebes-menores-embarazadas/menores-viajan-acompanados.html','Aena'],
+   ['Viajar con mascotas dentro de la UE: microchip, pasaporte, vacuna antirrábica, máximo 5 animales','https://administracion.gob.es/tu-espacio-europeo/derechos-obligaciones/ciudadanos/viajes/transporte-animales','Administración General del Estado'],
+   ['Vacuna antirrábica: mínimo 12 semanas de edad y al menos 21 días antes de viajar','https://europa.eu/youreurope/citizens/travel/carry/pets-and-other-animals/index_es.htm','Tu Europa (Comisión Europea)'],
+   ['Autorización de viaje de menores al extranjero','https://www.interior.gob.es/opencms/es/servicios-al-ciudadano/tramites-y-gestiones/dni/autorizacion-para-viaje-de-menores-al-extranjero','Ministerio del Interior']
+  ];
+  root().innerHTML=`<div class="page wrap src"><div class="crumb"><a href="#/">Inicio</a> › <span>Fuentes</span></div>
+  <h1>Fuentes y comprobaciones</h1>
+  <p class="lead">Las normas y datos concretos de las listas se revisaron en diciembre de 2026 en estas fuentes oficiales. Las normas cambian: antes de viajar, confirma lo importante con tu aerolínea, tu veterinario o tu administración.</p>
+  <div class="panel"><ul>${S.map(([t,u,n])=>`<li><b>${esc(t)}</b> · ${esc(n)}<br><a class="u" href="${u}" target="_blank" rel="noopener">${u}</a></li>`).join('')}</ul></div>
+  <div class="panel"><h3>Sobre las cantidades</h3><p style="margin:0">Las cantidades de ropa, pañales, agua o cajas son estimaciones orientativas para ahorrarte cálculos. No son normas. Ajústalas con el botón de cada elemento. La lista de material escolar de tu centro y las indicaciones de tu pediatra, matrona o veterinario siempre mandan.</p></div>
+  <p><a class="btn ghost" href="#/">Volver al inicio</a></p></div>`;
+}
+
+/* ---------- copias ---------- */
+function backup(){download('todo-listo-copia.json',JSON.stringify({todolisto:1,lists:DB.lists}))}
+function restoreFile(file){
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const d=JSON.parse(r.result);if(!d||!Array.isArray(d.lists))throw 0;
+      let n=0;d.lists.forEach(l=>{if(l&&l.items&&l.type){if(getList(l.id))l.id=uid();DB.lists.push(l);n++}});
+      save();toast(n+' '+plural(n,'lista importada','listas importadas'));viewHome();
+    }catch(e){toast('El archivo no es una copia válida')}
+  };
+  r.readAsText(file);
+}
+
+/* ---------- eventos ---------- */
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(g)return go(g.dataset.go);
+  const a=e.target.closest('[data-act]');if(!a)return;
+  const act=a.dataset.act;
+  /* asistente */
+  if(form&&$('#wizBody')){
+    const p=form.p,k=a.dataset.k;
+    if(act==='step'){const mn=+a.dataset.min,mx=+a.dataset.max;p[k]=Math.min(mx,Math.max(mn,(+p[k]||0)+ +a.dataset.d));return repaint(a.dataset.fid)}
+    if(act==='seg'){p[k]=isNaN(+a.dataset.v)||['perro','gato'].includes(a.dataset.v)?a.dataset.v:+a.dataset.v;return repaint(a.dataset.fid)}
+    if(act==='multi'){const s=new Set(p[k]||[]);s.has(a.dataset.v)?s.delete(a.dataset.v):s.add(a.dataset.v);p[k]=[...s];return repaint(a.dataset.fid)}
+    if(act==='toggle'){p[k]=p[k]===false;return repaint(a.dataset.fid)}
+    if(act==='addkid'){p.kids=p.kids||[];p.kids.push({name:'',age:Math.max(+a.dataset.min,Math.min(+a.dataset.max,form.type==='cole'?7:6))});return repaint('addkid')}
+    if(act==='rmkid'){p.kids.splice(+a.dataset.i,1);return repaint('addkid')}
+    if(act==='create')return createFromForm();
+  }
+  const l=curList();
+  if(act==='backup')return backup();
+  if(act==='restore')return $('#fileIn').click();
+  if(!l)return;
+  if(act==='chk'){
+    const li=a.closest('.it'),it=l.items.find(i=>i.id===li.dataset.id);if(!it)return;
+    it.done=a.checked;touch(l);
+    if(l.hideDone)setTimeout(()=>{paintCats();paintProg()},180);
+    else{li.classList.toggle('done',it.done);const b=$('.badge',li);if(it.done&&b)b.remove();patchCounts()}
+    return;
+  }
+  if(act==='edit'){const li=a.closest('.it');const it=l.items.find(i=>i.id===li.dataset.id);return it&&openEdit(l,it)}
+  if(act==='fold'){const sec=a.closest('.cat');const n=sec.dataset.g;l.collapsed[n]=!l.collapsed[n];touch(l);sec.classList.toggle('closed',l.collapsed[n]);a.setAttribute('aria-expanded',!l.collapsed[n]);return}
+  if(act==='foldall'){const names=groupsOf(l).map(g=>g[0]);const all=names.every(n=>l.collapsed[n]);names.forEach(n=>l.collapsed[n]=!all);touch(l);paintCats();a.textContent=all?'Plegar todo':'Desplegar todo';return}
+  if(act==='view'){l.view=a.dataset.v;touch(l);return viewList(l.id)}
+  if(act==='hidedone'){l.hideDone=!l.hideDone;touch(l);a.setAttribute('aria-pressed',l.hideDone);return paintCats()}
+  if(act==='addtop'){const i=$('#addtxt');addItem(l,null,i.value);i.value='';paintCats();paintProg();return i.focus()}
+  if(act==='addcat'){const sec=a.closest('.cat'),inp=$('[data-add]',sec);if(!inp.value.trim())return inp.focus();const n=sec.dataset.g;addItem(l,l.view==='who'?null:n,inp.value);paintCats();paintProg();const s2=$$('.cat').find(s=>s.dataset.g===n);s2&&$('[data-add]',s2)&&$('[data-add]',s2).focus();return}
+  if(act==='share')return openShare(l);
+  if(act==='menu')return openMenu(l);
+});
+document.addEventListener('input',e=>{
+  if(e.target.classList.contains('kidname')&&form)form.p.kids[+e.target.dataset.i].name=e.target.value;
+  if(e.target.id==='srch'){FIL.q=e.target.value;paintCats()}
+});
+document.addEventListener('change',e=>{
+  if(!form||!$('#wizBody')){if(e.target.id==='fileIn'&&e.target.files[0]){restoreFile(e.target.files[0]);e.target.value=''}return}
+  if(e.target.classList.contains('kidage')){form.p.kids[+e.target.dataset.i].age=+e.target.value;updCount()}
+  if(e.target.id==='babyage'){form.p.age=+e.target.value;updCount()}
+  if(e.target.id==='partyage'){form.p.age=+e.target.value;updCount()}
+});
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter')return;
+  if(e.target.id==='addtxt'){e.preventDefault();$('[data-act=addtop]').click()}
+  if(e.target.matches&&e.target.matches('[data-add]')){e.preventDefault();$('[data-act=addcat]',e.target.closest('.cat')).click()}
+});
+window.addEventListener('hashchange',route);
+load();route();
+
+</script></body></html>
