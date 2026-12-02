@@ -1,0 +1,138 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contador en directo: cuánto lleva tu momento, en vivo y gratis | Aulabrava</title>
+<meta name="description" content="Crea un contador en directo que suma días, horas, minutos y segundos desde tu fecha: tu reto, tu boda, tu negocio. Con celebración en cada hito. Gratis, sin registro.">
+<link rel="canonical" href="https://aulabrava-lab.github.io/contador/">
+<meta property="og:title" content="Contador en directo | Aulabrava"><meta property="og:description" content="Cuántos días, horas y segundos lleva contando tu momento. En vivo, gratis y sin registro."><meta property="og:type" content="website"><meta property="og:url" content="https://aulabrava-lab.github.io/contador/"><meta property="og:image" content="https://aulabrava-lab.github.io/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0e0c09;color:#efe9db;font:18px/1.6 Georgia,'Times New Roman',serif}
+.w{max-width:760px;margin:0 auto;padding:0 22px}
+a{color:#e8c872}
+.brand{display:flex;justify-content:space-between;align-items:center;padding:26px 0 0;font:700 13px/1 Arial,sans-serif;letter-spacing:.28em;color:#c9a227}
+.brand a{font:13px Arial,sans-serif;letter-spacing:0;color:#a89a78;text-decoration:none}
+h1{font-weight:400;font-size:clamp(34px,7vw,56px);line-height:1.08;margin:46px 0 10px}
+.sub{color:#b6ab8f;margin:0 0 30px;max-width:560px}
+.ev{font-style:italic;color:#e8c872}
+.board{border:1px solid #6b5a2a;border-radius:14px;padding:30px 18px 26px;background:linear-gradient(180deg,#171309,#100d07);text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cell b{display:block;font:400 clamp(38px,9vw,64px)/1.1 Georgia,serif;color:#e8c872;font-variant-numeric:tabular-nums}
+.cell span{font:11px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#a89a78}
+.banner{display:none;margin:22px auto 0;padding:10px 18px;border:1px solid #c9a227;border-radius:999px;color:#0e0c09;background:#e8c872;font:700 16px Arial,sans-serif}
+.banner.on{display:inline-block;animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+h2{font-weight:400;font-size:1.7rem;margin:52px 0 8px}
+.card{border:1px solid #3a3325;border-radius:14px;padding:22px;margin:14px 0;background:#12100a}
+label{display:block;font:13px Arial,sans-serif;color:#a89a78;margin:14px 0 4px}
+input{font:17px Arial,sans-serif;padding:13px;width:100%;border-radius:8px;border:1px solid #4a4230;background:#1a1710;color:#efe9db}
+button,.btn{background:#e8c872;color:#141109;border:0;border-radius:8px;padding:13px 20px;font:700 16px Arial,sans-serif;cursor:pointer;text-decoration:none;display:inline-block;margin:10px 6px 0 0}
+.btn.o{background:transparent;border:1px solid #6b5a2a;color:#e8c872}
+.btn.w{background:#25d366;color:#fff}
+.warn{font:14px/1.5 Arial,sans-serif;color:#5b4a1c;background:#241d0d;border:1px solid #6b5a2a;border-radius:10px;padding:12px 14px;margin:16px 0 0}
+ul.ideas{padding-left:20px;color:#cfc6ae}ul.ideas li{margin:6px 0}
+.consent{font:13px/1.5 Arial,sans-serif;color:#a89a78;display:block;margin:12px 0}
+.consent input{width:auto;display:inline;margin-right:6px}
+footer{font:14px/1.6 Arial,sans-serif;color:#8d8467;padding:40px 0 30px}
+footer p{margin:6px 0}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:9}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Contador en directo","url":"https://aulabrava-lab.github.io/contador/","description":"Contador en vivo que suma días, horas, minutos y segundos desde tu fecha, con celebración en cada hito. Gratis, sin registro.","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"es","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
+</head><body><canvas id="fx"></canvas><div class="w">
+<div class="brand"><span>AULABRAVA</span><a href="/">Todas las herramientas</a></div>
+<h1>Contador en directo</h1>
+<p class="sub">Los días, las horas y los segundos que lleva sumando tu momento, en vivo. Crea el tuyo, comparte el enlace y celebra cada hito. Gratis y sin registro.</p>
+<div class="board">
+<div class="ev" id="ev">El año 2026 en marcha</div>
+<div class="grid" style="margin-top:14px">
+<div class="cell"><b id="d">0</b><span>días</span></div>
+<div class="cell"><b id="h">00</b><span>horas</span></div>
+<div class="cell"><b id="m">00</b><span>minutos</span></div>
+<div class="cell"><b id="s">00</b><span>segundos</span></div>
+</div>
+<div id="fut" style="display:none;color:#b6ab8f;margin-top:14px;font-style:italic">Esa fecha todavía no ha llegado: el contador empezará ese día.</div>
+</div>
+<div style="text-align:center"><span class="banner" id="bn"></span></div>
+<h2>Crea el tuyo</h2>
+<div class="card">
+<label for="en">Nombre del momento</label><input id="en" placeholder="Ej. Nuestro viaje a Lisboa" maxlength="60">
+<label for="ed">Fecha en que empezó</label><input id="ed" type="date">
+<label for="et">Hora (opcional)</label><input id="et" type="time">
+<button onclick="mk()" data-goatcounter-click="contador-crear">Crear contador</button>
+<button class="btn o" onclick="cp()" data-goatcounter-click="contador-copiar">Copiar enlace</button>
+<a class="btn w" id="wa" target="_blank" rel="noopener" data-goatcounter-click="contador-whatsapp">Enviar por WhatsApp</a>
+<div class="warn"><b>Aviso:</b> no guardamos nada en ningún servidor, pero el nombre y la fecha viajan dentro del enlace. Cualquiera que tenga el enlace puede leerlos. Usa un apodo y no escribas nada que no quieras compartir.</div>
+</div>
+<h2>Ideas para usarlo</h2>
+<ul class="ideas">
+<li>El día que empezaste tu reto de ahorro o de ejercicio.</li>
+<li>Vuestra boda, vuestro primer viaje, el día que os conocisteis.</li>
+<li>Cuando abriste tu negocio o lanzaste tu proyecto.</li>
+<li>Un nacimiento, una llegada, una nueva etapa.</li>
+</ul>
+<p style="color:#b6ab8f">¿Cuentas hacia atrás? Prueba la <a href="/cuenta-atras/">cuenta atrás para Navidad, Nochevieja y Reyes</a>.</p>
+<h2>¿Lo quieres con tu diseño?</h2>
+<div class="card">
+<p style="margin-top:0">Estamos preparando una versión personalizable para eventos y negocios: tus colores, tu logo y una página propia para bodas, aperturas o campañas. Apúntate a la lista de espera y te avisamos una vez cuando esté lista.</p>
+<form action="https://api.web3forms.com/submit" method="POST">
+<input type="hidden" name="access_key" value="ec8566a2-997e-42ec-95de-10b1a513db5e">
+<input type="hidden" name="subject" value="Lista de espera: contador en directo personalizable">
+<input type="hidden" name="producto" value="Contador en directo personalizable">
+<input type="hidden" name="redirect" value="https://aulabrava-lab.github.io/m/gracias.html">
+<input type="checkbox" name="botcheck" style="display:none">
+<label for="em">Tu email</label><input id="em" type="email" name="email" placeholder="nombre@correo.com" required>
+<label class="consent"><input type="checkbox" required> Acepto que Aulabrava use mi email solo para avisarme una vez cuando la versión personalizable esté lista (máximo 12 meses), según la <a href="https://aulabrava-lab.github.io/privacidad.html">política de privacidad</a>. Puedo retirar el consentimiento cuando quiera.</label>
+<button type="submit" data-goatcounter-click="contador-lista-espera">Apuntarme a la lista de espera</button>
+</form>
+</div>
+<footer>
+<p>Las cifras las calcula tu navegador a partir de tu fecha: no inventamos números ni guardamos nada en servidores. Sin cookies.</p>
+<p>Hecho por Aulabrava · <a href="/privacidad.html">Privacidad</a> · <a href="/cuenta-atras/">Cuenta atrás</a></p>
+</footer>
+</div>
+<script>
+var P=new URLSearchParams(location.search);
+var nm=P.get('n')||'El año 2026 en marcha';
+var f=(P.get('f')||'2026-01-01')+'T'+(P.get('t')||'00:00')+':00';
+var start=new Date(f);
+document.getElementById('ev').textContent=nm;
+var MS=[7,30,50,100,150,200,250,300,365,400,500,600,700,730,800,900,1000];
+function mil(d){if(MS.indexOf(d)>=0)return d;if(d>1000&&d%500===0)return d;if(d>0&&d%1000===0)return d;return 0}
+function tick(){
+var now=new Date(),diff=now-start;
+var fut=document.getElementById('fut');
+if(diff<0){fut.style.display='block';diff=0}else{fut.style.display='none'}
+var d=Math.floor(diff/864e5),h=Math.floor(diff/36e5)%24,m=Math.floor(diff/6e4)%60,s=Math.floor(diff/1e3)%60;
+document.getElementById('d').textContent=d.toLocaleString('es-ES');
+document.getElementById('h').textContent=('0'+h).slice(-2);
+document.getElementById('m').textContent=('0'+m).slice(-2);
+document.getElementById('s').textContent=('0'+s).slice(-2);
+var g=mil(diff>0?d:0);
+var bn=document.getElementById('bn');
+if(g){bn.textContent='¡'+g.toLocaleString('es-ES')+' días ya! Enhorabuena.';if(!bn.classList.contains('on')){bn.classList.add('on');burst()}}
+}
+function mk(){
+var n=document.getElementById('en').value.trim()||'Mi momento';
+var d=document.getElementById('ed').value;
+if(!d){document.getElementById('ed').focus();return}
+var t=document.getElementById('et').value;
+location.search='?n='+encodeURIComponent(n)+'&f='+d+(t?'&t='+encodeURIComponent(t):'');
+}
+function cp(){navigator.clipboard.writeText(location.href)}
+document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent('Mira cuánto lleva '+nm+': '+location.href);
+var cv=document.getElementById('fx'),cx=cv.getContext('2d'),ps=[],done=false;
+function rs(){cv.width=innerWidth;cv.height=innerHeight}addEventListener('resize',rs);rs();
+function burst(){
+if(done)return;done=true;
+var cols=['#e8c872','#c9a227','#fff3d6','#8d7323'];
+for(var i=0;i<140;i++){ps.push({x:innerWidth/2,y:innerHeight*0.35,vx:(Math.random()-.5)*11,vy:Math.random()*-9-2,g:.22,c:cols[i%4],r:Math.random()*5+2,a:1})}
+requestAnimationFrame(step);
+}
+function step(){
+cx.clearRect(0,0,cv.width,cv.height);
+ps.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.a-=.008;cx.globalAlpha=Math.max(p.a,0);cx.fillStyle=p.c;cx.fillRect(p.x,p.y,p.r,p.r*1.6)});
+ps=ps.filter(function(p){return p.a>0&&p.y<innerHeight+30});
+if(ps.length){requestAnimationFrame(step)}else{cx.clearRect(0,0,cv.width,cv.height)}
+}
+tick();setInterval(tick,1000);
+</script>
+<script data-goatcounter="https://aulabrava.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
