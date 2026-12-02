@@ -1,0 +1,109 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de finiquito orientativa: cuánto te corresponde al dejar un trabajo | Aulabrava</title>
+<meta name="description" content="Calcula tu finiquito orientativo al terminar un contrato: días trabajados del mes, pagas extra y vacaciones no disfrutadas. Con las fórmulas a la vista y fuentes oficiales. Gratis.">
+<link rel="canonical" href="https://aulabrava-lab.github.io/finiquito/">
+<meta property="og:title" content="Calculadora de finiquito orientativa | Aulabrava"><meta property="og:description" content="Días del mes, pagas extra y vacaciones pendientes al dejar un trabajo. Fórmulas a la vista, fuentes oficiales. Gratis."><meta property="og:type" content="website"><meta property="og:url" content="https://aulabrava-lab.github.io/finiquito/"><meta property="og:image" content="https://aulabrava-lab.github.io/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0e0c09;color:#efe9db;font:18px/1.6 Georgia,'Times New Roman',serif}
+.w{max-width:720px;margin:0 auto;padding:0 22px}
+a{color:#e8c872}
+.brand{display:flex;justify-content:space-between;align-items:center;padding:26px 0 0;font:700 13px/1 Arial,sans-serif;letter-spacing:.28em;color:#c9a227}
+.brand a{font:13px Arial,sans-serif;letter-spacing:0;color:#a89a78;text-decoration:none}
+h1{font-weight:400;font-size:clamp(30px,6vw,46px);line-height:1.1;margin:44px 0 10px}
+.sub{color:#b6ab8f;margin:0 0 26px;max-width:600px}
+h2{font-weight:400;font-size:1.55rem;margin:44px 0 8px}
+.card{border:1px solid #3a3325;border-radius:14px;padding:22px;margin:14px 0;background:#12100a}
+label{display:block;font:13px Arial,sans-serif;color:#a89a78;margin:14px 0 4px}
+input,select{font:17px Arial,sans-serif;padding:13px;width:100%;border-radius:8px;border:1px solid #4a4230;background:#1a1710;color:#efe9db}
+button{background:#e8c872;color:#141109;border:0;border-radius:8px;padding:14px 22px;font:700 16px Arial,sans-serif;cursor:pointer;margin-top:18px}
+.check{font:14px/1.5 Arial,sans-serif;color:#b6ab8f;display:block;margin:14px 0}
+.check input{width:auto;display:inline;margin-right:6px}
+.res{display:none;margin-top:26px}
+.res table{width:100%;border-collapse:collapse;font:16px/1.5 Arial,sans-serif}
+.res td{padding:10px 4px;border-bottom:1px solid #3a3325;color:#cfc6ae}
+.res td:last-child{text-align:right;color:#efe9db;font-variant-numeric:tabular-nums;white-space:nowrap}
+.res tr.total td{border-bottom:0;border-top:2px solid #c9a227;font-weight:700;font-size:1.25rem;color:#e8c872}
+.note{font:14px/1.6 Arial,sans-serif;color:#a89a78;background:#12100a;border:1px solid #3a3325;border-radius:10px;padding:14px 16px;margin:16px 0}
+.note b{color:#e8c872;font-weight:700}
+footer{font:14px/1.6 Arial,sans-serif;color:#8d8467;padding:40px 0 30px}
+footer p{margin:6px 0}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora de finiquito orientativa","url":"https://aulabrava-lab.github.io/finiquito/","description":"Calcula el finiquito orientativo al terminar un contrato: días trabajados del mes, pagas extra y vacaciones no disfrutadas.","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"es","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
+</head><body><div class="w">
+<div class="brand"><span>AULABRAVA</span><a href="/">Todas las herramientas</a></div>
+<h1>Calculadora de finiquito</h1>
+<p class="sub">Cuánto te corresponde, de forma orientativa, al terminar un contrato: los días trabajados del mes, la parte de las pagas extra y las vacaciones no disfrutadas. Las fórmulas están a la vista y todo se calcula en tu navegador.</p>
+<div class="card">
+<label for="sal">Salario bruto mensual (€)</label>
+<input id="sal" type="number" min="0" step="0.01" placeholder="Ej. 1500">
+<label for="pag">Pagas al año</label>
+<select id="pag"><option value="14">14 (doce mensualidades + dos extras)</option><option value="12">12 (pagas extra prorrateadas)</option></select>
+<label for="vac">Días de vacaciones al año (por convenio o contrato)</label>
+<input id="vac" type="number" min="0" step="0.5" value="30">
+<label for="dis">Días de vacaciones ya disfrutados este año</label>
+<input id="dis" type="number" min="0" step="0.5" value="0">
+<label for="fin">Fecha de salida (último día trabajado)</label>
+<input id="fin" type="date">
+<label class="check"><input type="checkbox" id="temp" onchange="document.getElementById('iniwrap').style.display=this.checked?'block':'none'"> Es un contrato temporal que llega a su fin: añade la indemnización de 12 días de salario por año trabajado (art. 49.1.c del Estatuto de los Trabajadores).</label>
+<div id="iniwrap" style="display:none">
+<label for="ini">Fecha de inicio del contrato</label>
+<input id="ini" type="date">
+</div>
+<button onclick="calc()" data-goatcounter-click="finiquito-calcular">Calcular finiquito</button>
+<div class="res" id="res">
+<table>
+<tr><td>Días trabajados del mes de salida</td><td id="rA"></td></tr>
+<tr><td>Parte proporcional de pagas extra</td><td id="rB"></td></tr>
+<tr><td>Vacaciones no disfrutadas</td><td id="rC"></td></tr>
+<tr id="rowD" style="display:none"><td>Indemnización por fin de contrato temporal</td><td id="rD"></td></tr>
+<tr class="total"><td>Finiquito orientativo (bruto)</td><td id="rT"></td></tr>
+</table>
+</div>
+</div>
+<div class="note"><b>Cómo lo calcula.</b> Salario por día = salario bruto mensual ÷ 30. Mes de salida: se cuentan los días trabajados hasta la fecha de salida incluida. Pagas extra: con 14 pagas, se suma la parte del año trabajada de dos pagas (devengo anual, 1 de enero a 31 de diciembre); con 12, ya están prorrateadas en cada nómina. Vacaciones: los días del año que te corresponden por tiempo trabajado menos los disfrutados, pagados a salario por día. Supuestos: salario constante todo el año y año de 365 días.</div>
+<div class="note"><b>Orientativa, no es asesoramiento laboral.</b> No incluye indemnizaciones por despido (salvo la casilla de contrato temporal), pagas de beneficios, pluses ni retenciones: el resultado es bruto. Tu convenio colectivo puede fijar más vacaciones u otro devengo de pagas: ajústalo en los campos. Si hay desacuerdo, puedes pedir que un representante de los trabajadores esté presente al firmar el recibo del finiquito. Fuentes oficiales: <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430">Estatuto de los Trabajadores (BOE)</a>, art. 31 (pagas extra), art. 38 (vacaciones) y art. 49 (extinción del contrato), consultados el 2 de diciembre de 2026.</div>
+<footer>
+<p>Gratis, sin registro y sin cookies de seguimiento: los cálculos se hacen en tu navegador y no guardamos ningún dato.</p>
+<p>Hecho por Aulabrava · <a href="/privacidad.html">Privacidad</a> · <a href="/">Más herramientas</a></p>
+</footer>
+</div>
+<script>
+function eur(n){return n.toLocaleString('es-ES',{style:'currency',currency:'EUR'})}
+function calc(){
+var sal=parseFloat(document.getElementById('sal').value);
+var pag=parseInt(document.getElementById('pag').value,10);
+var vac=parseFloat(document.getElementById('vac').value)||0;
+var dis=parseFloat(document.getElementById('dis').value)||0;
+var fv=document.getElementById('fin').value;
+if(!sal||sal<=0){document.getElementById('sal').focus();return}
+if(!fv){document.getElementById('fin').focus();return}
+var fin=new Date(fv+'T12:00:00');
+var diaSal=sal/30;
+var y=fin.getFullYear();
+var ene1=new Date(y,0,1);
+var diasAno=Math.round((fin-ene1)/864e5)+1;
+var A=diaSal*fin.getDate();
+var B=pag===14?2*sal*diasAno/365:0;
+var dev=vac*diasAno/365;
+var pend=Math.max(0,dev-dis);
+var C=pend*diaSal;
+var D=0;
+var tmp=document.getElementById('temp').checked;
+var iv=document.getElementById('ini').value;
+if(tmp&&iv){
+var ini=new Date(iv+'T12:00:00');
+var anos=Math.max(0,(fin-ini)/864e5)/365;
+D=12*diaSal*anos;
+}
+document.getElementById('rA').textContent=eur(A)+' ('+fin.getDate()+' días)';
+document.getElementById('rB').textContent=pag===14?eur(B):'prorrateadas';
+document.getElementById('rC').textContent=eur(C)+' ('+(Math.round(pend*10)/10).toLocaleString('es-ES')+' días)';
+document.getElementById('rowD').style.display=tmp?'table-row':'none';
+if(tmp)document.getElementById('rD').textContent=eur(D);
+document.getElementById('rT').textContent=eur(A+B+C+D);
+document.getElementById('res').style.display='block';
+}
+</script>
+<script data-goatcounter="https://aulabrava.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
