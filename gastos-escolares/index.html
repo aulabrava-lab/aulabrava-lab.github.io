@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Presupuesto de gastos escolares por hijo | Aulabrava</title>
+<meta name="description" content="Calcula el gasto escolar de cada hijo: libros, material, uniforme, comedor, transporte y extraescolares. Pon tus importes, ve el total y el coste mensual. Gratis y sin registro.">
+<style>
+body{font-family:system-ui,Segoe UI,Roboto,sans-serif;margin:0;background:#f6f7f9;color:#1d2433}
+header,main,footer{max-width:820px;margin:auto;padding:16px}
+h1{font-size:1.6rem;margin:.2em 0}.sub,.note{color:#556;font-size:.85rem}
+.card{background:#fff;border-radius:10px;padding:14px;margin:12px 0;box-shadow:0 1px 3px #0002}
+input,select,button{font:inherit;padding:6px 8px;border:1px solid #bbc;border-radius:6px}
+button{background:#1f5fbf;color:#fff;border:0;cursor:pointer}button.sec{background:#e6e9f0;color:#1d2433}
+.row{display:flex;gap:8px;align-items:center;margin:6px 0;flex-wrap:wrap}
+.row .t{flex:1;min-width:170px}.row input[type=number]{width:110px;text-align:right}
+.tot{font-size:1.3rem;font-weight:700}.kids span{display:inline-block;background:#e6e9f0;border-radius:14px;padding:3px 10px;margin:2px;cursor:pointer}
+.kids span.on{background:#1f5fbf;color:#fff}
+@media print{.noprint{display:none}body{background:#fff}.card{box-shadow:none}}
+</style><link rel="canonical" href="https://aulabrava-lab.github.io/gastos-escolares/"><meta property="og:title" content="Presupuesto de gastos escolares por hijo | Aulabrava"><meta property="og:description" content="Calcula el gasto escolar de cada hijo: libros, material, uniforme, comedor, transporte y extraescolares. Pon tus importes, ve el total y el coste mensual. Gratis y sin registro."><meta property="og:type" content="website"><meta property="og:url" content="https://aulabrava-lab.github.io/gastos-escolares/"><meta property="og:image" content="https://aulabrava-lab.github.io/og.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Presupuesto de gastos escolares gratis", "url": "https://aulabrava-lab.github.io/gastos-escolares/", "description": "Calcula el gasto escolar de cada hijo: libros, material, uniforme, comedor, transporte y extraescolares. Pon tus importes, ve el total y el coste mensual. Gratis y sin registro.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script></head><body>
+<header><div class="sub"><a href="/" style="color:inherit">Aulabrava</a></div><h1>Presupuesto de gastos escolares</h1>
+<div class="sub">Pon tus importes reales, sin registro. Los datos se quedan en tu navegador. No usamos precios medios inventados.</div></header>
+<main>
+<div class="card noprint"><div class="kids" id="kids"></div>
+<div class="row"><input id="kn" placeholder="Nombre del hijo/a"><button id="ka">Añadir hijo/a</button><button class="sec" id="kd">Quitar este</button></div></div>
+<div class="card" id="lst"></div>
+<div class="card"><div class="row"><span class="t">Total de este hijo/a (curso)</span><span class="tot" id="t1">0,00 €</span></div>
+<div class="row"><span class="t">Total de todos los hijos</span><span class="tot" id="t2">0,00 €</span></div>
+<div class="row"><span class="t">Meses para repartirlo <small>(hasta 12)</small></span><input type="number" id="mm" value="10" min="1" max="12" style="width:70px"></div>
+<div class="row"><span class="t">Reparto mensual (todos)</span><span class="tot" id="t3">0,00 €</span></div>
+<div class="row noprint"><button id="prt" class="sec">Imprimir</button><button id="rst" class="sec">Vaciar este hijo/a</button></div></div>
+<div class="card note">Consejo: apunta lo que ya tienes del curso anterior con 0 € para no comprarlo dos veces. Para becas y ayudas al estudio consulta fuentes oficiales: <a href="https://www.educacionyfp.gob.es" rel="noopener">Ministerio de Educación, FP y Deportes</a> y la consejería de educación de tu comunidad.</div>
+<div class="card noprint"><b>¿Quieres un aviso con el plazo de ayudas al estudio de tu comunidad?</b>
+<form method="post" action="https://api.web3forms.com/submit"><input type="hidden" name="access_key" value="ec8566a2-997e-42ec-95de-10b1a513db5e"><input type="hidden" name="subject" value="Gastos escolares: lista de espera"><input type="checkbox" name="botcheck" style="display:none"><input type="hidden" name="mvp" value="gastos-escolares">
+<input type="email" name="email" required placeholder="tu@email.com"> <button>Avísame</button><label style="display:flex;gap:6px;align-items:flex-start;font-size:12px;margin-top:8px"><input type="checkbox" name="privacidad" required style="margin-top:2px"> Acepto la <a href="/privacidad.html">política de privacidad</a>.</label></form>
+<div class="note">Solo usaremos tu email para avisarte de esta herramienta, segun la <a href="/privacidad.html">politica de privacidad</a>. Puedes pedir la baja en cualquier momento.</div></div>
+</main><footer class="note">Aulabrava · herramienta gratuita</footer>
+<script>
+const K='aulabrava_escolar_v1',CAT=['Libros de texto','Material escolar','Uniforme / ropa deportiva','Mochila y estuche','Comedor','Transporte escolar','Actividades extraescolares','Excursiones y salidas','Cuota AMPA / asociación','Seguro escolar','Dispositivos / tecnología','Otros'];
+let S=JSON.parse(localStorage.getItem(K)||'null')||{k:[{n:'Hijo/a 1',v:{}}],i:0,m:10};
+const $=i=>document.getElementById(i),f=x=>x.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' €',sv=()=>localStorage.setItem(K,JSON.stringify(S));
+const sum=k=>CAT.reduce((a,c)=>a+(parseFloat(k.v[c])||0),0);
+function R(){
+ $('kids').innerHTML=S.k.map((k,i)=>`<span class="${i==S.i?'on':''}" data-i="${i}">${k.n.replace(/[<>&]/g,'')}</span>`).join('');
+ document.querySelectorAll('#kids span').forEach(s=>s.onclick=()=>{S.i=+s.dataset.i;sv();R()});
+ const k=S.k[S.i];
+ $('lst').innerHTML='<b>'+k.n.replace(/[<>&]/g,'')+'</b>'+CAT.map((c,j)=>`<div class="row"><span class="t">${c}</span><input type="number" min="0" step="0.01" data-c="${j}" value="${k.v[c]??''}" placeholder="0,00"> €</div>`).join('');
+ document.querySelectorAll('#lst input').forEach(e=>e.oninput=()=>{const c=CAT[+e.dataset.c];if(e.value==='')delete k.v[c];else k.v[c]=e.value;sv();T()});
+ $('mm').value=S.m;T();
+}
+function T(){const a=S.k.reduce((x,k)=>x+sum(k),0);$('t1').textContent=f(sum(S.k[S.i]));$('t2').textContent=f(a);$('t3').textContent=f(a/Math.max(1,Math.min(12,S.m)))}
+$('ka').onclick=()=>{const v=$('kn').value.trim()||('Hijo/a '+(S.k.length+1));S.k.push({n:v,v:{}});S.i=S.k.length-1;$('kn').value='';sv();R()};
+$('kd').onclick=()=>{if(S.k.length>1){S.k.splice(S.i,1);S.i=0;sv();R()}};
+$('rst').onclick=()=>{S.k[S.i].v={};sv();R()};
+$('mm').oninput=e=>{S.m=Math.max(1,Math.min(12,+e.target.value||1));sv();T()};
+$('prt').onclick=()=>print();R();
+</script><script data-goatcounter="https://aulabrava.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>
