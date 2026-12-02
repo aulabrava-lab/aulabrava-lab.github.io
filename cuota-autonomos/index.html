@@ -1,0 +1,119 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora cuota de autónomos 2026: cuánto pagarás según tus ingresos | Aulabrava</title>
+<meta name="description" content="Calcula tu cuota de autónomos de 2026 con las tablas oficiales de la Seguridad Social: tramo por rendimientos, base mínima y desglose de la cuota mensual. Gratis y con las fórmulas a la vista.">
+<link rel="canonical" href="https://aulabrava-lab.github.io/cuota-autonomos/">
+<meta property="og:title" content="Calculadora cuota de autónomos 2026 | Aulabrava"><meta property="og:description" content="Tramo, base y cuota mensual con las tablas oficiales RETA de 2026. Fórmulas a la vista, fuentes oficiales. Gratis."><meta property="og:type" content="website"><meta property="og:url" content="https://aulabrava-lab.github.io/cuota-autonomos/"><meta property="og:image" content="https://aulabrava-lab.github.io/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0e0c09;color:#efe9db;font:18px/1.6 Georgia,'Times New Roman',serif}
+.w{max-width:720px;margin:0 auto;padding:0 22px}
+a{color:#e8c872}
+.brand{display:flex;justify-content:space-between;align-items:center;padding:26px 0 0;font:700 13px/1 Arial,sans-serif;letter-spacing:.28em;color:#c9a227}
+.brand a{font:13px Arial,sans-serif;letter-spacing:0;color:#a89a78;text-decoration:none}
+h1{font-weight:400;font-size:clamp(30px,6vw,46px);line-height:1.1;margin:44px 0 10px}
+.sub{color:#b6ab8f;margin:0 0 26px;max-width:620px}
+.card{border:1px solid #3a3325;border-radius:14px;padding:22px;margin:14px 0;background:#12100a}
+label{display:block;font:13px Arial,sans-serif;color:#a89a78;margin:14px 0 4px}
+input{font:17px Arial,sans-serif;padding:13px;width:100%;border-radius:8px;border:1px solid #4a4230;background:#1a1710;color:#efe9db}
+button{background:#e8c872;color:#141109;border:0;border-radius:8px;padding:14px 22px;font:700 16px Arial,sans-serif;cursor:pointer;margin-top:18px}
+.res{display:none;margin-top:26px}
+.res table{width:100%;border-collapse:collapse;font:16px/1.5 Arial,sans-serif}
+.res td{padding:10px 4px;border-bottom:1px solid #3a3325;color:#cfc6ae}
+.res td:last-child{text-align:right;color:#efe9db;font-variant-numeric:tabular-nums;white-space:nowrap}
+.res tr.total td{border-bottom:0;border-top:2px solid #c9a227;font-weight:700;font-size:1.25rem;color:#e8c872}
+.res tr.sub2 td{font-size:0.85rem;color:#8d8467;border-bottom:0;padding:4px 4px 10px}
+.note{font:14px/1.6 Arial,sans-serif;color:#a89a78;background:#12100a;border:1px solid #3a3325;border-radius:10px;padding:14px 16px;margin:16px 0}
+.note b{color:#e8c872;font-weight:700}
+footer{font:14px/1.6 Arial,sans-serif;color:#8d8467;padding:40px 0 30px}
+footer p{margin:6px 0}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora cuota de autónomos 2026","url":"https://aulabrava-lab.github.io/cuota-autonomos/","description":"Calcula la cuota mensual de autónomos en 2026 según los tramos oficiales de rendimientos netos del RETA.","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"es","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
+</head><body><div class="w">
+<div class="brand"><span>AULABRAVA</span><a href="/">Todas las herramientas</a></div>
+<h1>Cuota de autónomos 2026</h1>
+<p class="sub">Cuánto pagarás cada mes a la Seguridad Social según lo que ganes, con las tablas oficiales del RETA para 2026. Las fórmulas están a la vista y todo se calcula en tu navegador.</p>
+<div class="card">
+<label for="ren">Rendimiento neto mensual estimado (€/mes)</label>
+<input id="ren" type="number" min="0" step="0.01" placeholder="Ej. 1400">
+<label for="base">Base de cotización que quieres elegir (€/mes, se rellena sola con la mínima de tu tramo)</label>
+<input id="base" type="number" min="0" step="0.01" placeholder="Se calcula al introducir el rendimiento">
+<button onclick="calc()" data-goatcounter-click="cuota-calcular">Calcular cuota</button>
+<div class="res" id="res">
+<table>
+<tr><td>Tu tramo de rendimientos</td><td id="rTramo"></td></tr>
+<tr><td>Base de cotización elegida</td><td id="rBase"></td></tr>
+<tr class="sub2"><td colspan="2" id="rRango"></td></tr>
+<tr><td>Contingencias comunes (28,30%)</td><td id="rCC"></td></tr>
+<tr><td>Contingencias profesionales (1,30%)</td><td id="rCP"></td></tr>
+<tr><td>Cese de actividad (0,90%)</td><td id="rCe"></td></tr>
+<tr><td>Formación profesional (0,10%)</td><td id="rFP"></td></tr>
+<tr><td>MEI (0,90%)</td><td id="rMEI"></td></tr>
+<tr class="total"><td>Cuota mensual orientativa</td><td id="rT"></td></tr>
+<tr class="sub2"><td>Al año</td><td id="rA"></td></tr>
+</table>
+</div>
+</div>
+<div class="note"><b>Cómo lo calcula.</b> Tu rendimiento neto mensual encaja en un tramo de las tablas oficiales de 2026 (tabla reducida hasta 1.166,70 €/mes; tabla general a partir de ahí). Cada tramo tiene una base mínima y una máxima: tú eliges base dentro de ese rango (por defecto se usa la mínima, que es lo habitual). La cuota es la base multiplicada por los tipos: 28,30% contingencias comunes + 1,30% contingencias profesionales + 0,90% cese de actividad + 0,10% formación + 0,90% MEI (31,50% en total).</div>
+<div class="note"><b>Qué rendimiento poner.</b> El que cuenta es tu rendimiento neto computable: ingresos menos gastos deducibles, más las cuotas de autónomos que hayas pagado, y con una deducción genérica del 7% (3% si eres societario). Una aproximación práctica: tu beneficio mensual antes de IRPF. A final de año la Tesorería regulariza: si cotizaste por un tramo distinto al que te corresponde por tus rendimientos reales, te devuelven o te reclaman la diferencia.</div>
+<div class="note"><b>Si es tu primera alta (tarifa plana).</b> Para altas nuevas, la Tesorería está aplicando en 2026 una cuota reducida de 80 €/mes + MEI (en total unos 88,6 €/mes) durante los primeros 12 meses, prorrogables otros 12 si prevés rendimientos por debajo del SMI. Comprueba el importe exacto en Import@ss el día de tu alta, porque la cuantía de 2026 aún no la ha fijado una Ley de Presupuestos.</div>
+<div class="note"><b>Orientativa, no es asesoramiento.</b> No incluye recargos, bonificaciones autonómicas ni las reglas especiales de autónomos societarios, familiares colaboradores o pluriactividad. La base definitiva la regulariza la TGSS con tus rendimientos reales. Fuentes oficiales: <a href="https://www.seg-social.es/wps/portal/wss/internet/Trabajadores/CotizacionRecaudacionTrabajadores/36537/redautonomos?changeLanguage=es">tablas de bases y tipos RETA 2026 de la Seguridad Social</a> (Real Decreto-ley 3/2026 y Orden PJC/297/2026), consultadas el 2 de diciembre de 2026.</div>
+<footer>
+<p>Gratis, sin registro y sin cookies de seguimiento: los cálculos se hacen en tu navegador y no guardamos ningún dato.</p>
+<p>Hecho por Aulabrava · <a href="/privacidad.html">Privacidad</a> · <a href="/">Más herramientas</a></p>
+</footer>
+</div>
+<script>
+var TRAMOS=[
+["hasta 670",653.59,718.94],
+["670,01 a 900",718.95,900],
+["900,01 a 1.166,69",849.67,1166.70],
+["1.166,70 a 1.300",950.98,1300],
+["1.300,01 a 1.500",960.78,1500],
+["1.500,01 a 1.700",960.78,1700],
+["1.700,01 a 1.850",1143.79,1850],
+["1.850,01 a 2.030",1209.15,2030],
+["2.030,01 a 2.330",1274.51,2330],
+["2.330,01 a 2.760",1356.21,2760],
+["2.760,01 a 3.190",1437.91,3190],
+["3.190,01 a 3.620",1519.61,3620],
+["3.620,01 a 4.050",1601.31,4050],
+["4.050,01 a 6.000",1732.03,5101.20],
+["más de 6.000",1928.10,5101.20]];
+var LIMITES=[670,900,1166.69,1300,1500,1700,1850,2030,2330,2760,3190,3620,4050,6000];
+function tramoDe(r){for(var i=0;i<LIMITES.length;i++){if(r<=LIMITES[i])return i}return LIMITES.length}
+function eur(n){return n.toLocaleString('es-ES',{style:'currency',currency:'EUR'})}
+var lastTramo=-1;
+document.getElementById('ren').addEventListener('input',function(){
+var r=parseFloat(this.value);
+if(isNaN(r)||r<0)return;
+var t=tramoDe(r);
+if(t!==lastTramo){lastTramo=t;document.getElementById('base').value=TRAMOS[t][1].toFixed(2)}
+});
+function calc(){
+var r=parseFloat(document.getElementById('ren').value);
+if(isNaN(r)||r<0){document.getElementById('ren').focus();return}
+var t=tramoDe(r);lastTramo=t;
+var mn=TRAMOS[t][1],mx=TRAMOS[t][2];
+var b=parseFloat(document.getElementById('base').value);
+if(isNaN(b)||b<=0){b=mn}
+var aviso='';
+if(b<mn){aviso='Ojo: la base elegida está por debajo de la mínima de tu tramo ('+eur(mn)+'). Se muestra con la mínima.';b=mn}
+else if(b>mx){aviso='Ojo: la base elegida supera la máxima de tu tramo ('+eur(mx)+'). Se muestra con la máxima.';b=mx}
+else{aviso='En tu tramo puedes elegir base entre '+eur(mn)+' y '+eur(mx)+'.'}
+var cc=b*0.283,cp=b*0.013,ce=b*0.009,fp=b*0.001,mei=b*0.009;
+var tot=cc+cp+ce+fp+mei;
+document.getElementById('rTramo').textContent=TRAMOS[t][0]+' €/mes';
+document.getElementById('rBase').textContent=eur(b);
+document.getElementById('rRango').textContent=aviso;
+document.getElementById('rCC').textContent=eur(cc);
+document.getElementById('rCP').textContent=eur(cp);
+document.getElementById('rCe').textContent=eur(ce);
+document.getElementById('rFP').textContent=eur(fp);
+document.getElementById('rMEI').textContent=eur(mei);
+document.getElementById('rT').textContent=eur(tot);
+document.getElementById('rA').textContent=eur(tot*12);
+document.getElementById('res').style.display='block';
+}
+</script>
+<script data-goatcounter="https://aulabrava.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
