@@ -3,35 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Menú semanal y lista de la compra | Aulabrava</title>
-<meta name="description" content="Genera tu menú semanal con lista de la compra y recetas paso a paso. Filtra alergias e intolerancias, dieta y presupuesto. Gratis, sin registro y funciona sin conexión.">
-<meta name="theme-color" content="#2E6FBA">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%232E6FBA'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
-<style>:root{--bg:#F3F8FC;--ink:#17324D;--muted:#56708C;--brand:#2E6FBA;--brand-d:#245A91;--ok:#1E88A8;--ok-bg:#E3F1F8;--card:#fff;--line:#D5E3F0;--soft:#E6F0F9;--warn:#9A5B00;--warn-bg:#FFF3D6;--r:14px;--sh:0 1px 2px rgba(23,50,77,.06),0 6px 18px rgba(23,50,77,.07)}
+<title>Semana Resuelta · Menú, compra y recetas en dos minutos | Aulabrava</title>
+<meta name="description" content="Semana Resuelta: menú semanal, lista de la compra con precios reales de Mercadona, Dia y Carrefour, comparativa entre supermercados y recetas paso a paso. Filtra alergias, dieta y presupuesto. Gratis, sin registro y sin conexión.">
+<meta name="theme-color" content="#0E2A47">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230E2A47'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Cpath d='M22 33l7 7 14-14' fill='none' stroke='%233EC98F' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>:root{
+ --bg:#EEF3F8;--ink:#0F2540;--muted:#5A7186;--brand:#1257B0;--brand-d:#0D4589;
+ --ok:#178A5B;--ok-bg:#E2F5EC;--mint:#3EC98F;--card:#fff;--line:#D9E4EF;--soft:#E9F1F9;
+ --warn:#9A5B00;--warn-bg:#FFF3D6;--est:#8A6D1A;--est-bg:#FBF3D7;--sd:#9AA7B4;
+ --head1:#0E2A47;--head2:#12406E;
+ --r:16px;--sh:0 1px 2px rgba(15,37,64,.05),0 10px 28px rgba(15,37,64,.09)
+}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 h1,h2,h3{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;line-height:1.2;margin:0}
 button,input,select{font:inherit;color:inherit}
-.wrap{max-width:980px;margin:0 auto;padding:0 16px}
-header.top{padding:18px 0 6px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+header.top{margin:0 -16px;padding:22px 16px 30px;background:linear-gradient(135deg,var(--head1) 0%,var(--head2) 60%,#17548F 100%);color:#fff;border-radius:0 0 28px 28px;box-shadow:var(--sh)}
 .brand{display:flex;align-items:center;gap:10px;font-family:Georgia,serif;font-weight:700;font-size:1.05rem}
-.brand small{font:500 .8rem system-ui,sans-serif;color:var(--muted);margin-left:auto}
-.logo{width:34px;height:34px;flex:none}
-.hero{padding:18px 0 8px}
-.hero h1{font-size:clamp(1.7rem,5.5vw,2.6rem);letter-spacing:-.01em}
-.hero p{color:var(--muted);max-width:60ch;margin:.6rem 0 0}
-.badges{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
-.badges li{background:var(--ok-bg);color:var(--ok);border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:600}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:18px;margin:16px 0}
-.card h2{font-size:1.2rem;margin-bottom:4px}
+.brand small{font:500 .8rem system-ui,sans-serif;color:#B9CBDD;margin-left:auto}
+.logo{width:36px;height:36px;flex:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))}
+.hero{padding:22px 0 2px;max-width:720px}
+.hero .kicker{display:inline-block;font:700 .8rem system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#0E2A47;background:var(--mint);border-radius:999px;padding:4px 14px;margin:0 0 14px}
+.hero h1{font-size:clamp(1.8rem,5.5vw,2.7rem);letter-spacing:-.015em;color:#fff}
+.hero .sub{color:#C6D6E6;max-width:62ch;margin:.7rem 0 0;font-size:1.02rem}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.badges li{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#E8F1FA;border-radius:999px;padding:4px 12px;font-size:.84rem;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:20px;margin:18px 0}
+.card h2{font-size:1.25rem;margin-bottom:4px}
 .card .hint{color:var(--muted);font-size:.9rem;margin:0 0 12px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media(max-width:640px){.grid2{grid-template-columns:1fr}}
 fieldset{border:0;padding:0;margin:0}
 legend{font-weight:700;padding:0;margin-bottom:6px}
 .stepper{display:flex;align-items:center;gap:10px}
-.stepper button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--soft);font-size:1.4rem;line-height:1;cursor:pointer}
+.stepper button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--soft);font-size:1.4rem;line-height:1;cursor:pointer}
+.stepper button:hover{border-color:var(--brand);color:var(--brand)}
 .stepper output{min-width:2ch;text-align:center;font-size:1.3rem;font-weight:700}
 .field-label{font-weight:700;display:block;margin-bottom:4px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -45,10 +53,10 @@ legend{font-weight:700;padding:0;margin-bottom:6px}
 .num{display:flex;align-items:center;gap:8px}
 .num input{width:110px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-size:1.05rem}
 .num input:focus-visible,details summary:focus-visible,button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #2B6CB0;outline-offset:2px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;background:var(--brand);color:#fff;font-weight:700;padding:13px 22px;cursor:pointer;font-size:1.05rem;min-height:46px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;background:var(--brand);color:#fff;font-weight:700;padding:13px 22px;cursor:pointer;font-size:1.05rem;min-height:46px;box-shadow:0 4px 14px rgba(18,87,176,.28)}
 .btn:hover{background:var(--brand-d)}
-.btn.sec{background:#fff;color:var(--ink);border:1.5px solid var(--line);font-weight:600}
-.btn.sec:hover{background:var(--soft)}
+.btn.sec{background:#fff;color:var(--ink);border:1.5px solid var(--line);font-weight:600;box-shadow:none}
+.btn.sec:hover{background:var(--soft);border-color:#B8CADD}
 .btn.sm{padding:7px 12px;font-size:.9rem;min-height:38px;border-radius:10px}
 .btn[disabled]{opacity:.5;cursor:not-allowed}
 .status{margin:12px 0 0;font-size:.92rem;color:var(--muted)}
@@ -78,18 +86,18 @@ details.avoid summary{cursor:pointer;font-weight:600;padding:6px 0}
  .dg-cell select{font-size:.76rem;padding:4px 2px;width:100%}
  .dg-cell input{width:18px;height:18px}
 }
-.tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;display:flex;gap:6px;border-bottom:1px solid var(--line)}
-.tabs button{flex:1;padding:11px 8px;border:1.5px solid var(--line);background:#fff;border-radius:10px;font-weight:700;cursor:pointer}
-.tabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tabs{position:sticky;top:0;z-index:5;background:rgba(238,243,248,.92);backdrop-filter:blur(6px);padding:10px 0;display:flex;gap:8px;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;padding:11px 8px;border:1.5px solid var(--line);background:#fff;border-radius:12px;font-weight:700;cursor:pointer;color:var(--muted)}
+.tabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 4px 12px rgba(15,37,64,.25)}
 .summary{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
-.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;flex:1;min-width:130px}
-.stat b{display:block;font-size:1.25rem;font-family:Georgia,serif}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;flex:1;min-width:130px;box-shadow:0 1px 2px rgba(15,37,64,.05)}
+.stat b{display:block;font-size:1.3rem;font-family:Georgia,serif}
 .stat span{font-size:.82rem;color:var(--muted)}
 .stat.over b{color:var(--warn)}
 .toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.day{background:#fff;border:1px solid var(--line);border-radius:var(--r);margin:12px 0;overflow:hidden}
-.day h3{font-size:1.05rem;padding:10px 16px;background:var(--soft)}
-.slot{display:flex;gap:12px;padding:12px 16px;border-top:1px solid var(--line);align-items:flex-start;flex-wrap:wrap}
+.day{background:#fff;border:1px solid var(--line);border-radius:var(--r);margin:12px 0;overflow:hidden;box-shadow:0 1px 2px rgba(15,37,64,.05)}
+.day h3{font-size:1.05rem;padding:11px 18px;background:linear-gradient(90deg,var(--soft),#F4F9FE);border-bottom:1px solid var(--line)}
+.slot{display:flex;gap:12px;padding:14px 18px;border-top:1px solid var(--line);align-items:flex-start;flex-wrap:wrap}
 .slot:first-of-type{border-top:0}
 .slot .when{width:64px;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;padding-top:3px}
 .slot .main{flex:1;min-width:200px}
@@ -97,33 +105,67 @@ details.avoid summary{cursor:pointer;font-weight:600;padding:6px 0}
 .dish+.dish{border-top:1px dashed var(--line);margin-top:10px;padding-top:10px}
 .dish .info{flex:1;min-width:180px}
 .dish .rol{font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:var(--brand);font-weight:700}
-.dish .name{font-weight:700;font-size:1.05rem;font-family:Georgia,serif}
+.dish .name{font-weight:700;font-size:1.08rem;font-family:Georgia,serif}
 .dish .meta{font-size:.85rem;color:var(--muted);margin-top:2px}
 .dish .acts{display:flex;gap:6px;flex-wrap:wrap}
 .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
-.tag{font-size:.75rem;background:var(--ok-bg);color:#1B5E7A;border-radius:999px;padding:2px 9px;font-weight:600}
+.tag{font-size:.75rem;background:var(--ok-bg);color:#14663F;border-radius:999px;padding:2px 9px;font-weight:600}
 .tag.c{background:var(--soft);color:var(--muted)}
-.sec-list{background:#fff;border:1px solid var(--line);border-radius:var(--r);margin:12px 0;overflow:hidden}
-.sec-list h3{font-size:1rem;padding:10px 16px;background:var(--soft);display:flex;justify-content:space-between;align-items:baseline}
+.sec-list{background:#fff;border:1px solid var(--line);border-radius:var(--r);margin:12px 0;overflow:hidden;box-shadow:0 1px 2px rgba(15,37,64,.05)}
+.sec-list h3{font-size:1rem;padding:11px 16px;background:var(--soft);display:flex;justify-content:space-between;align-items:baseline;margin:0}
 .sec-list h3 small{font:500 .8rem system-ui,sans-serif;color:var(--muted)}
 .item{display:flex;align-items:center;gap:12px;padding:10px 16px;border-top:1px solid var(--line);cursor:pointer}
 .item:first-of-type{border-top:0}
 .item input{width:22px;height:22px;accent-color:var(--ok);flex:none}
 .item .nm{flex:1}
 .item .qt{font-weight:700;white-space:nowrap}
-.item .pr{color:var(--muted);font-size:.85rem;min-width:62px;text-align:right}
+.item .pr{color:var(--muted);font-size:.88rem;min-width:64px;text-align:right}
 .item.done .nm,.item.done .qt{text-decoration:line-through;color:var(--muted)}
-.total{display:flex;justify-content:space-between;font-weight:700;font-size:1.1rem;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:var(--r)}
-.receta{background:#fff;border:1px solid var(--line);border-radius:var(--r);margin:12px 0;padding:6px 16px}
-.receta summary{cursor:pointer;padding:10px 0;font-family:Georgia,serif;font-size:1.15rem;font-weight:700;list-style-position:inside}
+.b{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border-radius:999px;font-size:.72rem;font-weight:800;flex:none;cursor:help}
+.b.ok{background:var(--ok-bg);color:var(--ok)}
+.b.est{background:var(--est-bg);color:var(--est)}
+.b.sd{background:#EDF1F5;color:var(--sd);font-size:.66rem;padding:0 6px}
+.cadenas{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.cad{padding:10px 18px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font-weight:700;cursor:pointer;color:var(--muted)}
+.cad.on{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 4px 12px rgba(18,87,176,.3)}
+.cad-nota{margin:6px 0 2px;font-size:.86rem;color:var(--muted)}
+.comp{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:16px 0;box-shadow:0 1px 2px rgba(15,37,64,.05)}
+.comp h3{font-size:1.05rem;margin:0 0 12px}
+.comp-row{display:grid;grid-template-columns:92px 1fr auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.comp-row:first-of-type{border-top:0}
+.comp-n{font-weight:700;font-size:.95rem}
+.comp-bar{height:14px;background:var(--soft);border-radius:999px;overflow:hidden}
+.comp-fill{display:block;height:100%;background:linear-gradient(90deg,#3E7CC4,var(--brand));border-radius:999px}
+.comp-row.best .comp-fill{background:linear-gradient(90deg,var(--mint),var(--ok))}
+.comp-t{font-weight:700;font-family:Georgia,serif;font-size:1.05rem}
+.comp-best{display:inline-block;font-size:.72rem;font-weight:800;color:var(--ok);background:var(--ok-bg);border-radius:999px;padding:2px 10px;margin-left:6px;text-transform:uppercase;letter-spacing:.04em}
+.tox{margin:22px 0 8px}
+.tox h3{font-size:1.15rem;margin:0 0 4px}
+.tox>.hint{margin:0 0 10px}
+.tox-card{background:#fff;border:1px solid var(--line);border-radius:14px;margin:10px 0;padding:4px 16px}
+.tox-card summary{cursor:pointer;padding:12px 0;display:flex;align-items:center;gap:10px;font-weight:700;list-style:none}
+.tox-card summary::-webkit-details-marker{display:none}
+.tox-card summary .tox-t{font-family:Georgia,serif;font-size:1.02rem}
+.nivel{flex:none;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;border-radius:999px;padding:3px 10px}
+.nivel.alta{background:var(--ok-bg);color:var(--ok)}
+.nivel.moderada{background:var(--est-bg);color:var(--est)}
+.nivel.emergente{background:var(--soft);color:var(--muted)}
+.tox-card p{font-size:.93rem;margin:4px 0 10px}
+.tox-attr{font-style:italic;color:var(--muted);font-size:.88rem!important;border-left:3px solid var(--line);padding-left:10px}
+.tox-src{margin:0 0 12px;padding-left:18px;font-size:.87rem}
+.tox-src a{color:var(--brand);word-break:break-all}
+.total{display:flex;justify-content:space-between;font-weight:700;font-size:1.15rem;padding:15px 18px;background:#fff;border:1px solid var(--line);border-radius:var(--r);font-family:Georgia,serif}
+.receta{background:#fff;border:1px solid var(--line);border-radius:var(--r);margin:12px 0;padding:6px 18px;box-shadow:0 1px 2px rgba(15,37,64,.05)}
+.receta summary{cursor:pointer;padding:12px 0;font-family:Georgia,serif;font-size:1.15rem;font-weight:700;list-style-position:inside}
 .receta .meta{font-size:.88rem;color:var(--muted);margin:0 0 6px}
 .receta h4{margin:14px 0 6px;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .receta ul{margin:0;padding-left:0;list-style:none;columns:2;column-gap:24px}
 @media(max-width:640px){.receta ul{columns:1}}
 .receta li{padding:3px 0;break-inside:avoid}
 .receta li b{font-weight:700}
-.receta ol{padding-left:1.4em;margin:0 0 12px}
-.receta ol li{padding:5px 0}
+.receta ol{padding-left:0;margin:0 0 12px;list-style:none;counter-reset:paso}
+.receta ol li{padding:8px 0 8px 42px;position:relative;counter-increment:paso;border-top:1px dashed var(--line)}
+.receta ol li::before{content:counter(paso);position:absolute;left:0;top:8px;width:28px;height:28px;border-radius:50%;background:var(--soft);color:var(--brand);font:700 .9rem/28px system-ui,sans-serif;text-align:center}
 .aviso{font-size:.85rem;color:var(--muted);margin:22px 0 40px;border-top:1px solid var(--line);padding-top:14px}
 .aviso p{margin:6px 0}
 .hidden{display:none!important}
@@ -131,14 +173,17 @@ details.avoid summary{cursor:pointer;font-weight:600;padding:6px 0}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:.92rem;z-index:20;box-shadow:var(--sh)}
 @media print{
  body{background:#fff;font-size:11pt}
- header.top .brand small,.hero .badges,#formulario,.tabs,.toolbar,.dish .acts,.btn,.toast,.avoid{display:none!important}
+ header.top .brand small,.hero .badges,#formulario,.tabs,.toolbar,.dish .acts,.btn,.toast,.avoid,.cadenas{display:none!important}
+ header.top{background:#fff;color:var(--ink);padding:0 0 10px}
+ .hero h1{color:var(--ink)}
+ .hero .sub{color:var(--muted)}
  .panel{display:block!important}
  #resultados .panel+.panel{page-break-before:always}
- .card,.day,.sec-list,.receta{box-shadow:none}
- details.receta>*{display:block}
+ .card,.day,.sec-list,.receta,.comp,.tox-card{box-shadow:none}
+ details.receta>*,details.tox-card>*{display:block}
  .receta[open] ul{columns:2}
 }
-@media(prefers-reduced-motion:no-preference){.btn,.chip span{transition:background .15s,border-color .15s}}
+@media(prefers-reduced-motion:no-preference){.btn,.chip span,.cad{transition:background .15s,border-color .15s}}
 .grid2.steppers{grid-template-columns:1fr 1fr}
 </style>
 </head>
@@ -146,13 +191,14 @@ details.avoid summary{cursor:pointer;font-weight:600;padding:6px 0}
 <div class="wrap">
 <header class="top">
  <div class="brand">
-  <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#2E6FBA"/><circle cx="32" cy="32" r="17" fill="none" stroke="#fff" stroke-width="4"/><path d="M32 22v20M26 22v8a6 6 0 0 0 12 0v-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+  <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#0E2A47"/><circle cx="32" cy="32" r="17" fill="none" stroke="#fff" stroke-width="4"/><path d="M22 33l7 7 14-14" fill="none" stroke="#3EC98F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
   <span>Aulabrava</span><small>Herramientas para el día a día</small>
  </div>
  <div class="hero">
-  <h1>Tu menú de la semana, sin darle vueltas</h1>
-  <p>Dinos cuántos sois, qué alergias hay en casa y cuánto quieres gastar. Te armamos el menú, la lista de la compra con cantidades y las recetas paso a paso.</p>
-  <ul class="badges"><li>Gratis y sin registro</li><li>Funciona sin conexión</li><li>Tus datos no salen de tu dispositivo</li></ul>
+  <p class="kicker">Semana Resuelta</p>
+  <h1>El menú, la compra y las recetas de tu semana, resueltas en dos minutos</h1>
+  <p class="sub">Dinos cuántos sois, qué alergias hay en casa y cuánto quieres gastar. Te armamos el menú, la lista de la compra con cantidades y precios reales de tu supermercado, la comparativa entre cadenas y las recetas paso a paso.</p>
+  <ul class="badges"><li>Gratis y sin registro</li><li>Funciona sin conexión</li><li>Precios reales fechados</li><li>Tus datos no salen de tu dispositivo</li></ul>
  </div>
 </header>
 <main>
@@ -161,7 +207,8 @@ details.avoid summary{cursor:pointer;font-weight:600;padding:6px 0}
 </main>
 <footer class="aviso">
  <p><strong>Alergias e intolerancias.</strong> Filtramos por los ingredientes de cada receta, no por las marcas que compres. Revisa siempre la etiqueta de los productos envasados (pueden contener trazas) y evita la contaminación cruzada al cocinar. Si hay una alergia grave, consulta con tu médico o alergólogo. Esta herramienta no sustituye un consejo médico ni una dieta pautada.</p>
- <p><strong>Precios.</strong> Son medias orientativas, no precios de un supermercado concreto.</p>
+ <p><strong>Precios.</strong> Los marcados con ✓ son precios reales de la tienda online de cada cadena, consultados el 2 de diciembre de 2026, en productos de marca propia salvo indicación. Los marcados con ≈ son medias orientativas. Los precios varían por tienda, provincia y ofertas; la app muestra siempre qué dato es verificado y cuál no.</p>
+ <p><strong>Compra con criterio.</strong> La sección de alternativas se basa en fuentes oficiales (EFSA, AESAN, OMS, OCU) con el nivel de evidencia indicado en cada ficha. Las opiniones de terceros se atribuyen como tales. No es consejo sanitario.</p>
  <p>Hecho por Aulabrava. Todo se calcula en tu navegador y se guarda solo en tu dispositivo.</p>
 </footer>
 </div>
@@ -789,6 +836,879 @@ RECETAS.push(
  'Hornea 12 minutos más. El bacalao desalado ya lleva sal: prueba antes de añadir más.']]
 );
 
+// Paso a paso detallado (técnica, tiempos y emplatado) para cada receta.
+// Se aplican sobre RECETAS tras cargar data.js y data2.js.
+const PASOS = {};
+PASOS['lentejas'] = [
+ 'Pon las lentejas pardinas en agua fría 10 minutos mientras preparas las verduras. No hace falta remojo largo con la pardina, pero ese breve baño iguala la cocción.',
+ 'Pela y corta la cebolla y la zanahoria en dados de 1 cm, el pimiento verde en tiras finas y la patata en dados de 2 cm (cascar la patata con el cuchillo en el último corte ayuda a que suelte almidón y ligue el caldo). Pica los ajos.',
+ 'Calienta el aceite en una cazuela amplia a fuego medio. Sofríe cebolla, pimiento y zanahoria 8 minutos hasta que la cebolla esté translúcida y dulce. Añade el ajo 1 minuto y, fuera del fuego, el pimentón, removiendo 20 segundos para que no se amargue.',
+ 'Incorpora las lentejas escurridas, el tomate triturado, el laurel y el agua fría. Lleva a ebullición, baja a fuego suave y cuece 30 minutos semitapado, espumando si hace falta.',
+ 'Añade la patata y la sal, y cuece 15-18 minutos más, hasta que la lenteja esté mantecosa y la patata ceda al pincharla. El caldo debe quedar ligado, ni aguado ni espeso: rectifica con un poco de agua caliente si se concentra demasiado.',
+ 'Retira el laurel y deja reposar 5 minutos tapado: el estofado se asienta y gana cuerpo. Emplata en platos hondos calientes y termina con un hilo de aceite de oliva crudo.'
+];
+PASOS['garbanzos_espinacas'] = [
+ 'Enjuaga los garbanzos cocidos bajo el grifo y escúrrelos bien: quitar el líquido de gobierno limpia el sabor del plato.',
+ 'Lava las espinacas y escúrrelas. Pica la cebolla en brunoise fina y los ajos en láminas.',
+ 'Calienta el aceite a fuego medio y sofríe la cebolla 6 minutos hasta que esté blanda. Añade el ajo y dora 1 minuto. Retira la sartén del fuego, añade pimentón y comino, y remueve 20 segundos.',
+ 'Vuelve al fuego, incorpora los garbanzos y el agua, y cuece 5 minutos para que tomen sabor.',
+ 'Añade las espinacas en dos tandas, removiendo hasta que se marchiten (2-3 minutos). Salpimienta y cuece 3 minutos más: deben quedar verdes y brillantes, no apagadas.',
+ 'Emplata en hondos calientes con un hilo de aceite crudo por encima. Un toque final de comino recién espolvoreado realza el conjunto.'
+];
+PASOS['alubias_verduras'] = [
+ 'Enjuaga y escurre las alubias cocidas. Corta la cebolla, el puerro (solo la parte blanca y verde clara, bien lavada) y la zanahoria en dados pequeños; el pimiento rojo, en tiras. Pica los ajos.',
+ 'Calienta el aceite en una cazuela a fuego medio-bajo y pocha cebolla, puerro y zanahoria 10 minutos con una pizca de sal hasta que estén muy tiernos, sin que tomen color.',
+ 'Añade el pimiento rojo y el ajo y sofríe 3 minutos. Fuera del fuego, incorpora el pimentón y remueve.',
+ 'Agrega el laurel y el agua, lleva a ebullición y cuece 10 minutos para fusionar sabores.',
+ 'Incorpora las alubias con cuidado y cuece 8-10 minutos a fuego suave, moviendo la cazuela en vaivén en lugar de remover con cuchara para no romperlas. Sala al final.',
+ 'Deja reposar 5 minutos: el caldo debe quedar ligeramente ligado. Emplata en hondos y decora con unas tiras de pimiento reservadas del sofrito.'
+];
+PASOS['ensalada_garbanzos'] = [
+ 'Enjuaga los garbanzos y escúrrelos muy bien; sécalos con un paño para que la vinagreta agarre.',
+ 'Cuece los huevos 10 minutos en agua hirviendo, enfría en agua con hielo, pela y corta en cuartos.',
+ 'Corta el tomate en dados, la cebolla en juliana fina (remójala 5 minutos en agua fría para suavizarla) y el pepino en medias lunas.',
+ 'Prepara la vinagreta emulsionando el aceite con el vinagre y una pizca de sal con un tenedor.',
+ 'Mezcla en un bol amplio garbanzos, verduras y atún desmigado. Aliña y deja reposar 10 minutos en la nevera para que los sabores se integren.',
+ 'Emplata en fuente o boles fríos, corona con los huevos en cuartos y termina con unas gotas de aceite.'
+];
+PASOS['arroz_pollo'] = [
+ 'Salpimienta los contramuslos. Calienta el aceite en una cazuela baja y ancha y dóralos 4-5 minutos por cara a fuego medio-alto hasta que la carne esté bien sellada. Reserva.',
+ 'En el mismo aceite sofríe la cebolla picada 5 minutos; añade el pimiento rojo en tiras y el ajo picado, y cocina 5 minutos más.',
+ 'Fuera del fuego añade el pimentón, remueve y vuelve al fuego con el tomate triturado. Sofríe 5 minutos hasta que el tomate oscurezca y pierda acidez.',
+ 'Incorpora el arroz y nácaralo 1-2 minutos en el sofrito. Añade el agua caliente, el doble y un tercio del volumen del arroz, prueba de sal y vuelve a poner el pollo encima.',
+ 'Cuece 12 minutos a fuego medio-fuerte y 6 más a fuego suave, añadiendo los guisantes en los últimos 5 minutos. No remuevas el arroz una vez añadido el caldo.',
+ 'Apaga, tapa con un paño limpio y reposa 5 minutos: el grano termina de abrirse. Emplata con el pollo sobre el arroz y unas tiras de pimiento del sofrito coronando.'
+];
+PASOS['arroz_verduras'] = [
+ 'Corta todas las verduras en dados de 1-2 cm, procurando tamaños parecidos para una cocción uniforme.',
+ 'Calienta el aceite en una cazuela amplia y saltea primero las verduras más firmes (cebolla, pimientos y judías verdes) 8 minutos a fuego medio-alto.',
+ 'Añade el calabacín y el ajo y cocina 4 minutos más. Fuera del fuego incorpora el pimentón, remueve, y vuelve con el tomate triturado: sofríe 5 minutos hasta que concentre.',
+ 'Añade el arroz, nácaralo 1-2 minutos y vierte el agua caliente con sal.',
+ 'Cuece 12 minutos a fuego medio-fuerte y 6 a fuego suave, sin remover, hasta que el grano esté en su punto y haya absorbido el líquido.',
+ 'Reposa 5 minutos tapado con un paño. Emplata en fuente honda con las verduras más vistosas arriba y un hilo de aceite crudo.'
+];
+PASOS['boloñesa'] = [
+ 'Pica cebolla, zanahoria y ajo muy finos (brunoise): un sofrito pequeño se funde en la salsa y la hace más elegante.',
+ 'Calienta el aceite a fuego medio y pocha cebolla y zanahoria 8-10 minutos hasta que estén muy blandas. Añade el ajo 1 minuto.',
+ 'Sube el fuego, incorpora la carne picada y dórala 6-8 minutos desmenuzándola con una cuchara de madera hasta que pierda el color crudo y suelte sus jugos.',
+ 'Añade el tomate triturado y el orégano, baja el fuego al mínimo y cocina 20-25 minutos semitapado, removiendo de vez en cuando, hasta que la salsa esté espesa y brillante. Salpimienta.',
+ 'Cuece los espaguetis en abundante agua con sal (10 g por litro) 1 minuto menos de lo que indica el paquete. Escurre reservando un cazo del agua de cocción.',
+ 'Termina la pasta 1 minuto dentro de la salsa con un chorrito del agua de cocción: el almidón la liga y la hace sedosa. Emplata en nidos altos con salsa por encima y pimienta recién molida.'
+];
+PASOS['macarrones_atun'] = [
+ 'Cuece los macarrones en abundante agua con sal siguiendo el tiempo del paquete menos 1 minuto. Escurre reservando un cazo del agua.',
+ 'Mientras, calienta el tomate frito en una sartén amplia a fuego suave con el orégano.',
+ 'Incorpora el atún bien escurrido y desmigado al tomate y calienta 2 minutos sin que se reseque.',
+ 'Añade la pasta escurrida a la salsa con un chorrito del agua de cocción y saltea 1 minuto para que se impregne.',
+ 'Retira del fuego, añade la mitad del queso y remueve hasta que funda y ligue.',
+ 'Emplata en platos hondos con el resto del queso por encima y una pizca más de orégano.'
+];
+PASOS['pasta_calabacin'] = [
+ 'Cuece los macarrones en agua con sal 1 minuto menos del tiempo indicado. Reserva un cazo del agua de cocción.',
+ 'Corta el calabacín en medias lunas de medio centímetro, la cebolla en juliana fina y los ajos en láminas.',
+ 'Calienta el aceite a fuego medio-alto y saltea la cebolla 3 minutos; añade el calabacín con sal y cocina 6-8 minutos hasta que esté tierno con bordes dorados. Incorpora el ajo el último minuto.',
+ 'Añade la pasta escurrida a la sartén con un chorrito del agua de cocción y la mitad del queso; saltea 1 minuto hasta que forme una crema ligera.',
+ 'Rectifica de sal y pimienta negra recién molida, generosa: le va muy bien al calabacín.',
+ 'Emplata en hondos con el resto del queso por encima y unas láminas de calabacín dorado coronando.'
+];
+PASOS['cubana'] = [
+ 'Cuece el arroz en el agua con sal 15-17 minutos hasta que esté suelto. Escurre si sobra líquido y mantén caliente.',
+ 'Calienta el tomate frito a fuego suave en un cazo pequeño.',
+ 'Pela los plátanos, córtalos a lo largo y fríelos en parte del aceite 2 minutos por cara hasta que estén dorados y caramelizados por fuera. Reserva sobre papel absorbente.',
+ 'En la misma sartén, con el aceite bien caliente, fríe los huevos dejando la yema líquida y los bordes ligeramente crujientes.',
+ 'Monta el plato: una base de arroz en cúpula, el tomate caliente a un lado, el plátano frito al otro y el huevo coronando.',
+ 'Sirve inmediatamente: la yema debe romperse sobre el arroz al primer corte. Un toque de sal en escamas sobre la yema eleva el plato.'
+];
+PASOS['pollo_horno'] = [
+ 'Precalienta el horno a 200 °C con calor arriba y abajo. Seca bien los contramuslos con papel de cocina: la piel seca es la que cruje.',
+ 'Mezcla el zumo de medio limón, el orégano, el pimentón, los ajos machacados, sal, pimienta y la mitad del aceite. Unta el pollo con esta marinada, también bajo la piel.',
+ 'Pela las patatas y córtalas en rodajas de 1,5 cm; la cebolla, en plumas, y el pimiento, en tiras. Mézclalas en la bandeja con el resto del aceite y sal.',
+ 'Coloca el pollo sobre las verduras con la piel hacia arriba y hornea 35 minutos.',
+ 'Sube a 220 °C y hornea 15-20 minutos más, hasta que la piel esté dorada y crujiente y los jugos salgan claros al pinchar el muslo.',
+ 'Reposa 5 minutos fuera del horno. Emplata el pollo sobre la cama de patatas y verduras, bañado con los jugos de la bandeja y unas rodajas de limón asado.'
+];
+PASOS['pollo_ajillo'] = [
+ 'Salpimienta los contramuslos y dóralos en el aceite caliente 4-5 minutos por cara a fuego medio-alto. Reserva.',
+ 'Baja el fuego y dora las láminas de ajo 1-2 minutos en el mismo aceite hasta que huelan, sin que se quemen.',
+ 'Devuelve el pollo, sube el fuego y vierte el vino blanco. Deja evaporar el alcohol 2-3 minutos con la cazuela destapada.',
+ 'Tapa y cocina a fuego suave 20-25 minutos, dando la vuelta a mitad, hasta que el pollo esté tierno y la salsa ligada.',
+ 'Mientras, prepara la ensalada con la lechuga troceada y el tomate en gajos, aliñada en el último momento.',
+ 'Emplata el pollo con su salsa de ajos por encima, perejil fresco picado y la ensalada al lado como contraste fresco.'
+];
+PASOS['pechuga_plancha'] = [
+ 'Cuece el arroz en el agua con sal 15-17 minutos y mantén caliente.',
+ 'Aplana ligeramente las pechugas con la palma o un rodillo para igualar el grosor: así se hacen por igual sin secarse. Salpimienta por ambas caras.',
+ 'Calienta una plancha o sartén antiadherente a fuego fuerte con un poco del aceite. Cocina las pechugas 3-4 minutos por cara sin moverlas, hasta que estén doradas y con el interior justo hecho (jugos claros).',
+ 'Deja reposar la carne 3 minutos tapada con papel de aluminio: los jugos se redistribuyen.',
+ 'Prepara la ensalada con lechuga, tomate y zanahoria rallada, aliñada con aceite, unas gotas de limón y sal.',
+ 'Emplata la pechuga fileteada en abanico sobre el arroz, con la ensalada al lado y una rodaja de limón.'
+];
+PASOS['albondigas'] = [
+ 'Mezcla la carne picada con el huevo, el pan rallado, un ajo picado, perejil, sal y pimienta. Trabaja lo justo: una masa sobremezclada da albóndigas duras. Forma bolas de 35-40 g con las manos húmedas.',
+ 'Pásalas por harina, sacude el exceso y dóralas en el aceite caliente 2 minutos por cara a fuego medio-alto. No hace falta que se hagan dentro. Reserva.',
+ 'En el mismo aceite pocha la cebolla y la zanahoria picadas 8 minutos; añade el otro ajo y 1 cucharada de la harina de enhinar, cocina 1 minuto y vierte el tomate triturado.',
+ 'Cuece la salsa 10 minutos hasta que espese, salpimienta y tritura si la quieres fina.',
+ 'Incorpora las albóndigas a la salsa y cuece 10-12 minutos a fuego suave, añadiendo los guisantes a los últimos 5 minutos. Mientras, cuece el arroz en el agua con sal 15-17 minutos.',
+ 'Emplata las albóndigas sobre el arroz, napadas de salsa, con unos guisantes y perejil fresco picado por encima.'
+];
+PASOS['hamburguesas'] = [
+ 'Precalienta el horno a 220 °C. Pela las patatas, córtalas en gajos y mézclalas con la mitad del aceite, sal y el pimentón. Hornea 30-35 minutos, dándoles la vuelta a mitad, hasta que estén doradas y crujientes.',
+ 'Mezcla la carne con el huevo, el ajo muy picado, perejil, sal y pimienta, trabajando lo mínimo. Forma 4 hamburguesas de grosor uniforme con una hendidura en el centro para que no se abomben.',
+ 'Enfría las hamburguesas 10 minutos en la nevera mientras se hacen las patatas: se asientan y no se deshacen.',
+ 'Cocina las hamburguesas en una sartén o plancha muy caliente con unas gotas de aceite, 3-4 minutos por cara, sin aplastarlas.',
+ 'Deja reposar 2-3 minutos antes de servir para que se reabsorban los jugos.',
+ 'Emplata la hamburguesa sobre los gajos de patata con una ensalada rápida de lechuga y tomate aliñada como guarnición fresca.'
+];
+PASOS['lomo_pimientos'] = [
+ 'Pela las patatas y córtalas en rodajas de 1 cm. Fríelas en el aceite a fuego medio 12-15 minutos hasta que estén tiernas; sube el fuego al final 2 minutos para dorarlas. Escurre y sala.',
+ 'Corta los pimientos en tiras anchas y saltea a fuego medio-alto 8-10 minutos con una pizca de sal hasta que estén tiernos y ligeramente tostados en los bordes. Añade los ajos en láminas al final. Reserva.',
+ 'Salpimienta los filetes de lomo y sácalos de la nevera 15 minutos antes: la carne a temperatura ambiente se cocina de forma más uniforme.',
+ 'Cocina el lomo en la misma sartén bien caliente 2 minutos por cara: el lomo se seca con facilidad, mejor justo que pasado.',
+ 'Monta el plato con una base de patatas, el lomo encima y los pimientos con sus ajos coronando, regado con el aceite de la sartén.',
+ 'Emplata en platos calientes y sirve enseguida, con una pizca de pimienta recién molida.'
+];
+PASOS['pisto_huevo'] = [
+ 'Corta calabacín, berenjena, pimientos y cebolla en dados de 1,5 cm. Sala la berenjena y déjala sudar 15 minutos para que suelte el amargor; sécala bien.',
+ 'Calienta el aceite y pocha la cebolla 5 minutos. Añade los pimientos y cocina 5 minutos más a fuego medio.',
+ 'Incorpora berenjena y calabacín y saltea 8-10 minutos hasta que estén tiernos con un ligero dorado.',
+ 'Añade el tomate triturado y una pizca de sal, baja el fuego y cocina 15 minutos removiendo de vez en cuando, hasta que el pisto esté meloso y sin agüilla.',
+ 'Fríe los huevos en aceite caliente con la yema líquida justo antes de servir.',
+ 'Emplata un nido de pisto caliente con el huevo encima, una pizca de sal en escamas sobre la yema y un hilo de aceite crudo.'
+];
+PASOS['ternera_guisada'] = [
+ 'Seca la ternera y sálala. Dórala en el aceite bien caliente por tandas, 2-3 minutos por cara: sin hacinamiento, para que selle y no cueza. Reserva.',
+ 'En el mismo aceite pocha la cebolla picada 8 minutos a fuego medio; añade los ajos y la zanahoria en rodajas gruesas y cocina 3 minutos.',
+ 'Fuera del fuego añade el pimentón, remueve, y vuelve con el tomate triturado. Sofríe 5 minutos.',
+ 'Devuelve la carne con sus jugos, añade el laurel y el agua caliente. Cuece a fuego suave semitapado 60 minutos, hasta que la carne empiece a ceder.',
+ 'Añade las patatas cascadas y sala. Cuece 20-25 minutos más, hasta que carne y patata estén tiernas, incorporando los guisantes en los últimos 5 minutos.',
+ 'Reposa 10 minutos tapado: la salsa liga y la carne se relaja. Emplata en hondos calientes con la carne sobre las patatas y la salsa por encima.'
+];
+PASOS['pavo_champis'] = [
+ 'Cuece el arroz en el agua con sal 15-17 minutos y mantén caliente.',
+ 'Limpia los champiñones con un paño húmedo (nunca bajo el grifo: absorben agua) y córtalos en láminas gruesas.',
+ 'Salpimienta los filetes de pavo y dóralos 2 minutos por cara en el aceite bien caliente. Reserva.',
+ 'En la misma sartén sofríe la cebolla picada 4 minutos, añade los champiñones con sal y cocina 6-8 minutos a fuego fuerte hasta que suelten y evaporen su agua. Añade el ajo picado el último minuto.',
+ 'Devuelve el pavo a la sartén 2-3 minutos para que termine de hacerse y tome sabor, removiendo para mezclar.',
+ 'Emplata los filetes sobre el arroz con los champiñones y su juguito por encima, y un toque de pimienta recién molida.'
+];
+PASOS['merluza_horno'] = [
+ 'Precalienta el horno a 200 °C. Pela las patatas y córtalas en rodajas de 1 cm; la cebolla y el pimiento, en juliana.',
+ 'Mezcla patatas, cebolla y pimiento con la mitad del aceite y sal en la bandeja. Hornea 25 minutos, removiendo a mitad.',
+ 'Sala los filetes de merluza y colócalos sobre la cama de patatas. Riega con el resto del aceite y el zumo de medio limón.',
+ 'Hornea 10-12 minutos más, hasta que la merluza esté opaca y se desmenuce en lascas. No la pases: el pescado blanco se seca rápido.',
+ 'Esparce el perejil picado y los ajos en láminas muy finas por encima en los últimos 2 minutos de horno para que perfume sin quemarse.',
+ 'Emplata cada filete sobre su cama de patatas y cebolla, con una rodaja de limón y los jugos de la bandeja.'
+];
+PASOS['salmon_horno'] = [
+ 'Precalienta el horno a 200 °C. Corta las patatas en cuartos pequeños y mézclalos con parte del aceite y sal. Hornea 15 minutos.',
+ 'Corta el calabacín en medias lunas, el pimiento en tiras y la cebolla en plumas. Incorpóralos a la bandeja con el resto de las verduras y hornea 10 minutos más.',
+ 'Sala los lomos de salmón por ambas caras y colócalos sobre las verduras con la piel hacia abajo.',
+ 'Hornea 8-10 minutos: el salmón debe quedar jugoso, rosado en el centro y lascándose con facilidad.',
+ 'Exprime medio limón por encima nada más salir del horno.',
+ 'Emplata cada lomo sobre la mezcla de patatas y verduras, con gajos de limón y un hilo de aceite crudo.'
+];
+RECETAS.forEach(function(r){ if (PASOS[r[0]]) r[7] = PASOS[r[0]]; });
+// --- Lote 2 (recetas 21-45) ---
+PASOS['bacalao_tomate'] = [
+ 'Comprueba que el bacalao desalado no tenga espinas y sécalo bien. Si lo desalas tú, 24-36 horas en agua fría con 3 cambios de agua.',
+ 'Pochá cebolla y pimiento rojo picados en el aceite a fuego medio-bajo 10 minutos hasta que estén muy tiernos. Añade el ajo 1 minuto y, fuera del fuego, el pimentón.',
+ 'Incorpora el tomate triturado y cocina 15 minutos a fuego suave hasta que la salsa esté oscura y concentrada. Sala con moderación: el bacalao ya aporta sal.',
+ 'Mientras, cuece las patatas cortadas en rodajas de 1,5 cm en agua con sal 12 minutos, hasta que estén casi tiernas. Escurre.',
+ 'Acomoda las patatas en la salsa y coloca encima el bacalao con la piel hacia abajo. Cuece 6-8 minutos a fuego muy suave, moviendo la cazuela en vaivén para que suelte su gelatina y ligue la salsa.',
+ 'Emplata las lascas de bacalao sobre las patatas, napado todo con la salsa de tomate y unas gotas de aceite crudo.'
+];
+PASOS['tortilla_patatas'] = [
+ 'Pela las patatas y córtalas en láminas de 3-4 mm; la cebolla, en juliana fina. Sala ligeramente.',
+ 'Confita patatas y cebolla en el aceite a fuego medio 18-20 minutos: deben quedar tiernas y melosas, no fritas ni crujientes. Escurre bien el aceite (guárdalo: sirve para otras recetas).',
+ 'Bate los huevos con una pizca de sal, sin batir en exceso. Mezcla con las patatas aún templadas y deja reposar 10 minutos: la patata se impregna de huevo.',
+ 'Calienta 2 cucharadas del aceite reservado en una sartén antiadherente de 22-24 cm. Vierte la mezcla y cuaja 3-4 minutos a fuego medio, despegando los bordes.',
+ 'Da la vuelta con un plato llano con decisión y cuaja 2-3 minutos más: 2 para una tortilla jugosa, 3 para más cuajada.',
+ 'Emplata en redondo sobre el plato de servir, con la ensalada de lechuga y tomate aliñada como contraste. Sirve templada, nunca fría de nevera.'
+];
+PASOS['tortilla_jamon'] = [
+ 'Bate los huevos con una pizca de sal hasta que estén homogéneos pero sin espuma excesiva.',
+ 'Corta el jamón en tiras o taquitos.',
+ 'Calienta el aceite en una sartén antiadherente a fuego medio-alto. Vierte la mitad del huevo, reparte la mitad del jamón y cuaja 1-2 minutos doblando la tortilla sobre sí misma. Repite para la segunda.',
+ 'El interior debe quedar jugoso, sin dorar en exceso por fuera.',
+ 'Prepara la ensalada de lechuga y tomate y aliña en el último momento.',
+ 'Emplata la tortilla recién hecha con la ensalada al lado; sirve inmediatamente.'
+];
+PASOS['revuelto_champis'] = [
+ 'Limpia los champiñones con un paño húmedo y córtalos en láminas gruesas. Pica la cebolla y los ajos finos.',
+ 'Sofríe la cebolla en el aceite 4 minutos a fuego medio. Sube el fuego, añade los champiñones con sal y cocina 6-7 minutos hasta que evaporen su agua y empiecen a dorarse. Añade el ajo el último minuto.',
+ 'Bate los huevos con sal y pimienta.',
+ 'Baja el fuego al mínimo y vierte el huevo sobre los champiñones. Remueve con una espátula en movimientos lentos y envolventes.',
+ 'Retira del fuego cuando el huevo esté cremoso y aún brillante: el calor residual termina de cuajarlo. Un revuelto seco es un revuelto pasado.',
+ 'Emplata inmediatamente con perejil fresco picado y pimienta recién molida por encima.'
+];
+PASOS['tortilla_calabacin'] = [
+ 'Corta el calabacín en medias lunas finas y la cebolla en juliana. Sala el calabacín y déjalo 10 minutos para que suelte agua; sécalo.',
+ 'Pochá la cebolla en el aceite 5 minutos; añade el calabacín y cocina 8-10 minutos a fuego medio hasta que esté muy tierno. Escurre el exceso de aceite.',
+ 'Bate los huevos con sal y mezcla con el calabacín. Deja reposar 5 minutos.',
+ 'Cuaja en sartén antiadherente con un poco del aceite, 3-4 minutos por la primera cara a fuego medio.',
+ 'Da la vuelta con un plato y cuaja 2-3 minutos más.',
+ 'Emplata en redondo y sirve templada, cortada en porciones como una tarta.'
+];
+PASOS['crema_calabacin'] = [
+ 'Corta el calabacín (sin pelar si es fino), la patata y el puerro bien lavado en trozos medianos.',
+ 'Sofríe el puerro en el aceite 5 minutos a fuego suave hasta que esté tierno y dulce, sin que tome color. Añade el ajo 1 minuto.',
+ 'Incorpora calabacín y patata, cubre con el agua, sala y cuece 20 minutos hasta que todo esté muy tierno.',
+ 'Tritura con la batidora hasta obtener una crema fina y sin grumos. Pásala por un colador si quieres una textura de terciopelo.',
+ 'Rectifica de sal, pimienta y textura con un poco de agua caliente si ha quedado muy espesa.',
+ 'Emplata en boles calientes con un hilo de aceite crudo dibujando un círculo y un toque de pimienta negra.'
+];
+PASOS['crema_calabaza'] = [
+ 'Pela y corta la calabaza, la zanahoria y la patata en trozos de tamaño similar; pica la cebolla.',
+ 'Sofríe la cebolla en el aceite 5 minutos hasta que esté translúcida.',
+ 'Añade el resto de verduras, cubre con el agua, sala y cuece 20-25 minutos hasta que la calabaza se deshaga al pincharla.',
+ 'Tritura muy fino: la calabaza da una crema naturalmente dulce y sedosa. Ajusta la textura con más agua si hace falta.',
+ 'Rectifica de sal y pimienta. Un toque de nuez moscada o de jengibre rallado (opcional) la eleva.',
+ 'Emplata en boles calientes con un hilo de aceite y, si tienes, unas semillas tostadas en el centro.'
+];
+PASOS['sopa_pollo'] = [
+ 'Pon el agua en una olla con los contramuslos, la zanahoria en trozos, el puerro, el apio y la cebolla. Lleva a ebullición y espuma bien la superficie.',
+ 'Cuece a fuego suave 30-35 minutos semitapado: un hervor lento da un caldo limpio y sabroso.',
+ 'Retira el pollo, desmenúzalo descartando piel y huesos. Cuela el caldo si lo quieres muy limpio y vuelve a ponerlo al fuego con las verduras en trozos pequeños.',
+ 'Añade los fideos y cuece 3-4 minutos (o lo que indique el paquete).',
+ 'Incorpora el pollo desmenuzado, rectifica de sal y apaga: los fideos siguen ablandándose con el calor.',
+ 'Emplata en boles bien calientes con el pollo repartido en el centro.'
+];
+PASOS['ensalada_completa'] = [
+ 'Cuece los huevos 10 minutos en agua hirviendo, enfría en hielo, pela y corta en cuartos.',
+ 'Lava y trocea la lechuga; córtala en juliana ancha. Corta el tomate en gajos y la cebolla en juliana fina.',
+ 'Emulsiona aceite, vinagre y sal.',
+ 'Monta la ensalada en una fuente amplia: lechuga de base, tomate, maíz escurrido y atún desmigado por encima.',
+ 'Aliña justo antes de servir para que la lechuga no se mustie.',
+ 'Corona con los huevos en cuartos y un hilo final de aceite.'
+];
+PASOS['wraps_pollo'] = [
+ 'Corta la pechuga en tiras finas, salpimienta y espolvorea con el comino.',
+ 'Saltea el pollo en el aceite bien caliente 5-6 minutos hasta que esté dorado y hecho por dentro. Reserva.',
+ 'En la misma sartén saltea el pimiento en tiras 3 minutos: debe quedar al dente.',
+ 'Calienta las tortillas 20 segundos por cara en una sartén seca para que sean flexibles.',
+ 'Monta cada wrap: lechuga, tomate en dados, tiras de pollo, pimiento y queso rallado. Enrolla cerrando la base primero.',
+ 'Tuesta los wraps cerrados 1 minuto por cara en la sartén para sellarlos y que el queso funda. Emplata cortados en diagonal.'
+];
+PASOS['quesadillas'] = [
+ 'Corta el pimiento en dados pequeños y la cebolla en brunoise. Sofríelos en el aceite 5 minutos con una pizca de sal hasta que estén tiernos.',
+ 'Rellena cada tortilla: reparte el queso y el sofrito sobre una mitad y dobla en media luna.',
+ 'Cocina las quesadillas en una sartén seca a fuego medio 2 minutos por cara, hasta que el queso funda y la tortilla esté dorada y crujiente.',
+ 'No las apiles al sacarlas: el vapor las ablanda. Reserva sobre una rejilla o de pie.',
+ 'Corta cada quesadilla en tres triángulos.',
+ 'Emplata en abanico, recién hechas, con el interior fundido a la vista.'
+];
+PASOS['salteado_tofu'] = [
+ 'Cuece el arroz en el agua con sal 15-17 minutos y mantén caliente.',
+ 'Escurre el tofu, sécalo bien con papel de cocina y córtalo en dados de 2 cm. Un tofu seco se dora; uno húmedo se cuece.',
+ 'Dora el tofu en el aceite a fuego medio-alto 6-8 minutos, dando la vuelta con cuidado, hasta que esté dorado por varias caras. Reserva.',
+ 'Saltea en la misma sartén cebolla, zanahoria y pimiento 5 minutos; añade el calabacín y el ajo y cocina 4 minutos más: las verduras deben quedar al dente.',
+ 'Devuelve el tofu, añade el comino y saltea 2 minutos para mezclar sabores. Rectifica de sal.',
+ 'Emplata sobre el arroz formando un montículo, con el tofu coronando y unas gotas de aceite de sésamo si tienes (opcional).'
+];
+PASOS['judias_patata_huevo'] = [
+ 'Despunta las judías verdes y córtalas en tres trozos. Pela las patatas y cáscalas en trozos de 3 cm.',
+ 'Cuece las patatas en el agua con sal 8 minutos; añade las judías y cuece 8-10 minutos más, hasta que ambas estén tiernas. Escurre.',
+ 'Cuece los huevos 10 minutos, enfría, pela y corta por la mitad.',
+ 'Calienta el aceite y dora los ajos en láminas 1 minuto; fuera del fuego añade el pimentón y remueve.',
+ 'Incorpora patatas y judías a la sartén y saltea 3-4 minutos para que se impregnen del aceite al pimentón.',
+ 'Emplata las verduras con los huevos por encima, abiertos, y un hilo del aceite de la sartén.'
+];
+PASOS['calabacines_rellenos'] = [
+ 'Precalienta el horno a 200 °C. Parte los calabacines a lo largo y vacía la pulpa con una cuchara dejando barcas de 1 cm de grosor. Pica la pulpa.',
+ 'Hornea las barcas vacías con un poco de aceite y sal 12 minutos para que pierdan rigidez.',
+ 'Sofríe la cebolla picada 5 minutos en el aceite; añade la carne picada y dórala 5 minutos desmenuzándola. Incorpora la pulpa picada y el tomate triturado y cocina 8 minutos hasta que espese. Salpimienta.',
+ 'Rellena las barcas con la mezcla bien apretada.',
+ 'Cubre con el queso rallado y gratina 8-10 minutos a 220 °C hasta que el queso esté fundido y dorado.',
+ 'Emplata dos barcas por persona, recién gratinadas, con un poco de la salsa sobrante en la base del plato.'
+];
+PASOS['hummus'] = [
+ 'Enjuaga y escurre los garbanzos. Reserva unos pocos enteros para decorar.',
+ 'Tritura los garbanzos con el tahini, el zumo del limón, el ajo, el comino, la sal y el agua fría: el agua fría es el truco de un hummus cremoso y claro.',
+ 'Añade el aceite poco a poco mientras trituras hasta lograr una crema fina y ligera. Rectifica de limón y sal.',
+ 'Corta la zanahoria, el pepino y el pimiento en bastones para las crudités.',
+ 'Calienta el pan de pita 1 minuto en una sartén seca y córtalo en triángulos.',
+ 'Emplata el hummus en un bol bajo, forma un remolino con el dorso de la cuchara, riega con aceite y decora con los garbanzos reservados y una pizca de comino. Crudités y pan alrededor.'
+];
+PASOS['ensalada_cabra'] = [
+ 'Cuece los huevos 10 minutos, enfría en hielo, pela y corta en cuartos.',
+ 'Tuesta las nueces 2 minutos en una sartén seca hasta que huelan: el tostado multiplica su sabor.',
+ 'Lava y seca bien las espinacas: húmedas apagan la vinagreta.',
+ 'Emulsiona el aceite con el vinagre y una pizca de sal.',
+ 'Monta la ensalada: espinacas de base, tomate en gajos, el queso de cabra desmigado o en medallones templados, las nueces y los huevos.',
+ 'Aliña en el último momento y sirve inmediatamente.'
+];
+PASOS['mejillones'] = [
+ 'Limpia los mejillones bajo el grifo, retira las barbas y descarta los que estén rotos o no se cierren al golpearlos suavemente.',
+ 'Cuece las patatas en dados de 2 cm en agua con sal 12-14 minutos. Escurre y reserva calientes.',
+ 'En una olla amplia calienta el aceite con los ajos en láminas 1 minuto. Añade el vino blanco y deja evaporar 1 minuto.',
+ 'Incorpora los mejillones, tapa y cocina 4-5 minutos a fuego fuerte, agitando la olla una vez, hasta que se abran todos. Descarta los que sigan cerrados.',
+ 'Añade el perejil picado y unas gotas de limón al caldo resultante.',
+ 'Emplata los mejillones en boles hondos con su caldo, las patatas al lado bañadas con un poco del mismo jugo, y gajos de limón.'
+];
+PASOS['pasta_gambas'] = [
+ 'Cuece los espaguetis en abundante agua con sal 1 minuto menos del tiempo indicado. Reserva un cazo del agua de cocción.',
+ 'Lamina los ajos y dóralos en el aceite a fuego medio-bajo 2 minutos hasta que estén rubios y perfumados, sin quemarlos.',
+ 'Sube el fuego, añade las gambas con sal y saltea 1-2 minutos: están en su punto cuando se curvan y se vuelven opacas. No las pases o quedarán gomosas.',
+ 'Incorpora la pasta escurrida a la sartén con un chorrito del agua de cocción y saltea 1 minuto para que el aceite al ajo ligue con el almidón.',
+ 'Retira del fuego, añade el perejil picado y la pimienta recién molida.',
+ 'Emplata en nidos altos con las gambas visibles arriba y un hilo del aceite de la sartén.'
+];
+PASOS['pollo_empanado'] = [
+ 'Precalienta el horno a 220 °C. Corta las patatas en gajos, mézclalas con la mitad del aceite y sal, y hornea 30 minutos dándoles la vuelta a mitad.',
+ 'Corta las pechugas en filetes de grosor uniforme y sálalos.',
+ 'Prepara el rebozado: huevo batido en un plato y pan rallado en otro. Pasa cada filete por huevo y luego por pan, presionando para que se adhiera bien.',
+ 'Coloca los filetes sobre una rejilla puesta en la bandeja del horno (la rejilla deja circular el aire y el empanado queda crujiente por ambas caras). Riega con el resto del aceite en hilo fino.',
+ 'Hornea 18-20 minutos, hasta que estén dorados y hechos por dentro.',
+ 'Emplata el pollo crujiente sobre la ensalada de lechuga aliñada, con gajos de limón y los gajos de patata al lado.'
+];
+PASOS['berenjenas_gratinadas'] = [
+ 'Corta las berenjenas en rodajas de 1 cm, sala ambas caras y deja sudar 20 minutos. Seca muy bien: elimina amargor y absorben menos aceite.',
+ 'Dora las rodajas en el aceite 2-3 minutos por cara a fuego medio-alto, o 20 minutos al horno a 200 °C pintadas con aceite. Reserva sobre papel absorbente.',
+ 'Prepara el tomate: sofríe la cebolla picada 6 minutos, añade el ajo y el tomate triturado con el orégano y cocina 12 minutos hasta que espese. Sala.',
+ 'Precalienta el horno a 220 °C con gratinador. Monta capas en una fuente: tomate, berenjena, mozzarella en láminas, y repite terminando en queso.',
+ 'Gratina 8-10 minutos hasta que el queso esté fundido y con burbujas doradas.',
+ 'Deja reposar 5 minutos para que asiente y no se deshaga al servir. Emplata porciones con una pizca de orégano fresco.'
+];
+PASOS['coliflor_gratinada'] = [
+ 'Separa la coliflor en ramilletes medianos y cuécelos en el agua con sal 8-10 minutos: tiernos pero enteros. Escurre muy bien.',
+ 'Precalienta el horno a 220 °C con gratinador.',
+ 'Prepara la bechamel: calienta el aceite, añade la harina y cocina el roux 2 minutos removiendo. Vierte la leche caliente poco a poco sin dejar de remover con varillas.',
+ 'Cocina la bechamel 6-8 minutos a fuego suave hasta que espese y nape la cuchara. Sala y añade la nuez moscada.',
+ 'Coloca la coliflor en una fuente, cubre con la bechamel y espolvorea el queso rallado.',
+ 'Gratina 8-10 minutos hasta que esté dorada y burbujeante. Deja reposar 5 minutos antes de emplatar porciones limpias.'
+];
+PASOS['sopa_verduras'] = [
+ 'Corta todas las verduras en dados pequeños y regulares: zanahoria, patata, puerro (bien lavado), judías verdes y calabacín.',
+ 'Sofríe el puerro y la zanahoria en el aceite 5 minutos a fuego suave.',
+ 'Añade el resto de verduras (menos el calabacín), el agua y sal. Cuece 15 minutos.',
+ 'Incorpora el arroz y el calabacín y cuece 15 minutos más a fuego suave.',
+ 'El caldo debe quedar con cuerpo de las verduras, el arroz abierto y las verduras enteras pero tiernas. Rectifica de sal.',
+ 'Emplata en boles bien calientes con un hilo de aceite crudo.'
+];
+PASOS['espaguetis_tomate_verduras'] = [
+ 'Corta el calabacín en medias lunas, la zanahoria en rodajas finas y la cebolla en juliana. Pica los ajos.',
+ 'Sofríe cebolla y zanahoria en el aceite 6 minutos; añade el calabacín y cocina 4 minutos más. Añade el ajo el último minuto.',
+ 'Incorpora el tomate triturado y el orégano y cocina 12-15 minutos a fuego suave hasta que la salsa espese y las verduras estén tiernas. Sala.',
+ 'Cuece los espaguetis en agua con sal 1 minuto menos del tiempo indicado. Reserva un cazo del agua de cocción.',
+ 'Termina la pasta dentro de la salsa 1-2 minutos con un chorrito del agua de cocción.',
+ 'Emplata en nidos con la salsa de verduras por encima, procurando que las verduras queden visibles.'
+];
+PASOS['patatas_guisadas'] = [
+ 'Pela las patatas y cáscalas en trozos de 3-4 cm: cascarlas hace que suelten almidón y liguen el caldo.',
+ 'Pochá la cebolla y los pimientos picados en el aceite 8 minutos a fuego medio. Añade los ajos 1 minuto y, fuera del fuego, el pimentón.',
+ 'Incorpora las patatas, el laurel y el agua caliente hasta cubrir justo. Sala.',
+ 'Cuece a fuego suave 20 minutos semitapado, moviendo la cazuela en vaivén de vez en cuando.',
+ 'Añade los guisantes y cuece 8-10 minutos más, hasta que la patata esté mantecosa y el caldo ligado.',
+ 'Reposa 5 minutos tapado. Emplata en hondos con su caldo espeso y un hilo de aceite crudo.'
+];
+PASOS['lentejas_arroz'] = [
+ 'Pon las lentejas en agua fría 10 minutos. Pica la cebolla, la zanahoria y los ajos.',
+ 'Sofríe cebolla y zanahoria en el aceite 6 minutos. Añade el ajo, y fuera del fuego el pimentón y el comino.',
+ 'Incorpora las lentejas escurridas, el tomate y el agua. Lleva a ebullición y cuece a fuego suave 20 minutos.',
+ 'Añade el arroz y la sal, y cuece 15 minutos más, hasta que el arroz esté abierto y la lenteja mantecosa.',
+ 'Debe quedar un conjunto caldoso pero ligado; añade agua caliente si espesa demasiado.',
+ 'Reposa 5 minutos y emplata en hondos calientes con un hilo de aceite crudo.'
+];
+RECETAS.forEach(function(r){ if (PASOS[r[0]]) r[7] = PASOS[r[0]]; });
+// --- Lote 3 (recetas 46-83) ---
+PASOS['ensalada_mixta'] = [
+ 'Lava y trocea la lechuga en juliana ancha; sécala bien para que la vinagreta agarre.',
+ 'Corta el tomate en gajos, la cebolla en juliana fina (remojada 5 minutos si la quieres suave) y ralla la zanahoria.',
+ 'Emulsiona el aceite con el vinagre y la sal con un tenedor.',
+ 'Monta la ensalada en fuente amplia: lechuga de base y tomate, maíz escurrido, zanahoria y cebolla por encima.',
+ 'Aliña justo antes de servir y remueve en la mesa para que todo se impregne sin mustiarse.'
+];
+PASOS['gazpacho'] = [
+ 'Lava los tomates y quítales el corazón; pela el pepino y el ajo; limpia el pimiento. Trocea todo en el vaso de la batidora.',
+ 'Añade el pan remojado en el agua 5 minutos y bien escurrido.',
+ 'Tritura a máxima potencia 2-3 minutos hasta lograr una crema muy fina. Pasa por un colador fino para una textura profesional.',
+ 'Emulsiona añadiendo el aceite en hilo con la batidora en marcha: el gazpacho cambia a un color naranja rosáceo y textura sedosa.',
+ 'Añade el vinagre y la sal, rectifica y enfría al menos 2 horas en la nevera: el gazpacho se sirve muy frío.',
+ 'Emplata en boles o vasos fríos con un hilo de aceite y, si quieres, daditos de las mismas verduras como guarnición.'
+];
+PASOS['sopa_ajo'] = [
+ 'Lamina los ajos y dóralos en el aceite a fuego medio-bajo 2-3 minutos hasta que estén rubios, sin que se quemen o amargarán.',
+ 'Añade el pan en rebanadas finas y tuéstalo 2 minutos en el aceite.',
+ 'Fuera del fuego incorpora el pimentón, remueve 20 segundos y vierte el agua caliente. Sala.',
+ 'Cuece 10 minutos a fuego suave para que el pan se deshaga y ligue el caldo.',
+ 'Casca los huevos directamente en la sopa y cuaja 2-3 minutos con el fuego al mínimo hasta que la clara esté blanca y la yema líquida.',
+ 'Emplata en cazuelas bien calientes, con un huevo por persona y el caldo de ajo alrededor.'
+];
+PASOS['crema_puerro'] = [
+ 'Lava muy bien los puerros (la tierra se esconde entre capas) y córtalos en rodajas; pela la patata y córtala en dados; pica la cebolla.',
+ 'Pochá puerro y cebolla en el aceite 8 minutos a fuego suave con una pizca de sal, sin que tomen color: es la base dulce de la crema.',
+ 'Añade la patata, cubre con el agua y cuece 20 minutos hasta que la patata se deshaga.',
+ 'Tritura muy fino y pasa por un colador si quieres una vichyssoise casera de textura perfecta.',
+ 'Rectifica de sal y pimienta y ajusta la textura con agua caliente.',
+ 'Emplata en boles calientes con un hilo de aceite dibujando un círculo y pimienta recién molida.'
+];
+PASOS['crema_champis'] = [
+ 'Limpia los champiñones con un paño húmedo y reserva 4 láminas bonitas para decorar. Trocea el resto.',
+ 'Saltea las láminas reservadas en una sartén con unas gotas de aceite hasta dorarlas. Reserva.',
+ 'Pochá la cebolla en el aceite 5 minutos; añade los champiñones troceados y cocina 6 minutos a fuego medio-alto hasta que suelten su agua. Añade el ajo 1 minuto.',
+ 'Incorpora la patata en dados, el agua y sal; cuece 18 minutos.',
+ 'Tritura muy fino y rectifica de sal, pimienta y textura.',
+ 'Emplata en boles con las láminas doradas en el centro y un hilo de aceite.'
+];
+PASOS['crema_zanahoria'] = [
+ 'Pela y corta la zanahoria en rodajas y la patata en dados; pica la cebolla.',
+ 'Sofríe la cebolla en el aceite 5 minutos; añade el comino 30 segundos hasta que perfume.',
+ 'Incorpora zanahoria y patata, cubre con el agua, sala y cuece 20-25 minutos.',
+ 'Tritura muy fino: la zanahoria da una crema dulce y de color intenso. Ajusta la textura.',
+ 'Rectifica de sal y de comino con mano suave: debe perfumar, no dominar.',
+ 'Emplata en boles con un hilo de aceite y unas hojas de perejil o unas semillas tostadas.'
+];
+PASOS['ensalada_arroz'] = [
+ 'Cuece el arroz en el agua con sal 15-17 minutos; escurre y refresca bajo el grifo para cortar la cocción y que quede suelto. Escurre muy bien.',
+ 'Cuece los huevos 10 minutos, enfría, pela y corta en cuartos.',
+ 'Emulsiona aceite, vinagre y sal.',
+ 'Mezcla el arroz frío con el tomate en dados, el maíz escurrido y el atún desmigado.',
+ 'Aliña y deja reposar 10 minutos en la nevera.',
+ 'Emplata en fuente fría coronada con los huevos en cuartos.'
+];
+PASOS['ensalada_pasta'] = [
+ 'Cuece los macarrones en agua con sal 1 minuto más del punto al dente (fría, la pasta endurece). Refresca bajo el grifo y escurre muy bien.',
+ 'Mezcla la pasta con un hilo de aceite para que no se pegue.',
+ 'Corta el tomate en dados y escurre el maíz y el atún.',
+ 'Mezcla todo con el orégano, el aceite y la sal. Deja reposar 10 minutos en la nevera.',
+ 'Rectifica de sal y aceite antes de servir: la pasta fría absorbe el aliño.',
+ 'Emplata en boles fríos con el atún en lomitos visibles arriba.'
+];
+PASOS['champis_ajillo'] = [
+ 'Limpia los champiñones con un paño húmedo y córtalos en cuartos (o en láminas gruesas si son grandes).',
+ 'Calienta el aceite a fuego medio y dora las láminas de ajo 1-2 minutos sin que se quemen.',
+ 'Sube el fuego al máximo y añade los champiñones con sal. Saltea 5-6 minutos sin remover en exceso: deben dorarse, no cocerse en su agua.',
+ 'Cuando estén dorados y sin líquido en la sartén, retira del fuego.',
+ 'Añade el perejil picado fuera del fuego y remueve.',
+ 'Emplata en cazuelita o como guarnición, con el aceite de los ajos por encima.'
+];
+PASOS['pimientos_asados'] = [
+ 'Precalienta el horno a 220 °C. Lava y seca los pimientos enteros.',
+ 'Ásalos 35-40 minutos en bandeja, dándoles la vuelta cada 12 minutos, hasta que la piel esté tostada y ampollada.',
+ 'Mételos calientes en un bol tapado con film 10 minutos: el vapor despega la piel.',
+ 'Pélalos con las manos (sin agua, que se lleva el sabor), retira semillas y córtalos en tiras.',
+ 'Aliña con el aceite, la sal, los ajos en láminas finas y su propio jugo del asado.',
+ 'Deja macerar al menos 30 minutos. Emplata las tiras con su jugo y los ajos, templados o a temperatura ambiente.'
+];
+PASOS['verduras_plancha'] = [
+ 'Corta calabacín y berenjena en rodajas de 1 cm a lo largo, el pimiento en tiras anchas y la cebolla en plumas gruesas.',
+ 'Sala la berenjena y déjala sudar 15 minutos; sécala.',
+ 'Calienta una plancha a fuego fuerte hasta que humee ligeramente.',
+ 'Pinta las verduras con aceite y hazlas por tandas: 3-4 minutos por cara el calabacín y la berenjena, 5-6 el pimiento y la cebolla, con las marcas de la plancha.',
+ 'Sala al sacarlas, no antes: salar en crudo las hace soltar agua y se cuecen.',
+ 'Emplata en fuente formando un mosaico de colores con un hilo de aceite crudo.'
+];
+PASOS['brocoli_ajo'] = [
+ 'Separa el brócoli en ramilletes y pela el tallo cortándolo en rodajas: es tierno y aprovechable.',
+ 'Cuécelo 3-4 minutos en agua hirviendo con sal: debe quedar verde intenso y al dente. Enfría en agua con hielo para fijar el color.',
+ 'Lamina los ajos y dóralos en el aceite a fuego medio 1-2 minutos.',
+ 'Saltea el brócoli escurrido 3-4 minutos a fuego fuerte con los ajos hasta que tome un ligero tostado.',
+ 'Sala y riega con unas gotas de limón.',
+ 'Emplata con las láminas de ajo por encima y un gajo de limón.'
+];
+PASOS['judias_jamon'] = [
+ 'Despunta las judías y córtalas en tres. Cuécelas 6-8 minutos en agua hirviendo con sal hasta que estén tiernas pero firmes. Escurre.',
+ 'Corta el jamón en taquitos y lamina los ajos.',
+ 'Dora los ajos en el aceite 1 minuto y añade el jamón 1 minuto más hasta que empiece a crisparse.',
+ 'Incorpora las judías y saltea 3-4 minutos a fuego fuerte para que se impregnen.',
+ 'Prueba antes de salar: el jamón ya aporta sal.',
+ 'Emplata con el jamón crujiente por encima.'
+];
+PASOS['caprese'] = [
+ 'Elige tomates maduros y sácalos de la nevera 1 hora antes: el frío mata su sabor.',
+ 'Corta el tomate y la mozzarella en rodajas de 5-6 mm y escurre bien la mozzarella.',
+ 'Alterna las rodajas en corona o en fila superpuesta, intercalando tomate y mozzarella.',
+ 'Sala con sal en escamas si tienes y deja 5 minutos para que el tomate sude.',
+ 'Riega con el aceite en hilo y espolvorea el orégano justo antes de servir.',
+ 'Emplata en fuente fría con unas hojas de albahaca si tienes (opcional).'
+];
+PASOS['coliflor_horno'] = [
+ 'Precalienta el horno a 210 °C. Separa la coliflor en ramilletes medianos.',
+ 'Mezcla el aceite con los ajos machacados, el pimentón y la sal; baña los ramilletes bien por todas partes.',
+ 'Extiende en una bandeja sin amontonar: el espacio es lo que los dora.',
+ 'Hornea 25-30 minutos, dándoles la vuelta a mitad, hasta que los bordes estén tostados y el tallo ceda al pincharlo.',
+ 'No te asustes por los bordes muy dorados: ahí está el sabor.',
+ 'Emplata en fuente caliente con un hilo de aceite crudo.'
+];
+PASOS['ensalada_lentejas'] = [
+ 'Enjuaga las lentejas cocidas y escúrrelas muy bien.',
+ 'Corta el tomate en dados, el pimiento en cuadraditos y la cebolla en brunoise fina.',
+ 'Emulsiona aceite, vinagre y sal.',
+ 'Mezcla todo con cuidado para no machacar las lentejas y aliña.',
+ 'Deja reposar 15 minutos en la nevera: las lentejas toman el aliño.',
+ 'Emplata fría en boles con un hilo final de aceite.'
+];
+PASOS['ensalada_zanahoria'] = [
+ 'Pela las zanahorias y rállalas con el lado grueso del rallador.',
+ 'Pica el perejil fino.',
+ 'Aliña con el zumo del limón, el aceite y la sal.',
+ 'Mezcla bien y deja reposar 10 minutos: la zanahoria se ablanda ligeramente y se impregna.',
+ 'Rectifica de limón: debe quedar fresca y viva.',
+ 'Emplata en boles fríos con perejil por encima.'
+];
+PASOS['pollo_guisado'] = [
+ 'Sala los contramuslos y dóralos en el aceite 4-5 minutos por cara. Reserva.',
+ 'Pochá la cebolla picada 6 minutos; añade los ajos y, fuera del fuego, el pimentón.',
+ 'Incorpora el tomate triturado y sofríe 5 minutos hasta que concentre.',
+ 'Devuelve el pollo, añade el laurel y el agua y cuece 20 minutos a fuego suave.',
+ 'Añade las patatas cascadas, sala y cuece 15-18 minutos; incorpora los guisantes los últimos 5 minutos.',
+ 'Reposa 5 minutos. Emplata el pollo sobre las patatas con la salsa ligada por encima.'
+];
+PASOS['pollo_tomate_pimientos'] = [
+ 'Cuece el arroz en el agua con sal 15-17 minutos y mantén caliente.',
+ 'Sala los contramuslos y dóralos en el aceite 4-5 minutos por cara. Reserva.',
+ 'Sofríe la cebolla 5 minutos; añade los pimientos en tiras y cocina 6 minutos. Añade el ajo y el tomate triturado y sofríe 8 minutos.',
+ 'Devuelve el pollo a la salsa, tapa y cuece 15 minutos a fuego suave hasta que esté tierno.',
+ 'Destapa los últimos 5 minutos para que la salsa espese. Rectifica de sal.',
+ 'Emplata el pollo napado de salsa con las tiras de pimiento, el arroz al lado.'
+];
+PASOS['pastel_patata_carne'] = [
+ 'Cuece las patatas peladas en agua con sal 20 minutos. Haz un puré fino con la leche caliente, sal y nuez moscada.',
+ 'Sofríe la cebolla picada en el aceite 6 minutos; añade la carne y dórala 6 minutos desmenuzándola. Incorpora el tomate y cocina 10 minutos hasta que espese. Sala.',
+ 'Precalienta el horno a 200 °C con gratinador.',
+ 'Monta en una fuente: mitad del puré, la carne en capa uniforme, y el resto del puré alisado con un tenedor dibujando ondas.',
+ 'Cubre con el queso rallado y gratina 12-15 minutos hasta que esté dorado.',
+ 'Reposa 10 minutos antes de servir: cortará limpio. Emplata porciones con el borde dorado a la vista.'
+];
+PASOS['lomo_cebolla'] = [
+ 'Pela las patatas y córtalas en rodajas de 1 cm. Fríelas en parte del aceite a fuego medio 12-15 minutos. Escurre y sala.',
+ 'Pochá la cebolla en juliana en el mismo aceite a fuego medio-bajo 15-18 minutos con una pizca de sal hasta que esté dorada y dulce, casi confitada. Reserva.',
+ 'Salpimienta los filetes de lomo y cocina 2 minutos por cara a fuego fuerte.',
+ 'Corona cada filete de lomo con la cebolla confitada y deja 1 minuto a fuego suave para fusionar.',
+ 'Emplata sobre la cama de patatas con la cebolla y sus jugos por encima.'
+];
+PASOS['salteado_pavo'] = [
+ 'Cuece el arroz en el agua con sal 15-17 minutos y mantén caliente.',
+ 'Corta los filetes de pavo en tiras de 1 cm y todas las verduras en bastones finos de tamaño parecido.',
+ 'Saltea el pavo en el aceite bien caliente 3-4 minutos hasta dorarlo. Reserva.',
+ 'Saltea cebolla, zanahoria y pimiento 4 minutos a fuego fuerte; añade el calabacín y el ajo 3 minutos más: todo al dente.',
+ 'Devuelve el pavo, mezcla 2 minutos y rectifica de sal.',
+ 'Emplata sobre el arroz con las verduras de colores visibles.'
+];
+PASOS['merluza_plancha'] = [
+ 'Cuece las patatas en rodajas de 1 cm en agua con sal 12-14 minutos. Escurre.',
+ 'Sala los filetes de merluza 5 minutos antes de cocinarlos y sécalos: la humedad impide el dorado.',
+ 'Calienta la plancha a fuego fuerte con un poco de aceite. Cocina la merluza 3 minutos por cara, primero por la piel, sin moverla.',
+ 'Prepara una ensalada rápida de lechuga y tomate aliñada con limón.',
+ 'Mezcla el resto del aceite con el zumo de medio limón y el perejil picado para una salmuera ligera.',
+ 'Emplata el pescado sobre las patatas, regado con la salmuera, la ensalada al lado.'
+];
+PASOS['merluza_verde'] = [
+ 'Cuece las patatas en rodajas en agua con sal 12-14 minutos. Escurre y reserva.',
+ 'Sofríe los ajos en láminas en el aceite a fuego suave 2 minutos sin que tomen color. Añade la harina, cocina 1 minuto removiendo y vierte el agua caliente poco a poco.',
+ 'Cuece la salsa 5 minutos removiendo hasta que ligue. Sala con cuidado.',
+ 'Incorpora los guisantes y la merluza salada con la piel hacia arriba. Cuece 5-6 minutos moviendo la cazuela en vaivén: la gelatina del pescado da el cuerpo característico a la salsa verde.',
+ 'Añade el perejil muy picado al final para que la salsa quede de un verde vivo.',
+ 'Emplata cada filete napedo de salsa verde con las patatas alrededor.'
+];
+PASOS['salmon_plancha'] = [
+ 'Cuece las patatas en dados en agua con sal 12 minutos; escurre y dóralas 5 minutos en la sartén con un poco de aceite.',
+ 'Corta calabacín, pimiento y cebolla en trozos regulares y hazlos a la plancha 3-4 minutos por cara. Sala al final.',
+ 'Sala los lomos de salmón y sécalos. Cocina en la plancha muy caliente 3 minutos por la piel y 2 por la otra cara: jugoso por dentro.',
+ 'Riega el salmón con unas gotas de limón al sacarlo.',
+ 'Emplata el lomo con la piel crujiente hacia arriba sobre las verduras y las patatas doradas, con un gajo de limón.'
+];
+PASOS['huevos_flamenca'] = [
+ 'Cuece las patatas en dados pequeños en agua con sal 10 minutos. Escurre.',
+ 'Sofríe el pimiento rojo en dados en el aceite 5 minutos; añade las patatas y los guisantes y saltea 4 minutos.',
+ 'Reparte el tomate frito caliente en 4 cazuelitas o en una fuente de horno, con las verduras salteadas y el jamón en tiras.',
+ 'Casca 2 huevos por cazuelita sobre la base.',
+ 'Hornea a 200 °C 8-10 minutos, hasta que la clara cuaje y la yema siga líquida.',
+ 'Emplata cada cazuelita recién salida del horno, con una pizca de sal sobre la yema.'
+];
+PASOS['patatas_pobre_huevo'] = [
+ 'Pela las patatas y córtalas en rodajas de 5 mm; la cebolla en juliana y el pimiento en tiras.',
+ 'Pochá todo junto en el aceite a fuego medio-bajo 25-30 minutos: deben confitarse hasta quedar melosas, sin freírse. Remueve de vez en cuando.',
+ 'Escurre el exceso de aceite y sala. Los bordes rotos y la cebolla dorada son la esencia del plato.',
+ 'Fríe los huevos en el aceite caliente con la yema líquida.',
+ 'Emplata una cama generosa de patatas con el huevo encima.',
+ 'Rompe la yema en la mesa sobre las patatas calientes: es la salsa del plato.'
+];
+PASOS['tortilla_espinacas'] = [
+ 'Lava las espinacas y saltéalas 2-3 minutos con el ajo laminado en el aceite hasta que se marchiten. Escurre bien el agua que sueltan.',
+ 'Bate los huevos con sal y mezcla con las espinacas.',
+ 'Cuaja en sartén antiadherente con unas gotas de aceite, 3 minutos por la primera cara a fuego medio.',
+ 'Da la vuelta con un plato y cuaja 2 minutos más.',
+ 'Acompaña con el tomate rallado o en dados aliñado con aceite y sal.',
+ 'Emplata en redondo con el tomate fresco alrededor como contraste.'
+];
+PASOS['macarrones_gratinados'] = [
+ 'Cuece los macarrones 2 minutos menos del tiempo del paquete: terminarán en el horno. Escurre.',
+ 'Mezcla la pasta con el tomate frito caliente y la mitad de la mozzarella en dados.',
+ 'Precalienta el horno a 220 °C con gratinador.',
+ 'Pasa a una fuente, cubre con el resto de la mozzarella y el queso rallado mezclado con el orégano.',
+ 'Gratina 10-12 minutos hasta que el queso esté fundido y dorado en burbujas.',
+ 'Reposa 5 minutos antes de servir para que corte limpio. Emplata porciones con el gratinado hacia arriba.'
+];
+PASOS['garbanzos_calabaza'] = [
+ 'Enjuaga y escurre los garbanzos. Pela la calabaza y córtala en dados de 2-3 cm.',
+ 'Sofríe la cebolla picada en el aceite 6 minutos; añade el ajo y, fuera del fuego, pimentón y comino.',
+ 'Incorpora la calabaza y el agua, sala y cuece 15 minutos hasta que la calabaza empiece a deshacerse por los bordes.',
+ 'Añade los garbanzos y cuece 8-10 minutos más: la calabaza parcialmente deshecha liga el caldo.',
+ 'Rectifica de sal y comino.',
+ 'Reposa 5 minutos y emplata en hondos con un hilo de aceite crudo.'
+];
+PASOS['albondigas_garbanzos'] = [
+ 'Cuece el arroz en el agua con sal 15-17 minutos y mantén caliente.',
+ 'Tritura los garbanzos con la cebolla rallada, el ajo, el perejil, el comino y la sal hasta una masa gruesa (no un puré fino: la textura es clave).',
+ 'Mezcla con el pan rallado y forma bolas de 35 g con las manos húmedas. Si está blanda, añade un poco más de pan.',
+ 'Dora las albóndigas en el aceite 2 minutos por cara con cuidado: son delicadas. Reserva.',
+ 'Cuece el tomate triturado 10 minutos en la misma sartén hasta que espese; incorpora las albóndigas y cuece 5 minutos a fuego suave.',
+ 'Emplata sobre el arroz, napadas de salsa, con perejil fresco picado.'
+];
+PASOS['hamburguesas_lentejas'] = [
+ 'Tritura las lentejas con la zanahoria rallada, la cebolla rallada, el ajo, el comino, el perejil y la sal hasta una masa gruesa.',
+ 'Mezcla con el pan rallado y deja reposar 10 minutos: el pan absorbe humedad y la masa se asienta.',
+ 'Forma 4 hamburguesas compactas con las manos húmedas.',
+ 'Cocina 3-4 minutos por cara en el aceite a fuego medio hasta que estén doradas y firmes.',
+ 'Prepara la ensalada de lechuga y tomate aliñada mientras se hacen.',
+ 'Emplata cada hamburguesa sobre la ensalada, con un hilo de aceite.'
+];
+PASOS['pimientos_rellenos_arroz'] = [
+ 'Precalienta el horno a 190 °C. Corta la parte superior de los pimientos y vacía las semillas; pica la parte útil de las tapas.',
+ 'Sofríe la cebolla en el aceite 5 minutos; añade los champiñones picados y cocina 5 minutos más. Incorpora el ajo y el pimiento de las tapas.',
+ 'Añade el arroz, nácaralo 1 minuto y vierte el agua con sal. Cuece 12 minutos: el arroz terminará dentro del pimiento.',
+ 'Rellena los pimientos sin apretar y colócalos de pie en una fuente con un fondo de tomate triturado.',
+ 'Hornea 25-30 minutos hasta que el pimiento esté tierno y ligeramente arrugado.',
+ 'Reposa 5 minutos. Emplata cada pimiento sobre un espejo de su tomate.'
+];
+PASOS['menestra'] = [
+ 'Corta todas las verduras en trozos regulares: zanahoria en rodajas, patata en dados, judías en tres trozos.',
+ 'Sofríe la cebolla y el ajo picados en el aceite 4 minutos. Añade el jamón en taquitos 1 minuto.',
+ 'Incorpora la zanahoria y la patata, el agua y sal. Cuece 12 minutos.',
+ 'Añade las judías verdes y cuece 6 minutos; incorpora los guisantes y cuece 5 minutos más.',
+ 'Todas las verduras deben quedar tiernas pero enteras, con poco caldo y bien ligado.',
+ 'Emplata en hondos con el jamón repartido por encima y un hilo de aceite.'
+];
+PASOS['pasta_tomate_mozzarella'] = [
+ 'Sofríe los ajos en láminas en el aceite 1 minuto; añade el tomate triturado y el orégano y cocina 12-15 minutos hasta que espese. Sala.',
+ 'Cuece los espaguetis 1 minuto menos del tiempo indicado. Reserva un cazo del agua.',
+ 'Termina la pasta en la salsa 1-2 minutos con un chorrito del agua de cocción.',
+ 'Retira del fuego y añade la mozzarella en dados: debe fundirse en hilos con el calor residual, no cocerse.',
+ 'Emplata inmediatamente en nidos, con la mozzarella hilando al servir.'
+];
+PASOS['arroz_atun_tomate'] = [
+ 'Sofríe la cebolla y el pimiento verde picados en el aceite 6 minutos.',
+ 'Añade el tomate frito y cocina 3 minutos.',
+ 'Incorpora el arroz, nácaralo 1 minuto y vierte el agua caliente con sal.',
+ 'Cuece 12 minutos a fuego medio sin remover; añade los guisantes a mitad de cocción.',
+ 'Apaga, reparte el atún desmigado por encima y tapa 5 minutos: se templa con el vapor sin resecarse.',
+ 'Emplata con el atún visible y un hilo de aceite.'
+];
+PASOS['pechuga_rellena'] = [
+ 'Precalienta el horno a 200 °C. Corta las patatas en cuartos, mézclalas con la mitad del aceite y sal y hornea 30-35 minutos.',
+ 'Abre las pechugas en libro con un cuchillo afilado, sin llegar al borde. Salpimienta por dentro y por fuera.',
+ 'Rellena cada una con una loncha de jamón y la mozzarella en láminas. Cierra y sujeta con palillos.',
+ 'Dora los rollitos 2 minutos por cara en el aceite caliente y pásalos a una fuente.',
+ 'Hornea 15-18 minutos hasta que estén hechos por dentro. Retira los palillos y reposa 3 minutos.',
+ 'Emplata cada pechuga cortada en medallones que muestren el relleno fundido, con las patatas y la ensalada de lechuga.'
+];
+PASOS['bacalao_horno'] = [
+ 'Precalienta el horno a 200 °C. Corta las patatas en rodajas de 1 cm, la cebolla en plumas y el pimiento en tiras.',
+ 'Mezcla las verduras con la mitad del aceite y una pizca de sal en la bandeja. Hornea 30 minutos, removiendo a mitad.',
+ 'Seca el bacalao y colócalo sobre las verduras con la piel hacia abajo. Riega con el resto del aceite y los ajos en láminas.',
+ 'Hornea 10-12 minutos hasta que se desmenuce en lascas gruesas. No lo pases.',
+ 'Procura no añadir más sal: el bacalao suele tenerla suficiente; prueba antes.',
+ 'Emplata las lascas sobre la cama de patatas y pimiento, con los ajos dorados y el aceite de la bandeja.'
+];
+RECETAS.forEach(function(r){ if (PASOS[r[0]]) r[7] = PASOS[r[0]]; });
+
+// Precios reales verificados el 2 de diciembre de 2026 en las tiendas online oficiales.
+// Productos de marca propia salvo indicación "marca de fabricante".
+// u = precio por kg (ingredientes en g), por litro (ml) o por unidad (ud).
+// p = precio del envase, s = tamaño del envase.
+// Un producto sin precio verificado no aparece: la app lo marca como "sin dato".
+const PRECIOS_INFO = {
+  fecha: '2 de diciembre de 2026',
+  nota: 'Precios de las tiendas online oficiales (península). Pueden variar por provincia y tienda.',
+  fuentes: {
+    mercadona: 'tienda.mercadona.es',
+    dia: 'dia.es',
+    carrefour: 'carrefour.es'
+  }
+};
+const PRECIOS = {
+  mercadona: { nombre: 'Mercadona', items: {
+    aceite:      { n: 'AOVE Hacendado', p: 4.00, s: '1 l', u: 4.00 },
+    arroz:       { n: 'Arroz redondo Hacendado', p: 1.15, s: '1 kg', u: 1.15 },
+    espaguetis:  { n: 'Spaghetti Hacendado', p: 1.20, s: '1 kg', u: 1.20 },
+    macarrones:  { n: 'Macarrón Hacendado', p: 0.85, s: '500 g', u: 1.70 },
+    fideos:      { n: 'Fideo mediano Hacendado', p: 0.85, s: '500 g', u: 1.70 },
+    lentejas:    { n: 'Lenteja pardina Hacendado', p: 1.75, s: '1 kg', u: 1.75 },
+    garbanzos:   { n: 'Garbanzo cocido Hacendado', p: 0.80, s: '570 g', u: 1.40 },
+    alubias:     { n: 'Alubia blanca cocida Hacendado', p: 0.75, s: '570 g', u: 1.32 },
+    tomate_triturado: { n: 'Tomate triturado Hacendado', p: 1.00, s: '800 g', u: 1.25 },
+    tomate_frito:{ n: 'Tomate frito Hacendado', p: 0.95, s: '630 g', u: 1.51 },
+    huevo:       { n: 'Huevo L Hacendado (12 ud)', p: 3.05, s: '12 ud', u: 0.254 },
+    leche:       { n: 'Leche entera Hacendado', p: 0.96, s: '1 l', u: 0.96 },
+    pechuga:     { n: 'Pechuga de pollo fileteada', p: 3.85, s: '500 g aprox', u: 7.70 },
+    contramuslo: { n: 'Contramuslos de pollo sin piel', p: 2.10, s: '500 g aprox', u: 4.20 },
+    picada:      { n: 'Carne picada de vacuno', p: 5.50, s: '500 g aprox', u: 11.00 },
+    lomo:        { n: 'Filetes de lomo de cerdo', p: 3.91, s: '550 g aprox', u: 7.10 },
+    merluza:     { n: 'Merluza congelada', p: 4.29, s: '500 g aprox', u: 8.58 },
+    salmon:      { n: 'Lomos de salmón congelado', p: 5.95, s: '250 g', u: 23.80 },
+    atun:        { n: 'Atún claro en girasol Hacendado (pack 4)', p: 2.70, s: '4 latas × 60 g esc.', u: 11.25, udg: 60 },
+    pan:         { n: 'Barra de pan', p: 0.50, s: '250 g', u: 0.50 },
+    pan_singluten: { n: 'Pan sin gluten Hacendado', p: 1.93, s: '160 g', u: 1.93 },
+    harina:      { n: 'Harina de trigo Hacendado', p: 0.72, s: '1 kg', u: 0.72 },
+    maiz:        { n: 'Maíz dulce Hacendado', p: 1.25, s: '225 g', u: 5.56 },
+    guisantes:   { n: 'Guisantes extra Hacendado (conserva)', p: 0.95, s: '390 g', u: 2.44 },
+    patata:      { n: 'Patata (malla)', p: 5.30, s: '5 kg', u: 1.06 },
+    cebolla:     { n: 'Cebolla (malla)', p: 1.50, s: '1 kg', u: 1.50 },
+    zanahoria:   { n: 'Zanahoria (bolsa)', p: 1.20, s: '1 kg', u: 1.20 },
+    calabacin:   { n: 'Calabacín', p: 1.90, s: '1 kg', u: 1.90 },
+    pimiento_verde: { n: 'Pimiento verde', p: 2.50, s: '1 kg', u: 2.50 },
+    pimiento_rojo:  { n: 'Pimiento rojo', p: 0.99, s: 'ud (340 g aprox)', u: 2.90 },
+    lechuga:     { n: 'Lechuga iceberg', p: 0.90, s: 'ud', u: 0.90 },
+    limon:       { n: 'Limón (malla)', p: 2.20, s: '1 kg', u: 2.20, udg: 100 },
+    platano:     { n: 'Plátano de Canarias', p: 3.20, s: '1 kg', u: 3.20, udg: 170 },
+    ajo:         { n: 'Ajos morados (malla)', p: 1.85, s: '250 g', u: 7.40, udg: 5 },
+    tomate:      { n: 'Tomate pera', p: 2.20, s: '1 kg', u: 2.20 },
+    mozzarella:  { n: 'Mozzarella fresca Hacendado', p: 0.90, s: '250 g', u: 3.60 }
+  }},
+  dia: { nombre: 'Dia', items: {
+    aceite:      { n: 'AOVE Dia', p: 4.10, s: '1 l', u: 4.10 },
+    arroz:       { n: 'Arroz redondo Dia', p: 1.60, s: '1 kg', u: 1.60 },
+    espaguetis:  { n: 'Espagueti Dia', p: 0.85, s: '500 g', u: 1.70 },
+    lentejas:    { n: 'Lentejas Dia', p: 1.85, s: '1 kg', u: 1.85 },
+    garbanzos:   { n: 'Garbanzos cocidos Dia', p: 0.80, s: '400 g', u: 2.00 },
+    alubias:     { n: 'Alubias cocidas Dia', p: 0.75, s: '400 g', u: 1.88 },
+    tomate_triturado: { n: 'Tomate triturado Dia', p: 1.00, s: '800 g', u: 1.25 },
+    tomate_frito:{ n: 'Tomate frito Dia', p: 0.89, s: '550 g', u: 1.62 },
+    huevo:       { n: 'Huevos L Dia (12 ud)', p: 3.05, s: '12 ud', u: 0.254 },
+    leche:       { n: 'Leche entera Dia', p: 0.96, s: '1 l', u: 0.96 },
+    pechuga:     { n: 'Pechuga de pollo fileteada', p: 5.19, s: '650 g', u: 7.98 },
+    contramuslo: { n: 'Contramuslos de pollo', p: 4.19, s: '600 g', u: 6.98 },
+    picada:      { n: 'Carne picada de vacuno Dia', p: 5.59, s: '500 g', u: 11.18 },
+    merluza:     { n: 'Merluza congelada Mari Marinera', p: 5.60, s: '600 g', u: 9.33 },
+    salmon:      { n: 'Lomos de salmón', p: 5.89, s: '250 g', u: 23.56 },
+    atun:        { n: 'Atún en aceite de oliva (pack 6)', p: 4.90, s: '6 latas × 60 g esc.', u: 13.61, udg: 60 },
+    pan:         { n: 'Barra de pan Dia', p: 0.50, s: '250 g', u: 0.50 },
+    pan_singluten: { n: 'Pan de molde sin gluten Dia', p: 1.88, s: '280 g', u: 1.88 },
+    harina:      { n: 'Harina de trigo Dia', p: 0.72, s: '1 kg', u: 0.72 },
+    maiz:        { n: 'Maíz dulce Dia (3 uds)', p: 1.55, s: '420 g', u: 3.68 },
+    guisantes:   { n: 'Guisantes congelados Vegecampo', p: 1.55, s: '1 kg', u: 1.55 },
+    patata:      { n: 'Patata (malla)', p: 4.49, s: '4 kg', u: 1.12 },
+    cebolla:     { n: 'Cebolla (malla)', p: 1.00, s: '1 kg', u: 1.00 },
+    zanahoria:   { n: 'Zanahoria (bolsa)', p: 1.19, s: '1 kg', u: 1.19 },
+    calabacin:   { n: 'Calabacín (bandeja)', p: 0.97, s: '650 g', u: 1.49 },
+    pimiento_verde: { n: 'Pimiento verde (bandeja)', p: 1.50, s: '500 g', u: 3.00 },
+    lechuga:     { n: 'Lechuga iceberg', p: 1.00, s: 'ud', u: 1.00 },
+    limon:       { n: 'Limón (malla)', p: 1.79, s: '750 g', u: 2.39, udg: 100 },
+    platano:     { n: 'Plátano de Canarias', p: 3.20, s: '1 kg', u: 3.20, udg: 170 },
+    ajo:         { n: 'Ajos (malla)', p: 1.85, s: '250 g', u: 7.40, udg: 5 },
+    tomate:      { n: 'Tomate ensalada', p: 2.89, s: '1 kg', u: 2.89 },
+    mozzarella:  { n: 'Mozzarella Dia', p: 1.15, s: '160 g', u: 7.19 }
+  }},
+  carrefour: { nombre: 'Carrefour', items: {
+    aceite:      { n: 'AOVE Carrefour', p: 4.10, s: '1 l', u: 4.10 },
+    arroz:       { n: 'Arroz redondo SOS (marca de fabricante)', p: 1.88, s: '1 kg', u: 1.88 },
+    espaguetis:  { n: 'Espaguetis Classic Carrefour', p: 0.85, s: '500 g', u: 1.70 },
+    lentejas:    { n: 'Lentejas Carrefour', p: 1.85, s: '1 kg', u: 1.85 },
+    garbanzos:   { n: 'Garbanzos cocidos Carrefour', p: 0.80, s: '400 g', u: 2.00 },
+    alubias:     { n: 'Alubias Luengo (marca de fabricante)', p: 1.31, s: '400 g', u: 3.28 },
+    tomate_triturado: { n: 'Tomate triturado Classic Carrefour', p: 0.98, s: '780 g', u: 1.26 },
+    tomate_frito:{ n: 'Tomate frito Orlando (marca de fabricante)', p: 1.06, s: '350 g', u: 3.03 },
+    huevo:       { n: 'Huevos L El Mercado Carrefour (12 ud)', p: 3.04, s: '12 ud', u: 0.253 },
+    leche:       { n: 'Leche entera Carrefour', p: 0.96, s: '1 l', u: 0.96 },
+    pechuga:     { n: 'Pechuga de pollo El Mercado', p: 7.59, s: '1 kg aprox', u: 7.59 },
+    contramuslo: { n: 'Contramuslos de pollo El Mercado', p: 4.05, s: '1 kg aprox', u: 4.05 },
+    picada:      { n: 'Picada de vacuno Círculo de Calidad', p: 5.55, s: '400 g', u: 13.87 },
+    merluza:     { n: 'Merluza congelada Pescanova (marca de fabricante)', p: 11.45, s: '900 g', u: 12.72 },
+    salmon:      { n: 'Lomos de salmón Dimar congelado (marca de fabricante)', p: 6.59, s: '230 g', u: 28.65 },
+    atun:        { n: 'Atún claro en girasol Carrefour (pack 6)', p: 3.75, s: '6 latas × 52 g esc.', u: 12.02, udg: 52 },
+    pan:         { n: 'Barra de pan Carrefour', p: 0.45, s: '250 g', u: 0.45 },
+    pan_singluten: { n: 'Pan hogaza No Gluten Carrefour', p: 2.95, s: '300 g', u: 2.95 },
+    harina:      { n: 'Harina de trigo Carrefour', p: 0.75, s: '1 kg', u: 0.75 },
+    maiz:        { n: 'Maíz dulce Classic Carrefour (3 uds)', p: 1.55, s: '420 g', u: 3.69 },
+    guisantes:   { n: 'Guisantes congelados Carrefour', p: 1.55, s: '1 kg', u: 1.55 },
+    patata:      { n: 'Patata lavada (malla)', p: 5.75, s: '6 kg', u: 0.96 },
+    cebolla:     { n: 'Cebolla Carrefour (malla)', p: 1.49, s: '1 kg', u: 1.49 },
+    zanahoria:   { n: 'Zanahoria Carrefour (bolsa)', p: 1.19, s: '1 kg', u: 1.19 },
+    calabacin:   { n: 'Calabacín', p: 1.50, s: '1 kg', u: 1.50 },
+    pimiento_verde: { n: 'Pimiento verde', p: 2.39, s: '1 kg', u: 2.39 },
+    lechuga:     { n: 'Lechuga iceberg Carrefour', p: 0.90, s: 'ud', u: 0.90 },
+    limon:       { n: 'Limón El Mercado (malla)', p: 3.15, s: '1,5 kg', u: 2.10, udg: 100 },
+    platano:     { n: 'Plátano de Canarias IGP (bolsa)', p: 2.83, s: '900 g', u: 3.15, udg: 170 },
+    ajo:         { n: 'Ajo Círculo de Calidad (malla)', p: 1.69, s: '250 g', u: 6.76, udg: 5 },
+    tomate:      { n: 'Tomate ensalada', p: 2.39, s: '1 kg', u: 2.39 },
+    mozzarella:  { n: 'Mozzarella Italiana Carrefour', p: 0.90, s: '125 g', u: 7.20 }
+  }}
+};
+
+// Panel "Compra con criterio": alternativas y consejos con base en fuentes oficiales.
+// Niveles de evidencia: 'alta' (consenso científico / regulación), 'moderada'
+// (evidencia sólida en revisión), 'emergente' (investigación activa, prudencia).
+// Las opiniones de terceros (Dr. Nicolás Olea, Yuka) se atribuyen como tales;
+// no se reproducen puntuaciones propietarias de Yuka.
+const SIN_TOXICOS = [
+  {
+    titulo: 'Envases y bisfenoles (BPA)',
+    nivel: 'alta',
+    consejo: 'Prioriza conservas en vidrio o en envases "sin BPA" y evita calentar comida en recipientes de plástico dentro del microondas. La EFSA reevaluó el bisfenol A en 2023 y redujo drásticamente la dosis diaria tolerable, por lo que conviene reducir la exposición desde envases en contacto con alimentos.',
+    atribucion: 'El Dr. Nicolás Olea (Universidad de Granada) lleva décadas investigando los disruptores endocrinos liberados por envases plásticos; su recomendación general, atribuida a él, es reducir el contacto de alimentos grasos o calientes con plásticos.',
+    fuentes: [
+      { nombre: 'EFSA: el bisfenol A y la salud', url: 'https://www.efsa.europa.eu/es/news/bisphenol-food-health-risk' },
+      { nombre: 'EFSA Journal 2023 (reevaluación del BPA)', url: 'https://efsa.onlinelibrary.wiley.com/doi/10.2903/j.efsa.2023.6857' },
+      { nombre: 'AESAN: bisfenoles', url: 'https://www.aesan.gob.es/actualidad/actualidad-noticias/Bisfenol' },
+      { nombre: 'UGR: investigación del grupo del Dr. Olea', url: 'https://canal.ugr.es/prensa-y-comunicacion/noticias-ciencias-ugr/ciencia-y-tecnologia-de-la-salud/investigadores-de-la-ugr-advierten-sobre-la-actividad-biologica-de-los-contaminantes-ambientales-y-de-los-envases-alimentarios/' }
+    ]
+  },
+  {
+    titulo: 'Mercurio en el pescado',
+    nivel: 'alta',
+    consejo: 'AESAN recomienda que mujeres embarazadas o en lactancia y niños de 3 a 12 años eviten las especies grandes depredadoras (atún rojo, pez espada/emperador, tiburón, lucio), y limiten el atún en lata según edad. Las especies pequeñas (merluza, sardina, boquerón) y el salmón de piscifactoría tienen niveles bajos. Este planificador usa atún claro (listado), la especie con menos mercurio entre los atunes enlatados.',
+    fuentes: [
+      { nombre: 'AESAN: recomendaciones de consumo de pescado y mercurio', url: 'https://www.aesan.gob.es/actualidad/campanyas-seguridad-alimentaria/pescado_mercurio' },
+      { nombre: 'AESAN: documento oficial (PDF)', url: 'https://aesan.gob.es/dam/AESAN/documentos/publicaciones/seguridad_alimentaria/RECOMENDACIONES_consumo_pescado_MERCURIO_AESAN_WEB.PDF' }
+    ]
+  },
+  {
+    titulo: 'Acrilamida en frituras y horneados',
+    nivel: 'alta',
+    consejo: 'La acrilamida se forma al dorar mucho patatas, pan y otros alimentos ricos en almidón a alta temperatura. AESAN aconseja cocinar "dorado, no quemado": hornear en lugar de freír cuando sea posible, no sobredorar y remojar las patatas crudas antes de freírlas. En las recetas del menú encontrarás hornos y guisos como opción por defecto.',
+    fuentes: [
+      { nombre: 'AESAN: acrilamida en los alimentos', url: 'https://www.aesan.gob.es/actualidad/publicaciones-seguridad-alimentaria/acrilamida-en-los-alimentos-nuevas-normas-y-recomendaciones-por-tu-salud' },
+      { nombre: 'AESAN: contaminantes químicos (acrilamida)', url: 'https://www.aesan.gob.es/en/seguridad-alimentaria/contaminantes-quimicos/acrilamida' }
+    ]
+  },
+  {
+    titulo: 'Aditivos y colorantes',
+    nivel: 'moderada',
+    consejo: 'Los aditivos autorizados en la UE son seguros a las dosis permitidas, pero conviene revisar las etiquetas: el dióxido de titanio (E171) ya no está permitido como aditivo alimentario en la UE desde 2022 por decisión basada en la EFSA, y algunos colorantes azoicos exigen advertencias sobre la atención infantil. Regla práctica tipo Yuka (atribuida como criterio de esa app, no como veredicto científico): cuanto más corta y reconocible la lista de ingredientes, mejor.',
+    fuentes: [
+      { nombre: 'EFSA: colorantes alimentarios', url: 'https://www.efsa.europa.eu/es/topics/topic/food-colours' },
+      { nombre: 'EFSA: el E171 deja de considerarse seguro', url: 'https://www.efsa.europa.eu/es/news/titanium-dioxide-e171-no-longer-considered-safe-when-used-food-additive' },
+      { nombre: 'Reglamento (UE) 2022/63 (BOE)', url: 'https://www.boe.es/buscar/doc.php?id=DOUE-L-2022-80047' }
+    ]
+  },
+  {
+    titulo: 'Residuos de plaguicidas',
+    nivel: 'alta',
+    consejo: 'Los controles de la UE muestran que la gran mayoría de las frutas y verduras cumple los límites legales de residuos. Para reducir la exposición: lava bien las piezas bajo el grifo, pela cuando tenga sentido y alterna con opciones ecológicas en las hortalizas que más consumes. No hace falta alarmarse: el consumo de fruta y verdura tiene beneficios muy superiores al riesgo residual.',
+    fuentes: [
+      { nombre: 'EFSA: residuos de plaguicidas en los alimentos', url: 'https://www.efsa.europa.eu/es/topics/pesticide-residues-food' }
+    ]
+  },
+  {
+    titulo: 'Carne procesada',
+    nivel: 'alta',
+    consejo: 'La IARC (OMS) clasificó la carne procesada (embutidos curados, salchichas, bacon) como carcinógena para el ser humano y la carne roja como probablemente carcinógena, en relación con el cáncer colorrectal. No hace falta eliminarlas, pero sí reducirlas: este menú limita los embutidos y propone pollo, pavo, pescado y legumbre como proteína principal.',
+    fuentes: [
+      { nombre: 'OMS/IARC: carne roja y carne procesada', url: 'https://www.who.int/es/news-room/questions-and-answers/item/cancer-carcinogenicity-of-the-consumption-of-red-meat-and-processed-meat' }
+    ]
+  },
+  {
+    titulo: 'Ultraprocesados',
+    nivel: 'moderada',
+    consejo: 'Los estudios observacionales asocian un consumo alto de ultraprocesados con peores resultados de salud. La OCU aconseja basar la dieta en alimentos poco procesados y leer las listas de ingredientes. Al planificar menús con ingredientes básicos y cocinar en casa, este planificador reduce los ultraprocesados sin esfuerzo.',
+    fuentes: [
+      { nombre: 'OCU: alimentos ultraprocesados', url: 'https://www.ocu.org/alimentacion/platos-preparados/informe/alimentos-ultraprocesados-insanos' },
+      { nombre: 'OCU: nota de prensa sobre ultraprocesados', url: 'https://www.ocu.org/organizacion/prensa/notas-de-prensa/2021/ultraprocesados' }
+    ]
+  }
+];
+
 // Motor: filtrado, planificación, lista de la compra. Sin dependencias del DOM.
 const DIAS = ['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
 const FACTOR_NINO = 0.6;
@@ -1016,6 +1936,36 @@ function menuTexto(st){
     t+=(p[1]==='c'?'Comida: ':'Cena: ')+nombres.join(' + ')+'\n';
   });
   return t;
+}
+
+// Precios de supermercado (v3): mercado verificado > estimación interna > sin dato
+function precioMercado(id, cadena){
+  if (typeof PRECIOS!=='undefined' && cadena && PRECIOS[cadena] && PRECIOS[cadena].items[id]) { const it=PRECIOS[cadena].items[id]; const u=(it.udg && ING[id][1]==='ud') ? it.u*it.udg/1000 : it.u; return {u:u, fuente:'mercado', item:it}; }
+  if (ING[id] && ING[id][5]>0) return {u:ING[id][5], fuente:'estimado', item:null};
+  return {u:0, fuente:null, item:null};
+}
+function costeLista(lista, cadena){
+  let total=0, verificados=0, estimados=0, sindatos=0;
+  lista.secciones.forEach(function(s){ s.lineas.forEach(function(l){
+    if(l.q===null){ l.fuentePrecio=null; return; }
+    const m=precioMercado(l.id, cadena);
+    l.costeMercado = m.fuente ? (l.u==='ud' ? l.q*m.u : l.q/1000*m.u) : 0;
+    l.fuentePrecio = m.fuente; l.itemMercado = m.item;
+    total+=l.costeMercado;
+    if(m.fuente==='mercado') verificados++; else if(m.fuente==='estimado') estimados++; else sindatos++;
+  }); });
+  return {total:total, verificados:verificados, estimados:estimados, sindatos:sindatos};
+}
+function clonLista(lista){ return JSON.parse(JSON.stringify(lista)); }
+function comparativaCadenas(lista){
+  const out=[];
+  if(typeof PRECIOS==='undefined') return out;
+  Object.keys(PRECIOS).forEach(function(c){
+    const r=costeLista(clonLista(lista), c);
+    out.push({cadena:c, nombre:PRECIOS[c].nombre, total:r.total, verificados:r.verificados, estimados:r.estimados, sindatos:r.sindatos});
+  });
+  out.sort(function(a,b){ return a.total-b.total; });
+  return out;
 }
 
 (function(){
@@ -1252,28 +2202,68 @@ function platoHtml(key,etiqueta){
 }
 function verReceta(id){ tab='recetas'; guardar(); pintar(); var el=document.getElementById('r-'+id); if(el){ el.open=true; el.scrollIntoView({block:'start'}); } }
 function pintarCompra(P){
+  if(!st.cadena||!PRECIOS[st.cadena]) st.cadena='mercadona';
+  var res=costeLista(lista,st.cadena);
+  lista._res=res;
+  var txt=listaTexto(st,lista)+'\nTotal en '+PRECIOS[st.cadena].nombre+' ('+PRECIOS_INFO.fecha+'): '+eur(res.total)+' ('+res.verificados+' verificados, '+res.estimados+' estimados'+(res.sindatos?', '+res.sindatos+' sin dato':'')+')';
   P.appendChild(h('div',{class:'toolbar'},[
-    h('button',{type:'button',class:'btn sm',onclick:function(){copiar(listaTexto(st,lista));},text:'Copiar lista'}),
-    h('a',{class:'btn sm sec',target:'_blank',rel:'noopener',href:'https://wa.me/?text='+encodeURIComponent(listaTexto(st,lista)),text:'Enviar por WhatsApp'}),
+    h('button',{type:'button',class:'btn sm',onclick:function(){copiar(txt);},text:'Copiar lista'}),
+    h('a',{class:'btn sm sec',target:'_blank',rel:'noopener',href:'https://wa.me/?text='+encodeURIComponent(txt),text:'Enviar por WhatsApp'}),
     h('button',{type:'button',class:'btn sm sec',onclick:function(){window.print();},text:'Imprimir / PDF'}),
     h('button',{type:'button',class:'btn sm sec',onclick:function(){marcados={};guardar();pintar();},text:'Desmarcar todo'})]));
+  var sel=h('div',{class:'cadenas',role:'group','aria-label':'Supermercado para los precios'});
+  Object.keys(PRECIOS).forEach(function(c){
+    sel.appendChild(h('button',{type:'button',class:'cad'+(st.cadena===c?' on':''),'aria-pressed':st.cadena===c?'true':'false',onclick:function(){st.cadena=c;guardar();pintar();},text:PRECIOS[c].nombre}));
+  });
+  P.appendChild(sel);
+  P.appendChild(h('p',{class:'hint cad-nota',text:'Precios de '+PRECIOS[st.cadena].nombre+' ('+PRECIOS_INFO.fuentes[st.cadena]+') consultados el '+PRECIOS_INFO.fecha+', en marca propia salvo indicación. '+PRECIOS_INFO.nota}));
   lista.secciones.forEach(function(s){
     var pant=s.nombre===SECCIONES[9];
-    var sub=s.lineas.reduce(function(a,l){return a+l.precio;},0);
-    var S=h('div',{class:'sec-list'},[h('h3',{},[s.nombre,h('small',{text:pant?'Mira si ya lo tienes en casa':'≈ '+eur(sub)})])]);
+    var sub=s.lineas.reduce(function(a,l){return a+(l.costeMercado||0);},0);
+    var S=h('div',{class:'sec-list'},[h('h3',{},[s.nombre,h('small',{text:pant?'Mira si ya lo tienes en casa':(sub>0?'≈ '+eur(sub):'')})])]);
     s.lineas.forEach(function(l){
       var cid='c-'+l.id, done=!!marcados[l.id];
       var cb=h('input',{type:'checkbox',id:cid,checked:done?true:false,onchange:function(e){ marcados[l.id]=e.target.checked; if(!e.target.checked) delete marcados[l.id]; guardar(); row.classList.toggle('done',e.target.checked); }});
       if(done) cb.checked=true;
+      var badge;
+      if(l.fuentePrecio==='mercado') badge=h('span',{class:'b ok',title:l.itemMercado.n+' · '+l.itemMercado.s+' · '+PRECIOS[st.cadena].nombre+', '+PRECIOS_INFO.fecha,text:'✓'});
+      else if(l.fuentePrecio==='estimado') badge=h('span',{class:'b est',title:'Precio medio estimado: sin dato verificado de '+PRECIOS[st.cadena].nombre,text:'≈'});
+      else if(l.q!==null) badge=h('span',{class:'b sd',title:'Sin dato de precio para este producto',text:'s/d'});
       var row=h('label',{class:'item'+(done?' done':''),for:cid},[cb,h('span',{class:'nm',text:l.nombre}),
         h('span',{class:'qt',text:l.q===null?'':fmtCantidad(l.id,l.q,'lista')}),
-        h('span',{class:'pr',text:(pant||!l.precio)?'':'≈ '+eur(l.precio)})]);
+        h('span',{class:'pr',text:(pant||l.q===null||!l.costeMercado)?'':eur(l.costeMercado)}), badge||h('span',{class:'b',style:'visibility:hidden',text:'·'})]);
       S.appendChild(row);
     });
     P.appendChild(S);
   });
-  P.appendChild(h('div',{class:'total'},[h('span',{text:'Total estimado'}),h('span',{text:'≈ '+eur(lista.total)})]));
-  P.appendChild(h('p',{class:'hint',style:'font-size:.85rem;color:#56708C;margin-top:8px',text:'Precios medios orientativos; la cesta real depende del supermercado, la marca y las ofertas. Las cantidades se redondean a lo que se vende habitualmente.'}));
+  P.appendChild(h('div',{class:'total'},[h('span',{text:'Total en '+PRECIOS[st.cadena].nombre}),h('span',{text:eur(res.total)})]));
+  P.appendChild(h('p',{class:'hint',style:'font-size:.85rem;color:var(--muted);margin-top:8px',text:res.verificados+' productos con precio verificado ('+PRECIOS_INFO.fecha+') · '+res.estimados+' estimados (≈)'+(res.sindatos?' · '+res.sindatos+' sin dato (s/d)':'')+'. Pulsa el distintivo de cada línea para ver el producto exacto. Las cantidades se redondean a lo que se vende habitualmente; no incluimos aceite, sal ni especias.'}));
+  var comp=comparativaCadenas(lista);
+  if(comp.length){
+    var max=comp[comp.length-1].total||1;
+    var C=h('div',{class:'comp'},[h('h3',{text:'La misma cesta, en cada supermercado'})]);
+    comp.forEach(function(c,i){
+      var w=Math.max(6,Math.round(c.total/max*100));
+      C.appendChild(h('div',{class:'comp-row'+(i===0?' best':'')},[
+        h('span',{class:'comp-n',text:c.nombre}),
+        h('span',{class:'comp-bar'},[h('span',{class:'comp-fill',style:'width:'+w+'%'})]),
+        h('span',{},[h('span',{class:'comp-t',text:eur(c.total)}), i===0?h('span',{class:'comp-best',text:'más barata'}):h('span')])]));
+    });
+    C.appendChild(h('p',{class:'hint',style:'font-size:.85rem;color:var(--muted);margin:10px 0 0',text:'Mismos productos y cantidades en las tres cadenas, con estimaciones donde no hay precio verificado. La diferencia real depende de tu tienda, tu provincia y las ofertas de la semana. Spar no está: no tiene tienda online nacional con precios públicos.'}));
+    P.appendChild(C);
+  }
+  var T=h('div',{class:'tox'},[h('h3',{text:'Compra con criterio'}),h('p',{class:'hint',text:'Cómo elegir mejor en el lineal, con base en fuentes oficiales (EFSA, AESAN, OMS, OCU). Cada ficha indica su nivel de evidencia; las opiniones de terceros se atribuyen como tales.'})]);
+  SIN_TOXICOS.forEach(function(tx){
+    var d=h('details',{class:'tox-card'});
+    d.appendChild(h('summary',{},[h('span',{class:'nivel '+tx.nivel,text:{alta:'Evidencia alta',moderada:'Evidencia moderada',emergente:'En investigación'}[tx.nivel]}),h('span',{class:'tox-t',text:tx.titulo})]));
+    d.appendChild(h('p',{text:tx.consejo}));
+    if(tx.atribucion) d.appendChild(h('p',{class:'tox-attr',text:tx.atribucion}));
+    var ul=h('ul',{class:'tox-src'});
+    tx.fuentes.forEach(function(f){ ul.appendChild(h('li',{},[h('a',{href:f.url,target:'_blank',rel:'noopener',text:f.nombre})])); });
+    d.appendChild(ul);
+    T.appendChild(d);
+  });
+  P.appendChild(T);
 }
 function pintarRecetas(P){
   var vistos={}, orden=[]; platosDe(st).forEach(function(k){ var id=st.plan[k]; if(id){ if(!vistos[id]){vistos[id]=[];orden.push(id);} vistos[id].push(k); } });
