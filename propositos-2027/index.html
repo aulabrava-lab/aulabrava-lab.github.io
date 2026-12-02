@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Propósitos de Año Nuevo 2027: lista imprimible y plan por meses | Gratis</title>
+<meta name="description" content="Crea tus propósitos de 2027 con un primer paso pequeño y un mes para cada uno. Márcalos, imprímelos o compártelos por WhatsApp. Gratis, privado y sin registro.">
+<link rel="canonical" href="https://aulabrava-lab.github.io/propositos-2027/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Propósitos de Año Nuevo 2027: lista imprimible">
+<meta property="og:description" content="Un primer paso pequeño y un mes para cada propósito. Gratis y sin registro.">
+<meta property="og:url" content="https://aulabrava-lab.github.io/propositos-2027/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Propósitos de Año Nuevo 2027","url":"https://aulabrava-lab.github.io/propositos-2027/","applicationCategory":"LifestyleApplication","operatingSystem":"Web","inLanguage":"es","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Lista de propósitos de 2027 con primer paso, mes objetivo, seguimiento, impresión y envío por WhatsApp."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Por qué fallan los propósitos de Año Nuevo?","acceptedAnswer":{"@type":"Answer","text":"Suelen ser demasiado grandes y no tienen un primer paso concreto ni una fecha. Dividir cada propósito en un paso pequeño y ponerle un mes lo hace más fácil de empezar."}},{"@type":"Question","name":"¿Cuántos propósitos conviene tener?","acceptedAnswer":{"@type":"Answer","text":"Entre tres y cinco. Con más es difícil dedicar tiempo a todos."}},{"@type":"Question","name":"¿Se guardan mis propósitos en algún servidor?","acceptedAnswer":{"@type":"Answer","text":"No. Se guardan solo en tu navegador, en este dispositivo. Nadie más los ve."}}]}</script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,"Segoe UI",Arial,sans-serif;color:#14213d;line-height:1.5;min-height:100vh;background:#0b1d3a}
+.w{max-width:680px;margin:0 auto;padding:18px}.nav{font-size:.9rem}.nav a{color:#ffd98a;margin-right:14px}
+h1{font-family:Georgia,serif;font-weight:400;font-size:2.2rem;line-height:1.1;margin:14px 0 6px;color:#fff}.sub{color:#c7d4f5;margin:0 0 16px}
+.card{background:#fff;border-radius:18px;padding:18px;margin:16px 0}.card h2{margin:0 0 8px;font-size:1.15rem}
+input,select{width:100%;padding:12px;border:1px solid #c5d0ee;border-radius:10px;font-size:1rem;font-family:inherit;margin:4px 0;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button,.btn{background:#ffc83d;color:#14213d;border:0;border-radius:12px;padding:13px 18px;font-weight:700;font-size:1rem;cursor:pointer;text-decoration:none;display:inline-block;margin:4px 4px 4px 0;font-family:inherit}.btn.g{background:#25d366;color:#fff}.btn.o{background:#eef2fb}
+.it{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #e3e9f7}.it:last-child{border:0}
+.it input[type=checkbox]{width:24px;height:24px;margin:2px 0 0;flex:none}.it b{display:block}.it small{color:#556}.it.on b{text-decoration:line-through;color:#778}
+.it .x{margin-left:auto;background:none;color:#a4161a;padding:4px 8px;font-size:1.2rem}
+.pro{height:10px;background:#e3e9f7;border-radius:6px;overflow:hidden}.pro i{display:block;height:100%;background:#25d366;width:0}
+.ideas button{background:#eef2fb;font-weight:400;font-size:.9rem;padding:8px 12px;border-radius:20px}
+.txt{background:#fff;border-radius:18px;padding:18px;margin:16px 0;font-size:.95rem}.txt h2{font-size:1.1rem;margin:14px 0 6px}.txt h2:first-child{margin-top:0}
+footer{font-size:.8rem;color:#9db0d8;padding:20px 0}
+@media print{body{background:#fff}.nav,.add,.btns,.ideas,.txt,footer,.cta,.it .x{display:none!important}h1{color:#000}.sub{color:#333}.card{border:1px solid #999}}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="nav"><a href="/reto-ahorro-52-semanas/">Reto de ahorro</a><a href="/mi-ano/">Mi año</a><a href="/nochevieja/">12 uvas</a><a href="/cuenta-atras/">Cuenta atrás</a></div>
+<h1>Propósitos de Año Nuevo 2027</h1>
+<p class="sub">Escribe tus propósitos con un primer paso pequeño y el mes en que lo empiezas. Se guardan en tu móvil, nadie más los ve.</p>
+<div class="card add">
+<h2>Añade un propósito</h2>
+<input id="p" maxlength="80" placeholder="Ej.: Caminar más">
+<input id="s" maxlength="100" placeholder="Primer paso (pequeño). Ej.: Salir 15 minutos tras comer">
+<div class="row"><select id="m"></select><button onclick="add()">Añadir</button></div>
+<div class="ideas" id="id"></div>
+</div>
+<div class="card">
+<h2>Mis propósitos</h2>
+<div class="pro"><i id="bar"></i></div>
+<p id="cnt" style="margin:6px 0 0;font-size:.9rem;color:#556"></p>
+<div id="ls"></div>
+<p id="nota" style="font-size:.85rem;color:#a4161a;margin:8px 0 0"></p>
+</div>
+<div class="card btns">
+<button class="btn g" onclick="wa()">Compartir por WhatsApp</button>
+<button class="btn o" onclick="window.print()">Imprimir</button>
+<button class="btn o" onclick="if(confirm('¿Borrar todos los propósitos?')){D=[];sv();dr()}">Empezar de cero</button>
+</div>
+<div class="txt">
+<h2>Cómo hacer propósitos que sí se cumplen</h2>
+<p>La mayoría fallan por ser demasiado grandes y no tener fecha. Esta lista te pide dos cosas por cada uno: un primer paso que puedas hacer en menos de 15 minutos y un mes para empezarlo. Con tres a cinco propósitos es más fácil no abandonarlos.</p>
+<h2>Ideas de propósitos para 2027</h2>
+<p>Ahorrar una cantidad fija al mes (prueba el <a href="/reto-ahorro-52-semanas/">reto de ahorro de 52 semanas</a>), moverte más, leer un libro al mes, revisar las suscripciones que no usas (con el <a href="/suscripciones/">detector de suscripciones</a>), ordenar los papeles o aprender algo nuevo.</p>
+<h2>Preguntas frecuentes</h2>
+<p><b>¿Por qué fallan los propósitos de Año Nuevo?</b> Suelen ser demasiado grandes y no tienen un primer paso concreto ni una fecha.</p>
+<p><b>¿Se guardan mis propósitos en algún servidor?</b> No. Solo en tu navegador, en este dispositivo.</p>
+<p><b>¿Cuántos propósitos conviene tener?</b> Entre tres y cinco. Con más es difícil dedicar tiempo a todos.</p>
+</div>
+<div class="cta" style="padding:18px 22px;border:1px solid #d8c9a0;background:#fffaf0;color:#222;border-radius:8px">Si quieres seguir tus hábitos y gastos en papel durante todo el año, la agenda imprimible cuesta 5 €. <a style="color:#8a5a00;font-weight:700" href="https://aulabrava.gumroad.com/l/agenda-habitos-gastos?utm_source=web&utm_medium=cta&utm_campaign=propositos-2027">Ver la agenda</a></div>
+<footer>Hecho por Aulabrava. Herramienta casera, sin asesoramiento de ningún tipo.</footer>
+</div>
+<script>
+const $=i=>document.getElementById(i);
+const M=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+$("m").innerHTML=M.map((n,i)=>'<option value="'+i+'">'+n+'</option>').join("");
+const E=[["Ahorrar más","Apartar una cantidad fija el día de cobro"],["Moverme más","Caminar 15 minutos al día"],["Leer más","Leer 10 páginas antes de dormir"],["Dormir mejor","Acostarme a la misma hora"],["Ordenar papeles","Reservar 20 minutos el domingo"],["Aprender algo","Elegir un curso y ver la primera clase"]];
+$("id").innerHTML=E.map((e,i)=>'<button onclick="idea('+i+')">'+e[0]+'</button>').join(" ");
+function idea(i){$("p").value=E[i][0];$("s").value=E[i][1]}
+let D;try{D=JSON.parse(localStorage.getItem("p27")||"[]")}catch(e){D=[]}if(!Array.isArray(D))D=[];
+function sv(){try{localStorage.setItem("p27",JSON.stringify(D))}catch(e){}}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function add(){const p=$("p").value.trim(),s=$("s").value.trim();if(!p){$("p").focus();return}D.push({p,s,m:+$("m").value,d:0});$("p").value="";$("s").value="";sv();dr()}
+function tg(i){D[i].d=D[i].d?0:1;sv();dr()}
+function rm(i){D.splice(i,1);sv();dr()}
+function dr(){D.sort((a,b)=>a.m-b.m);$("ls").innerHTML=D.map((x,i)=>'<div class="it'+(x.d?" on":"")+'"><input type="checkbox" aria-label="Hecho" '+(x.d?"checked ":"")+'onchange="tg('+i+')"><div><b>'+esc(x.p)+'</b><small>'+esc(M[x.m])+(x.s?" · Primer paso: "+esc(x.s):"")+'</small></div><button class="x" aria-label="Borrar" onclick="rm('+i+')">×</button></div>').join("")||'<p style="color:#556">Aún no hay ninguno. Añade el primero arriba.</p>';
+const n=D.filter(x=>x.d).length;$("bar").style.width=D.length?(100*n/D.length)+"%":"0";$("cnt").textContent=n+" de "+D.length+" hechos";$("nota").textContent=D.length>5?"Tienes más de cinco. Prueba a quedarte con los que más te importan.":""}
+function wa(){const t="Mis propósitos 2027:\n"+D.map(x=>"- "+x.p+" ("+M[x.m]+")").join("\n")+"\n\nHaz los tuyos: https://aulabrava-lab.github.io/propositos-2027/";window.open("https://wa.me/?text="+encodeURIComponent(t))}
+dr();
+</script>
+<script data-goatcounter="https://aulabrava.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
