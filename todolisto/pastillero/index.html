@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pastillero semanal: marca cada toma y no te repitas, por Aulabrava</title>
+<meta name="description" content="Anota tus medicamentos y sus horas, y marca cada toma del día. Ideal para ti o para ayudar a un mayor. Gratis, sin registro y sin que nada salga de tu dispositivo.">
+<meta name="theme-color" content="#0f5c5c">
+<link rel="canonical" href="https://aulabrava-lab.github.io/todolisto/pastillero/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230f5c5c'/%3E%3Crect x='7' y='9' width='18' height='7' rx='3.5' fill='none' stroke='%23fff' stroke-width='2.2' transform='rotate(-25 16 12.5)'/%3E%3Cpath d='M14.5 8l3.6 7.7' stroke='%23e8643c' stroke-width='2.2'/%3E%3Cpath d='M9 24h14' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Pastillero semanal","applicationCategory":"HealthApplication","operatingSystem":"Cualquiera (navegador)","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Pastillero semanal para marcar cada toma del día y no repetir por error. Gratis, sin registro y sin que los datos salgan del dispositivo.","url":"https://aulabrava-lab.github.io/todolisto/pastillero/","inLanguage":"es"}
+</script>
+<style>
+:root{
+  --bg:#f7f3ea; --card:#ffffff; --ink:#1d2b2b; --muted:#5d6b6a; --line:#e4ddcc;
+  --brand:#0f5c5c; --brand-2:#0b4747; --accent:#e8643c; --accent-soft:#fde6dc;
+  --ok:#27784a; --ok-soft:#e1f3e8; --warn:#b7791f; --warn-soft:#fdf1d6;
+  --shadow:0 1px 2px rgba(20,40,40,.06),0 6px 20px rgba(20,40,40,.07);
+  --r:16px;
+  --font:ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#10191a;--card:#182324;--ink:#eef3f1;--muted:#a3b3b0;--line:#2a3a3b;--brand:#4cc2b5;--brand-2:#7fd8cd;--accent:#ff8a65;--accent-soft:#3a2620;--ok:#5fd08c;--ok-soft:#173326;--warn:#f0c060;--warn-soft:#352b12;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.3)}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 90px}
+
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;height:58px;padding-bottom:0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:1.1rem;letter-spacing:-.01em}
+.logo svg{width:30px;height:30px;flex:none}
+.logo small{display:block;font-weight:600;font-size:.66rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;line-height:1}
+.spacer{flex:1}
+.iconbtn{border:1px solid var(--line);background:var(--card);border-radius:12px;min-width:44px;min-height:40px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:600;font-size:.92rem}
+.iconbtn:hover{border-color:var(--brand)}
+
+.hero{padding:26px 0 4px;text-align:center}
+.hero .em{font-size:3rem;display:block;margin-bottom:8px}
+.hero h1{font-size:clamp(1.7rem,5.6vw,2.4rem);line-height:1.12;margin:0 0 10px;letter-spacing:-.02em}
+.hero p{color:var(--muted);margin:0 auto;max-width:480px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;margin:16px 0}
+.card h2{font-size:1.05rem;margin:0 0 4px}
+.card .hint{color:var(--muted);font-size:.88rem;margin:0 0 12px}
+
+.field{margin:10px 0}
+.field label{display:block;font-weight:600;font-size:.88rem;margin:0 0 6px}
+.field input{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card);font-size:1.02rem;min-height:48px}
+.field input:focus{border-color:var(--brand);outline:none}
+.whorow{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.whorow label{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;font-size:.92rem;font-weight:600}
+.whorow input{width:18px;height:18px;accent-color:var(--brand)}
+.btn{border:0;border-radius:14px;min-height:50px;padding:0 20px;font-weight:700;font-size:1rem;background:var(--brand);color:#fff;width:100%}
+@media (prefers-color-scheme:dark){.btn{color:#07211f}}
+.btn:hover{background:var(--brand-2)}
+.btn2{border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.btn2:hover{border-color:var(--brand)}
+
+.days{display:flex;gap:6px;margin:4px 0 14px}
+.daybtn{flex:1;border:1.5px solid var(--line);background:var(--card);border-radius:12px;min-height:52px;font-weight:700;font-size:.8rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:2px}
+.daybtn .dn{font-size:1.05rem;font-weight:800}
+.daybtn.hoy{border-color:var(--accent)}
+.daybtn.sel{background:var(--brand);color:#fff;border-color:var(--brand)}
+@media (prefers-color-scheme:dark){.daybtn.sel{color:#07211f}}
+.daybtn.comp::after{content:'';width:6px;height:6px;border-radius:50%;background:var(--ok);margin-top:2px}
+
+.med{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:var(--card)}
+.med .top2{display:flex;align-items:flex-start;gap:10px}
+.med .name{flex:1;min-width:0}
+.med .name b{font-size:1.05rem;font-weight:800;display:block;line-height:1.25}
+.med .name span{color:var(--muted);font-size:.85rem}
+.med .del{border:1px solid var(--line);background:var(--card);border-radius:10px;min-width:44px;min-height:40px;font-size:.9rem;color:var(--muted);flex:none}
+.med .del:hover{color:var(--accent);border-color:var(--accent)}
+.tomas{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.toma{border:1.5px solid var(--line);background:var(--card);border-radius:12px;min-height:48px;padding:0 14px;font-weight:700;font-size:.9rem;display:inline-flex;align-items:center;gap:7px}
+.toma.si{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.toma:hover{border-color:var(--brand)}
+.progreso{color:var(--muted);font-size:.88rem;margin:14px 2px 0;font-weight:600}
+
+.sharebox{display:none;margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+.sharebox.open{display:block}
+.sharebox textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px;font-size:.85rem;min-height:70px;background:var(--bg);color:var(--ink);resize:vertical}
+.sharebox .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.sharebox .row .btn,.sharebox .row .btn2{width:auto;flex:1;min-width:130px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+
+.banner{border:1.5px solid var(--warn);background:var(--warn-soft);border-radius:var(--r);padding:16px;margin:16px 0}
+.banner h2{margin:0 0 4px;font-size:1.02rem}
+.banner p{margin:0 0 12px;font-size:.92rem}
+.banner .row{display:flex;gap:8px;flex-wrap:wrap}
+.banner .row .btn,.banner .row .btn2{width:auto;flex:1;min-width:150px}
+
+footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;text-align:center}
+footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+footer p{margin:6px 0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-size:.92rem;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="./">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0f5c5c"/><rect x="7" y="9" width="18" height="7" rx="3.5" fill="none" stroke="#fff" stroke-width="2.2" transform="rotate(-25 16 12.5)"/><path d="M14.5 8l3.6 7.7" stroke="#e8643c" stroke-width="2.2"/><path d="M9 24h14" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>
+    <span>Pastillero semanal<small>por Aulabrava</small></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="iconbtn" id="installBtn" hidden>Instalar</button>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="em" aria-hidden="true">💊</span>
+    <h1>¿Ya me la tomé?</h1>
+    <p>Anota los medicamentos y sus horas, y marca cada toma. Para ti, o para dejárselo listo a un mayor en su móvil. Sin registros: todo queda en el dispositivo.</p>
+  </div>
+
+  <div id="shared"></div>
+
+  <section class="card">
+    <h2>Añadir medicamento</h2>
+    <p class="hint">El nombre y, si quieres, la pauta que te dijo el médico o el prospecto.</p>
+    <form id="medForm" autocomplete="off">
+      <div class="field">
+        <label for="fNom">Nombre</label>
+        <input id="fNom" required maxlength="50" placeholder="Paracetamol, tensiómetro…">
+      </div>
+      <div class="field">
+        <label for="fNota">Pauta (opcional)</label>
+        <input id="fNota" maxlength="80" placeholder="1 comprimido con el desayuno">
+      </div>
+      <div class="field">
+        <label>¿A qué horas toca?</label>
+        <div class="whorow" id="fSlots"></div>
+      </div>
+      <button class="btn" type="submit">Añadir al pastillero</button>
+    </form>
+  </section>
+
+  <section id="semSec" hidden>
+    <div class="days" id="days"></div>
+    <div id="medList"></div>
+    <p class="progreso" id="progreso"></p>
+  </section>
+
+  <section class="card" id="shareCard" hidden>
+    <h2>Dejárselo listo a otra persona</h2>
+    <p class="hint">Prepara el pastillero y manda el enlace: quien lo abra (por ejemplo, en el móvil de un familiar) recibe los medicamentos ya anotados. El enlace lleva los datos dentro: no se sube nada a ningún servidor.</p>
+    <button class="btn btn2" id="shareBtn">Crear enlace para compartir</button>
+    <div class="sharebox" id="shareBox">
+      <textarea id="shareUrl" readonly rows="3" aria-label="Enlace para compartir"></textarea>
+      <div class="row">
+        <button class="btn" id="copyBtn">Copiar enlace</button>
+        <a class="btn2 btn" id="waBtn" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Una herramienta gratuita de <a href="../">Aulabrava</a>. Tus medicamentos se guardan solo en este dispositivo.</p>
+    <p>Esta app no da avisos ni consejo médico: sirve para marcar lo ya tomado y no repetir por error. La pauta manda siempre la que indique tu médico o farmacéutico.</p>
+    <p>Más de Aulabrava: <a href="../">Todo Listo</a> · <a href="../listas/">Listas listas para usar</a> · <a href="../compra/">Compra Lista</a> · <a href="../amigo/">Amigo Invisible</a> · <a href="../calendario/">Calendario del cole</a> · <a href="../turnos/">Mis Turnos</a> · <a href="../gastos/">Gastos compartidos</a> · <a href="../propositos/">Rachas 2027</a></p>
+  </footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(()=>{
+"use strict";
+const $=id=>document.getElementById(id);
+const LS="pastillero-v1";
+const SLOTS=[{k:"desayuno",n:"Desayuno"},{k:"comida",n:"Comida"},{k:"merienda",n:"Merienda"},{k:"cena",n:"Cena"},{k:"acostarse",n:"Al acostarse"}];
+const DIAS=["L","M","X","J","V","S","D"];
+const CAPM=15, CAPS=SLOTS.length;
+let state={meds:[], marks:{}}; // marks: {medId: {slot: [isoDates]}}
+let selDate=todayISO();
+
+// ---- utilidades ----
+function pad(n){return String(n).padStart(2,"0")}
+function iso(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function todayISO(){return iso(new Date())}
+// lunes de la semana de d
+function monday(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());const wd=(x.getDay()+6)%7;x.setDate(x.getDate()-wd);return x}
+function weekISO(){const m=monday(new Date());const a=[];for(let i=0;i<7;i++){const d=new Date(m);d.setDate(m.getDate()+i);a.push(iso(d))}return a}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function b64e(obj){return btoa(unescape(encodeURIComponent(JSON.stringify(obj)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function b64d(s){try{let b=s.replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";return JSON.parse(decodeURIComponent(escape(atob(b))))}catch(e){return null}}
+function normMed(m){
+  if(!m||typeof m.n!=="string")return null;
+  const n=m.n.trim().slice(0,50); if(!n)return null;
+  const d=(typeof m.d==="string"?m.d.trim().slice(0,80):"");
+  const s=Array.isArray(m.s)?[...new Set(m.s.filter(k=>SLOTS.some(x=>x.k===k)))].slice(0,CAPS):[];
+  return {id:typeof m.id==="string"&&m.id?m.id.slice(0,24):uid(), n, d, s};
+}
+function save(){try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}}
+function load(){try{const r=localStorage.getItem(LS);if(r){const o=JSON.parse(r);if(o&&Array.isArray(o.meds)){state.meds=o.meds.map(normMed).filter(Boolean).slice(0,CAPM)};if(o&&typeof o.marks==="object"){state.marks=o.marks;pruneMarks()}}}catch(e){}}
+function pruneMarks(){const ok=new Set(state.meds.map(m=>m.id));for(const k of Object.keys(state.marks)){if(!ok.has(k))delete state.marks[k];else{const v=state.marks[k];for(const s of Object.keys(v)){if(!SLOTS.some(x=>x.k===s)||!Array.isArray(v[s]))delete v[s];else v[s]=v[s].filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)).slice(0,400)}}}}
+function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("show"),2400)}
+
+// ---- marcas ----
+function marked(medId,slot,date){const m=state.marks[medId];return !!(m&&m[slot]&&m[slot].includes(date))}
+function toggle(medId,slot,date){
+  const m=state.marks[medId]=state.marks[medId]||{};
+  const arr=m[slot]=m[slot]||[];
+  const i=arr.indexOf(date);
+  if(i>=0)arr.splice(i,1);else arr.push(date);
+  save();render();
+}
+
+// ---- render ----
+function renderSlotChecks(){
+  $("fSlots").innerHTML=SLOTS.map(s=>`<label><input type="checkbox" value="${s.k}"> ${s.n}</label>`).join("");
+}
+function renderDays(){
+  const wk=weekISO(), t=todayISO();
+  $("days").innerHTML=wk.map((d,i)=>{
+    const dd=d.slice(8,10).replace(/^0/,"");
+    const done=dayComplete(d);
+    return `<button class="daybtn${d===t?" hoy":""}${d===selDate?" sel":""}${done?" comp":""}" data-d="${d}" aria-pressed="${d===selDate}">${DIAS[i]}<span class="dn">${dd}</span></button>`;
+  }).join("");
+}
+function dayComplete(date){
+  const tomas=state.meds.reduce((a,m)=>a.concat(m.s.map(s=>[m.id,s])),[]);
+  return tomas.length>0&&tomas.every(([id,s])=>marked(id,s,date));
+}
+function fmtDate(d){const p=d.split("-");return `${p[2]}/${p[1]}`}
+function render(){
+  renderDays();
+  const sec=$("semSec"), has=state.meds.length>0;
+  sec.hidden=!has; $("shareCard").hidden=!has;
+  if(!has){return}
+  $("medList").innerHTML=state.meds.map(m=>{
+    const tom=m.s.length?m.s.map(s=>{
+      const sl=SLOTS.find(x=>x.k===s);
+      const si=marked(m.id,s,selDate);
+      return `<button class="toma${si?" si":""}" data-m="${m.id}" data-s="${s}" aria-pressed="${si}">${si?"✓ ":""}${sl.n}</button>`;
+    }).join(""):`<span style="color:var(--muted);font-size:.88rem">Sin horas asignadas: borra y añade de nuevo marcando alguna.</span>`;
+    return `<article class="med">
+      <div class="top2">
+        <div class="name"><b>${esc(m.n)}</b>${m.d?`<span>${esc(m.d)}</span>`:""}</div>
+        <button class="del" data-del="${m.id}" aria-label="Quitar ${esc(m.n)}">Quitar</button>
+      </div>
+      <div class="tomas">${tom}</div>
+    </article>`;
+  }).join("");
+  const tot=state.meds.reduce((a,m)=>a+m.s.length,0);
+  const done=state.meds.reduce((a,m)=>a+m.s.filter(s=>marked(m.id,s,selDate)).length,0);
+  $("progreso").textContent=tot?`${done} de ${tot} tomas del ${fmtDate(selDate)}${selDate===todayISO()?" (hoy)":""}`:"";
+}
+function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+// ---- formulario ----
+function setupForm(){
+  renderSlotChecks();
+  $("medForm").addEventListener("submit",e=>{
+    e.preventDefault();
+    if(state.meds.length>=CAPM){toast(`Máximo ${CAPM} medicamentos`);return}
+    const n=$("fNom").value.trim(), d=$("fNota").value.trim();
+    const s=[...document.querySelectorAll("#fSlots input:checked")].map(x=>x.value);
+    if(!n){toast("Ponle un nombre");return}
+    if(!s.length){toast("Marca al menos una hora");return}
+    state.meds.push({id:uid(),n:n.slice(0,50),d:d.slice(0,80),s});
+    save();render();
+    e.target.reset();renderSlotChecks();
+    toast("Añadido. Ya puedes marcar tomas.");
+  });
+}
+function setupList(){
+  $("days").addEventListener("click",e=>{
+    const b=e.target.closest(".daybtn");if(!b)return;
+    selDate=b.dataset.d;render();
+  });
+  $("medList").addEventListener("click",e=>{
+    const t=e.target.closest(".toma");
+    if(t){toggle(t.dataset.m,t.dataset.s,selDate);return}
+    const d=e.target.closest("[data-del]");
+    if(d){
+      const m=state.meds.find(x=>x.id===d.dataset.del);
+      if(m&&confirm(`¿Quitar "${m.n}" del pastillero? También se borran sus marcas.`)){
+        state.meds=state.meds.filter(x=>x.id!==m.id);
+        delete state.marks[m.id];save();render();
+      }
+    }
+  });
+}
+
+// ---- compartir ----
+function setupShare(){
+  $("shareBtn").addEventListener("click",()=>{
+    const p=b64e({m:state.meds.map(m=>({n:m.n,d:m.d,s:m.s}))});
+    const url=`https://aulabrava-lab.github.io/todolisto/pastillero/#p=${p}`;
+    if(url.length>8000){toast("Demasiados datos para un enlace");return}
+    $("shareUrl").value=url;
+    $("waBtn").href="https://wa.me/?text="+encodeURIComponent("Te dejo el pastillero preparado. Ábrelo en el móvil y pulsa «Cargar en este dispositivo»: "+url);
+    $("shareBox").classList.add("open");
+  });
+  $("copyBtn").addEventListener("click",async()=>{
+    try{await navigator.clipboard.writeText($("shareUrl").value);toast("Enlace copiado")}catch(e){$("shareUrl").select();document.execCommand("copy");toast("Enlace copiado")}
+  });
+}
+function importHash(){
+  const h=location.hash||"";const m=h.match(/#p=([A-Za-z0-9_-]+)/);if(!m)return;
+  const o=b64d(m[1]);
+  const meds=o&&Array.isArray(o.m)?o.m.map(normMed).filter(Boolean).slice(0,CAPM):[];
+  if(!meds.length){toast("El enlace no se ha podido leer");history.replaceState(null,"",location.pathname+location.search);return}
+  const shared=$("shared");
+  shared.innerHTML=`<div class="banner" role="alert">
+    <h2>Te han preparado un pastillero</h2>
+    <p>Lleva ${meds.length} medicamento${meds.length===1?"":"s"}: ${esc(meds.map(x=>x.n).join(", ").slice(0,120))}. ¿Lo cargas en este dispositivo? Si aquí ya hay un pastillero, se sustituirá.</p>
+    <div class="row"><button class="btn" id="impOk">Cargar en este dispositivo</button><button class="btn btn2" id="impNo">Descartar</button></div>
+  </div>`;
+  const clear=()=>{shared.innerHTML="";history.replaceState(null,"",location.pathname+location.search)};
+  $("impOk").addEventListener("click",()=>{
+    state.meds=meds;state.marks={};save();render();clear();toast("Pastillero cargado");
+  });
+  $("impNo").addEventListener("click",clear);
+}
+
+// ---- refresco al volver a primer plano (avance de día/semana) ----
+let lastToday=todayISO();
+function refresh(){
+  const h=todayISO();
+  if(h!==lastToday){if(selDate===lastToday)selDate=h;lastToday=h}
+  render();
+}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")refresh()});
+window.addEventListener("focus",refresh);
+
+// ---- instalación PWA ----
+let deferred=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("installBtn").hidden=false});
+$("installBtn").addEventListener("click",async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$("installBtn").hidden=true}});
+
+// ---- SW ----
+if("serviceWorker" in navigator&&location.protocol==="https:"){
+  navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+
+load();setupForm();setupList();setupShare();importHash();render();
+})();
+</script>
+</body>
+</html>
