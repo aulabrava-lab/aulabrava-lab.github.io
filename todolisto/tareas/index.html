@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tareas del hogar por turnos: reparto semanal que rota solo, por Aulabrava</title>
+<meta name="description" content="Poned quién vivís en casa y las tareas, y el reparto rota solo cada semana. Sin discusiones sobre a quién le toca. Gratis, sin registro y sin que nada salga del dispositivo.">
+<meta name="theme-color" content="#0f5c5c">
+<link rel="canonical" href="https://aulabrava-lab.github.io/todolisto/tareas/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230f5c5c'/%3E%3Cpath d='M8 13c2-3 5-3 7-1s5 3 9 0' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M21 8l3 3-3 3' fill='none' stroke='%23e8643c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M24 19c-2 3-5 3-7 1s-5-3-9 0' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M11 24l-3-3 3-3' fill='none' stroke='%23e8643c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Tareas del hogar por turnos","applicationCategory":"LifestyleApplication","operatingSystem":"Cualquiera (navegador)","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Reparto semanal de tareas del hogar que rota solo entre las personas de la casa. Gratis, sin registro y sin que los datos salgan del dispositivo.","url":"https://aulabrava-lab.github.io/todolisto/tareas/","inLanguage":"es"}
+</script>
+<style>
+:root{
+  --bg:#f7f3ea; --card:#ffffff; --ink:#1d2b2b; --muted:#5d6b6a; --line:#e4ddcc;
+  --brand:#0f5c5c; --brand-2:#0b4747; --accent:#e8643c; --accent-soft:#fde6dc;
+  --ok:#27784a; --ok-soft:#e1f3e8; --warn:#b7791f; --warn-soft:#fdf1d6;
+  --shadow:0 1px 2px rgba(20,40,40,.06),0 6px 20px rgba(20,40,40,.07);
+  --r:16px;
+  --font:ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#10191a;--card:#182324;--ink:#eef3f1;--muted:#a3b3b0;--line:#2a3a3b;--brand:#4cc2b5;--brand-2:#7fd8cd;--accent:#ff8a65;--accent-soft:#3a2620;--ok:#5fd08c;--ok-soft:#173326;--warn:#f0c060;--warn-soft:#352b12;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.3)}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 90px}
+
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;height:58px;padding-bottom:0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:1.1rem;letter-spacing:-.01em}
+.logo svg{width:30px;height:30px;flex:none}
+.logo small{display:block;font-weight:600;font-size:.66rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;line-height:1}
+.spacer{flex:1}
+.iconbtn{border:1px solid var(--line);background:var(--card);border-radius:12px;min-width:44px;min-height:40px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:600;font-size:.92rem}
+.iconbtn:hover{border-color:var(--brand)}
+
+.hero{padding:26px 0 4px;text-align:center}
+.hero .em{font-size:3rem;display:block;margin-bottom:8px}
+.hero h1{font-size:clamp(1.7rem,5.6vw,2.4rem);line-height:1.12;margin:0 0 10px;letter-spacing:-.02em}
+.hero p{color:var(--muted);margin:0 auto;max-width:480px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;margin:16px 0}
+.card h2{font-size:1.05rem;margin:0 0 4px}
+.card .hint{color:var(--muted);font-size:.88rem;margin:0 0 12px}
+
+.addrow{display:flex;gap:8px}
+.addrow input{flex:1;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card);font-size:1.02rem;min-height:48px;min-width:0}
+.addrow input:focus{border-color:var(--brand);outline:none}
+.addbtn{border:0;border-radius:14px;min-height:48px;min-width:56px;padding:0 16px;font-weight:800;font-size:1.1rem;background:var(--brand);color:#fff;flex:none}
+@media (prefers-color-scheme:dark){.addbtn{color:#07211f}}
+.addbtn:hover{background:var(--brand-2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:7px 8px 7px 14px;font-weight:600;font-size:.95rem;min-height:44px}
+.chip .x{border:1px solid var(--line);background:var(--card);border-radius:50%;min-width:40px;min-height:40px;font-size:.85rem;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;margin:-6px -4px -6px 0}
+.chip .x:hover{color:var(--accent);border-color:var(--accent)}
+
+.semana{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:18px 0 6px}
+.semana b{font-size:1.05rem;font-weight:800}
+.semana .nav{border:1.5px solid var(--line);background:var(--card);border-radius:12px;min-width:48px;min-height:44px;font-size:1.1rem;font-weight:700}
+.semana .nav:hover{border-color:var(--brand)}
+.semana .hoybtn{border:1.5px solid var(--line);background:var(--card);border-radius:12px;min-height:44px;padding:0 14px;font-weight:600;font-size:.88rem}
+.semana .hoybtn:hover{border-color:var(--brand)}
+
+.reparto{list-style:none;margin:10px 0 0;padding:0}
+.reparto li{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin:8px 0;box-shadow:var(--shadow)}
+.reparto .quien{flex:none;min-width:110px;font-weight:800}
+.reparto .que{flex:1;color:var(--ink)}
+.punto{flex:none;width:14px;height:14px;border-radius:50%}
+.leyenda{color:var(--muted);font-size:.85rem;margin:10px 2px 0}
+
+.btn{border:0;border-radius:14px;min-height:50px;padding:0 20px;font-weight:700;font-size:1rem;background:var(--brand);color:#fff;width:100%}
+@media (prefers-color-scheme:dark){.btn{color:#07211f}}
+.btn:hover{background:var(--brand-2)}
+.btn2{border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.btn2:hover{border-color:var(--brand)}
+
+.sharebox{display:none;margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+.sharebox.open{display:block}
+.sharebox textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px;font-size:.85rem;min-height:70px;background:var(--bg);color:var(--ink);resize:vertical}
+.sharebox .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.sharebox .row .btn,.sharebox .row .btn2{width:auto;flex:1;min-width:130px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+
+.banner{border:1.5px solid var(--warn);background:var(--warn-soft);border-radius:var(--r);padding:16px;margin:16px 0}
+.banner h2{margin:0 0 4px;font-size:1.02rem}
+.banner p{margin:0 0 12px;font-size:.92rem}
+.banner .row{display:flex;gap:8px;flex-wrap:wrap}
+.banner .row .btn,.banner .row .btn2{width:auto;flex:1;min-width:150px}
+
+footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;text-align:center}
+footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+footer p{margin:6px 0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-size:.92rem;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="./">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0f5c5c"/><path d="M8 13c2-3 5-3 7-1s5 3 9 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M21 8l3 3-3 3" fill="none" stroke="#e8643c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 19c-2 3-5 3-7 1s-5-3-9 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M11 24l-3-3 3-3" fill="none" stroke="#e8643c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Tareas del hogar<small>por Aulabrava</small></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="iconbtn" id="installBtn" hidden>Instalar</button>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="em" aria-hidden="true">🧹</span>
+    <h1>¿A quién le toca esta semana?</h1>
+    <p>Poned quién vivís en casa y las tareas: el reparto rota solo cada lunes, para que nadie haga siempre lo mismo. Sin registros: todo queda en el dispositivo.</p>
+  </div>
+
+  <div id="shared"></div>
+
+  <section class="card">
+    <h2>1 · Quién sois</h2>
+    <p class="hint">De 1 a 8 personas (con una sola no hay rotación: le toca todo). Podéis ser pareja, familia o piso compartido.</p>
+    <div class="addrow">
+      <input id="fPersona" maxlength="20" placeholder="Nombre (María, Alex…)" aria-label="Nombre de la persona">
+      <button class="addbtn" id="addPersona" aria-label="Añadir persona">+</button>
+    </div>
+    <div class="chips" id="chipsP"></div>
+  </section>
+
+  <section class="card">
+    <h2>2 · Las tareas</h2>
+    <p class="hint">Hasta 20. Si hay más tareas que personas, a cada una le tocan varias.</p>
+    <div class="addrow">
+      <input id="fTarea" maxlength="40" placeholder="Sacar la basura, baños, cocina…" aria-label="Nombre de la tarea">
+      <button class="addbtn" id="addTarea" aria-label="Añadir tarea">+</button>
+    </div>
+    <div class="chips" id="chipsT"></div>
+  </section>
+
+  <section id="repSec" hidden>
+    <div class="semana">
+      <button class="nav" id="prevW" aria-label="Semana anterior">←</button>
+      <b id="wTitulo"></b>
+      <button class="hoybtn" id="hoyBtn" hidden>Esta semana</button>
+      <button class="nav" id="nextW" aria-label="Semana siguiente">→</button>
+    </div>
+    <ul class="reparto" id="reparto"></ul>
+    <p class="leyenda" id="leyenda"></p>
+  </section>
+
+  <section class="card" id="shareCard" hidden>
+    <h2>Compartir el reparto con la casa</h2>
+    <p class="hint">Manda el enlace al grupo: quien lo abra verá el mismo reparto, con las mismas personas y tareas. El enlace lleva los datos dentro: no se sube nada a ningún servidor.</p>
+    <button class="btn btn2" id="shareBtn">Crear enlace para compartir</button>
+    <div class="sharebox" id="shareBox">
+      <textarea id="shareUrl" readonly rows="3" aria-label="Enlace para compartir"></textarea>
+      <div class="row">
+        <button class="btn" id="copyBtn">Copiar enlace</button>
+        <a class="btn2 btn" id="waBtn" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Una herramienta gratuita de <a href="../">Aulabrava</a>. El reparto se guarda solo en este dispositivo.</p>
+    <p>El turno cambia cada lunes y es el mismo para todo el que abra el mismo enlace: así nadie discute a quién le toca.</p>
+    <p>Más de Aulabrava: <a href="../">Todo Listo</a> · <a href="../listas/">Listas listas para usar</a> · <a href="../compra/">Compra Lista</a> · <a href="../amigo/">Amigo Invisible</a> · <a href="../calendario/">Calendario del cole</a> · <a href="../turnos/">Mis Turnos</a> · <a href="../gastos/">Gastos compartidos</a> · <a href="../propositos/">Rachas 2027</a> · <a href="../pastillero/">Pastillero</a></p>
+  </footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(()=>{
+"use strict";
+const $=id=>document.getElementById(id);
+const LS="tareas-hogar-v1";
+const CAPP=8, CAPT=20, CAPN=20, CAPTN=40;
+const ANCLA=lunesDe(new Date(2026,0,5)); // lunes 5 ene 2026
+const COLORES=["#0f5c5c","#e8643c","#7a5af8","#b7791f","#c2285a","#27784a","#0b6ec2","#8a6d3b"];
+let state={p:[],t:[]};
+let weekOffset=0; // 0 = semana actual
+
+// ---- utilidades ----
+function pad(n){return String(n).padStart(2,"0")}
+function iso(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function lunesDe(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());const wd=(x.getDay()+6)%7;x.setDate(x.getDate()-wd);return x}
+function semanaDe(offset){const d=new Date(ANCLA);d.setDate(d.getDate()+offset*7);return d}
+function offsetActual(){const h=lunesDe(new Date());return Math.round((h-ANCLA)/(7*86400000))}
+function normNom(s,cap){return (typeof s==="string"?s.trim().replace(/\s+/g," "):"").slice(0,cap)}
+function b64e(obj){return btoa(unescape(encodeURIComponent(JSON.stringify(obj)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function b64d(s){try{let b=s.replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";return JSON.parse(decodeURIComponent(escape(atob(b))))}catch(e){return null}}
+function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("show"),2400)}
+function save(){try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}}
+function load(){try{const r=localStorage.getItem(LS);if(r){const o=JSON.parse(r);if(o){state.p=Array.isArray(o.p)?o.p.map(x=>normNom(x,CAPN)).filter(Boolean).slice(0,CAPP):[];state.t=Array.isArray(o.t)?o.t.map(x=>normNom(x,CAPTN)).filter(Boolean).slice(0,CAPT):[]}}}catch(e){}}
+
+// ---- núcleo: reparto de una semana ----
+// tarea i -> persona (i + offset) mod n; determinista para todo el mundo
+function reparto(p,t,offset){
+  const n=p.length, res=[];
+  for(let i=0;i<t.length;i++){
+    const idx=(((i+offset)%n)+n)%n;
+    res.push({tarea:t[i],persona:p[idx],color:COLORES[idx%COLORES.length]});
+  }
+  return res;
+}
+
+// ---- render ----
+function renderChips(){
+  $("chipsP").innerHTML=state.p.map((p,i)=>`<span class="chip"><span class="punto" style="background:${COLORES[i%COLORES.length]}"></span>${esc(p)}<button class="x" data-del-p="${i}" aria-label="Quitar a ${esc(p)}">✕</button></span>`).join("");
+  $("chipsT").innerHTML=state.t.map((t,i)=>`<span class="chip">${esc(t)}<button class="x" data-del-t="${i}" aria-label="Quitar ${esc(t)}">✕</button></span>`).join("");
+}
+function fmtRango(offset){
+  const a=semanaDe(offset), b=new Date(a);b.setDate(a.getDate()+6);
+  const ME=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+  const yy=new Date().getFullYear();
+  const fa=a.getFullYear()!==yy?` ${a.getFullYear()}`:"";
+  const fb=b.getFullYear()!==yy?` ${b.getFullYear()}`:"";
+  return `${a.getDate()} ${ME[a.getMonth()]}${fa} – ${b.getDate()} ${ME[b.getMonth()]}${fb}`;
+}
+function renderReparto(){
+  const ok=state.p.length>=1&&state.t.length>=1;
+  $("repSec").hidden=!ok;$("shareCard").hidden=!ok;
+  if(!ok)return;
+  const off=offsetActual()+weekOffset;
+  $("wTitulo").textContent=(weekOffset===0?"Esta semana · ":"")+fmtRango(off);
+  $("hoyBtn").hidden=weekOffset===0;
+  const rep=reparto(state.p,state.t,off);
+  $("reparto").innerHTML=rep.map(r=>`<li><span class="punto" style="background:${r.color}"></span><span class="quien">${esc(r.persona)}</span><span class="que">${esc(r.tarea)}</span></li>`).join("");
+  $("leyenda").textContent=state.p.length===1
+    ?"Con una persona no hay rotación: le toca todo siempre. Añade más gente para que rote."
+    :`El turno rota cada lunes entre ${state.p.length} personas: la semana que viene cada tarea pasa a la siguiente.`;
+}
+function render(){renderChips();renderReparto()}
+
+// ---- acciones ----
+function addPersona(){
+  const v=normNom($("fPersona").value,CAPN);
+  if(!v)return;
+  if(state.p.length>=CAPP){toast(`Máximo ${CAPP} personas`);return}
+  if(state.p.some(p=>p.toLowerCase()===v.toLowerCase())){toast("Esa persona ya está");return}
+  state.p.push(v);save();render();$("fPersona").value="";$("fPersona").focus();
+}
+function addTarea(){
+  const v=normNom($("fTarea").value,CAPTN);
+  if(!v)return;
+  if(state.t.length>=CAPT){toast(`Máximo ${CAPT} tareas`);return}
+  if(state.t.some(t=>t.toLowerCase()===v.toLowerCase())){toast("Esa tarea ya está");return}
+  state.t.push(v);save();render();$("fTarea").value="";$("fTarea").focus();
+}
+function setup(){
+  $("addPersona").addEventListener("click",addPersona);
+  $("fPersona").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();addPersona()}});
+  $("addTarea").addEventListener("click",addTarea);
+  $("fTarea").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();addTarea()}});
+  $("chipsP").addEventListener("click",e=>{
+    const b=e.target.closest("[data-del-p]");if(!b)return;
+    const p=state.p[+b.dataset.delP];
+    if(confirm(`¿Quitar a ${p}? El reparto se rehace sin su nombre.`)){state.p.splice(+b.dataset.delP,1);save();render()}
+  });
+  $("chipsT").addEventListener("click",e=>{
+    const b=e.target.closest("[data-del-t]");if(!b)return;
+    const t=state.t[+b.dataset.delT];
+    if(confirm(`¿Quitar "${t}"? El reparto se rehace sin ella.`)){state.t.splice(+b.dataset.delT,1);save();render()}
+  });
+  $("prevW").addEventListener("click",()=>{weekOffset--;renderReparto()});
+  $("nextW").addEventListener("click",()=>{weekOffset++;renderReparto()});
+  $("hoyBtn").addEventListener("click",()=>{weekOffset=0;renderReparto()});
+}
+
+// ---- compartir ----
+function setupShare(){
+  $("shareBtn").addEventListener("click",()=>{
+    const url=`https://aulabrava-lab.github.io/todolisto/tareas/#c=${b64e({p:state.p,t:state.t})}`;
+    if(url.length>8000){toast("Demasiados datos para un enlace");return}
+    $("shareUrl").value=url;
+    $("waBtn").href="https://wa.me/?text="+encodeURIComponent("Nuestro reparto de tareas de casa, rota solo cada lunes: "+url);
+    $("shareBox").classList.add("open");
+  });
+  $("copyBtn").addEventListener("click",async()=>{
+    try{await navigator.clipboard.writeText($("shareUrl").value);toast("Enlace copiado")}catch(e){$("shareUrl").select();document.execCommand("copy");toast("Enlace copiado")}
+  });
+}
+function importHash(){
+  const m=(location.hash||"").match(/#c=([A-Za-z0-9_-]+)/);if(!m)return;
+  const o=b64d(m[1]);if(!o){toast("El enlace no se ha podido leer");history.replaceState(null,"",location.pathname+location.search);return}
+  const p=Array.isArray(o.p)?o.p.map(x=>normNom(x,CAPN)).filter(Boolean).slice(0,CAPP):[];
+  const t=Array.isArray(o.t)?o.t.map(x=>normNom(x,CAPTN)).filter(Boolean).slice(0,CAPT):[];
+  if(!p.length||!t.length){toast("El enlace no se ha podido leer");history.replaceState(null,"",location.pathname+location.search);return}
+  const shared=$("shared");
+  shared.innerHTML=`<div class="banner" role="alert">
+    <h2>Te han pasado un reparto de tareas</h2>
+    <p>Con ${esc(p.join(", ").slice(0,120))} y ${t.length} tarea${t.length===1?"":"s"}. ¿Lo usas en este dispositivo? Si aquí ya tienes uno, se sustituirá.</p>
+    <div class="row"><button class="btn" id="impOk">Usar este reparto</button><button class="btn btn2" id="impNo">Descartar</button></div>
+  </div>`;
+  const clear=()=>{shared.innerHTML="";history.replaceState(null,"",location.pathname+location.search)};
+  $("impOk").addEventListener("click",()=>{state.p=p;state.t=t;weekOffset=0;save();render();clear();toast("Reparto cargado")});
+  $("impNo").addEventListener("click",clear);
+}
+
+// ---- instalación PWA ----
+let deferred=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("installBtn").hidden=false});
+$("installBtn").addEventListener("click",async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$("installBtn").hidden=true}});
+
+// ---- SW ----
+if("serviceWorker" in navigator&&location.protocol==="https:"){
+  navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+
+load();setup();setupShare();importHash();render();
+})();
+</script>
+</body>
+</html>
