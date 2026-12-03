@@ -125,9 +125,18 @@ sc('fin','Fin de contrato temporal',dTmp,dTmp*diario,0,'Sí, si cumples el míni
 }
 function render(){
 var v=read(),err='';
-$('err').textContent='';$('opt').innerHTML='';
+$('err').textContent='';$('opt').innerHTML='';window.__r=null;
+function bad(t){$('msg').style.display='block';$('msg').className='msg err';$('msg').textContent=t;return null}
+$('msg').className='msg';
+var yr=new Date().getFullYear();
+if($('sal').value!==''&&!(v.sal>0))return bad('El salario bruto mensual tiene que ser mayor que 0.');
+if(v.sal>1000000)return bad('Revisa el salario: el máximo admitido es 1.000.000 € brutos al mes.');
+if(v.vac<0||v.vac>365||v.dis<0||v.dis>365)return bad('Las vacaciones tienen que estar entre 0 y 365 días.');
+if(v.pre<0||v.pre>365)return bad('Los días de preaviso tienen que estar entre 0 y 365.');
 if(!(v.sal>0)||!v.ini||!v.fin){$('msg').style.display='block';$('msg').textContent='Rellena salario, fecha de inicio y fecha de salida para ver la comparación.';return null}
-if(D(v.fin)<D(v.ini)){$('msg').style.display='none';$('err').textContent='La fecha de salida es anterior a la de inicio.';return null}
+var yi=D(v.ini).getFullYear(),yf=D(v.fin).getFullYear();
+if(isNaN(yi)||isNaN(yf)||yi<1960||yf<1960||yi>yr+2||yf>yr+2)return bad('Revisa las fechas: tienen que estar entre 1960 y '+(yr+2)+'.');
+if(D(v.fin)<D(v.ini))return bad('La fecha de salida es anterior a la de inicio. Revisa las dos fechas.');
 $('msg').style.display='none';
 var r=sim(v);window.__r=r;window.__v=v;
 var best=-1,bt=-1;r.list.forEach(function(s,i){if(s.ap&&s.tot>bt){bt=s.tot;best=i}});
@@ -191,7 +200,7 @@ P.text(L,'Simulación de liquidación al terminar la relación laboral',16,true)
 P.text(L,'Cálculo orientativo en bruto. Caso: '+s.t,11);P.y-=15;
 P.text(L,'Fecha de la simulación: '+new Date().toLocaleDateString('es-ES'),10);P.y-=24;
 P.text(L,'Datos usados',12,true);P.y-=6;P.line(L,R);P.y-=16;
-var rows=[];if(v.nom)rows.push(['Trabajador/a',v.nom]);
+var rows=[];var nm=(v.nom||'').replace(/[^\u0020-\u00ff\u20ac]/g,'').replace(/\s+/g,' ').trim(),cut=false;if(nm.length>60){nm=nm.slice(0,60);cut=true}while(nm.length>1&&tw(nm,10)>280){nm=nm.slice(0,-1);cut=true}if(cut)nm=nm.replace(/\s+$/,'')+'...';if(nm)rows.push(['Trabajador/a',nm]);
 rows.push(['Inicio en la empresa',fd(v.ini)],['Fecha de salida',fd(v.fin)],['Salario bruto mensual',eur(v.sal)+' en '+v.pag+' pagas'],['Vacaciones al año / ya disfrutadas',num(v.vac,10)+' / '+num(v.dis,10)+' días'],['Pagas extra ya cobradas este año',v.pag!==14?'No aplica (prorrateadas)':(r.base.cobV?(r.base.cobN?'Verano y Navidad':'Solo verano'):(r.base.cobN?'Solo Navidad':'Ninguna'))],['Tipo de contrato',v.tip==='t'?'Temporal':'Indefinido']);
 rows.forEach(function(x){P.text(L,x[0],10);P.text(R,x[1],10,false,true);P.y-=15});
 P.y-=10;P.text(L,'Desglose',12,true);P.y-=6;P.line(L,R);P.y-=16;
