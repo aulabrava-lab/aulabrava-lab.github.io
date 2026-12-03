@@ -177,6 +177,7 @@ function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt
 function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("show"),2400)}
 function esBisiesto(y){return (y%4===0&&y%100!==0)||y%400===0}
 function diasMes(m,y){return [31,esBisiesto(y)?29:28,31,30,31,30,31,31,30,31,30,31][m-1]}
+function normNom(s){return s.trim().toLowerCase().normalize("NFD").replace(/\p{M}/gu,"").replace(/\s+/g," ")}
 function normCum(c){
   if(!c||typeof c.n!=="string")return null;
   const n=c.n.trim().replace(/\s+/g," ").slice(0,30);if(!n)return null;
@@ -243,7 +244,7 @@ function setupForm(){
     let ano=$("fAno").value?+$("fAno").value:null;
     const c=normCum({n,dia,mes,ano});
     if(!c){toast("Revisa el nombre y la fecha");return}
-    if(state.lista.some(x=>x.n.toLowerCase()===c.n.toLowerCase())){toast("Ese nombre ya está");return}
+    if(state.lista.some(x=>normNom(x.n)===normNom(c.n))){toast("Ese nombre ya está");return}
     const anoMalo=$("fAno").value.trim()!==""&&c.ano===null;
     state.lista.push(c);save();render();
     e.target.reset();
@@ -274,7 +275,7 @@ function setupShare(){
 function mergeCum(nuevos){
   let added=0,noCab=0;
   for(const c of nuevos){
-    if(state.lista.some(x=>x.n.toLowerCase()===c.n.toLowerCase()))continue;
+    if(state.lista.some(x=>normNom(x.n)===normNom(c.n)))continue;
     if(state.lista.length>=CAP){noCab++;continue}
     c.id=uid();state.lista.push(c);added++;
   }
