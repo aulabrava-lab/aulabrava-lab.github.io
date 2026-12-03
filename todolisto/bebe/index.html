@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tomas del bebé: biberón, pecho, pañal y sueño anotados al momento, por Aulabrava</title>
+<meta name="description" content="Anota cada toma, pañal y siesta del bebé con un toque y mira cuánto hace de la última. Para llevarlo entre los dos. Gratis, sin registro y sin que nada salga del dispositivo.">
+<meta name="theme-color" content="#0f5c5c">
+<link rel="canonical" href="https://aulabrava-lab.github.io/todolisto/bebe/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230f5c5c'/%3E%3Cpath d='M13 8h6l1 3c2 1 3 3 3 5v6a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3v-6c0-2 1-4 3-5z' fill='none' stroke='%23fff' stroke-width='2.2'/%3E%3Cpath d='M13 8c0-1.5 1.3-2.5 3-2.5s3 1 3 2.5' fill='none' stroke='%23e8643c' stroke-width='2.2'/%3E%3Cpath d='M12 18h8' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Tomas del bebé","applicationCategory":"LifestyleApplication","operatingSystem":"Cualquiera (navegador)","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Registro de tomas, pañales y sueño del bebé con cuánto hace de la última. Gratis, sin registro y sin que los datos salgan del dispositivo.","url":"https://aulabrava-lab.github.io/todolisto/bebe/","inLanguage":"es"}
+</script>
+<style>
+:root{
+  --bg:#f7f3ea; --card:#ffffff; --ink:#1d2b2b; --muted:#5d6b6a; --line:#e4ddcc;
+  --brand:#0f5c5c; --brand-2:#0b4747; --accent:#e8643c; --accent-soft:#fde6dc;
+  --ok:#27784a; --ok-soft:#e1f3e8; --warn:#b7791f; --warn-soft:#fdf1d6;
+  --shadow:0 1px 2px rgba(20,40,40,.06),0 6px 20px rgba(20,40,40,.07);
+  --r:16px;
+  --font:ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#10191a;--card:#182324;--ink:#eef3f1;--muted:#a3b3b0;--line:#2a3a3b;--brand:#4cc2b5;--brand-2:#7fd8cd;--accent:#ff8a65;--accent-soft:#3a2620;--ok:#5fd08c;--ok-soft:#173326;--warn:#f0c060;--warn-soft:#352b12;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.3)}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 90px}
+
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;height:58px;padding-bottom:0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:1.1rem;letter-spacing:-.01em}
+.logo svg{width:30px;height:30px;flex:none}
+.logo small{display:block;font-weight:600;font-size:.66rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;line-height:1}
+.spacer{flex:1}
+.iconbtn{border:1px solid var(--line);background:var(--card);border-radius:12px;min-width:44px;min-height:40px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:600;font-size:.92rem}
+.iconbtn:hover{border-color:var(--brand)}
+
+.hero{padding:24px 0 2px;text-align:center}
+.hero .em{font-size:3rem;display:block;margin-bottom:8px}
+.hero h1{font-size:clamp(1.7rem,5.6vw,2.4rem);line-height:1.12;margin:0 0 10px;letter-spacing:-.02em}
+.hero p{color:var(--muted);margin:0 auto;max-width:480px}
+
+.estado{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 4px}
+.dato{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:14px;text-align:center}
+.dato b{display:block;font-size:1.25rem;font-weight:800;color:var(--brand);line-height:1.15}
+.dato span{font-size:.8rem;color:var(--muted);font-weight:600}
+.dato.vacio b{color:var(--muted);font-size:1rem}
+
+.acciones{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.acc{border:1.5px solid var(--line);background:var(--card);border-radius:var(--r);min-height:86px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:800;font-size:1rem;box-shadow:var(--shadow)}
+.acc .ico{font-size:1.7rem;line-height:1}
+.acc:hover{border-color:var(--brand)}
+.acc small{font-weight:600;color:var(--muted);font-size:.75rem}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;margin:16px 0}
+.card h2{font-size:1.05rem;margin:0 0 4px}
+.card .hint{color:var(--muted);font-size:.88rem;margin:0 0 12px}
+
+.opciones{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.opciones button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:700;font-size:.9rem}
+.opciones button:hover{border-color:var(--brand)}
+.opciones button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+
+.ev{display:flex;align-items:center;gap:10px;border-bottom:1px dashed var(--line);padding:10px 2px}
+.ev:last-child{border-bottom:0}
+.ev .ico{font-size:1.2rem;flex:none;width:28px;text-align:center}
+.ev .que{flex:1;min-width:0;font-weight:600}
+.ev .que span{color:var(--muted);font-weight:500;font-size:.85rem}
+.ev .hace{flex:none;color:var(--muted);font-size:.85rem;font-weight:600}
+.ev .del{border:1px solid var(--line);background:var(--card);border-radius:10px;min-width:44px;min-height:40px;font-size:.85rem;color:var(--muted);flex:none}
+.ev .del:hover{color:var(--accent);border-color:var(--accent)}
+.resumen{color:var(--muted);font-size:.88rem;font-weight:600;margin:8px 2px 0}
+
+.btn{border:0;border-radius:14px;min-height:50px;padding:0 20px;font-weight:700;font-size:1rem;background:var(--brand);color:#fff;width:100%}
+@media (prefers-color-scheme:dark){.btn{color:#07211f}}
+.btn:hover{background:var(--brand-2)}
+.btn2{border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.btn2:hover{border-color:var(--brand)}
+.aviso{border:1.5px solid var(--warn);background:var(--warn-soft);border-radius:12px;padding:10px 12px;font-size:.88rem;margin:0 0 12px}
+.banner{border:1.5px solid var(--warn);background:var(--warn-soft);border-radius:var(--r);padding:16px;margin:16px 0}
+.banner h2{margin:0 0 4px;font-size:1.02rem}
+.banner p{margin:0 0 12px;font-size:.92rem}
+.banner .row{display:flex;gap:8px;flex-wrap:wrap}
+.banner .row .btn,.banner .row .btn2{width:auto;flex:1;min-width:150px}
+.sharebox{display:none;margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+.sharebox.open{display:block}
+.sharebox textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px;font-size:.85rem;min-height:70px;background:var(--bg);color:var(--ink);resize:vertical}
+.sharebox .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.sharebox .row .btn,.sharebox .row .btn2{width:auto;flex:1;min-width:130px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+
+footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;text-align:center}
+footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+footer p{margin:6px 0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-size:.92rem;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="./">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0f5c5c"/><path d="M13 8h6l1 3c2 1 3 3 3 5v6a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3v-6c0-2 1-4 3-5z" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M13 8c0-1.5 1.3-2.5 3-2.5s3 1 3 2.5" fill="none" stroke="#e8643c" stroke-width="2.2"/><path d="M12 18h8" stroke="#fff" stroke-width="2"/></svg>
+    <span>Tomas del bebé<small>por Aulabrava</small></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="iconbtn" id="installBtn" hidden>Instalar</button>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="em" aria-hidden="true">🍼</span>
+    <h1>¿Cuánto hace de la última toma?</h1>
+    <p>Un toque y apuntado: biberón, pecho, pañal y sueño. Sin registros: todo queda en este dispositivo.</p>
+  </div>
+
+  <div id="shared"></div>
+
+  <div class="estado">
+    <div class="dato" id="dToma"><b>—</b><span>última toma</span></div>
+    <div class="dato" id="dPanal"><b>—</b><span>último pañal</span></div>
+  </div>
+
+  <div class="acciones">
+    <button class="acc" data-k="biberon"><span class="ico" aria-hidden="true">🍼</span>Biberón</button>
+    <button class="acc" data-k="pecho"><span class="ico" aria-hidden="true">🤱</span>Pecho</button>
+    <button class="acc" data-k="panal"><span class="ico" aria-hidden="true">🧷</span>Pañal</button>
+    <button class="acc" data-k="sueno"><span class="ico" aria-hidden="true">😴</span><span id="suenoTxt">Sueño</span></button>
+  </div>
+
+  <section class="card" id="hoyCard" hidden>
+    <h2>Hoy</h2>
+    <p class="resumen" id="resumen"></p>
+    <div id="hoy"></div>
+  </section>
+
+  <section class="card" id="shareCard">
+    <h2>Llevarlo al móvil del otro</h2>
+    <p class="hint">Manda el enlace y el registro se copia en el otro móvil: así los dos veis lo mismo. Ojo: no se sincroniza solo después; hay que pasarse el enlace cuando queráis actualizar. No se sube nada a ningún servidor.</p>
+    <p class="aviso"><strong>Aviso de privacidad:</strong> el enlace lleva dentro el registro completo (tomas, pañales y horas) tal cual. Cualquiera que tenga el enlace completo puede leerlo: compártelo solo con quien corresponda.</p>
+    <button class="btn btn2" id="shareBtn">Crear enlace para compartir</button>
+    <div class="sharebox" id="shareBox">
+      <textarea id="shareUrl" readonly rows="3" aria-label="Enlace para compartir"></textarea>
+      <div class="row">
+        <button class="btn" id="copyBtn">Copiar enlace</button>
+        <a class="btn2 btn" id="waBtn" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Una herramienta gratuita de <a href="../">Aulabrava</a>. El registro se guarda solo en este dispositivo.</p>
+    <p>Esto es solo una libreta: no interpreta si el bebé come o duerme bien ni sustituye al pediatra. Ante cualquier duda, consulta con tu pediatra o matrona.</p>
+    <p>Más de Aulabrava: <a href="../">Todo Listo</a> · <a href="../listas/">Listas listas para usar</a> · <a href="../compra/">Compra Lista</a> · <a href="../amigo/">Amigo Invisible</a> · <a href="../calendario/">Calendario del cole</a> · <a href="../turnos/">Mis Turnos</a> · <a href="../gastos/">Gastos compartidos</a> · <a href="../propositos/">Rachas 2027</a> · <a href="../pastillero/">Pastillero</a> · <a href="../tareas/">Tareas del hogar</a> · <a href="../cumples/">Cumpleaños</a></p>
+  </footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(()=>{
+"use strict";
+const $=id=>document.getElementById(id);
+const LS="tomas-bebe-v1";
+const CAPE=500;
+const TIPOS={
+  biberon:{n:"Biberón",ico:"🍼",opciones:["60 ml","90 ml","120 ml","150 ml","180 ml","240 ml"]},
+  pecho:{n:"Pecho",ico:"🤱",opciones:["izquierda","derecha","ambos"]},
+  panal:{n:"Pañal",ico:"🧷",opciones:["pipí","caca","de todo"]},
+  sueno:{n:"Sueño",ico:"😴",opciones:["se durmió","se despertó"]}
+};
+let state={ev:[]};
+
+// ---- utilidades ----
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function pad(n){return String(n).padStart(2,"0")}
+function isoLocal(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function b64e(obj){return btoa(unescape(encodeURIComponent(JSON.stringify(obj)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function b64d(s){try{let b=s.replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";return JSON.parse(decodeURIComponent(escape(atob(b))))}catch(e){return null}}
+function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("show"),2400)}
+function normEv(e){
+  if(!e||typeof e!=="object")return null;
+  if(!TIPOS[e.k])return null;
+  const ts=+e.ts;
+  if(!Number.isFinite(ts)||ts<=0)return null;
+  if(ts>Date.now()+5*60000)return null; // nada del futuro
+  const n=typeof e.n==="string"?e.n.trim().slice(0,24):"";
+  return {id:typeof e.id==="string"&&e.id?e.id.slice(0,24):uid(), k:e.k, ts, n};
+}
+function pl(n,sing,plu){return n===1?sing:plu}
+function resumenTxt(c){
+  const tomas=c.biberon+c.pecho;
+  return [tomas?`${tomas} ${pl(tomas,"toma","tomas")}`:"",c.panal?`${c.panal} ${pl(c.panal,"pañal","pañales")}`:"",c.sueno?`${c.sueno} de sueño`:""].filter(Boolean).join(" · ");
+}
+function save(){try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}}
+function load(){try{const r=localStorage.getItem(LS);if(r){const o=JSON.parse(r);if(o&&Array.isArray(o.ev))state.ev=o.ev.map(normEv).filter(Boolean).slice(-CAPE)}}catch(e){}}
+const MESES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+function hace(ts){
+  const s=Math.max(0,Math.floor((Date.now()-ts)/1000));
+  if(s<60)return "ahora mismo";
+  const m=Math.floor(s/60);
+  if(m<60)return m===1?"hace 1 min":`hace ${m} min`;
+  const h=Math.floor(m/60), r=m%60;
+  if(h<48)return r?`hace ${h} h ${r} min`:(h===1?"hace 1 h":`hace ${h} h`);
+  const d=new Date(ts);
+  return `el ${d.getDate()} ${MESES[d.getMonth()]}`;
+}
+
+// ---- núcleo ----
+function addEv(k,n){
+  let poda=false;
+  if(state.ev.length>=CAPE){state.ev=state.ev.slice(-(CAPE-50));poda=true} // limpia las más viejas
+  const e=normEv({k,ts:Date.now(),n:n||""});
+  state.ev.push(e);save();render();
+  toast(poda?"Registro lleno: he borrado los 50 apuntes más antiguos para que quepa este":`${TIPOS[k].n} apuntado${e.n?` (${e.n})`:""}`);
+}
+function edOk(k,n,ts){
+  if(!TIPOS[k])return "Tipo desconocido";
+  if(!Number.isFinite(ts)||ts<=0)return "Esa fecha u hora no vale";
+  if(ts>Date.now()+5*60000)return "No puede ser una hora del futuro";
+  return "";
+}
+function aplicarEdicion(id,k,n,ts){
+  const e=state.ev.find(x=>x.id===id);if(!e)return false;
+  const err=edOk(k,n,ts);if(err){toast(err);return false}
+  e.k=k;e.n=(n||"").trim().slice(0,24);e.ts=ts;
+  state.ev.sort((a,b)=>a.ts-b.ts);save();render();
+  toast("Apunte actualizado");return true;
+}
+function mergeEv(nuevos){
+  let added=0,noCab=0;
+  const claves=new Set(state.ev.map(e=>e.id+"|"+e.k+e.ts));
+  const orden=nuevos.slice().sort((a,b)=>a.ts-b.ts);
+  for(const e of orden){
+    if(claves.has(e.id+"|"+e.k+e.ts))continue;
+    const dupTs=state.ev.some(x=>x.k===e.k&&Math.abs(x.ts-e.ts)<60000);
+    if(dupTs)continue;
+    if(state.ev.length>=CAPE){noCab++;continue}
+    e.id=uid();state.ev.push(e);claves.add(e.id+"|"+e.k+e.ts);added++;
+  }
+  state.ev.sort((a,b)=>a.ts-b.ts);
+  return {added,noCab};
+}
+
+// ---- render ----
+function ultimo(kinds){
+  for(let i=state.ev.length-1;i>=0;i--)if(kinds.includes(state.ev[i].k))return state.ev[i];
+  return null;
+}
+function render(){
+  const t=ultimo(["biberon","pecho"]), p=ultimo(["panal"]);
+  const dT=$("dToma"), dP=$("dPanal");
+  if(t){dT.classList.remove("vacio");dT.querySelector("b").textContent=hace(t.ts);dT.querySelector("span").textContent=`última toma (${TIPOS[t.k].n.toLowerCase()}${t.n?" "+t.n:""})`}
+  else{dT.classList.add("vacio");dT.querySelector("b").textContent="—";dT.querySelector("span").textContent="última toma"}
+  if(p){dP.classList.remove("vacio");dP.querySelector("b").textContent=hace(p.ts);dP.querySelector("span").textContent=`último pañal${p.n?" ("+p.n+")":""}`}
+  else{dP.classList.add("vacio");dP.querySelector("b").textContent="—";dP.querySelector("span").textContent="último pañal"}
+  const s=ultimo(["sueno"]);
+  $("suenoTxt").textContent=s&&s.n==="se durmió"?"Se despertó":"Sueño";
+  // hoy
+  const hoy=isoLocal(new Date());
+  const evHoy=state.ev.filter(e=>isoLocal(new Date(e.ts))===hoy).slice().reverse();
+  $("hoyCard").hidden=!evHoy.length;
+  const cuentas={biberon:0,pecho:0,panal:0,sueno:0};
+  evHoy.forEach(e=>cuentas[e.k]++);
+  $("resumen").textContent=evHoy.length?`Hoy: ${resumenTxt(cuentas)}`:"";
+  $("hoy").innerHTML=evHoy.slice(0,50).map(e=>`<div class="ev">
+    <span class="ico" aria-hidden="true">${TIPOS[e.k].ico}</span>
+    <span class="que">${TIPOS[e.k].n}${e.n?` <span>· ${esc(e.n)}</span>`:""}</span>
+    <span class="hace">${hace(e.ts)}</span>
+    <button class="del" data-edit="${e.id}" aria-label="Editar ${TIPOS[e.k].n}">✎</button>
+    <button class="del" data-del="${e.id}" aria-label="Borrar ${TIPOS[e.k].n}">✕</button>
+  </div>`).join("");
+}
+
+// ---- acciones con opciones ----
+function preguntar(k,done){
+  const ops=TIPOS[k].opciones;
+  const card=document.createElement("div");
+  card.className="card";card.setAttribute("role","dialog");card.setAttribute("aria-label",TIPOS[k].n);
+  card.innerHTML=`<h2>${TIPOS[k].n} ahora</h2><p class="hint">Toca para apuntar con detalle, o apunta tal cual.</p>
+    <div class="opciones">${ops.map(o=>`<button data-op="${esc(o)}">${esc(o)}</button>`).join("")}</div>
+    <button class="btn btn2" data-sin>Apuntar sin detalle</button>`;
+  $("shared").after(card);
+  card.scrollIntoView({behavior:"smooth",block:"center"});
+  card.addEventListener("click",e=>{
+    const b=e.target.closest("[data-op],[data-sin]");
+    if(!b)return;
+    card.remove();
+    if(b.dataset.op)done(b.dataset.op);else done("");
+  });
+}
+function setupAcciones(){
+  document.querySelector(".acciones").addEventListener("click",e=>{
+    const b=e.target.closest(".acc");if(!b)return;
+    preguntar(b.dataset.k,n=>addEv(b.dataset.k,n));
+  });
+  $("hoy").addEventListener("click",e=>{
+    const bd=e.target.closest("[data-del]");
+    if(bd){state.ev=state.ev.filter(x=>x.id!==bd.dataset.del);save();render();return}
+    const be=e.target.closest("[data-edit]");
+    if(be)editarApunte(be.dataset.edit);
+  });
+}
+
+// ---- editar un apunte ----
+function editarApunte(id){
+  const ev=state.ev.find(x=>x.id===id);if(!ev)return;
+  const d=new Date(ev.ts);
+  const card=document.createElement("div");
+  card.className="card";card.setAttribute("role","dialog");card.setAttribute("aria-label","Editar apunte");
+  card.innerHTML=`<h2>Editar apunte</h2>
+    <div class="opciones" data-tipos>${Object.keys(TIPOS).map(k=>`<button data-tk="${k}"${k===ev.k?' class="on"':""}>${TIPOS[k].n}</button>`).join("")}</div>
+    <p class="hint">Detalle</p>
+    <div class="opciones" data-det></div>
+    <p class="hint">Fecha y hora</p>
+    <input type="datetime-local" id="edTs" value="${isoLocal(d)}T${pad(d.getHours())}:${pad(d.getMinutes())}" style="width:100%;padding:10px;border:1.5px solid #d8d2c4;border-radius:10px;font:inherit;background:#fff">
+    <div class="row" style="margin-top:12px"><button class="btn" data-save>Guardar</button><button class="btn btn2" data-cancel>Cancelar</button></div>`;
+  $("shared").after(card);
+  card.scrollIntoView({behavior:"smooth",block:"center"});
+  let k=ev.k, n=ev.n;
+  const det=card.querySelector("[data-det]");
+  const pintaDet=()=>{
+    det.innerHTML=TIPOS[k].opciones.map(o=>`<button data-op="${esc(o)}"${o===n?' class="on"':""}>${esc(o)}</button>`).join("")+(n&&!TIPOS[k].opciones.includes(n)?`<button data-op="${esc(n)}" class="on">${esc(n)}</button>`:"");
+  };
+  pintaDet();
+  card.addEventListener("click",e=>{
+    const tk=e.target.closest("[data-tk]");
+    if(tk){k=tk.dataset.tk;n="";card.querySelectorAll("[data-tk]").forEach(b=>b.classList.toggle("on",b.dataset.tk===k));pintaDet();return}
+    const op=e.target.closest("[data-op]");
+    if(op){n=op.dataset.op;det.querySelectorAll("[data-op]").forEach(b=>b.classList.toggle("on",b.dataset.op===n));return}
+    if(e.target.closest("[data-cancel]")){card.remove();return}
+    if(e.target.closest("[data-save]")){
+      const v=card.querySelector("#edTs").value;
+      const ts=v?new Date(v).getTime():NaN;
+      if(aplicarEdicion(id,k,n,ts))card.remove();
+    }
+  });
+}
+
+// ---- compartir ----
+function setupShare(){
+  $("shareBtn").addEventListener("click",()=>{
+    if(!state.ev.length){toast("Aún no hay nada que compartir");return}
+    const url=`https://aulabrava-lab.github.io/todolisto/bebe/#t=${b64e({e:state.ev.slice(-300).map(e=>{const o={k:e.k,ts:e.ts};if(e.n)o.n=e.n;return o})})}`;
+    if(url.length>8000){toast("El registro es muy largo para un enlace");return}
+    $("shareUrl").value=url;
+    $("waBtn").href="https://wa.me/?text="+encodeURIComponent("El registro de las tomas del bebé. Ojo: el enlace lleva dentro todo el registro, compártelo solo con quien corresponda. Para usarlo, ábrelo y elige «Añadir a lo mío»: "+url);
+    $("shareBox").classList.add("open");
+  });
+  $("copyBtn").addEventListener("click",async()=>{
+    try{await navigator.clipboard.writeText($("shareUrl").value);toast("Enlace copiado")}catch(e){$("shareUrl").select();document.execCommand("copy");toast("Enlace copiado")}
+  });
+}
+function importHash(){
+  const m=(location.hash||"").match(/#t=([A-Za-z0-9_-]+)/);if(!m)return;
+  const o=b64d(m[1]);
+  const evs=o&&Array.isArray(o.e)?o.e.map(normEv).filter(Boolean):[];
+  if(!evs.length){toast("El enlace no se ha podido leer");history.replaceState(null,"",location.pathname+location.search);return}
+  const tomas=evs.filter(e=>e.k==="biberon"||e.k==="pecho").length;
+  const shared=$("shared");
+  shared.innerHTML=`<div class="banner" role="alert">
+    <h2>Te han pasado un registro</h2>
+    <p>Lleva ${evs.length} apuntes (${tomas} de comida). El más reciente: ${hace(evs[evs.length-1].ts)}.</p>
+    <p>Elige qué hacer. <strong>Añadir a lo mío</strong> es lo recomendado: conserva tu registro y suma los apuntes que falten. Sustituir borra tu registro actual y se queda solo con el recibido.</p>
+    <div class="row"><button class="btn" id="impAdd">Añadir a lo mío</button><button class="btn btn2" id="impSwap">Sustituir mi registro</button><button class="btn btn2" id="impNo">Descartar</button></div>
+  </div>`;
+  const clear=()=>{shared.innerHTML="";history.replaceState(null,"",location.pathname+location.search)};
+  $("impAdd").addEventListener("click",()=>{
+    const r=mergeEv(evs);
+    save();render();clear();
+    if(r.noCab)toast(`Añadidos ${r.added}; no han cabido ${r.noCab} (se guardan los 500 más recientes)`);
+    else toast(r.added?`Añadidos ${r.added}. Tu registro sigue intacto.`:"Ya los tenías todos; no se ha tocado nada");
+  });
+  $("impSwap").addEventListener("click",()=>{
+    if(!state.ev.length||confirm("Vas a borrar tu registro actual y quedarte solo con el recibido. ¿Seguro?")){
+      state.ev=evs.map(e=>({...e,id:uid()}));state.ev.sort((a,b)=>a.ts-b.ts);
+      save();render();clear();toast("Registro sustituido");
+    }
+  });
+  $("impNo").addEventListener("click",()=>{clear();toast("Descartado; tu registro no ha cambiado")});
+}
+
+// ---- refresco cada minuto (el "hace X" avanza) ----
+setInterval(render,60000);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")render()});
+window.addEventListener("focus",render);
+
+// ---- instalación PWA ----
+let deferred=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("installBtn").hidden=false});
+$("installBtn").addEventListener("click",async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$("installBtn").hidden=true}});
+
+// ---- SW ----
+if("serviceWorker" in navigator&&location.protocol==="https:"){
+  navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+
+load();setupAcciones();setupShare();importHash();render();
+})();
+</script>
+</body>
+</html>
