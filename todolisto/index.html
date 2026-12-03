@@ -2175,7 +2175,7 @@ function viewHome(){
      <div class="askrow"><input id="ask" class="text" maxlength="240" placeholder="Ej.: una semana en la nieve con dos niños de 5 y 9 años" enterkeyhint="go"><button class="btn accent" type="submit">Crear mi lista</button></div>
      <div class="askprev" id="askprev" aria-live="polite"></div>
      <div class="exs" aria-label="Ejemplos">${EXAMPLES.map(e=>`<button type="button" class="chip" data-ex="${esc(e)}">${esc(e)}</button>`).join('')}</div>
-     <p class="hint">Una IA gratuita lee tu frase y te monta la lista. Tu frase se envía primero a la IA de Aulabrava (un servidor propio; si conectas tu propia clave, primero a Google); si no responde, a Pollinations (servicio externo). No sabemos con certeza si esos servicios guardan registros de lo que se envía, así que no escribas nombres ni datos personales. Tus listas se guardan solo en tu móvil. Si ninguna IA responde, la app usa su motor sin conexión. <a href="#/ia">Conectar mi clave de Gemini (opcional)</a></p>
+     <p class="hint">Una IA gratuita lee tu frase y te monta la lista. Tu frase se envía a la IA de Aulabrava, que no la guarda y la procesa con un servicio de Google que puede usarla en su capa gratuita (si conectas tu propia clave, va directo a Google). Si no responde, se prueba Pollinations, un servicio externo. No escribas nombres ni datos personales. Tus listas se guardan solo en tu móvil. Si ninguna IA responde, la app usa su motor sin conexión. <a href="#/ia">Conectar mi clave de Gemini (opcional)</a></p>
     </form>
     <ul class="pills"><li>✓ Sin registro</li><li>✓ Sin anuncios</li><li>✓ Funciona sin conexión</li><li>✓ Tus listas se quedan en tu dispositivo</li></ul>
    </section>
