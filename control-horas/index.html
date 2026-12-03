@@ -2,7 +2,6 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Control de horas trabajadas y saldo de horas | Aulabrava</title>
 <meta name="description" content="Apunta entrada, salida y descanso cada día, calcula las horas trabajadas y el saldo frente a tu jornada. Gratis, sin registro. Lo que apuntas se queda en tu navegador.">
-<link rel="canonical" href="https://aulabrava-lab.github.io/control-horas/">
 <style>
 body{font-family:system-ui,Segoe UI,Roboto,sans-serif;margin:0;background:#f6f7f9;color:#1d2433}
 header,main,footer{max-width:820px;margin:auto;padding:16px}h1{font-size:1.6rem;margin:.2em 0}.sub,.note{color:#556;font-size:.85rem}
@@ -44,12 +43,13 @@ tr.wk{background:#f0f3f8}.pos{color:#1b7a3a}.neg{color:#c0262d}.big{font-weight:
 <div class="card tot"><span>Trabajadas: <span class="big" id="tw">0:00</span></span><span>Previstas (días con registro): <span class="big" id="te">0:00</span></span><span>Saldo: <span class="big" id="sd">0:00</span></span></div>
 <div class="card note">Cálculo simple: salida menos entrada menos descanso. Si la salida es anterior a la entrada se entiende que pasa de medianoche. No comprueba límites legales de jornada ni descansos: consulta tu convenio y la norma vigente en fuentes oficiales (<a href="https://www.mites.gob.es" rel="noopener">Ministerio de Trabajo</a>).</div>
 <div class="card noprint"><b>¿Quieres una versión con vacaciones y festivos?</b>
-<form method="post" action="https://formsubmit.co/marcos.iatools@gmail.com">
+<form method="post" action="https://formsubmit.co/d83d3f2c3ab2a77c18049a852606d836">
 <input type="hidden" name="_subject" value="Aulabrava: aviso control de horas"><input type="hidden" name="_template" value="table"><input type="hidden" name="herramienta" value="control-horas">
 <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 <div class="bar"><input type="email" name="email" required placeholder="tu@email.com" autocomplete="email" style="flex:1;min-width:200px"><button>Avísame</button></div>
+<input type="text" name="mensaje" maxlength="200" aria-label="Mensaje opcional" placeholder="Mensaje (opcional; &quot;baja&quot; borra tu email)" style="width:100%;margin:6px 0">
 <label class="note"><input type="checkbox" name="consentimiento" value="si" required> Acepto que Aulabrava use mi email para avisarme de esta herramienta.</label></form>
-<div class="note" style="margin-top:8px">Privacidad: tu email se envía a un servidor externo fuera de la UE (FormSubmit) que nos lo reenvía. Responsable: Aulabrava. Contacto: marcos.iatools@gmail.com. Finalidad: avisarte de esta y otras herramientas gratuitas. Para darte de baja o borrar tu email, escribe a ese contacto con la palabra "baja". Lo que apuntas en la tabla no se envía.</div></div>
+<div class="note" style="margin-top:8px">Privacidad: tu email se envía a un servidor externo fuera de la UE (FormSubmit) que nos lo reenvía. Responsable: Aulabrava. Contacto y baja de datos: a través del formulario de esta misma página (escribe "baja" en el campo de mensaje, con tu email). Finalidad: avisarte de esta y otras herramientas gratuitas. Lo que apuntas en la tabla no se envía.</div></div>
 </main><footer class="note">Aulabrava · herramienta gratuita</footer>
 <script>
 const K='aulabrava_horas_v1',$=i=>document.getElementById(i),MN=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],DN=['dom','lun','mar','mié','jue','vie','sáb'];
