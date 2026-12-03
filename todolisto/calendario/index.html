@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Calendario del cole: excursiones, reuniones y plazos en el móvil, por Aulabrava</title>
+<meta name="description" content="Apunta las fechas del cole (excursiones, reuniones, plazos, vacaciones) y tenlas siempre a mano. Gratis, sin registro y sin que nada salga de tu dispositivo.">
+<meta name="theme-color" content="#0f5c5c">
+<link rel="canonical" href="https://aulabrava-lab.github.io/todolisto/calendario/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230f5c5c'/%3E%3Crect x='6' y='9' width='20' height='17' rx='3' fill='none' stroke='%23fff' stroke-width='2.2'/%3E%3Cpath d='M6 14.5h20M11 6v5M21 6v5' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='20.5' cy='20.5' r='2.6' fill='%23e8643c'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Calendario del cole","applicationCategory":"LifestyleApplication","operatingSystem":"Cualquiera (navegador)","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Calendario escolar familiar para apuntar excursiones, reuniones, plazos y vacaciones. Gratis, sin registro y sin que los datos salgan del dispositivo.","url":"https://aulabrava-lab.github.io/todolisto/calendario/","inLanguage":"es"}
+</script>
+<style>
+:root{
+  --bg:#f7f3ea; --card:#ffffff; --ink:#1d2b2b; --muted:#5d6b6a; --line:#e4ddcc;
+  --brand:#0f5c5c; --brand-2:#0b4747; --accent:#e8643c; --accent-soft:#fde6dc;
+  --ok:#2f8f5b; --ok-soft:#e1f3e8; --warn:#b7791f; --warn-soft:#fdf1d6;
+  --shadow:0 1px 2px rgba(20,40,40,.06),0 6px 20px rgba(20,40,40,.07);
+  --r:16px;
+  --font:ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#10191a;--card:#182324;--ink:#eef3f1;--muted:#a3b3b0;--line:#2a3a3b;--brand:#4cc2b5;--brand-2:#7fd8cd;--accent:#ff8a65;--accent-soft:#3a2620;--ok:#5fd08c;--ok-soft:#173326;--warn:#f0c060;--warn-soft:#352b12;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.3)}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 90px}
+
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;height:58px;padding-bottom:0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:1.1rem;letter-spacing:-.01em}
+.logo svg{width:30px;height:30px;flex:none}
+.logo small{display:block;font-weight:600;font-size:.66rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;line-height:1}
+.spacer{flex:1}
+.iconbtn{border:1px solid var(--line);background:var(--card);border-radius:12px;min-width:44px;min-height:40px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:600;font-size:.92rem}
+.iconbtn:hover{border-color:var(--brand)}
+
+.hero{padding:26px 0 4px;text-align:center}
+.hero .em{font-size:3rem;display:block;margin-bottom:8px}
+.hero h1{font-size:clamp(1.7rem,5.6vw,2.4rem);line-height:1.12;margin:0 0 10px;letter-spacing:-.02em}
+.hero p{color:var(--muted);margin:0 auto;max-width:480px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;margin:16px 0}
+.card h2{font-size:1.05rem;margin:0 0 4px}
+.card .hint{color:var(--muted);font-size:.88rem;margin:0 0 12px}
+
+.field{margin:10px 0}
+.field label{display:block;font-weight:600;font-size:.88rem;margin:0 0 6px}
+.field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card);font-size:1.02rem;min-height:48px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--brand);outline:none}
+.field textarea{min-height:64px;resize:vertical}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;font-size:.95rem}
+.check input{width:22px;height:22px;accent-color:var(--brand)}
+.btn{border:0;border-radius:14px;min-height:50px;padding:0 20px;font-weight:700;font-size:1rem;background:var(--brand);color:#fff;width:100%}
+@media (prefers-color-scheme:dark){.btn{color:#07211f}}
+.btn:hover{background:var(--brand-2)}
+.btn2{border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.btn2:hover{border-color:var(--brand)}
+
+.tabs{display:flex;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px;margin:18px 0 0}
+.tabs button{flex:1;border:0;background:transparent;border-radius:11px;min-height:44px;font-weight:700;font-size:.98rem;color:var(--muted)}
+.tabs button.on{background:var(--brand);color:#fff}
+@media (prefers-color-scheme:dark){.tabs button.on{color:#07211f}}
+
+.mhead{display:flex;align-items:center;gap:8px;margin:14px 0 8px}
+.mhead h2{flex:1;text-align:center;font-size:1.15rem;margin:0}
+.mnav{border:1px solid var(--line);background:var(--card);border-radius:12px;min-width:44px;min-height:44px;font-size:1.1rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;padding:0 14px}
+.mnav:hover{border-color:var(--brand)}
+.dow{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;color:var(--muted);font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin:6px 0 2px}
+.dow span{padding:4px 0}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.day{position:relative;border:1px solid transparent;border-radius:12px;background:transparent;min-height:52px;padding:5px 4px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:.95rem}
+.day:hover{background:var(--card);border-color:var(--line)}
+.day.other{color:var(--muted);opacity:.45}
+.day.today .num{background:var(--accent);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-weight:800}
+.day.sel{background:var(--card);border-color:var(--brand)}
+.day .num{line-height:26px}
+.dots{display:flex;gap:3px;min-height:6px;flex-wrap:wrap;justify-content:center;max-width:100%}
+.dots i{width:6px;height:6px;border-radius:50%;display:block}
+.empty{min-height:6px}
+
+.ev{display:flex;gap:12px;align-items:flex-start;padding:12px 4px;border-top:1px solid var(--line)}
+.ev:first-child{border-top:0}
+.ev .bar{width:5px;align-self:stretch;border-radius:3px;flex:none}
+.ev .b{flex:1;min-width:0}
+.ev .t{font-weight:700;line-height:1.3}
+.ev .m{color:var(--muted);font-size:.86rem;margin-top:2px}
+.ev .acts{display:flex;flex-direction:column;gap:6px;flex:none}
+.mini{border:1px solid var(--line);background:var(--card);border-radius:10px;min-width:44px;min-height:40px;padding:0 10px;font-size:.85rem;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:5px;text-decoration:none;color:var(--ink)}
+.mini:hover{border-color:var(--brand)}
+.grp{color:var(--muted);font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;margin:18px 4px 2px}
+.grp:first-child{margin-top:6px}
+
+.banner{border:1.5px solid var(--warn);background:var(--warn-soft);border-radius:var(--r);padding:16px;margin:16px 0}
+.banner h2{margin:0 0 4px;font-size:1.02rem}
+.banner p{margin:0 0 12px;font-size:.92rem}
+.banner .row{display:flex;gap:8px;flex-wrap:wrap}
+.banner .row .btn,.banner .row .btn2{width:auto;flex:1;min-width:150px}
+
+.sharebox{display:none;margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+.sharebox.open{display:block}
+.sharebox textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px;font-size:.85rem;min-height:70px;background:var(--bg);color:var(--ink);resize:vertical}
+.sharebox .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.sharebox .row .btn,.sharebox .row .btn2{width:auto;flex:1;min-width:130px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+
+footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;text-align:center}
+footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+footer p{margin:6px 0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-size:.92rem;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:380px){.duo{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="./">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0f5c5c"/><rect x="6" y="9" width="20" height="17" rx="3" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M6 14.5h20M11 6v5M21 6v5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="20.5" cy="20.5" r="2.6" fill="#e8643c"/></svg>
+    <span>Calendario del cole<small>por Aulabrava</small></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="iconbtn" id="installBtn" hidden>Instalar</button>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="em" aria-hidden="true">🎒</span>
+    <h1>Las fechas del cole, por fin en orden</h1>
+    <p>Excursiones, reuniones, plazos y vacaciones: apúntalas una vez y tenlas siempre a mano. Sin registros y sin que nada salga de tu dispositivo.</p>
+  </div>
+
+  <div id="shared"></div>
+
+  <section class="card" id="formCard">
+    <h2 id="formTitle">Añadir una fecha</h2>
+    <p class="hint">Lo esencial: qué es y qué día. Lo demás es opcional.</p>
+    <form id="evForm" autocomplete="off">
+      <div class="field">
+        <label for="fTit">Qué es</label>
+        <input id="fTit" required maxlength="80" placeholder="Excursión al museo, reunión de padres…">
+      </div>
+      <div class="duo">
+        <div class="field">
+          <label for="fDia">Día</label>
+          <input id="fDia" type="date" required>
+        </div>
+        <div class="field">
+          <label for="fCat">Tipo</label>
+          <select id="fCat"></select>
+        </div>
+      </div>
+      <label class="check"><input type="checkbox" id="fVarios"> Dura varios días</label>
+      <div class="field" id="fFinWrap" hidden>
+        <label for="fFin">Último día</label>
+        <input id="fFin" type="date">
+      </div>
+      <div class="field">
+        <label for="fNota">Nota (opcional)</label>
+        <textarea id="fNota" maxlength="200" placeholder="Llevar bocadillo, ropa de deporte…"></textarea>
+      </div>
+      <button class="btn" type="submit" id="fBtn">Añadir al calendario</button>
+      <button class="btn btn2" type="button" id="fCancel" hidden style="margin-top:8px">Cancelar cambios</button>
+    </form>
+  </section>
+
+  <div class="tabs" role="tablist">
+    <button id="tabMes" class="on" role="tab" aria-selected="true">Mes</button>
+    <button id="tabAgenda" role="tab" aria-selected="false">Agenda</button>
+  </div>
+
+  <section id="vMes">
+    <div class="mhead">
+      <button class="mnav" id="mPrev" aria-label="Mes anterior">‹</button>
+      <h2 id="mTitle"></h2>
+      <button class="mnav" id="mNext" aria-label="Mes siguiente">›</button>
+    </div>
+    <div class="dow" aria-hidden="true"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+    <div class="grid" id="mGrid"></div>
+    <div class="card" id="dayCard" hidden>
+      <h2 id="dayTitle"></h2>
+      <div id="dayList"></div>
+    </div>
+  </section>
+
+  <section id="vAgenda" hidden>
+    <div class="card" style="padding:6px 14px" id="agendaList"></div>
+  </section>
+
+  <section class="card">
+    <h2>Compartir el calendario</h2>
+    <p class="hint">Crea un enlace con tus fechas para el otro progenitor, los abuelos o quien quieras. Quien lo abra puede copiarlas a su propio calendario. El enlace lleva los datos dentro: no se sube nada a ningún servidor.</p>
+    <button class="btn btn2" id="shareBtn">Crear enlace para compartir</button>
+    <div class="sharebox" id="shareBox">
+      <textarea id="shareUrl" readonly rows="3" aria-label="Enlace para compartir"></textarea>
+      <div class="row">
+        <button class="btn" id="copyBtn">Copiar enlace</button>
+        <a class="btn2 btn" id="waBtn" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Una herramienta gratuita de <a href="../">Aulabrava</a>. Tus fechas se guardan solo en este dispositivo.</p>
+    <p>Más de Aulabrava: <a href="../">Todo Listo</a> · <a href="../listas/">Listas listas para usar</a> · <a href="../compra/">Compra Lista</a> · <a href="../amigo/">Amigo Invisible</a></p>
+  </footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var CATS=[
+ {id:'excursion',e:'🚌',n:'Excursión',c:'#e8643c'},
+ {id:'reunion',e:'👥',n:'Reunión',c:'#0f5c5c'},
+ {id:'tarea',e:'📚',n:'Tarea o plazo',c:'#7c5cbf'},
+ {id:'vacaciones',e:'🏖️',n:'Vacaciones o fiesta',c:'#2f8f5b'},
+ {id:'cumple',e:'🎂',n:'Cumpleaños',c:'#d63384'},
+ {id:'deporte',e:'🏃',n:'Deporte',c:'#2b7fd4'},
+ {id:'salud',e:'💊',n:'Salud',c:'#b7791f'},
+ {id:'otro',e:'📌',n:'Otro',c:'#8a8a8a'}
+];
+function cat(id){for(var i=0;i<CATS.length;i++)if(CATS[i].id===id)return CATS[i];return CATS[CATS.length-1]}
+var KEY='calendario-cole-v1';
+var events=[];
+try{var raw=localStorage.getItem(KEY);if(raw)events=JSON.parse(raw)||[]}catch(e){events=[]}
+if(!Array.isArray(events))events=[];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(events))}catch(e){}}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+function pad(n){return (n<10?'0':'')+n}
+function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function pdate(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+function todayIso(){return iso(new Date())}
+function addDays(s,n){var d=pdate(s);d.setDate(d.getDate()+n);return iso(d)}
+function fmtDia(s,long){var d=pdate(s);var o={weekday:long?'long':'short',day:'numeric',month:long?'long':'short'};return new Intl.DateTimeFormat('es-ES',o).format(d)}
+function fmtR(s,refY){var o={day:'numeric',month:'long'};if(refY&&s.slice(0,4)!==refY)o.year='numeric';return new Intl.DateTimeFormat('es-ES',o).format(pdate(s))}
+function rango(ev){return 'Del '+fmtR(ev.d,ev.d.slice(0,4))+' al '+fmtR(ev.d2,ev.d.slice(0,4))}
+function b64e(o){var s=JSON.stringify(o);var b=unescape(encodeURIComponent(s));var x=btoa(b);return x.replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function b64d(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return JSON.parse(decodeURIComponent(escape(atob(s))))}
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show')},2400)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(ch){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]})}
+
+/* --- normalización de eventos --- */
+function norm(v){
+ if(!v||typeof v!=='object')return null;
+ var t=String(v.t||'').trim().slice(0,80);var d=/^\d{4}-\d{2}-\d{2}$/.test(v.d||'')?v.d:null;
+ if(!t||!d)return null;
+ var d2=/^\d{4}-\d{2}-\d{2}$/.test(v.d2||'')?v.d2:null;
+ if(d2&&d2<d)d2=d;
+ return {id:String(v.id||uid()),t:t,d:d,d2:d2,c:cat(v.c).id,n:String(v.n||'').slice(0,200)};
+}
+function covers(ev,day){return ev.d<=day&&day<=(ev.d2||ev.d)}
+function evOn(day){var r=[];for(var i=0;i<events.length;i++)if(covers(events[i],day))r.push(events[i]);r.sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:a.t<b.t?-1:1});return r}
+
+/* --- formulario --- */
+var editId=null;
+var sel=$('fCat');
+CATS.forEach(function(c){var o=document.createElement('option');o.value=c.id;o.textContent=c.e+' '+c.n;sel.appendChild(o)});
+$('fVarios').addEventListener('change',function(){$('fFinWrap').hidden=!this.checked;if(this.checked&&!$('fFin').value&&$('fDia').value)$('fFin').value=$('fDia').value});
+function resetForm(){editId=null;$('evForm').reset();$('fFinWrap').hidden=true;$('fBtn').textContent='Añadir al calendario';$('formTitle').textContent='Añadir una fecha';$('fCancel').hidden=true}
+$('fCancel').addEventListener('click',resetForm);
+$('evForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ var t=$('fTit').value.trim(),d=$('fDia').value,c=$('fCat').value,n=$('fNota').value.trim();
+ var d2=$('fVarios').checked?$('fFin').value:null;
+ if(!t||!d){toast('Falta el nombre o el día');return}
+ if(d2&&d2<d){toast('El último día no puede ser anterior al primero');return}
+ if(editId){
+  for(var i=0;i<events.length;i++)if(events[i].id===editId){events[i].t=t;events[i].d=d;events[i].d2=d2;events[i].c=c;events[i].n=n;break}
+  toast('Cambios guardados');
+ }else{
+  events.push({id:uid(),t:t,d:d,d2:d2,c:c,n:n});
+  toast('Añadido: '+t);
+ }
+ save();resetForm();renderAll();
+});
+
+/* --- edición y borrado --- */
+function editEv(id){
+ for(var i=0;i<events.length;i++)if(events[i].id===id){
+  var ev=events[i];editId=id;
+  $('fTit').value=ev.t;$('fDia').value=ev.d;$('fCat').value=ev.c;$('fNota').value=ev.n||'';
+  $('fVarios').checked=!!ev.d2;$('fFinWrap').hidden=!ev.d2;if(ev.d2)$('fFin').value=ev.d2;
+  $('fBtn').textContent='Guardar cambios';$('formTitle').textContent='Editar fecha';$('fCancel').hidden=false;
+  $('formCard').scrollIntoView({behavior:'smooth',block:'start'});return;
+ }
+}
+function delEv(id){
+ for(var i=0;i<events.length;i++)if(events[i].id===id){
+  if(!confirm('¿Quitar «'+events[i].t+'» del calendario?'))return;
+  events.splice(i,1);save();renderAll();toast('Fecha quitada');return;
+ }
+}
+
+/* --- enlace a Google Calendar --- */
+function gcalUrl(ev){
+ var fin=ev.d2?addDays(ev.d2,1):addDays(ev.d,1);
+ var u='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(ev.t)+'&dates='+ev.d.replace(/-/g,'')+'/'+fin.replace(/-/g,'');
+ if(ev.n)u+='&details='+encodeURIComponent(ev.n);
+ return u;
+}
+
+/* --- lista de eventos (día y agenda) --- */
+function evRow(ev,day){
+ var c=cat(ev.c);
+ var html='<div class="ev"><span class="bar" style="background:'+c.c+'"></span><div class="b">';
+ html+='<div class="t">'+c.e+' '+esc(ev.t)+'</div><div class="m">';
+ if(ev.d2){
+  html+=rango(ev);
+ }else{
+  html+=fmtDia(ev.d,true);
+ }
+ html+=' · '+c.n+'</div>';
+ if(ev.n)html+='<div class="m">📝 '+esc(ev.n)+'</div>';
+ html+='</div><div class="acts">';
+ html+='<a class="mini" href="'+gcalUrl(ev)+'" target="_blank" rel="noopener" title="Añadir a Google Calendar">GCal</a>';
+ html+='<button class="mini" data-edit="'+ev.id+'">Editar</button>';
+ html+='<button class="mini" data-del="'+ev.id+'" aria-label="Quitar">✕</button>';
+ html+='</div></div>';
+ return html;
+}
+function bindRows(root){
+ root.querySelectorAll('[data-edit]').forEach(function(b){b.addEventListener('click',function(){editEv(b.getAttribute('data-edit'))})});
+ root.querySelectorAll('[data-del]').forEach(function(b){b.addEventListener('click',function(){delEv(b.getAttribute('data-del'))})});
+}
+
+/* --- vista mes --- */
+var cur=new Date();cur.setDate(1);
+var selDay=null;
+function renderMes(){
+ $('mTitle').textContent=new Intl.DateTimeFormat('es-ES',{month:'long',year:'numeric'}).format(cur);
+ var y=cur.getFullYear(),m=cur.getMonth();
+ var first=new Date(y,m,1);
+ var start=(first.getDay()+6)%7; /* lunes=0 */
+ var dim=new Date(y,m+1,0).getDate();
+ var prevDim=new Date(y,m,0).getDate();
+ var h='',today=todayIso();
+ for(var i=0;i<42;i++){
+  var dayNum,other=false,dIso;
+  if(i<start){dayNum=prevDim-start+1+i;other=true;var dd=new Date(y,m-1,dayNum);dIso=iso(dd)}
+  else if(i-start<dim){dayNum=i-start+1;var dd2=new Date(y,m,dayNum);dIso=iso(dd2)}
+  else{dayNum=i-start-dim+1;other=true;var dd3=new Date(y,m+1,dayNum);dIso=iso(dd3)}
+  if(i>=start+dim&&i%7===0)break;
+  var cls='day'+(other?' other':'')+(dIso===today?' today':'')+(dIso===selDay?' sel':'');
+  h+='<button class="'+cls+'" data-day="'+dIso+'"><span class="num">'+dayNum+'</span>';
+  var evs=other?[]:evOn(dIso);
+  if(evs.length){h+='<span class="dots">';var max=Math.min(evs.length,4);for(var j=0;j<max;j++)h+='<i style="background:'+cat(evs[j].c).c+'"></i>';h+='</span>'}
+  else h+='<span class="empty"></span>';
+  h+='</button>';
+ }
+ $('mGrid').innerHTML=h;
+ $('mGrid').querySelectorAll('.day').forEach(function(b){
+  b.addEventListener('click',function(){
+   selDay=b.getAttribute('data-day');
+   var d=pdate(selDay);
+   if(d.getMonth()!==cur.getMonth()){cur=new Date(d.getFullYear(),d.getMonth(),1)}
+   renderMes();renderDay();
+  });
+ });
+}
+function renderDay(){
+ if(!selDay){$('dayCard').hidden=true;return}
+ var evs=evOn(selDay);
+ $('dayCard').hidden=false;
+ $('dayTitle').textContent=fmtDia(selDay,true);
+ $('dayList').innerHTML=evs.length?evs.map(function(ev){return evRow(ev,selDay)}).join(''):'<p class="hint" style="margin:10px 0 4px">Nada apuntado este día.</p>';
+ bindRows($('dayList'));
+}
+$('mPrev').addEventListener('click',function(){cur.setMonth(cur.getMonth()-1);renderMes()});
+$('mNext').addEventListener('click',function(){cur.setMonth(cur.getMonth()+1);renderMes()});
+
+/* --- vista agenda --- */
+function renderAgenda(){
+ var box=$('agendaList');
+ if(!events.length){box.innerHTML='<p class="hint" style="margin:14px 0">Todavía no hay nada apuntado. Añade la primera fecha arriba.</p>';return}
+ var evs=events.slice().sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:0});
+ var h='',lastKey='',today=todayIso();
+ for(var i=0;i<evs.length;i++){
+  var ev=evs[i];
+  var fin=ev.d2||ev.d;
+  if(fin<today)continue;
+  var key=ev.d.slice(0,7);
+  if(key!==lastKey){lastKey=key;var d=pdate(ev.d);h+='<p class="grp">'+new Intl.DateTimeFormat('es-ES',{month:'long',year:'numeric'}).format(d)+'</p>'}
+  h+=evRow(ev,null);
+ }
+ if(!h)h='<p class="hint" style="margin:14px 0">No queda nada por delante. Todo lo apuntado ya pasó.</p>';
+ box.innerHTML=h;bindRows(box);
+}
+
+/* --- pestañas --- */
+function showTab(mes){
+ $('tabMes').classList.toggle('on',mes);$('tabAgenda').classList.toggle('on',!mes);
+ $('tabMes').setAttribute('aria-selected',mes);$('tabAgenda').setAttribute('aria-selected',!mes);
+ $('vMes').hidden=!mes;$('vAgenda').hidden=mes;
+ if(!mes)renderAgenda();
+}
+$('tabMes').addEventListener('click',function(){showTab(true)});
+$('tabAgenda').addEventListener('click',function(){showTab(false)});
+
+/* --- compartir --- */
+$('shareBtn').addEventListener('click',function(){
+ if(!events.length){toast('Añade alguna fecha primero');return}
+ var payload=events.map(function(ev){var o={t:ev.t,d:ev.d,c:ev.c};if(ev.d2)o.d2=ev.d2;if(ev.n)o.n=ev.n;return o});
+ var url=location.origin+location.pathname+'#c='+b64e({v:1,ev:payload});
+ $('shareUrl').value=url;
+ $('waBtn').href='https://wa.me/?text='+encodeURIComponent('Te paso el calendario del cole. Ábrelo y pulsa «Copiar a mi calendario»: '+url);
+ $('shareBox').classList.add('open');
+ $('shareUrl').focus();$('shareUrl').select();
+});
+$('copyBtn').addEventListener('click',function(){
+ var txt=$('shareUrl').value;
+ function ok(){toast('Enlace copiado')}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,function(){fallback()})}else fallback();
+ function fallback(){$('shareUrl').select();try{document.execCommand('copy');ok()}catch(e){toast('Cópialo a mano desde el cuadro')}}
+});
+
+/* --- calendario recibido por enlace --- */
+(function(){
+ var q=location.hash.match(/#c=([^&]+)/);
+ if(!q)return;
+ var data=null;
+ try{data=b64d(decodeURIComponent(q[1]))}catch(e){}
+ var list=data&&data.ev?data.ev.map(norm).filter(Boolean):[];
+ if(!list.length){toast('El enlace no se ha podido leer');history.replaceState(null,'',location.pathname);return}
+ list.sort(function(a,b){return a.d<b.d?-1:1});
+ var h='<div class="banner"><h2>📨 Te han pasado un calendario ('+list.length+' fechas)</h2>';
+ h+='<p>Revísalo y, si te vale, cópialo a tu calendario. Lo que ya tengas apuntado no se toca.</p><div style="max-height:200px;overflow:auto;margin-bottom:12px">';
+ list.forEach(function(ev){var c=cat(ev.c);h+='<div style="padding:4px 0;font-size:.92rem">'+c.e+' <strong>'+esc(ev.t)+'</strong> · '+(ev.d2?rango(ev):fmtDia(ev.d,true))+'</div>'});
+ h+='</div><div class="row"><button class="btn" id="impSi">Copiar a mi calendario</button><button class="btn2 btn" id="impNo">Descartar</button></div></div>';
+ $('shared').innerHTML=h;
+ function limpiar(){$('shared').innerHTML='';history.replaceState(null,'',location.pathname)}
+ $('impNo').addEventListener('click',limpiar);
+ $('impSi').addEventListener('click',function(){
+  var tengo={};events.forEach(function(ev){tengo[ev.d+'|'+ev.t]=1});
+  var n=0;
+  list.forEach(function(ev){if(!tengo[ev.d+'|'+ev.t]){ev.id=uid();events.push(ev);n++}});
+  save();limpiar();renderAll();
+  toast(n?('Copiadas '+n+' fechas'):'Ya las tenías todas');
+  showTab(false);
+ });
+})();
+
+/* --- instalar y service worker --- */
+var deferred=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;$('installBtn').hidden=false});
+$('installBtn').addEventListener('click',function(){if(deferred){deferred.prompt();deferred=null;$('installBtn').hidden=true}});
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+
+function renderAll(){renderMes();renderDay();if(!$('vAgenda').hidden)renderAgenda()}
+renderMes();
+})();
+</script>
+</body>
+</html>
