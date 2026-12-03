@@ -90,8 +90,8 @@ footer p{margin:6px 0}
 </div>
 <script>
 var P=new URLSearchParams(location.search);
-var nm=P.get('n')||'El año 2026 en marcha';
-var f=(P.get('f')||'2026-01-01')+'T'+(P.get('t')||'00:00')+':00';
+var nm=P.get('evento')||P.get('n')||'El año 2026 en marcha';
+var f=(P.get('fecha')||P.get('f')||'2026-01-01')+'T'+(P.get('t')||'00:00')+':00';
 var start=new Date(f);
 document.getElementById('ev').textContent=nm;
 var MS=[7,30,50,100,150,200,250,300,365,400,500,600,700,730,800,900,1000];
@@ -99,13 +99,13 @@ function mil(d){if(MS.indexOf(d)>=0)return d;if(d>1000&&d%500===0)return d;if(d>
 function tick(){
 var now=new Date(),diff=now-start;
 var fut=document.getElementById('fut');
-if(diff<0){fut.style.display='block';diff=0}else{fut.style.display='none'}
+var cd=diff<0;if(cd){diff=-diff;fut.style.display='block';fut.textContent='Cuenta atrás: faltan estos días, horas y segundos hasta esa fecha.'}else{fut.style.display='none'}
 var d=Math.floor(diff/864e5),h=Math.floor(diff/36e5)%24,m=Math.floor(diff/6e4)%60,s=Math.floor(diff/1e3)%60;
 document.getElementById('d').textContent=d.toLocaleString('es-ES');
 document.getElementById('h').textContent=('0'+h).slice(-2);
 document.getElementById('m').textContent=('0'+m).slice(-2);
 document.getElementById('s').textContent=('0'+s).slice(-2);
-var g=mil(diff>0?d:0);
+var g=cd?0:mil(diff>0?d:0);
 var bn=document.getElementById('bn');
 if(g){bn.textContent='¡'+g.toLocaleString('es-ES')+' días ya! Enhorabuena.';if(!bn.classList.contains('on')){bn.classList.add('on');burst()}}
 }
