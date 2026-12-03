@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cosas prestadas: quién tiene qué y desde cuándo, por Aulabrava</title>
+<meta name="description" content="Anota qué prestaste, a quién y cuándo, y ve cuánto lleva fuera cada cosa. Marca las devueltas y no vuelvas a perder un libro o una herramienta. Gratis, sin registro y sin que nada salga de tu dispositivo.">
+<meta name="theme-color" content="#0f5c5c">
+<link rel="canonical" href="https://aulabrava-lab.github.io/todolisto/prestadas/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230f5c5c'/%3E%3Cpath d='M7 17h13' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M16 12l5 5-5 5' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M25 15H12' stroke='%23e8643c' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M16 20l-5-5 5-5' fill='none' stroke='%23e8643c' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Cosas prestadas","applicationCategory":"LifestyleApplication","operatingSystem":"Cualquiera (navegador)","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Anota qué prestaste, a quién y cuándo, y ve cuánto lleva fuera cada cosa. Gratis, sin registro y sin que los datos salgan del dispositivo.","url":"https://aulabrava-lab.github.io/todolisto/prestadas/","inLanguage":"es"}
+</script>
+<style>
+:root{
+  --bg:#f7f3ea; --card:#ffffff; --ink:#1d2b2b; --muted:#5d6b6a; --line:#e4ddcc;
+  --brand:#0f5c5c; --brand-2:#0b4747; --accent:#e8643c; --accent-soft:#fde6dc;
+  --ok:#27784a; --ok-soft:#e1f3e8; --warn:#b7791f; --warn-soft:#fdf1d6;
+  --shadow:0 1px 2px rgba(20,40,40,.06),0 6px 20px rgba(20,40,40,.07);
+  --r:16px;
+  --font:ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#10191a;--card:#182324;--ink:#eef3f1;--muted:#a3b3b0;--line:#2a3a3b;--brand:#4cc2b5;--brand-2:#7fd8cd;--accent:#ff8a65;--accent-soft:#3a2620;--ok:#5fd08c;--ok-soft:#173326;--warn:#f0c060;--warn-soft:#352b12;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.3)}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 90px}
+
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;height:58px;padding-bottom:0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:1.1rem;letter-spacing:-.01em}
+.logo svg{width:30px;height:30px;flex:none}
+.logo small{display:block;font-weight:600;font-size:.66rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;line-height:1}
+.spacer{flex:1}
+.iconbtn{border:1px solid var(--line);background:var(--card);border-radius:12px;min-width:44px;min-height:40px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:600;font-size:.92rem}
+.iconbtn[hidden]{display:none}
+.iconbtn:hover{border-color:var(--brand)}
+
+.hero{padding:26px 0 4px;text-align:center}
+.hero .em{font-size:3rem;display:block;margin-bottom:8px}
+.hero h1{font-size:clamp(1.7rem,5.6vw,2.4rem);line-height:1.12;margin:0 0 10px;letter-spacing:-.02em}
+.hero p{color:var(--muted);margin:0 auto;max-width:480px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;margin:16px 0}
+.card h2{font-size:1.05rem;margin:0 0 4px}
+.card .hint{color:var(--muted);font-size:.88rem;margin:0 0 12px}
+
+.field{margin:10px 0}
+.field label{display:block;font-weight:600;font-size:.88rem;margin:0 0 6px}
+.field input{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card);font-size:1.02rem;min-height:48px}
+.field input:focus{border-color:var(--brand);outline:none}
+.frow{display:flex;gap:10px}
+.frow .field{flex:1;min-width:0}
+.btn{border:0;border-radius:14px;min-height:50px;padding:0 20px;font-weight:700;font-size:1rem;background:var(--brand);color:#fff;width:100%}
+@media (prefers-color-scheme:dark){.btn{color:#07211f}}
+.btn:hover{background:var(--brand-2)}
+.btn2{border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.btn2:hover{border-color:var(--brand)}
+
+.item{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:var(--card);display:flex;align-items:center;gap:12px}
+.item .info{flex:1;min-width:0}
+.item .info b{font-size:1.05rem;font-weight:800;display:block;line-height:1.25}
+.item .info span{color:var(--muted);font-size:.85rem;display:block}
+.item .acts{display:flex;gap:8px;flex:none}
+.minibtn{border:1px solid var(--line);background:var(--card);border-radius:10px;min-width:44px;min-height:40px;padding:0 10px;font-size:.88rem;font-weight:600;color:var(--muted)}
+.minibtn:hover{color:var(--brand);border-color:var(--brand)}
+.minibtn.pay{color:var(--ok);border-color:var(--ok);background:var(--ok-soft)}
+.minibtn.pay:hover{background:var(--ok);color:#fff}
+.minibtn.del:hover{color:var(--accent);border-color:var(--accent)}
+.chip{flex:none;border-radius:999px;padding:5px 12px;font-size:.78rem;font-weight:800;border:1.5px solid;min-height:40px;display:inline-flex;align-items:center}
+.chip.ok{color:var(--ok);border-color:var(--ok);background:var(--ok-soft)}
+.chip.pronto{color:#8a5a12;border-color:#8a5a12;background:var(--warn-soft)}
+.chip.mal{color:#fff;border-color:#c2401b;background:#c2401b}
+
+.tips{list-style:none;margin:0;padding:0}
+.tips li{display:flex;gap:10px;padding:9px 0;border-top:1px dashed var(--line);font-size:.94rem}
+.tips li:first-child{border-top:0}
+.tips .em{flex:none;font-size:1.15rem;line-height:1.4}
+
+.sharebox{display:none;margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+.sharebox.open{display:block}
+.sharebox textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px;font-size:.85rem;min-height:70px;background:var(--bg);color:var(--ink);resize:vertical}
+.sharebox .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.sharebox .row .btn,.sharebox .row .btn2{width:auto;flex:1;min-width:130px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+
+.aviso{border:1.5px solid var(--warn);background:var(--warn-soft);border-radius:12px;padding:10px 12px;font-size:.88rem;margin:0 0 12px}
+.banner{border:1.5px solid var(--warn);background:var(--warn-soft);border-radius:var(--r);padding:16px;margin:16px 0}
+.banner h2{margin:0 0 4px;font-size:1.02rem}
+.banner p{margin:0 0 12px;font-size:.92rem}
+.banner .row{display:flex;gap:8px;flex-wrap:wrap}
+.banner .row .btn,.banner .row .btn2{width:auto;flex:1;min-width:150px}
+
+footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;text-align:center}
+footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+footer p{margin:6px 0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-size:.92rem;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="./">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0f5c5c"/><path d="M7 17h13" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M16 12l5 5-5 5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 15H12" stroke="#e8643c" stroke-width="2.6" stroke-linecap="round"/><path d="M16 20l-5-5 5-5" fill="none" stroke="#e8643c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Cosas prestadas<small>por Aulabrava</small></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="iconbtn" id="installBtn" hidden>Instalar</button>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="em" aria-hidden="true">🤝</span>
+    <h1>¿Quién tiene mi taladro?</h1>
+    <p>Anota qué prestaste, a quién y cuándo. Verás cuánto lleva fuera cada cosa y podrás pedirla sin hacer memoria. Sin registros: todo queda en el dispositivo.</p>
+  </div>
+
+  <div id="shared"></div>
+
+  <section class="card">
+    <h2 id="formTitle">Anotar un préstamo</h2>
+    <p class="hint">La cosa, la persona y el día que se la dejaste (hoy, si acabas de hacerlo).</p>
+    <form id="itemForm" autocomplete="off">
+      <div class="field">
+        <label for="fCosa">Qué has prestado</label>
+        <input id="fCosa" required maxlength="50" placeholder="Un libro, el taladro, la escalera…">
+      </div>
+      <div class="frow">
+        <div class="field">
+          <label for="fQuien">A quién</label>
+          <input id="fQuien" required maxlength="40" placeholder="Marta, el vecino del 3º…">
+        </div>
+        <div class="field">
+          <label for="fDia">Desde</label>
+          <input id="fDia" required type="date">
+        </div>
+      </div>
+      <div class="field">
+        <label for="fNota">Nota (opcional)</label>
+        <input id="fNota" maxlength="60" placeholder="Me lo devuelve en semana santa…">
+      </div>
+      <button class="btn" type="submit" id="addBtn">Anotar préstamo</button>
+      <button class="btn btn2" type="button" id="cancelBtn" hidden style="margin-top:8px">Cancelar edición</button>
+    </form>
+  </section>
+
+  <section id="listSec"></section>
+
+  <section class="card" id="shareCard" hidden>
+    <h2>Tener la lista en otro dispositivo</h2>
+    <p class="hint">Por ejemplo, para consultarla también desde la tablet. No se sube nada a ningún servidor.</p>
+    <p class="aviso"><strong>Aviso de privacidad:</strong> el enlace lleva dentro los nombres de las personas, las cosas y las fechas tal cual. Cualquiera que tenga el enlace completo puede leerlos: compártelo solo con quien corresponda.</p>
+    <button class="btn btn2" id="shareBtn">Crear enlace para compartir</button>
+    <div class="sharebox" id="shareBox">
+      <textarea id="shareUrl" readonly rows="3" aria-label="Enlace para compartir"></textarea>
+      <div class="row">
+        <button class="btn" id="copyBtn">Copiar enlace</button>
+        <a class="btn2 btn" id="waBtn" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Que te las devuelvan sin drama</h2>
+    <ul class="tips">
+      <li><span class="em" aria-hidden="true">📅</span><span>Al prestar, di una fecha orientativa en voz alta ("para dentro de dos semanas"): luego es mucho más fácil recordarla.</span></li>
+      <li><span class="em" aria-hidden="true">📸</span><span>Una foto rápida de la cosa al prestarla aclara en qué estado salió de casa.</span></li>
+      <li><span class="em" aria-hidden="true">💬</span><span>Pídela hablando de ti, no de la culpa: "me hace falta el taladro el sábado" suena mejor que "aún tienes mi taladro".</span></li>
+      <li><span class="em" aria-hidden="true">🔁</span><span>Devolver pronto lo que te prestan es la mejor manera de que te vuelvan a prestar.</span></li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>Una herramienta gratuita de <a href="../">Aulabrava</a>. Tus préstamos se guardan solo en este dispositivo.</p>
+    <p>Más de Aulabrava: <a href="../">Todo Listo</a> · <a href="../listas/">Listas listas para usar</a> · <a href="../compra/">Compra Lista</a> · <a href="../amigo/">Amigo Invisible</a> · <a href="../calendario/">Calendario del cole</a> · <a href="../turnos/">Mis Turnos</a> · <a href="../gastos/">Gastos compartidos</a> · <a href="../propositos/">Rachas 2027</a> · <a href="../pastillero/">Pastillero</a> · <a href="../tareas/">Tareas del hogar</a> · <a href="../cumples/">Cumpleaños</a> · <a href="../bebe/">Tomas del bebé</a> · <a href="../invitados/">Invitados</a> · <a href="../regalos/">Lista de regalos</a> · <a href="../super/">Comparador del súper</a> · <a href="../suscripciones/">Suscripciones</a> · <a href="../plantas/">Riego de plantas</a> · <a href="../botiquin/">Botiquín</a></p>
+  </footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(()=>{
+"use strict";
+const $=id=>document.getElementById(id);
+const LS="prestadas-v1";
+const CAPP=50;
+const MESES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+let state={items:[]};
+let editId=null;
+
+// ---- utilidades ----
+function pad(n){return String(n).padStart(2,"0")}
+function iso(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function todayISO(){return iso(new Date())}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function b64e(obj){return btoa(unescape(encodeURIComponent(JSON.stringify(obj)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function b64d(s){try{let b=s.replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";return JSON.parse(decodeURIComponent(escape(atob(b))))}catch(e){return null}}
+function normNom(s){return s.trim().toLowerCase().normalize("NFD").replace(/\p{M}/gu,"").replace(/\s+/g," ")}
+function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("show"),2400)}
+
+// ---- fechas ----
+// fecha real: round-trip con Date para rechazar 30 de febrero y similares
+function validFecha(f){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(f||""))return false;
+  const p=f.split("-").map(Number);
+  const d=new Date(p[0],p[1]-1,p[2]);
+  return d.getFullYear()===p[0]&&d.getMonth()===p[1]-1&&d.getDate()===p[2];
+}
+// días entre dos fechas (al mediodía para esquivar el cambio de hora)
+function diasEntre(hasta,desde){
+  const a=hasta.split("-").map(Number), b=desde.split("-").map(Number);
+  return Math.round((new Date(a[0],a[1]-1,a[2],12)-new Date(b[0],b[1]-1,b[2],12))/86400000);
+}
+function fmtFecha(fecha){const p=fecha.split("-");return `${+p[2]} ${MESES[+p[1]-1]}`}
+function normItem(it){
+  if(!it||typeof it.n!=="string"||typeof it.q!=="string")return null;
+  const n=it.n.trim().slice(0,50); if(!n)return null;
+  const q=it.q.trim().slice(0,40); if(!q)return null;
+  if(!validFecha(it.d))return null;
+  // fecha de préstamo futura (importada): se clava a hoy
+  let d=it.d;
+  if(diasEntre(d,todayISO())>0)d=todayISO();
+  const o=typeof it.o==="string"?it.o.trim().slice(0,60):"";
+  return {id:typeof it.id==="string"&&it.id?it.id.slice(0,24):uid(), n, q, d, o};
+}
+// clave de duplicado: misma cosa a la misma persona
+function clave(it){return normNom(it.n)+"|"+normNom(it.q)}
+
+function save(){try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}}
+function load(){try{const r=localStorage.getItem(LS);if(r){const o=JSON.parse(r);if(o&&Array.isArray(o.items))state.items=o.items.map(normItem).filter(Boolean).slice(0,CAPP)}}catch(e){}}
+
+// ---- render ----
+// texto y color según los días que lleva fuera
+function fuera(d){
+  if(d<=0)return {cls:"ok",txt:"Hoy"};
+  if(d===1)return {cls:"ok",txt:"1 día"};
+  if(d<14)return {cls:"ok",txt:`${d} días`};
+  if(d<30)return {cls:"pronto",txt:`${d} días`};
+  const m=Math.floor(d/30);
+  if(m<12)return {cls:"mal",txt:m===1?"1 mes":`${m} meses`};
+  const y=Math.floor(m/12), rem=m%12;
+  let txt=y===1?"1 año":`${y} años`;
+  if(rem)txt+=rem===1?" y 1 mes":` y ${rem} meses`;
+  return {cls:"mal",txt};
+}
+function render(){
+  const hoy=todayISO();
+  const orden=[...state.items].sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:clave(a)<clave(b)?-1:1);
+  const has=orden.length>0;
+  $("shareCard").hidden=!has;
+  if(!has){$("listSec").innerHTML="";return}
+  $("listSec").innerHTML=orden.map(it=>{
+    const c=fuera(diasEntre(hoy,it.d));
+    const meta=`${esc(it.q)} · desde ${fmtFecha(it.d)}${it.o?` · ${esc(it.o)}`:""}`;
+    return `<article class="item">
+      <span class="chip ${c.cls}">${c.txt}</span>
+      <div class="info"><b>${esc(it.n)}</b><span>${meta}</span></div>
+      <div class="acts">
+        <button class="minibtn pay" data-pay="${it.id}" aria-label="Marcar ${esc(it.n)} como devuelta">✓</button>
+        <button class="minibtn" data-edit="${it.id}" aria-label="Editar ${esc(it.n)}">Editar</button>
+        <button class="minibtn del" data-del="${it.id}" aria-label="Quitar ${esc(it.n)}">Quitar</button>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+// ---- formulario ----
+function setModoEdicion(it){
+  editId=it?it.id:null;
+  $("formTitle").textContent=it?"Editar préstamo":"Anotar un préstamo";
+  $("addBtn").textContent=it?"Guardar cambios":"Anotar préstamo";
+  $("cancelBtn").hidden=!it;
+  if(it){
+    $("fCosa").value=it.n;
+    $("fQuien").value=it.q;
+    $("fDia").value=it.d;
+    $("fNota").value=it.o||"";
+    $("fCosa").focus();
+  }else{
+    $("itemForm").reset();
+    $("fDia").value=todayISO();
+  }
+}
+function setupForm(){
+  $("cancelBtn").addEventListener("click",()=>setModoEdicion(null));
+  $("fDia").value=todayISO();
+  $("itemForm").addEventListener("submit",e=>{
+    e.preventDefault();
+    const n=$("fCosa").value.trim();
+    const q=$("fQuien").value.trim();
+    const d=$("fDia").value;
+    const o=$("fNota").value.trim().slice(0,60);
+    if(!n){toast("Falta qué has prestado");return}
+    if(!q){toast("Falta a quién");return}
+    if(!validFecha(d)){toast("Falta la fecha");return}
+    if(diasEntre(d,todayISO())>0){toast("La fecha no puede ser de futuro");return}
+    const dupe=state.items.some(x=>clave(x)===clave({n,q})&&x.id!==editId);
+    if(dupe){toast("Ya tienes anotada esa cosa prestada a esa persona");return}
+    if(editId){
+      const it=state.items.find(x=>x.id===editId);
+      if(it){Object.assign(it,{n:n.slice(0,50),q:q.slice(0,40),d,o});save();render();setModoEdicion(null);toast("Cambios guardados")}
+      return;
+    }
+    if(state.items.length>=CAPP){toast(`Máximo ${CAPP} préstamos`);return}
+    state.items.push({id:uid(),n:n.slice(0,50),q:q.slice(0,40),d,o});
+    save();render();
+    e.target.reset();$("fDia").value=todayISO();
+    toast("Préstamo anotado");
+  });
+}
+function setupList(){
+  $("listSec").addEventListener("click",e=>{
+    const pay=e.target.closest("[data-pay]");
+    if(pay){
+      const it=state.items.find(x=>x.id===pay.dataset.pay);
+      if(it&&confirm(`¿Ha vuelto "${it.n}"? Se quita de la lista.`)){
+        state.items=state.items.filter(x=>x.id!==it.id);
+        if(editId===it.id)setModoEdicion(null);
+        save();render();
+        toast("¡De vuelta! Quitada de la lista");
+      }
+      return;
+    }
+    const ed=e.target.closest("[data-edit]");
+    if(ed){
+      const it=state.items.find(x=>x.id===ed.dataset.edit);
+      if(it){setModoEdicion(it);window.scrollTo({top:0,behavior:"smooth"})}
+      return;
+    }
+    const del=e.target.closest("[data-del]");
+    if(del){
+      const it=state.items.find(x=>x.id===del.dataset.del);
+      if(it&&confirm(`¿Quitar "${it.n}" de la lista?`)){
+        state.items=state.items.filter(x=>x.id!==it.id);
+        if(editId===it.id)setModoEdicion(null);
+        save();render();
+      }
+    }
+  });
+}
+
+// ---- compartir ----
+function setupShare(){
+  const base="https://aulabrava-lab.github.io/todolisto/prestadas/";
+  $("shareBtn").addEventListener("click",()=>{
+    const todos=state.items.map(it=>({n:it.n,q:it.q,d:it.d,o:it.o}));
+    let caben=todos;
+    while(caben.length&&`${base}#p=${b64e({p:caben})}`.length>8000){
+      caben=caben.slice(0,-1);
+    }
+    if(!caben.length){toast("La lista es muy larga para un enlace");return}
+    const fueraN=todos.length-caben.length;
+    const url=`${base}#p=${b64e({p:caben})}`;
+    $("shareUrl").value=url;
+    let aviso="";
+    if(fueraN)aviso=`No ${fueraN===1?"ha":"han"} cabido ${fueraN}: el enlace lleva solo ${caben.length===1?"el primero":"los "+caben.length+" primeros"}.`;
+    $("waBtn").href="https://wa.me/?text="+encodeURIComponent("Te paso mi lista de cosas prestadas. Ojo: el enlace lleva dentro los datos (nombres de personas, cosas y fechas), compártelo solo con quien corresponda. Para usarlo, ábrelo y elige «Añadir a los míos»: "+url);
+    $("shareBox").classList.add("open");
+    if(fueraN)toast(aviso);
+  });
+  $("copyBtn").addEventListener("click",async()=>{
+    try{await navigator.clipboard.writeText($("shareUrl").value);toast("Enlace copiado")}catch(e){$("shareUrl").select();document.execCommand("copy");toast("Enlace copiado")}
+  });
+}
+function mergeItems(nuevos){
+  let added=0,noCab=0;
+  for(const it of nuevos){
+    if(state.items.some(x=>clave(x)===clave(it)))continue;
+    if(state.items.length>=CAPP){noCab++;continue}
+    it.id=uid();state.items.push(it);added++;
+  }
+  return {added,noCab};
+}
+function importHash(){
+  const h=location.hash||"";const m=h.match(/#p=([A-Za-z0-9_-]+)/);if(!m)return;
+  const o=b64d(m[1]);
+  const items=o&&Array.isArray(o.p)?o.p.map(normItem).filter(Boolean).slice(0,CAPP):[];
+  const clear=()=>{$("shared").innerHTML="";history.replaceState(null,"",location.pathname+location.search)};
+  if(!items.length){toast("El enlace no se ha podido leer");clear();return}
+  const shared=$("shared");
+  shared.innerHTML=`<div class="banner" role="alert">
+    <h2>Te han pasado una lista de cosas prestadas</h2>
+    <p>Lleva ${items.length} ${items.length===1?"préstamo":"préstamos"}: <strong>${esc(items.map(x=>`${x.n} (${x.q})`).join(", ").slice(0,160))}</strong>.</p>
+    <p>Elige qué hacer. <strong>Añadir a los míos</strong> es lo recomendado: conserva lo que ya tenías anotado. Sustituir borra tu lista actual y se queda solo con la recibida.</p>
+    <div class="row"><button class="btn" id="impAdd">Añadir a los míos</button><button class="btn btn2" id="impSwap">Sustituir mi lista</button><button class="btn btn2" id="impNo">Descartar</button></div>
+  </div>`;
+  $("impAdd").addEventListener("click",()=>{
+    const r=mergeItems(items);
+    save();render();clear();
+    const a=r.added===1?"Añadido 1":`Añadidos ${r.added}`;
+    if(r.noCab)toast(`${a}; no ${r.noCab===1?"ha":"han"} cabido ${r.noCab} (máximo ${CAPP})`);
+    else toast(r.added?`${a}. Tu lista sigue intacta.`:"Ya los tenías todos; no se ha tocado nada");
+  });
+  $("impSwap").addEventListener("click",()=>{
+    if(!state.items.length||confirm("Vas a borrar tu lista actual y quedarte solo con la recibida. ¿Seguro?")){
+      state.items=items;save();render();clear();toast("Lista sustituida");
+    }
+  });
+  $("impNo").addEventListener("click",()=>{clear();toast("Descartada; tu lista no ha cambiado")});
+}
+
+// ---- refresco al volver a primer plano (cambio de día) ----
+let lastToday=todayISO();
+function refresh(){
+  const h=todayISO();
+  if(h!==lastToday){lastToday=h;render()}
+}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")refresh()});
+window.addEventListener("focus",refresh);
+
+// ---- instalación PWA ----
+let deferred=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("installBtn").hidden=false});
+$("installBtn").addEventListener("click",async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$("installBtn").hidden=true}});
+
+// ---- SW ----
+if("serviceWorker" in navigator&&location.protocol==="https:"){
+  navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+
+load();setupForm();setupList();setupShare();importHash();render();
+})();
+</script>
+</body>
+</html>
