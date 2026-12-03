@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vacaciones del año: cuántos días te quedan, por Aulabrava</title>
+<meta name="description" content="Anota tus tramos de vacaciones y la app cuenta los días que llevas y los que te quedan del año. Gratis, sin registro y sin que nada salga de tu dispositivo.">
+<meta name="theme-color" content="#0f5c5c">
+<link rel="canonical" href="https://aulabrava-lab.github.io/todolisto/vacaciones/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230f5c5c'/%3E%3Ccircle cx='16' cy='14' r='6' fill='%23e8643c'/%3E%3Cg stroke='%23fff' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M16 3v3M16 22v3M5 14h3M24 14h3M8.2 6.2l2.1 2.1M21.7 19.7l2.1 2.1M23.8 6.2l-2.1 2.1M10.3 19.7l-2.1 2.1'/%3E%3C/g%3E%3Cpath d='M4 27c2.5-2 5.5-2 8 0s5.5 2 8 0 5.5-2 8 0' stroke='%23fff' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Vacaciones del año","applicationCategory":"LifestyleApplication","operatingSystem":"Cualquiera (navegador)","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Anota tus tramos de vacaciones y la app cuenta los días que llevas y los que te quedan del año. Gratis, sin registro y sin que los datos salgan del dispositivo.","url":"https://aulabrava-lab.github.io/todolisto/vacaciones/","inLanguage":"es"}
+</script>
+<style>
+:root{
+  --bg:#f7f3ea; --card:#ffffff; --ink:#1d2b2b; --muted:#5d6b6a; --line:#e4ddcc;
+  --brand:#0f5c5c; --brand-2:#0b4747; --accent:#e8643c; --accent-soft:#fde6dc;
+  --ok:#27784a; --ok-soft:#e1f3e8; --warn:#b7791f; --warn-text:#8a5a12; --warn-soft:#fdf1d6;
+  --shadow:0 1px 2px rgba(20,40,40,.06),0 6px 20px rgba(20,40,40,.07);
+  --r:16px;
+  --font:ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#10191a;--card:#182324;--ink:#eef3f1;--muted:#a3b3b0;--line:#2a3a3b;--brand:#4cc2b5;--brand-2:#7fd8cd;--accent:#ff8a65;--accent-soft:#3a2620;--ok:#5fd08c;--ok-soft:#173326;--warn:#f0c060; --warn-text:#f0c060;--warn-soft:#352b12;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.3)}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 90px}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;height:58px;padding-bottom:0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:1.1rem;letter-spacing:-.01em}
+.logo svg{width:30px;height:30px;flex:none}
+.logo small{display:block;font-weight:600;font-size:.66rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;line-height:1}
+.spacer{flex:1}
+.iconbtn{border:1px solid var(--line);background:var(--card);border-radius:12px;min-width:44px;min-height:40px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:600;font-size:.92rem}
+.iconbtn[hidden]{display:none}
+.iconbtn:hover{border-color:var(--brand)}
+.hero{padding:26px 0 4px;text-align:center}
+.hero .em{font-size:3rem;display:block;margin-bottom:8px}
+.hero h1{font-size:clamp(1.7rem,5.6vw,2.4rem);line-height:1.12;margin:0 0 10px;letter-spacing:-.02em}
+.hero p{color:var(--muted);margin:0 auto;max-width:480px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;margin:16px 0}
+.card h2{font-size:1.05rem;margin:0 0 4px}
+.card .hint{color:var(--muted);font-size:.88rem;margin:0 0 12px}
+.field{margin:10px 0}
+.field label{display:block;font-weight:600;font-size:.88rem;margin:0 0 6px}
+.field input,.field select{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card);font-size:1.02rem;min-height:48px}
+.field input:focus,.field select:focus{border-color:var(--brand);outline:none}
+.frow{display:flex;gap:10px}
+.frow .field{flex:1;min-width:0}
+.btn{border:0;border-radius:14px;min-height:50px;padding:0 20px;font-weight:700;font-size:1rem;background:var(--brand);color:#fff;width:100%}
+@media (prefers-color-scheme:dark){.btn{color:#07211f}}
+.btn:hover{background:var(--brand-2)}
+.btn2{border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.btn2:hover{border-color:var(--brand)}
+.item{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:var(--card);display:flex;align-items:center;gap:12px}
+.item .info{flex:1;min-width:0}
+.item .info b{font-size:1.05rem;font-weight:800;display:block;line-height:1.25}
+.item .info span{color:var(--muted);font-size:.85rem;display:block}
+.item .acts{display:flex;gap:8px;flex:none}
+.minibtn{border:1px solid var(--line);background:var(--card);border-radius:10px;min-width:44px;min-height:40px;padding:0 10px;font-size:.88rem;font-weight:600;color:var(--muted)}
+.minibtn:hover{color:var(--brand);border-color:var(--brand)}
+.minibtn.del:hover{color:var(--accent);border-color:var(--accent)}
+.chip{flex:none;border-radius:999px;padding:5px 12px;font-size:.78rem;font-weight:800;border:1.5px solid;min-height:40px;display:inline-flex;align-items:center}
+.chip.ok{color:var(--ok);border-color:var(--ok);background:var(--ok-soft)}
+.chip.pronto{color:var(--warn-text);border-color:var(--warn-text);background:var(--warn-soft)}
+.chip.mut{color:var(--muted);border-color:var(--line);background:transparent}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;border:1.5px solid var(--line);background:var(--card);border-radius:12px;min-height:44px;font-weight:700}
+.seg button.on{border-color:var(--brand);color:var(--brand);background:var(--accent-soft)}
+.radios{display:flex;gap:16px;margin:2px 0 8px;flex-wrap:wrap}
+.radios label{display:flex;align-items:center;gap:7px;font-size:.95rem}
+.radios input{width:18px;height:18px;accent-color:var(--brand)}
+.big{display:flex;align-items:baseline;gap:10px;margin:2px 0 10px}
+.big b{font-size:2.6rem;font-weight:800;letter-spacing:-.02em;line-height:1}
+.big span{color:var(--muted);font-size:.95rem}
+.bar{height:12px;border-radius:999px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:999px}
+.tips{list-style:none;margin:0;padding:0}
+.tips li{display:flex;gap:10px;padding:9px 0;border-top:1px dashed var(--line);font-size:.94rem}
+.tips li:first-child{border-top:0}
+.tips .em{flex:none;font-size:1.15rem;line-height:1.4}
+.sharebox{display:none;margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+.sharebox.open{display:block}
+.sharebox textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px;font-size:.85rem;min-height:70px;background:var(--bg);color:var(--ink);resize:vertical}
+.sharebox .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.sharebox .row .btn,.sharebox .row .btn2{width:auto;flex:1;min-width:130px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.aviso{border:1.5px solid var(--warn);background:var(--warn-soft);border-radius:12px;padding:10px 12px;font-size:.88rem;margin:16px 0}
+.banner{border:1.5px solid var(--warn);background:var(--warn-soft);border-radius:var(--r);padding:16px;margin:16px 0}
+.banner h2{margin:0 0 4px;font-size:1.02rem}
+.banner p{margin:0 0 12px;font-size:.92rem}
+.banner .row{display:flex;gap:8px;flex-wrap:wrap}
+.banner .row .btn,.banner .row .btn2{width:auto;flex:1;min-width:150px}
+footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;text-align:center}
+footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+footer p{margin:6px 0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-size:.92rem;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="./">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0f5c5c"/><circle cx="16" cy="14" r="6" fill="#e8643c"/><g stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M16 3v3M16 22v3M5 14h3M24 14h3M8.2 6.2l2.1 2.1M21.7 19.7l2.1 2.1M23.8 6.2l-2.1 2.1M10.3 19.7l-2.1 2.1"/></g><path d="M4 27c2.5-2 5.5-2 8 0s5.5 2 8 0 5.5-2 8 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+    <span>Vacaciones del año<small>por Aulabrava</small></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="iconbtn" id="installBtn" hidden>Instalar</button>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="em" aria-hidden="true">🏖️</span>
+    <h1>¿Cuántos días de vacaciones te quedan?</h1>
+    <p>Anota cada tramo con sus fechas y la app lleva la cuenta: los que llevas gastados y los que te quedan del año. Sin registros: todo queda en el dispositivo.</p>
+  </section>
+
+  <p class="aviso"><strong>Aviso de privacidad:</strong> las vacaciones son datos laborales. Se guardan únicamente en este dispositivo: no hay registro, cuentas ni servidores. Si usas el enlace para compartir, ese enlace lleva dentro los nombres y las fechas de los tramos: pásalo solo a quien corresponda.</p>
+
+  <section class="card">
+    <h2>Tu año y tus días</h2>
+    <p class="hint">El año que quieres mirar, cuántos días te corresponden y si los cuentas naturales (todos los del calendario) o laborables (de lunes a viernes).</p>
+    <div class="field">
+      <label id="anioLbl">Año</label>
+      <div class="seg" role="group" aria-labelledby="anioLbl">
+        <button type="button" id="anio0"></button>
+        <button type="button" id="anio1"></button>
+      </div>
+    </div>
+    <div class="frow">
+      <div class="field">
+        <label for="fTotal">Días que te corresponden</label>
+        <input id="fTotal" type="number" min="1" max="99" step="1" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label>Cómo los cuentas</label>
+        <div class="radios">
+          <label><input type="radio" name="modo" id="mNat" value="nat"> Naturales</label>
+          <label><input type="radio" name="modo" id="mLab" value="lab"> Laborables</label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 id="formTitle">Anotar un tramo</h2>
+    <p class="hint">Un nombre para reconocerlo (opcional) y el primer y último día, ambos incluidos.</p>
+    <form id="itemForm" novalidate>
+      <div class="field">
+        <label for="fNom">Nombre (opcional)</label>
+        <input id="fNom" type="text" maxlength="40" placeholder="Verano, Semana Santa, puente de mayo…" autocomplete="off">
+      </div>
+      <div class="frow">
+        <div class="field">
+          <label for="fDesde">Desde</label>
+          <input id="fDesde" type="date" required>
+        </div>
+        <div class="field">
+          <label for="fHasta">Hasta</label>
+          <input id="fHasta" type="date" required>
+        </div>
+      </div>
+      <button class="btn" id="addBtn" type="submit">Anotar tramo</button>
+      <button class="btn btn2" id="cancelBtn" type="button" hidden style="margin-top:8px">Cancelar</button>
+    </form>
+  </section>
+
+  <section class="card" id="resCard" hidden>
+    <h2 id="resTitle">Tu cuenta</h2>
+    <div class="big"><b id="resNum">0</b><span id="resTxt">te quedan</span></div>
+    <div class="bar" role="img" id="resBarWrap"><i id="resBar"></i></div>
+    <p class="hint" id="resDet" style="margin:10px 0 0"></p>
+  </section>
+
+  <section id="listSec" aria-live="polite"></section>
+
+  <div id="shared"></div>
+
+  <section class="card">
+    <h2>Lo que conviene saber</h2>
+    <p class="hint">Información general, no asesoramiento legal: tu convenio o contrato puede mejorar estos mínimos.</p>
+    <ul class="tips">
+      <li><span class="em" aria-hidden="true">⚖️</span><span>En el Estatuto de los Trabajadores, las vacaciones anuales pagadas no pueden ser menos de 30 días naturales y no se pueden cambiar por dinero mientras sigas en la empresa: solo se pagan si el contrato termina sin haberlas disfrutado.</span></li>
+      <li><span class="em" aria-hidden="true">🤝</span><span>Las fechas se acuerdan entre la empresa y la persona trabajadora, y el calendario se tiene que conocer al menos dos meses antes de que empiecen.</span></li>
+      <li><span class="em" aria-hidden="true">🤒</span><span>Si caes de baja durante las vacaciones, esos días se recuperan al recibir el alta: así lo ha dicho el Tribunal de Justicia de la UE (asunto ANGED, C-78/11, 21 de junio de 2012) y la jurisprudencia española lo aplica.</span></li>
+      <li><span class="em" aria-hidden="true">🗓️</span><span>Los días sueltos también restan: apunta hasta los puentes de un día para que la cuenta sea real.</span></li>
+      <li><span class="em" aria-hidden="true">🏛️</span><span>Los empleados públicos y las fuerzas armadas se rigen por su normativa propia: estas líneas hablan del régimen general del Estatuto de los Trabajadores.</span></li>
+    </ul>
+    <p class="hint" style="margin:10px 0 0">Fuentes: <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430" target="_blank" rel="noopener">art. 38 del Estatuto de los Trabajadores (BOE)</a> y <a href="https://curia.europa.eu/site/upload/docs/application/pdf/2012-06/cp120087es.pdf" target="_blank" rel="noopener">comunicado del TJUE sobre el asunto ANGED</a>.</p>
+  </section>
+
+  <section class="card" id="shareCard" hidden>
+    <h2>Pasar los tramos a otro dispositivo</h2>
+    <p class="hint">Por ejemplo, para verlos también en el móvil de tu pareja. No se sube nada a ningún servidor.</p>
+    <p class="aviso"><strong>Aviso de privacidad:</strong> el enlace lleva dentro los nombres y las fechas de los tramos tal cual. Cualquiera que tenga el enlace completo puede leerlos: compártelo solo con quien corresponda.</p>
+    <button class="btn btn2" id="shareBtn">Crear enlace para compartir</button>
+    <div class="sharebox" id="shareBox">
+      <textarea id="shareUrl" readonly rows="3" aria-label="Enlace para compartir"></textarea>
+      <div class="row">
+        <button class="btn" id="copyBtn">Copiar enlace</button>
+        <a class="btn2 btn" id="waBtn" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Una herramienta gratuita de <a href="../">Aulabrava</a>. Tus vacaciones se guardan solo en este dispositivo.</p>
+    <p>Más de Aulabrava: <a href="../">Todo Listo</a> · <a href="../listas/">Listas listas para usar</a> · <a href="../compra/">Compra Lista</a> · <a href="../amigo/">Amigo Invisible</a> · <a href="../calendario/">Calendario del cole</a> · <a href="../turnos/">Mis Turnos</a> · <a href="../gastos/">Gastos compartidos</a> · <a href="../propositos/">Rachas 2027</a> · <a href="../pastillero/">Pastillero</a> · <a href="../tareas/">Tareas del hogar</a> · <a href="../cumples/">Cumpleaños</a> · <a href="../bebe/">Tomas del bebé</a> · <a href="../invitados/">Invitados</a> · <a href="../regalos/">Lista de regalos</a> · <a href="../super/">Comparador del súper</a> · <a href="../suscripciones/">Suscripciones</a> · <a href="../plantas/">Riego de plantas</a> · <a href="../botiquin/">Botiquín</a> · <a href="../prestadas/">Cosas prestadas</a> · <a href="../presupuesto/">Presupuesto familiar</a> · <a href="../garantias/">Garantías y tickets</a> · <a href="../contador/">Lecturas del contador</a> · <a href="../mascotas/">Mascotas</a></p>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(()=>{
+"use strict";
+const $=id=>document.getElementById(id);
+const LS="vacaciones-v1";
+const CAPP=60;
+const MESES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const ANIO0=new Date().getFullYear();
+let state={cfg:{anio:ANIO0,total:30,modo:"nat"},items:[]};
+let editId=null;
+
+// ---- utilidades ----
+function pad(n){return String(n).padStart(2,"0")}
+function iso(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function todayISO(){return iso(new Date())}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function b64e(obj){return btoa(unescape(encodeURIComponent(JSON.stringify(obj)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function b64d(s){try{let b=s.replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";return JSON.parse(decodeURIComponent(escape(atob(b))))}catch(e){return null}}
+function normNom(s){return s.trim().toLowerCase().normalize("NFD").replace(/\p{M}/gu,"").replace(/\s+/g," ")}
+function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("show"),2400)}
+
+// ---- fechas y cuentas ----
+function validFecha(f){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(f||""))return false;
+  const p=f.split("-").map(Number);
+  const d=new Date(p[0],p[1]-1,p[2]);
+  return d.getFullYear()===p[0]&&d.getMonth()===p[1]-1&&d.getDate()===p[2];
+}
+function diasEntre(hasta,desde){
+  const a=hasta.split("-").map(Number), b=desde.split("-").map(Number);
+  return Math.round((new Date(a[0],a[1]-1,a[2],12)-new Date(b[0],b[1]-1,b[2],12))/86400000);
+}
+function fmtFecha(fecha){const p=fecha.split("-");return `${+p[2]} ${MESES[+p[1]-1]} ${p[0]}`}
+// días del tramo, ambos incluidos: naturales o solo de lunes a viernes
+function diasNat(a,b){return diasEntre(b,a)+1}
+function diasLab(a,b){
+  const p=a.split("-").map(Number);
+  const d=new Date(p[0],p[1]-1,p[2],12);
+  let n=0;
+  for(let i=0;i<diasNat(a,b);i++){
+    const g=d.getDay();
+    if(g>=1&&g<=5)n++;
+    d.setDate(d.getDate()+1);
+  }
+  return n;
+}
+function diasTramo(a,b,modo){return modo==="lab"?diasLab(a,b):diasNat(a,b)}
+function normItem(it){
+  if(!it||!validFecha(it.a)||!validFecha(it.b))return null;
+  if(diasEntre(it.b,it.a)<0)return null;
+  if(diasNat(it.a,it.b)>400)return null;
+  const n=typeof it.n==="string"?it.n.trim().slice(0,40):"";
+  return {id:typeof it.id==="string"&&it.id?it.id.slice(0,24):uid(), n, a:it.a, b:it.b};
+}
+// clave de duplicado: mismo nombre, mismo desde y mismo hasta
+function clave(it){return normNom(it.n||"")+"|"+it.a+"|"+it.b}
+function solapan(x,y){return x.a<=y.b&&y.a<=x.b}
+// quita de una lista recibida los tramos que se pisan entre sí (se queda el primero)
+function depuraSolapes(items){
+  const ok=[];let pis=0;
+  for(const it of items){
+    if(ok.some(x=>solapan(x,it))){pis++;continue}
+    ok.push(it);
+  }
+  return {ok,pis};
+}
+
+function save(){try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}}
+function load(){try{const r=localStorage.getItem(LS);if(r){const o=JSON.parse(r);
+  if(o&&o.cfg){const c=o.cfg;
+    if(Number.isInteger(c.anio)&&c.anio>=ANIO0-1&&c.anio<=ANIO0+9)state.cfg.anio=c.anio;
+    if(Number.isInteger(c.total)&&c.total>=1&&c.total<=99)state.cfg.total=c.total;
+    if(c.modo==="nat"||c.modo==="lab")state.cfg.modo=c.modo;
+  }
+  if(o&&Array.isArray(o.items))state.items=o.items.map(normItem).filter(Boolean).slice(0,CAPP);
+}}catch(e){}}
+
+// ---- chip de cada tramo ----
+function estado(it,hoy){
+  if(it.b<hoy)return {cls:"mut",txt:"Ya pasaron"};
+  if(it.a<=hoy)return {cls:"ok",txt:"En curso"};
+  const dias=diasEntre(it.a,hoy);
+  const txt=dias===1?"Mañana":`En ${dias} días`;
+  return {cls:dias<=30?"pronto":"ok",txt};
+}
+
+// ---- render ----
+function tramosDelAnio(){
+  const y0=state.cfg.anio+"-01-01", y1=state.cfg.anio+"-12-31";
+  return state.items.filter(it=>it.b>=y0&&it.a<=y1);
+}
+function diasEnElAnio(it){
+  const y0=state.cfg.anio+"-01-01", y1=state.cfg.anio+"-12-31";
+  const a=it.a<y0?y0:it.a, b=it.b>y1?y1:it.b;
+  return diasTramo(a,b,state.cfg.modo);
+}
+function render(){
+  const hoy=todayISO();
+  const tr=tramosDelAnio().sort((a,b)=>a.a<b.a?-1:a.a>b.a?1:clave(a)<clave(b)?-1:1);
+  const has=tr.length>0;
+  $("shareCard").hidden=!has;
+  $("resCard").hidden=!has;
+  const modoTxt=state.cfg.modo==="lab"?"laborables":"naturales";
+  if(has){
+    const usados=tr.reduce((s,it)=>s+diasEnElAnio(it),0);
+    const quedan=state.cfg.total-usados;
+    $("resTitle").textContent=`Tu cuenta de ${state.cfg.anio}`;
+    $("resNum").textContent=quedan<0?Math.abs(quedan):quedan;
+    $("resTxt").textContent=quedan<0?`te pasas de ${state.cfg.total}`:`te quedan de ${state.cfg.total}`;
+    $("resBar").style.width=Math.min(100,Math.round(usados/state.cfg.total*100))+"%";
+    $("resDet").textContent=`Llevas ${usados} ${usados===1?"día":"días"} en ${tr.length===1?"1 tramo":tr.length+" tramos"}, contando días ${modoTxt}.`;
+    $("listSec").innerHTML=tr.map(it=>{
+      const c=estado(it,hoy);
+      const dias=diasTramo(it.a,it.b,state.cfg.modo);
+      const meta=`${fmtFecha(it.a)} → ${fmtFecha(it.b)} · ${dias} ${dias===1?"día":"días"} ${modoTxt}`;
+      return `<article class="item">
+        <span class="chip ${c.cls}">${c.txt}</span>
+        <div class="info"><b>${esc(it.n||"Vacaciones")}</b><span>${meta}</span></div>
+        <div class="acts">
+          <button class="minibtn" data-edit="${it.id}" aria-label="Editar ${esc(it.n||"Vacaciones")}">Editar</button>
+          <button class="minibtn del" data-del="${it.id}" aria-label="Quitar ${esc(it.n||"Vacaciones")}">Quitar</button>
+        </div>
+      </article>`;
+    }).join("");
+  }else{
+    $("listSec").innerHTML="";
+  }
+}
+
+// ---- configuración ----
+function pintaCfg(){
+  $("anio0").textContent=ANIO0;
+  $("anio1").textContent=ANIO0+1;
+  $("anio0").classList.toggle("on",state.cfg.anio===ANIO0);
+  $("anio1").classList.toggle("on",state.cfg.anio===ANIO0+1);
+  $("anio0").setAttribute("aria-pressed",state.cfg.anio===ANIO0?"true":"false");
+  $("anio1").setAttribute("aria-pressed",state.cfg.anio===ANIO0+1?"true":"false");
+  $("fTotal").value=state.cfg.total;
+  $("mNat").checked=state.cfg.modo==="nat";
+  $("mLab").checked=state.cfg.modo==="lab";
+}
+function setupConfig(){
+  $("anio0").addEventListener("click",()=>{state.cfg.anio=ANIO0;save();pintaCfg();render()});
+  $("anio1").addEventListener("click",()=>{state.cfg.anio=ANIO0+1;save();pintaCfg();render()});
+  $("fTotal").addEventListener("change",()=>{
+    let v=Math.round(Number($("fTotal").value));
+    if(!Number.isFinite(v)||v<1)v=1;
+    if(v>99){v=99;toast("Máximo 99 días")}
+    state.cfg.total=v;$("fTotal").value=v;save();render();
+  });
+  $("mNat").addEventListener("change",()=>{if(state.cfg.total===22)state.cfg.total=30;state.cfg.modo="nat";save();pintaCfg();render()});
+  $("mLab").addEventListener("change",()=>{if(state.cfg.total===30)state.cfg.total=22;state.cfg.modo="lab";save();pintaCfg();render()});
+}
+
+// ---- formulario ----
+function setModoEdicion(it){
+  editId=it?it.id:null;
+  $("formTitle").textContent=it?"Editar tramo":"Anotar un tramo";
+  $("addBtn").textContent=it?"Guardar cambios":"Anotar tramo";
+  $("cancelBtn").hidden=!it;
+  if(it){
+    $("fNom").value=it.n||"";
+    $("fDesde").value=it.a;
+    $("fHasta").value=it.b;
+    $("fNom").focus();
+  }else{
+    $("itemForm").reset();
+  }
+}
+function setupForm(){
+  $("cancelBtn").addEventListener("click",()=>setModoEdicion(null));
+  $("itemForm").addEventListener("submit",e=>{
+    e.preventDefault();
+    const n=$("fNom").value.trim().slice(0,40);
+    const a=$("fDesde").value;
+    const b=$("fHasta").value;
+    if(!validFecha(a)){toast("Falta el primer día del tramo");return}
+    if(!validFecha(b)){toast("Falta el último día del tramo");return}
+    if(diasEntre(b,a)<0){toast("El último día no puede ser antes que el primero");return}
+    if(diasNat(a,b)>400){toast("Un tramo tan largo no parece vacaciones: divídelo en varios");return}
+    const cand={n,a,b};
+    const dupe=state.items.some(x=>clave(x)===clave(cand)&&x.id!==editId);
+    if(dupe){toast("Ya tienes anotado ese tramo");return}
+    const pisa=state.items.find(x=>solapan(x,cand)&&x.id!==editId);
+    if(pisa){toast(`Se pisa con «${pisa.n||"Vacaciones"}» (${fmtFecha(pisa.a)} → ${fmtFecha(pisa.b)})`);return}
+    if(editId){
+      const it=state.items.find(x=>x.id===editId);
+      if(it){Object.assign(it,{n,a,b});save();render();setModoEdicion(null);toast("Cambios guardados")}
+      return;
+    }
+    if(state.items.length>=CAPP){toast(`Máximo ${CAPP} tramos`);return}
+    state.items.push({id:uid(),n,a,b});
+    save();render();
+    e.target.reset();
+    toast("Tramo anotado");
+  });
+}
+function setupList(){
+  $("listSec").addEventListener("click",e=>{
+    const ed=e.target.closest("[data-edit]");
+    if(ed){
+      const it=state.items.find(x=>x.id===ed.dataset.edit);
+      if(it){setModoEdicion(it);window.scrollTo({top:0,behavior:"smooth"})}
+      return;
+    }
+    const del=e.target.closest("[data-del]");
+    if(del){
+      const it=state.items.find(x=>x.id===del.dataset.del);
+      if(it&&confirm(`¿Quitar «${it.n||"Vacaciones"}» (${fmtFecha(it.a)} → ${fmtFecha(it.b)})?`)){
+        state.items=state.items.filter(x=>x.id!==it.id);
+        if(editId===it.id)setModoEdicion(null);
+        save();render();
+      }
+    }
+  });
+}
+
+// ---- compartir ----
+function setupShare(){
+  const base="https://aulabrava-lab.github.io/todolisto/vacaciones/";
+  $("shareBtn").addEventListener("click",()=>{
+    const todos=state.items.map(it=>({n:it.n,a:it.a,b:it.b}));
+    let caben=todos;
+    while(caben.length&&`${base}#v=${b64e({v:caben})}`.length>8000){
+      caben=caben.slice(0,-1);
+    }
+    if(!caben.length){toast("La lista es muy larga para un enlace");return}
+    const fueraN=todos.length-caben.length;
+    const url=`${base}#v=${b64e({v:caben})}`;
+    $("shareUrl").value=url;
+    let aviso="";
+    if(fueraN)aviso=`No ${fueraN===1?"ha":"han"} cabido ${fueraN}: el enlace lleva solo ${caben.length===1?"el primero":"los "+caben.length+" primeros"}.`;
+    $("waBtn").href="https://wa.me/?text="+encodeURIComponent("Te paso mis tramos de vacaciones. Ojo: el enlace lleva dentro los datos (nombres y fechas), compártelo solo con quien corresponda. Para usarlos, ábrelo y elige «Añadir a los míos»: "+url);
+    $("shareBox").classList.add("open");
+    if(fueraN)toast(aviso);
+  });
+  $("copyBtn").addEventListener("click",async()=>{
+    try{await navigator.clipboard.writeText($("shareUrl").value);toast("Enlace copiado")}catch(e){$("shareUrl").select();document.execCommand("copy");toast("Enlace copiado")}
+  });
+}
+function mergeItems(nuevos){
+  let added=0,noCab=0,pis=0;
+  for(const it of nuevos){
+    if(state.items.some(x=>clave(x)===clave(it)))continue;
+    if(state.items.length>=CAPP){noCab++;continue}
+    if(state.items.some(x=>solapan(x,it))){pis++;continue}
+    it.id=uid();state.items.push(it);added++;
+  }
+  return {added,noCab,pis};
+}
+function importHash(){
+  const h=location.hash||"";const m=h.match(/#v=([A-Za-z0-9_-]+)/);if(!m)return;
+  const o=b64d(m[1]);
+  const brutos=o&&Array.isArray(o.v)?o.v.map(normItem).filter(Boolean).slice(0,CAPP):[];
+  const clear=()=>{$("shared").innerHTML="";history.replaceState(null,"",location.pathname+location.search)};
+  if(!brutos.length){toast("El enlace no se ha podido leer");clear();return}
+  // los tramos recibidos tampoco pueden pisarse entre sí: se queda el primero
+  const dep=depuraSolapes(brutos);
+  const items=dep.ok;const pisImp=dep.pis;
+  const avisoPis=pisImp?` ${pisImp===1?"1 se pisaba y se ha descartado":`${pisImp} se pisaban y se han descartado`}.`:"";
+  const shared=$("shared");
+  shared.innerHTML=`<div class="banner" role="alert">
+    <h2>Te han pasado tramos de vacaciones</h2>
+    <p>${items.length===1?"Lleva 1 tramo":"Lleva "+items.length+" tramos"}: <strong>${esc(items.slice(0,6).map(x=>`${x.n||"Vacaciones"} (${fmtFecha(x.a)} → ${fmtFecha(x.b)})`).join(", "))}${items.length>6?"…":""}</strong>.${avisoPis?`<br>Al revisarlos:${avisoPis}`:""}</p>
+    <p>Elige qué hacer. <strong>Añadir a los míos</strong> es lo recomendado: conserva lo que ya tenías anotado. Sustituir borra tu lista actual y se queda solo con la recibida.</p>
+    <div class="row"><button class="btn" id="impAdd">Añadir a los míos</button><button class="btn btn2" id="impSwap">Sustituir mi lista</button><button class="btn btn2" id="impNo">Descartar</button></div>
+  </div>`;
+  $("impAdd").addEventListener("click",()=>{
+    const r=mergeItems(items);
+    save();render();clear();
+    const a=r.added===1?"Añadido 1":`Añadidos ${r.added}`;
+    let msg=r.added?`${a}. Tu lista sigue intacta.`:"Ya los tenías todos; no se ha tocado nada";
+    if(r.noCab)msg=`${a}; no ${r.noCab===1?"ha":"han"} cabido ${r.noCab} (máximo ${CAPP})`;
+    if(r.pis)msg+=` ${r.pis===1?"1 se pisaba con los tuyos y se ha descartado":`${r.pis} se pisaban con los tuyos y se han descartado`}.`;
+    msg+=avisoPis;
+    toast(msg);
+  });
+  $("impSwap").addEventListener("click",()=>{
+    if(!state.items.length||confirm("Vas a borrar tu lista actual y quedarte solo con la recibida. ¿Seguro?")){
+      state.items=items;save();render();clear();toast(`Lista sustituida.${avisoPis}`);
+    }
+  });
+  $("impNo").addEventListener("click",()=>{clear();toast("Descartados; tu lista no ha cambiado")});
+}
+
+// ---- refresco al volver a primer plano (cambio de día) ----
+let lastToday=todayISO();
+function refresh(){
+  const h=todayISO();
+  if(h!==lastToday){lastToday=h;render()}
+}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")refresh()});
+window.addEventListener("focus",refresh);
+
+// ---- instalación PWA ----
+let deferred=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("installBtn").hidden=false});
+$("installBtn").addEventListener("click",async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$("installBtn").hidden=true}});
+
+// ---- SW ----
+if("serviceWorker" in navigator&&location.protocol==="https:"){
+  navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+
+load();pintaCfg();setupConfig();setupForm();setupList();setupShare();importHash();render();
+})();
+</script>
+</body>
+</html>
