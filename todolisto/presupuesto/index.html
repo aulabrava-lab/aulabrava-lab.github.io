@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Presupuesto familiar mensual: calculadora gratis con la regla 50/30/20, por Aulabrava</title>
+<meta name="description" content="Calcula tu presupuesto familiar mensual gratis: apunta ingresos y gastos por categoría, mira cuánto te queda y compara con la regla 50/30/20. Sin registro, tus datos no salen de tu dispositivo.">
+<meta name="theme-color" content="#0f5c5c">
+<link rel="canonical" href="https://aulabrava-lab.github.io/todolisto/presupuesto/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230f5c5c'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3Cpath d='M16 16 L16 7 A9 9 0 0 1 24.4 19.8 Z' fill='%23e8643c'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Presupuesto familiar","applicationCategory":"FinanceApplication","operatingSystem":"Cualquiera (navegador)","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Calcula tu presupuesto familiar mensual: ingresos y gastos por categoría, cuánto queda a fin de mes y comparación con la regla 50/30/20. Gratis, sin registro y sin que los datos salgan del dispositivo.","url":"https://aulabrava-lab.github.io/todolisto/presupuesto/","inLanguage":"es"}
+</script>
+<style>
+:root{
+  --bg:#f7f3ea; --card:#ffffff; --ink:#1d2b2b; --muted:#5d6b6a; --line:#e4ddcc;
+  --brand:#0f5c5c; --brand-2:#0b4747; --accent:#e8643c; --accent-soft:#fde6dc;
+  --ok:#27784a; --ok-soft:#e1f3e8; --warn:#b7791f; --warn-soft:#fdf1d6;
+  --shadow:0 1px 2px rgba(20,40,40,.06),0 6px 20px rgba(20,40,40,.07);
+  --r:16px;
+  --font:ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#10191a;--card:#182324;--ink:#eef3f1;--muted:#a3b3b0;--line:#2a3a3b;--brand:#4cc2b5;--brand-2:#7fd8cd;--accent:#ff8a65;--accent-soft:#3a2620;--ok:#5fd08c;--ok-soft:#173326;--warn:#f0c060;--warn-soft:#352b12;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.3)}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 90px}
+
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;height:58px;padding-bottom:0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:1.1rem;letter-spacing:-.01em}
+.logo svg{width:30px;height:30px;flex:none}
+.logo small{display:block;font-weight:600;font-size:.66rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;line-height:1}
+.spacer{flex:1}
+.iconbtn{border:1px solid var(--line);background:var(--card);border-radius:12px;min-width:44px;min-height:40px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:600;font-size:.92rem}
+.iconbtn[hidden]{display:none}
+.iconbtn:hover{border-color:var(--brand)}
+
+.hero{padding:26px 0 4px;text-align:center}
+.hero .em{font-size:3rem;display:block;margin-bottom:8px}
+.hero h1{font-size:clamp(1.7rem,5.6vw,2.4rem);line-height:1.12;margin:0 0 10px;letter-spacing:-.02em}
+.hero p{color:var(--muted);margin:0 auto;max-width:480px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;margin:16px 0}
+.card h2{font-size:1.05rem;margin:0 0 10px}
+
+.row{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.row input,.row select{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card);font-size:1.02rem;min-height:50px}
+.row input{flex:1;min-width:110px}
+.row input.num{flex:none;max-width:120px}
+.row select{flex:1;min-width:150px}
+.row input:focus,.row select:focus{border-color:var(--brand);outline:none}
+.btnadd{border:0;border-radius:14px;padding:0 18px;min-height:50px;font-weight:700;background:var(--brand);color:#fff;font-size:1rem}
+@media (prefers-color-scheme:dark){.btnadd{color:#07211f}}
+.btnadd:hover{background:var(--brand-2)}
+.btn{border:0;border-radius:14px;min-height:50px;padding:0 20px;font-weight:700;font-size:1rem;background:var(--brand);color:#fff}
+@media (prefers-color-scheme:dark){.btn{color:#07211f}}
+.btn:hover{background:var(--brand-2)}
+.btn2{border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.btn2:hover{border-color:var(--brand)}
+
+.lista{margin-top:10px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 4px;border-bottom:1px dashed var(--line);font-size:.98rem}
+.item .nom{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:60%}
+.item b{color:var(--ink)}
+.del{background:none;border:1px solid var(--line);border-radius:10px;color:var(--accent);font-size:1.3rem;line-height:1;min-width:44px;min-height:40px}
+.del:hover{border-color:var(--accent)}
+.total{display:flex;justify-content:space-between;font-size:1.12rem;font-weight:800;margin-top:12px;padding-top:10px;border-top:2px solid var(--line)}
+.ok{color:var(--ok)}
+.mal{color:#b3261e}
+@media (prefers-color-scheme:dark){.mal{color:#ff8a7a}}
+.cat{color:var(--muted);font-size:.8rem}
+.barra{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin:6px 0 4px}
+.barra i{display:block;height:100%}
+.regla{display:flex;gap:10px;flex-wrap:wrap}
+.bloq{flex:1;min-width:150px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
+.bloq h3{font-size:.88rem;color:var(--muted);margin:0 0 2px}
+.bloq p{font-size:1.25rem;font-weight:800;margin:2px 0}
+.bloq small{color:var(--muted)}
+.nota{font-size:.85rem;color:var(--muted);margin:10px 0 0}
+.legal{font-size:.8rem;color:var(--muted);margin:14px 0;text-align:center}
+
+.aviso{border:1.5px solid var(--warn);background:var(--warn-soft);border-radius:12px;padding:10px 12px;font-size:.88rem;margin:16px 0}
+
+footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;text-align:center}
+footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+footer p{margin:6px 0}
+@media print{.no-print{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="./">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0f5c5c"/><circle cx="16" cy="16" r="9" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M16 16 L16 7 A9 9 0 0 1 24.4 19.8 Z" fill="#e8643c"/></svg>
+    <span>Presupuesto familiar<small>por Aulabrava</small></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="iconbtn" id="installBtn" hidden>Instalar</button>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="em" aria-hidden="true">💶</span>
+    <h1>Presupuesto familiar mensual</h1>
+    <p>Apunta lo que entra y lo que sale. Te dice cuánto te queda a fin de mes y cómo encaja con la regla 50/30/20. Todo se guarda solo en tu navegador: no hay registro ni se envía nada a ningún servidor.</p>
+  </div>
+
+  <p class="aviso"><strong>Aviso de privacidad:</strong> lo que apuntes aquí dice mucho de la economía de tu casa. Todo se guarda únicamente en este dispositivo: no hay registro, cuentas ni servidores. Tenlo en cuenta si dejas el dispositivo a alguien o compartes una captura o el PDF impreso.</p>
+
+  <section class="card">
+    <h2>1. Ingresos del mes</h2>
+    <div class="row no-print">
+      <input id="inNom" aria-label="Concepto del ingreso" placeholder="Concepto (nómina, prestación…)" maxlength="60">
+      <input id="inImp" class="num" type="text" inputmode="decimal" aria-label="Importe del ingreso en euros" placeholder="€">
+      <button class="btnadd" onclick="add('in')">Añadir</button>
+    </div>
+    <div id="inList" class="lista"></div>
+    <div class="total"><span>Total ingresos</span><span id="inTotal">0 €</span></div>
+  </section>
+
+  <section class="card">
+    <h2>2. Gastos del mes</h2>
+    <div class="row no-print">
+      <input id="outNom" aria-label="Concepto del gasto" placeholder="Concepto (alquiler, comida…)" maxlength="60">
+      <select id="outCat" aria-label="Categoría del gasto">
+        <option value="nec">Necesidades (vivienda, comida, luz…)</option>
+        <option value="cap">Caprichos (ocio, suscripciones…)</option>
+        <option value="aho">Ahorro y deuda</option>
+      </select>
+      <input id="outImp" class="num" type="text" inputmode="decimal" aria-label="Importe del gasto en euros" placeholder="€">
+      <button class="btnadd" onclick="add('out')">Añadir</button>
+    </div>
+    <div id="outList" class="lista"></div>
+    <div class="total"><span>Total gastos</span><span id="outTotal">0 €</span></div>
+  </section>
+
+  <section class="card">
+    <h2>3. Resultado</h2>
+    <div class="total" style="border-top:0;margin-top:0;padding-top:0"><span>Lo que queda a fin de mes</span><span id="resto" class="ok">0 €</span></div>
+    <p id="msg" style="margin:10px 0 0;font-size:.95rem"></p>
+  </section>
+
+  <section class="card">
+    <h2>4. Comparación con la regla 50/30/20</h2>
+    <p class="nota" style="margin:0 0 10px">Una guía clásica: el 50 % de los ingresos para necesidades, 30 % para caprichos y 20 % para ahorro y deuda. No es una ley, solo un espejo.</p>
+    <div class="regla">
+      <div class="bloq"><h3>Necesidades (ideal ≤ 50 %)</h3><p id="pNec">0 €</p><small id="pcNec">0 % de tus ingresos</small><div class="barra"><i id="bNec" style="background:#2d6a1e;width:0"></i></div></div>
+      <div class="bloq"><h3>Caprichos (ideal ≤ 30 %)</h3><p id="pCap">0 €</p><small id="pcCap">0 % de tus ingresos</small><div class="barra"><i id="bCap" style="background:#8a5a00;width:0"></i></div></div>
+      <div class="bloq"><h3>Ahorro y deuda (ideal ≥ 20 %)</h3><p id="pAho">0 €</p><small id="pcAho">0 % de tus ingresos</small><div class="barra"><i id="bAho" style="background:#1e5a8a;width:0"></i></div></div>
+    </div>
+    <p class="nota">Consejo: si el ahorro no llega al 20 %, prueba a apuntarlo como gasto fijo a primeros de mes ("págate primero").</p>
+  </section>
+
+  <div class="row no-print">
+    <button class="btn btn2" onclick="window.print()">Imprimir / guardar PDF</button>
+    <button class="btn btn2" onclick="resetAll()">Borrar todo</button>
+  </div>
+  <p class="legal">Herramienta orientativa: no es asesoramiento financiero.</p>
+
+  <footer>
+    <p>Una herramienta gratuita de <a href="../">Aulabrava</a>. Tu presupuesto se guarda solo en este dispositivo.</p>
+    <p>Más de Aulabrava: <a href="../">Todo Listo</a> · <a href="../listas/">Listas listas para usar</a> · <a href="../compra/">Compra Lista</a> · <a href="../amigo/">Amigo Invisible</a> · <a href="../calendario/">Calendario del cole</a> · <a href="../turnos/">Mis Turnos</a> · <a href="../gastos/">Gastos compartidos</a> · <a href="../propositos/">Rachas 2027</a> · <a href="../pastillero/">Pastillero</a> · <a href="../tareas/">Tareas del hogar</a> · <a href="../cumples/">Cumpleaños</a> · <a href="../bebe/">Tomas del bebé</a> · <a href="../invitados/">Invitados</a> · <a href="../regalos/">Lista de regalos</a> · <a href="../super/">Comparador del súper</a> · <a href="../suscripciones/">Suscripciones</a> · <a href="../plantas/">Riego de plantas</a> · <a href="../botiquin/">Botiquín</a> · <a href="../prestadas/">Cosas prestadas</a></p>
+  </footer>
+</main>
+
+<script>
+const K='pf2026',MAX=50,CATS={nec:'Necesidad',cap:'Capricho',aho:'Ahorro'};
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+function validItem(x,out){return x&&typeof x.n==='string'&&x.n.length>0&&typeof x.i==='number'&&isFinite(x.i)&&x.i>0&&(!out||CATS[x.c])}
+function load(){
+  try{
+    const d=JSON.parse(localStorage.getItem(K)||'null');
+    if(d&&Array.isArray(d.in)&&Array.isArray(d.out)){
+      return {in:d.in.filter(x=>validItem(x,false)).slice(0,MAX),out:d.out.filter(x=>validItem(x,true)).slice(0,MAX)};
+    }
+  }catch(e){}
+  return {in:[],out:[]};
+}
+let D=load();
+function save(){try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}}
+function eur(n){return (Math.round(n*100)/100).toLocaleString('es-ES')+' €'}
+function parseImp(v){v=String(v).trim();if(!/^\d+([.,]\d+)?$/.test(v))return NaN;return parseFloat(v.replace(',','.'))}
+function add(t){
+  const nom=document.getElementById(t+'Nom').value.trim();
+  const imp=parseImp(document.getElementById(t+'Imp').value);
+  if(!nom||!(imp>0)){alert('Escribe un concepto y un importe válido mayor que 0 (solo números, con punto o coma para decimales).');return}
+  if(D[t].length>=MAX){alert('Máximo '+MAX+' líneas por lista. Borra alguna para añadir más.');return}
+  const it={n:nom.slice(0,60),i:imp};
+  if(t==='out'){const c=document.getElementById('outCat').value;it.c=CATS[c]?c:'nec'}
+  D[t].push(it);save();render();
+  document.getElementById(t+'Nom').value='';document.getElementById(t+'Imp').value='';
+}
+function del(t,i){D[t].splice(i,1);save();render()}
+function sum(a){return a.reduce((s,x)=>s+x.i,0)}
+function render(){
+  const il=document.getElementById('inList'),ol=document.getElementById('outList');
+  il.innerHTML=D.in.map((x,i)=>`<div class="item"><span class="nom">${esc(x.n)}</span><span><b>${eur(x.i)}</b> <button class="del no-print" aria-label="Borrar ${esc(x.n)}" onclick="del('in',${i})">×</button></span></div>`).join('');
+  ol.innerHTML=D.out.map((x,i)=>`<div class="item"><span class="nom">${esc(x.n)} <small class="cat">· ${CATS[x.c]||'Necesidad'}</small></span><span><b>${eur(x.i)}</b> <button class="del no-print" aria-label="Borrar ${esc(x.n)}" onclick="del('out',${i})">×</button></span></div>`).join('');
+  const ti=sum(D.in),tg=sum(D.out),r=ti-tg;
+  document.getElementById('inTotal').textContent=eur(ti);
+  document.getElementById('outTotal').textContent=eur(tg);
+  const re=document.getElementById('resto');
+  re.textContent=eur(r);re.className=r>=0?'ok':'mal';
+  const msg=document.getElementById('msg');
+  if(ti===0&&tg===0)msg.textContent='';
+  else if(r<0)msg.textContent='⚠️ Gastas '+eur(-r)+' más de lo que entra. Revisa primero los caprichos y luego las necesidades flexibles (comida, ocio en casa).';
+  else msg.textContent='Te sobran '+eur(r)+' al mes. Si no tienes colchón de emergencia (3-6 meses de gastos), ese es el primer destino.';
+  const cNec=sum(D.out.filter(x=>x.c==='nec')),cCap=sum(D.out.filter(x=>x.c==='cap')),cAho=sum(D.out.filter(x=>x.c==='aho'));
+  const pc=v=>ti>0?Math.round(v/ti*100):0;
+  document.getElementById('pNec').textContent=eur(cNec);document.getElementById('pcNec').textContent=pc(cNec)+' % de tus ingresos';
+  document.getElementById('pCap').textContent=eur(cCap);document.getElementById('pcCap').textContent=pc(cCap)+' % de tus ingresos';
+  document.getElementById('pAho').textContent=eur(cAho);document.getElementById('pcAho').textContent=pc(cAho)+' % de tus ingresos';
+  document.getElementById('bNec').style.width=Math.min(pc(cNec),100)+'%';
+  document.getElementById('bCap').style.width=Math.min(pc(cCap),100)+'%';
+  document.getElementById('bAho').style.width=Math.min(pc(cAho),100)+'%';
+}
+function resetAll(){if(confirm('¿Borrar todos los datos del presupuesto?')){D={in:[],out:[]};save();render()}}
+render();
+
+let deferred=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;document.getElementById('installBtn').hidden=false});
+document.getElementById('installBtn').addEventListener('click',function(){if(deferred){deferred.prompt();deferred=null;document.getElementById('installBtn').hidden=true}});
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>

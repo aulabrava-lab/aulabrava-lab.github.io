@@ -1,5 +1,5 @@
 /* Compra Lista: service worker. Guarda la app en el dispositivo para que funcione sin conexión. */
-const VERSION = 'compra-lista-v4';
+const VERSION = 'compra-lista-v5';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './icon-180.png'];
 
 self.addEventListener('install', e => {
