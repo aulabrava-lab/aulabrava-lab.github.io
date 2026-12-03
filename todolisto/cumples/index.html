@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cumpleaños de la familia: cuántos días quedan y qué edad cumple, por Aulabrava</title>
+<meta name="description" content="Anota los cumpleaños de la familia y mira de un vistazo cuántos días quedan y qué edad cumple cada uno. Para no olvidar ninguno. Gratis, sin registro y sin que nada salga del dispositivo.">
+<meta name="theme-color" content="#0f5c5c">
+<link rel="canonical" href="https://aulabrava-lab.github.io/todolisto/cumples/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230f5c5c'/%3E%3Crect x='8' y='14' width='16' height='11' rx='2.5' fill='none' stroke='%23fff' stroke-width='2.2'/%3E%3Cpath d='M16 14v11' stroke='%23fff' stroke-width='2.2'/%3E%3Cpath d='M16 14c-3 0-4-2.5-2.5-4S16 11 16 12.5 16.5 10 18.5 10 19 14 16 14z' fill='%23e8643c'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Cumpleaños de la familia","applicationCategory":"LifestyleApplication","operatingSystem":"Cualquiera (navegador)","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Lista de cumpleaños familiares con los días que quedan y la edad que cumple cada uno. Gratis, sin registro y sin que los datos salgan del dispositivo.","url":"https://aulabrava-lab.github.io/todolisto/cumples/","inLanguage":"es"}
+</script>
+<style>
+:root{
+  --bg:#f7f3ea; --card:#ffffff; --ink:#1d2b2b; --muted:#5d6b6a; --line:#e4ddcc;
+  --brand:#0f5c5c; --brand-2:#0b4747; --accent:#e8643c; --accent-soft:#fde6dc;
+  --ok:#27784a; --ok-soft:#e1f3e8; --warn:#b7791f; --warn-soft:#fdf1d6;
+  --shadow:0 1px 2px rgba(20,40,40,.06),0 6px 20px rgba(20,40,40,.07);
+  --r:16px;
+  --font:ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#10191a;--card:#182324;--ink:#eef3f1;--muted:#a3b3b0;--line:#2a3a3b;--brand:#4cc2b5;--brand-2:#7fd8cd;--accent:#ff8a65;--accent-soft:#3a2620;--ok:#5fd08c;--ok-soft:#173326;--warn:#f0c060;--warn-soft:#352b12;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.3)}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 90px}
+
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;height:58px;padding-bottom:0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:1.1rem;letter-spacing:-.01em}
+.logo svg{width:30px;height:30px;flex:none}
+.logo small{display:block;font-weight:600;font-size:.66rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;line-height:1}
+.spacer{flex:1}
+.iconbtn{border:1px solid var(--line);background:var(--card);border-radius:12px;min-width:44px;min-height:40px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:600;font-size:.92rem}
+.iconbtn:hover{border-color:var(--brand)}
+
+.hero{padding:26px 0 4px;text-align:center}
+.hero .em{font-size:3rem;display:block;margin-bottom:8px}
+.hero h1{font-size:clamp(1.7rem,5.6vw,2.4rem);line-height:1.12;margin:0 0 10px;letter-spacing:-.02em}
+.hero p{color:var(--muted);margin:0 auto;max-width:480px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;margin:16px 0}
+.card h2{font-size:1.05rem;margin:0 0 4px}
+.card .hint{color:var(--muted);font-size:.88rem;margin:0 0 12px}
+
+.field{margin:10px 0}
+.field label{display:block;font-weight:600;font-size:.88rem;margin:0 0 6px}
+.field input{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card);font-size:1.02rem;min-height:48px}
+.field input:focus{border-color:var(--brand);outline:none}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{border:0;border-radius:14px;min-height:50px;padding:0 20px;font-weight:700;font-size:1rem;background:var(--brand);color:#fff;width:100%;margin-top:6px}
+@media (prefers-color-scheme:dark){.btn{color:#07211f}}
+.btn:hover{background:var(--brand-2)}
+.btn2{border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.btn2:hover{border-color:var(--brand)}
+
+.persona{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin:10px 0;box-shadow:var(--shadow)}
+.persona.hoy{border-color:var(--accent);background:var(--accent-soft)}
+.persona .info{flex:1;min-width:0}
+.persona .info b{font-size:1.05rem;font-weight:800;display:block;line-height:1.25}
+.persona .info span{color:var(--muted);font-size:.85rem}
+.persona .cuenta{flex:none;text-align:right}
+.persona .cuenta b{display:block;font-size:1.3rem;font-weight:800;color:var(--brand);line-height:1.1}
+.persona .cuenta span{font-size:.75rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.persona.hoy .cuenta b{color:var(--accent)}
+.persona .del{border:1px solid var(--line);background:var(--card);border-radius:10px;min-width:44px;min-height:40px;font-size:.9rem;color:var(--muted);flex:none}
+.persona .del:hover{color:var(--accent);border-color:var(--accent)}
+
+.sharebox{display:none;margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+.sharebox.open{display:block}
+.sharebox textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px;font-size:.85rem;min-height:70px;background:var(--bg);color:var(--ink);resize:vertical}
+.sharebox .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.sharebox .row .btn,.sharebox .row .btn2{width:auto;flex:1;min-width:130px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+
+.aviso{border:1.5px solid var(--warn);background:var(--warn-soft);border-radius:12px;padding:10px 12px;font-size:.88rem;margin:0 0 12px}
+.banner{border:1.5px solid var(--warn);background:var(--warn-soft);border-radius:var(--r);padding:16px;margin:16px 0}
+.banner h2{margin:0 0 4px;font-size:1.02rem}
+.banner p{margin:0 0 12px;font-size:.92rem}
+.banner .row{display:flex;gap:8px;flex-wrap:wrap}
+.banner .row .btn,.banner .row .btn2{width:auto;flex:1;min-width:150px}
+
+footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;text-align:center}
+footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+footer p{margin:6px 0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-size:.92rem;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="./">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0f5c5c"/><rect x="8" y="14" width="16" height="11" rx="2.5" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M16 14v11" stroke="#fff" stroke-width="2.2"/><path d="M16 14c-3 0-4-2.5-2.5-4S16 11 16 12.5 16.5 10 18.5 10 19 14 16 14z" fill="#e8643c"/></svg>
+    <span>Cumpleaños<small>por Aulabrava</small></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="iconbtn" id="installBtn" hidden>Instalar</button>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="em" aria-hidden="true">🎂</span>
+    <h1>Que no se te pase ni uno</h1>
+    <p>Anota los cumpleaños de la familia y mira de un vistazo cuántos días quedan y qué edad cumple cada uno. Sin registros: todo queda en el dispositivo.</p>
+  </div>
+
+  <div id="shared"></div>
+
+  <section class="card">
+    <h2>Añadir cumpleaños</h2>
+    <p class="hint">El año es opcional: sirve para decirte qué edad cumple.</p>
+    <form id="cumForm" autocomplete="off">
+      <div class="field">
+        <label for="fNom">Nombre</label>
+        <input id="fNom" required maxlength="30" placeholder="Abuela Carmen, Dani…">
+      </div>
+      <div class="duo">
+        <div class="field">
+          <label for="fFecha">Día del cumpleaños</label>
+          <input id="fFecha" type="date" required>
+        </div>
+        <div class="field">
+          <label for="fAno">Año de nacimiento (opcional)</label>
+          <input id="fAno" type="number" min="1900" max="2026" inputmode="numeric" placeholder="1985">
+        </div>
+      </div>
+      <button class="btn" type="submit">Añadir</button>
+    </form>
+  </section>
+
+  <section id="listaSec" hidden>
+    <div id="lista"></div>
+  </section>
+
+  <section class="card" id="shareCard" hidden>
+    <h2>Pasar la lista a la familia</h2>
+    <p class="hint">Manda el enlace al grupo familiar y todos tendrán los mismos cumpleaños. No se sube nada a ningún servidor.</p>
+    <p class="aviso"><strong>Aviso de privacidad:</strong> el enlace lleva dentro los nombres y las fechas de nacimiento tal cual. Cualquiera que tenga el enlace completo puede leerlos: compártelo solo con quien corresponda.</p>
+    <button class="btn btn2" id="shareBtn">Crear enlace para compartir</button>
+    <div class="sharebox" id="shareBox">
+      <textarea id="shareUrl" readonly rows="3" aria-label="Enlace para compartir"></textarea>
+      <div class="row">
+        <button class="btn" id="copyBtn">Copiar enlace</button>
+        <a class="btn2 btn" id="waBtn" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Una herramienta gratuita de <a href="../">Aulabrava</a>. Los cumpleaños se guardan solo en este dispositivo.</p>
+    <p>Esta app no manda avisos: es tu libreta de cumpleaños, consúltala cuando quieras.</p>
+    <p>Más de Aulabrava: <a href="../">Todo Listo</a> · <a href="../listas/">Listas listas para usar</a> · <a href="../compra/">Compra Lista</a> · <a href="../amigo/">Amigo Invisible</a> · <a href="../calendario/">Calendario del cole</a> · <a href="../turnos/">Mis Turnos</a> · <a href="../gastos/">Gastos compartidos</a> · <a href="../propositos/">Rachas 2027</a> · <a href="../pastillero/">Pastillero</a></p>
+  </footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(()=>{
+"use strict";
+const $=id=>document.getElementById(id);
+const LS="cumples-v1";
+const CAP=50;
+const MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+let state={lista:[]}; // {id,n,dia,mes,ano?}
+
+// ---- utilidades ----
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function b64e(obj){return btoa(unescape(encodeURIComponent(JSON.stringify(obj)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function b64d(s){try{let b=s.replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";return JSON.parse(decodeURIComponent(escape(atob(b))))}catch(e){return null}}
+function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("show"),2400)}
+function esBisiesto(y){return (y%4===0&&y%100!==0)||y%400===0}
+function diasMes(m,y){return [31,esBisiesto(y)?29:28,31,30,31,30,31,31,30,31,30,31][m-1]}
+function normCum(c){
+  if(!c||typeof c.n!=="string")return null;
+  const n=c.n.trim().replace(/\s+/g," ").slice(0,30);if(!n)return null;
+  const dia=+c.dia,mes=+c.mes;
+  if(!Number.isInteger(dia)||!Number.isInteger(mes)||mes<1||mes>12)return null;
+  if(dia<1||dia>diasMes(mes,2024))return null; // 2024 bisiesto: acepta 29 feb
+  let ano=null;
+  if(c.ano!=null&&c.ano!==""){ano=+c.ano;if(!Number.isInteger(ano)||ano<1900||ano>new Date().getFullYear())ano=null}
+  return {id:typeof c.id==="string"&&c.id?c.id.slice(0,24):uid(), n, dia, mes, ano};
+}
+function save(){try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}}
+function load(){try{const r=localStorage.getItem(LS);if(r){const o=JSON.parse(r);if(o&&Array.isArray(o.lista))state.lista=o.lista.map(normCum).filter(Boolean).slice(0,CAP)}}catch(e){}}
+
+// ---- núcleo: días hasta el próximo cumpleaños ----
+// 29 feb en año no bisiesto: se celebra el 28 feb
+function proximo(dia,mes,ref){
+  const y=ref.getFullYear();
+  const ajusta=(dd,mm,aa)=>dd>diasMes(mm,aa)?diasMes(mm,aa):dd;
+  let d=new Date(y,mes-1,ajusta(dia,mes,y));
+  const hoy0=new Date(y,ref.getMonth(),ref.getDate());
+  if(d<hoy0)d=new Date(y+1,mes-1,ajusta(dia,mes,y+1));
+  return d;
+}
+function diasHasta(dia,mes,ref){
+  const hoy0=new Date(ref.getFullYear(),ref.getMonth(),ref.getDate());
+  return Math.round((proximo(dia,mes,ref)-hoy0)/86400000);
+}
+function edadQueCumple(dia,mes,ano,ref){
+  if(!ano)return null;
+  return proximo(dia,mes,ref).getFullYear()-ano;
+}
+function fmtFecha(dia,mes){return `${dia} de ${MESES[mes-1]}`}
+
+// ---- render ----
+function render(){
+  const has=state.lista.length>0;
+  $("listaSec").hidden=!has;$("shareCard").hidden=!has;
+  if(!has)return;
+  const hoy=new Date();
+  const orden=state.lista.map(c=>({c,dias:diasHasta(c.dia,c.mes,hoy)})).sort((a,b)=>a.dias-b.dias);
+  $("lista").innerHTML=orden.map(({c,dias})=>{
+    const edad=edadQueCumple(c.dia,c.mes,c.ano,hoy);
+    const hoyEs=dias===0;
+    return `<article class="persona${hoyEs?" hoy":""}">
+      <div class="info">
+        <b>${esc(c.n)}</b>
+        <span>${fmtFecha(c.dia,c.mes)}${edad!=null?` · cumple ${edad}`:""}</span>
+      </div>
+      <div class="cuenta">${hoyEs?`<b>🎉</b><span>¡hoy!</span>`:`<b>${dias}</b><span>${dias===1?"día":"días"}</span>`}</div>
+      <button class="del" data-del="${c.id}" aria-label="Quitar a ${esc(c.n)}">Quitar</button>
+    </article>`;
+  }).join("");
+}
+
+// ---- formulario ----
+function setupForm(){
+  $("cumForm").addEventListener("submit",e=>{
+    e.preventDefault();
+    if(state.lista.length>=CAP){toast(`Máximo ${CAP} cumpleaños`);return}
+    const n=$("fNom").value;
+    const fv=$("fFecha").value; // yyyy-mm-dd
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(fv)){toast("Pon el día del cumpleaños");return}
+    const mes=+fv.slice(5,7), dia=+fv.slice(8,10);
+    let ano=$("fAno").value?+$("fAno").value:null;
+    const c=normCum({n,dia,mes,ano});
+    if(!c){toast("Revisa el nombre y la fecha");return}
+    if(state.lista.some(x=>x.n.toLowerCase()===c.n.toLowerCase())){toast("Ese nombre ya está");return}
+    const anoMalo=$("fAno").value.trim()!==""&&c.ano===null;
+    state.lista.push(c);save();render();
+    e.target.reset();
+    toast(anoMalo?`${c.n} apuntado; ese año no vale, lo he dejado sin año`:`${c.n} apuntado`);
+  });
+  $("lista").addEventListener("click",e=>{
+    const b=e.target.closest("[data-del]");if(!b)return;
+    const c=state.lista.find(x=>x.id===b.dataset.del);
+    if(c&&confirm(`¿Quitar el cumpleaños de ${c.n}?`)){
+      state.lista=state.lista.filter(x=>x.id!==c.id);save();render();
+    }
+  });
+}
+
+// ---- compartir ----
+function setupShare(){
+  $("shareBtn").addEventListener("click",()=>{
+    const url=`https://aulabrava-lab.github.io/todolisto/cumples/#c=${b64e({l:state.lista.map(c=>{const o={n:c.n,dia:c.dia,mes:c.mes};if(c.ano)o.ano=c.ano;return o})})}`;
+    if(url.length>8000){toast("Demasiados datos para un enlace");return}
+    $("shareUrl").value=url;
+    $("waBtn").href="https://wa.me/?text="+encodeURIComponent("Los cumpleaños de la familia, para que no se os pase ninguno. Ojo: el enlace lleva dentro los nombres y las fechas, compártelo solo con quien corresponda. Para usarlos, ábrelo y elige «Añadir a los míos»: "+url);
+    $("shareBox").classList.add("open");
+  });
+  $("copyBtn").addEventListener("click",async()=>{
+    try{await navigator.clipboard.writeText($("shareUrl").value);toast("Enlace copiado")}catch(e){$("shareUrl").select();document.execCommand("copy");toast("Enlace copiado")}
+  });
+}
+function mergeCum(nuevos){
+  let added=0,noCab=0;
+  for(const c of nuevos){
+    if(state.lista.some(x=>x.n.toLowerCase()===c.n.toLowerCase()))continue;
+    if(state.lista.length>=CAP){noCab++;continue}
+    c.id=uid();state.lista.push(c);added++;
+  }
+  return {added,noCab};
+}
+function importHash(){
+  const m=(location.hash||"").match(/#c=([A-Za-z0-9_-]+)/);if(!m)return;
+  const o=b64d(m[1]);
+  const lista=o&&Array.isArray(o.l)?o.l.map(normCum).filter(Boolean).slice(0,CAP):[];
+  if(!lista.length){toast("El enlace no se ha podido leer");history.replaceState(null,"",location.pathname+location.search);return}
+  const shared=$("shared");
+  shared.innerHTML=`<div class="banner" role="alert">
+    <h2>Te han pasado ${lista.length} cumpleaños</h2>
+    <p>${esc(lista.map(x=>x.n).join(", ").slice(0,160))}.</p>
+    <p>Elige qué hacer. <strong>Añadir a los míos</strong> es lo recomendado: conserva tu lista y suma los que falten. Sustituir borra tu lista actual y se queda solo con la recibida.</p>
+    <div class="row"><button class="btn" id="impAdd">Añadir a los míos</button><button class="btn btn2" id="impSwap">Sustituir mi lista</button><button class="btn btn2" id="impNo">Descartar</button></div>
+  </div>`;
+  const clear=()=>{shared.innerHTML="";history.replaceState(null,"",location.pathname+location.search)};
+  $("impAdd").addEventListener("click",()=>{
+    const r=mergeCum(lista);
+    save();render();clear();
+    if(r.noCab)toast(`Añadidos ${r.added}; no han cabido ${r.noCab} (máximo ${CAP})`);
+    else toast(r.added?`Añadidos ${r.added}`:"Ya los tenías todos; no se ha tocado nada");
+  });
+  $("impSwap").addEventListener("click",()=>{
+    if(!state.lista.length||confirm("Vas a borrar tu lista actual y quedarte solo con la recibida. ¿Seguro?")){
+      state.lista=lista;save();render();clear();toast("Lista sustituida");
+    }
+  });
+  $("impNo").addEventListener("click",()=>{clear();toast("Descartado; tu lista no ha cambiado")});
+}
+
+// ---- refresco al volver a primer plano ----
+let lastDay=new Date().getDate();
+function refresh(){const d=new Date().getDate();if(d!==lastDay){lastDay=d}render()}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")refresh()});
+window.addEventListener("focus",refresh);
+
+// ---- instalación PWA ----
+let deferred=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("installBtn").hidden=false});
+$("installBtn").addEventListener("click",async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$("installBtn").hidden=true}});
+
+// ---- SW ----
+if("serviceWorker" in navigator&&location.protocol==="https:"){
+  navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+
+load();setupForm();setupShare();importHash();render();
+})();
+</script>
+</body>
+</html>
