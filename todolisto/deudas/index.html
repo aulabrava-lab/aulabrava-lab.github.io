@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Deudas entre personas, por Aulabrava</title>
+<meta name="description" content="Anota quién te debe dinero y a quién le debes, con el concepto y el balance total. Gratis, sin registro y sin que nada salga de tu dispositivo salvo que tú lo compartas.">
+<meta name="theme-color" content="#0f5c5c">
+<link rel="canonical" href="https://aulabrava-lab.github.io/todolisto/deudas/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230f5c5c'/%3E%3Ccircle cx='16' cy='10' r='3' fill='%23fff'/%3E%3Ccircle cx='10.5' cy='19' r='3' fill='%23fff'/%3E%3Ccircle cx='21.5' cy='19' r='3' fill='%23fff'/%3E%3Ccircle cx='16' cy='16' r='3.4' fill='%23e8643c'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Deudas entre personas","applicationCategory":"LifestyleApplication","operatingSystem":"Cualquiera (navegador)","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Anota quién te debe dinero y a quién le debes, con el concepto y el balance total. Gratis, sin registro y sin que los datos salgan del dispositivo salvo que tú los compartas.","url":"https://aulabrava-lab.github.io/todolisto/deudas/","inLanguage":"es"}
+</script>
+<style>
+:root{
+  --bg:#f7f3ea; --card:#ffffff; --ink:#1d2b2b; --muted:#5d6b6a; --line:#e4ddcc;
+  --brand:#0f5c5c; --brand-2:#0b4747; --accent:#e8643c; --accent-soft:#fde6dc;
+  --ok:#27784a; --ok-soft:#e1f3e8; --warn:#b7791f; --warn-text:#8a5a12; --warn-soft:#fdf1d6;
+  --shadow:0 1px 2px rgba(20,40,40,.06),0 6px 20px rgba(20,40,40,.07);
+  --r:16px;
+  --font:ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#10191a;--card:#182324;--ink:#eef3f1;--muted:#a3b3b0;--line:#2a3a3b;--brand:#4cc2b5;--brand-2:#7fd8cd;--accent:#ff8a65;--accent-soft:#3a2620;--ok:#5fd08c;--ok-soft:#173326;--warn:#f0c060; --warn-text:#f0c060;--warn-soft:#352b12;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.3)}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 90px}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;height:58px;padding-bottom:0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:1.1rem;letter-spacing:-.01em}
+.logo svg{width:30px;height:30px;flex:none}
+.logo small{display:block;font-weight:600;font-size:.66rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;line-height:1}
+.spacer{flex:1}
+.iconbtn{border:1px solid var(--line);background:var(--card);border-radius:12px;min-width:44px;min-height:40px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:600;font-size:.92rem}
+.iconbtn[hidden]{display:none}
+.iconbtn:hover{border-color:var(--brand)}
+.hero{padding:26px 0 4px;text-align:center}
+.hero .em{font-size:3rem;display:block;margin-bottom:8px}
+.hero h1{font-size:clamp(1.7rem,5.6vw,2.4rem);line-height:1.12;margin:0 0 10px;letter-spacing:-.02em}
+.hero p{color:var(--muted);margin:0 auto;max-width:480px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;margin:16px 0}
+.card h2{font-size:1.05rem;margin:0 0 4px}
+.card .hint{color:var(--muted);font-size:.88rem;margin:0 0 12px}
+.field{margin:10px 0}
+.field label{display:block;font-weight:600;font-size:.88rem;margin:0 0 6px}
+.field input,.field select{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card);font-size:1.02rem;min-height:48px}
+.field input:focus,.field select:focus{border-color:var(--brand);outline:none}
+.frow{display:flex;gap:10px}
+.frow .field{flex:1;min-width:0}
+.btn{border:0;border-radius:14px;min-height:50px;padding:0 20px;font-weight:700;font-size:1rem;background:var(--brand);color:#fff;width:100%}
+@media (prefers-color-scheme:dark){.btn{color:#07211f}}
+.btn:hover{background:var(--brand-2)}
+.btn2{border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.btn2:hover{border-color:var(--brand)}
+.grupo{margin:18px 0 6px;font-size:.95rem;font-weight:800;color:var(--brand);text-transform:capitalize}
+.item{border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;background:var(--card);display:flex;align-items:center;gap:12px}
+.item .info{flex:1;min-width:0}
+.item .info b{font-size:1.05rem;font-weight:800;display:block;line-height:1.25}
+.item .info span{color:var(--muted);font-size:.85rem;display:block}
+.item .acts{display:flex;gap:8px;flex:none}
+@media (max-width:480px){
+  .item{flex-wrap:wrap}
+  .item .acts{width:100%;justify-content:flex-end}
+}
+.minibtn{border:1px solid var(--line);background:var(--card);border-radius:10px;min-width:44px;min-height:40px;padding:0 10px;font-size:.88rem;font-weight:600;color:var(--muted)}
+.minibtn:hover{color:var(--brand);border-color:var(--brand)}
+.minibtn.del:hover{color:var(--accent);border-color:var(--accent)}
+.chip{flex:none;border-radius:999px;padding:5px 12px;font-size:.78rem;font-weight:800;border:1.5px solid;min-height:40px;display:inline-flex;align-items:center}
+.chip.ok{color:var(--ok);border-color:var(--ok);background:var(--ok-soft)}
+.chip.pronto{color:var(--warn-text);border-color:var(--warn-text);background:var(--warn-soft)}
+.tot{display:flex;gap:14px;flex-wrap:wrap;font-size:.95rem}
+.tot .big{font-weight:800}
+.pos{color:var(--ok)}
+.neg{color:#c2401b}
+@media (prefers-color-scheme:dark){.neg{color:var(--accent)}}
+.soloImp{display:none}
+.tips{list-style:none;margin:0;padding:0}
+.tips li{display:flex;gap:10px;padding:9px 0;border-top:1px dashed var(--line);font-size:.94rem}
+.tips li:first-child{border-top:0}
+.tips .em{flex:none;font-size:1.15rem;line-height:1.4}
+.aviso{border:1.5px solid var(--warn);background:var(--warn-soft);border-radius:12px;padding:10px 12px;font-size:.88rem;margin:16px 0}
+.banner{border:1.5px solid var(--warn);background:var(--warn-soft);border-radius:var(--r);padding:16px;margin:16px 0}
+.banner h2{margin:0 0 4px;font-size:1.02rem}
+.banner p{margin:0 0 12px;font-size:.92rem}
+.banner .row{display:flex;gap:8px;flex-wrap:wrap}
+.banner .row .btn,.banner .row .btn2{width:auto;flex:1;min-width:150px}
+.sharebox{display:none;margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+.sharebox.open{display:block}
+.sharebox textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px;font-size:.85rem;min-height:70px;background:var(--bg);color:var(--ink);resize:vertical}
+.sharebox .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.sharebox .row .btn,.sharebox .row .btn2{width:auto;flex:1;min-width:130px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;text-align:center}
+footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+footer p{margin:6px 0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-size:.92rem;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media print{
+  .top,.card,.banner,footer,.toast,.iconbtn,.aviso,.hero .em{display:none !important}
+  body{background:#fff}
+  .wrap{padding:0;max-width:none}
+  .hero{display:block}
+  .hero p{display:none}
+  #listSec{display:block !important}
+  .item{break-inside:avoid;border-color:#999;color:#000}
+  .item .info span{color:#333}
+  .chip{border-color:#666 !important;color:#000 !important;background:#fff !important}
+  .grupo{color:#000}
+  .soloImp{display:block !important;color:#000;font-size:.95rem;margin-bottom:10px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="./">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0f5c5c"/><circle cx="16" cy="10" r="3" fill="#fff"/><circle cx="10.5" cy="19" r="3" fill="#fff"/><circle cx="21.5" cy="19" r="3" fill="#fff"/><circle cx="16" cy="16" r="3.4" fill="#e8643c"/></svg>
+    <span>Deudas<small>por Aulabrava</small></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="iconbtn" id="installBtn" hidden>Instalar</button>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="em" aria-hidden="true">🤝</span>
+    <h1>¿Quién debe qué a quién?</h1>
+    <p>Anota quién te debe dinero y a quién le debes, con su concepto, y la app te da el balance total. Sin registros: todo queda en el dispositivo.</p>
+  </section>
+
+  <p class="aviso"><strong>Aviso de privacidad:</strong> lo que anotes (nombres, cantidades y conceptos) se guarda únicamente en este dispositivo: no hay registro, cuentas ni servidores. Si usas el enlace para compartir, ese enlace lleva los datos dentro: pásalo solo a quien corresponda.</p>
+
+  <section class="card">
+    <h2 id="formTitle">Anotar una deuda</h2>
+    <p class="hint">La persona, si te debe o le debes, cuánto y por qué.</p>
+    <form id="itemForm" novalidate>
+      <div class="frow">
+        <div class="field">
+          <label for="fPer">Persona</label>
+          <input id="fPer" type="text" maxlength="40" placeholder="Ana, Marcos…" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="fDir">Qué pasa</label>
+          <select id="fDir">
+            <option value="debe">Me debe</option>
+            <option value="debo">Le debo</option>
+          </select>
+        </div>
+      </div>
+      <div class="frow">
+        <div class="field">
+          <label for="fImp">Cuánto (€)</label>
+          <input id="fImp" type="text" inputmode="decimal" placeholder="12,50" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="fQue">Por qué</label>
+          <input id="fQue" type="text" maxlength="60" placeholder="Cena del sábado…" autocomplete="off">
+        </div>
+      </div>
+      <div class="field">
+        <label for="fNota">Nota (opcional)</label>
+        <input id="fNota" type="text" maxlength="80" placeholder="Lo devuelve a fin de mes…" autocomplete="off">
+      </div>
+      <button class="btn" id="addBtn" type="submit">Anotar</button>
+      <button class="btn btn2" id="cancelBtn" type="button" hidden style="margin-top:8px">Cancelar</button>
+    </form>
+  </section>
+
+  <section class="card" id="totCard" hidden>
+    <h2>Balance</h2>
+    <div class="tot">
+      <span>Te deben: <span class="big pos" id="totDeben">0,00 €</span></span>
+      <span>Debes: <span class="big neg" id="totDebo">0,00 €</span></span>
+      <span>Balance: <span class="big" id="totBal">a cero</span></span>
+    </div>
+  </section>
+
+  <div id="printHead" class="soloImp" aria-hidden="true"></div>
+  <section id="listSec" aria-live="polite"></section>
+
+  <div id="shared"></div>
+
+  <section class="card" id="shareCard" hidden>
+    <h2>Tener las deudas en otro dispositivo</h2>
+    <p class="hint">Por ejemplo, para que las vea la otra persona o las tengas en el ordenador. No se sube nada a ningún servidor.</p>
+    <p class="aviso"><strong>Aviso de privacidad:</strong> el enlace lleva dentro lo que hayas anotado (nombres, cantidades y conceptos) tal cual. Cualquiera que tenga el enlace completo puede leerlo: compártelo solo con quien corresponda.</p>
+    <button class="btn btn2" id="shareBtn">Crear enlace para compartir</button>
+    <div class="sharebox" id="shareBox">
+      <textarea id="shareUrl" readonly rows="3" aria-label="Enlace para compartir"></textarea>
+      <div class="row">
+        <button class="btn" id="copyBtn">Copiar enlace</button>
+        <a class="btn2 btn" id="waBtn" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Lo que conviene saber</h2>
+    <p class="hint">Trucos de organización, nada más: esto es una libreta, no un documento formal.</p>
+    <ul class="tips">
+      <li><span class="em" aria-hidden="true">✍️</span><span>Anótala en el momento del préstamo, con el concepto claro («cena del sábado», «mitad del regalo»): luego no hay dudas.</span></li>
+      <li><span class="em" aria-hidden="true">✅</span><span>Cuando se salde, quítala con Quitar. Si prefieres dejar historial, edítala y apunta «saldada» en la nota.</span></li>
+      <li><span class="em" aria-hidden="true">⚖️</span><span>El balance suma todo lo anotado: si solo te interesa una persona, mira sus tarjetas, que van agrupadas por nombre.</span></li>
+      <li><span class="em" aria-hidden="true">🔗</span><span>Si pasas la lista con el enlace, ábrelo en el otro dispositivo y elige «Añadir a las mías»: así no se pisa lo que ya haya.</span></li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>Una herramienta gratuita de <a href="../">Aulabrava</a>. Lo que anotes se guarda solo en este dispositivo.</p>
+    <p>Más de Aulabrava: <a href="../">Todo Listo</a> · <a href="../listas/">Listas listas para usar</a> · <a href="../compra/">Compra Lista</a> · <a href="../amigo/">Amigo Invisible</a> · <a href="../calendario/">Calendario del cole</a> · <a href="../turnos/">Mis Turnos</a> · <a href="../gastos/">Gastos compartidos</a> · <a href="../propositos/">Rachas 2027</a> · <a href="../pastillero/">Pastillero</a> · <a href="../tareas/">Tareas del hogar</a> · <a href="../cumples/">Cumpleaños</a> · <a href="../bebe/">Tomas del bebé</a> · <a href="../invitados/">Invitados</a> · <a href="../regalos/">Lista de regalos</a> · <a href="../super/">Comparador del súper</a> · <a href="../suscripciones/">Suscripciones</a> · <a href="../plantas/">Riego de plantas</a> · <a href="../botiquin/">Botiquín</a> · <a href="../prestadas/">Cosas prestadas</a> · <a href="../presupuesto/">Presupuesto familiar</a> · <a href="../garantias/">Garantías y tickets</a> · <a href="../contador/">Lecturas del contador</a> · <a href="../mascotas/">Mascotas</a> · <a href="../vacaciones/">Vacaciones del año</a></p>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(()=>{
+"use strict";
+const $=id=>document.getElementById(id);
+const LS="deudas-v1";
+const CAPP=100;
+const DIRS={debe:"Me debe",debo:"Le debo"};
+let state={items:[]};
+let editId=null;
+
+// ---- utilidades ----
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function normNom(s){return s.trim().toLowerCase().normalize("NFD").replace(/\p{M}/gu,"").replace(/\s+/g," ")}
+function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("show"),2400)}
+function parseImp(v){v=String(v).trim();if(!/^\d{1,6}([.,]\d{1,2})?$/.test(v))return NaN;return parseFloat(v.replace(",","."))}
+function fmtImp(v){return v.toLocaleString("es-ES",{minimumFractionDigits:2,maximumFractionDigits:2})+" €"}
+function b64e(obj){return btoa(unescape(encodeURIComponent(JSON.stringify(obj)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function b64d(s){try{let b=s.replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";return JSON.parse(decodeURIComponent(escape(atob(b))))}catch(e){return null}}
+
+function normItem(it){
+  if(!it||typeof it.p!=="string"||!Object.hasOwn(DIRS,it.g))return null;
+  const p=it.p.trim().slice(0,40); if(!p)return null;
+  const v=typeof it.v==="number"?it.v:parseImp(it.v);
+  if(!isFinite(v))return null;
+  const vv=Math.round(v*100)/100;
+  if(vv<0.01||vv>999999)return null;
+  const q=typeof it.q==="string"?it.q.trim().slice(0,60):""; if(!q)return null;
+  const o=typeof it.o==="string"?it.o.trim().slice(0,80):"";
+  return {id:typeof it.id==="string"&&/^[a-z0-9]{1,24}$/.test(it.id)?it.id:uid(), p, g:it.g, v:vv, q, o};
+}
+// clave de duplicado: misma persona, direccion, importe y concepto
+function clave(it){return normNom(it.p)+"|"+it.g+"|"+it.v+"|"+normNom(it.q)}
+
+function save(){try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}}
+function load(){try{const r=localStorage.getItem(LS);if(r){const o=JSON.parse(r);if(o&&Array.isArray(o.items))state.items=o.items.map(normItem).filter(Boolean).slice(0,CAPP)}}catch(e){}}
+
+// ---- render: agrupado por persona ----
+function render(){
+  const has=state.items.length>0;
+  $("totCard").hidden=!has;
+  $("shareCard").hidden=!has;
+  if(!has){$("listSec").innerHTML="";return}
+  let deben=0,debo=0;
+  for(const it of state.items){if(it.g==="debe")deben+=it.v;else debo+=it.v}
+  $("totDeben").textContent=fmtImp(deben);
+  $("totDebo").textContent=fmtImp(debo);
+  const bal=Math.round((deben-debo)*100)/100;
+  const balEl=$("totBal");
+  if(bal===0){balEl.textContent="a cero";balEl.className="big"}
+  else if(bal>0){balEl.textContent=fmtImp(bal)+" a tu favor";balEl.className="big pos"}
+  else{balEl.textContent=fmtImp(-bal)+" en tu contra";balEl.className="big neg"}
+  const orden=[...state.items].sort((a,b)=>{const pa=normNom(a.p),pb=normNom(b.p);return pa<pb?-1:pa>pb?1:(a.g===b.g?0:a.g==="debe"?-1:1)});
+  let html="",ult="";
+  for(const it of orden){
+    const per=normNom(it.p);
+    if(per!==ult){
+      ult=per;
+      html+=`<h3 class="grupo">${esc(it.p)}</h3>`;
+    }
+    const chip=it.g==="debe"?'<span class="chip ok">Me debe</span>':'<span class="chip pronto">Le debo</span>';
+    const meta=it.o?esc(it.o):"";
+    html+=`<article class="item">
+      ${chip}
+      <div class="info"><b>${fmtImp(it.v)} · ${esc(it.q)}</b>${meta?`<span>${meta}</span>`:""}</div>
+      <div class="acts">
+        <button class="minibtn" data-edit="${esc(it.id)}" aria-label="Editar la deuda de ${esc(it.p)} (${esc(it.q)})">Editar</button>
+        <button class="minibtn del" data-del="${esc(it.id)}" aria-label="Quitar la deuda de ${esc(it.p)} (${esc(it.q)})">Quitar</button>
+      </div>
+    </article>`;
+  }
+  $("listSec").innerHTML=html;
+}
+
+// ---- formulario ----
+function setModoEdicion(it){
+  editId=it?it.id:null;
+  $("formTitle").textContent=it?"Editar la deuda":"Anotar una deuda";
+  $("addBtn").textContent=it?"Guardar cambios":"Anotar";
+  $("cancelBtn").hidden=!it;
+  if(it){
+    $("fPer").value=it.p;
+    $("fDir").value=it.g;
+    $("fImp").value=String(it.v).replace(".",",");
+    $("fQue").value=it.q;
+    $("fNota").value=it.o||"";
+    $("fPer").focus();
+  }else{
+    $("itemForm").reset();
+  }
+}
+function setupForm(){
+  $("cancelBtn").addEventListener("click",()=>setModoEdicion(null));
+  $("itemForm").addEventListener("submit",e=>{
+    e.preventDefault();
+    const p=$("fPer").value.trim();
+    const g=$("fDir").value;
+    const v=parseImp($("fImp").value);
+    const q=$("fQue").value.trim();
+    const o=$("fNota").value.trim().slice(0,80);
+    if(!p){toast("Falta la persona");return}
+    if(!Object.hasOwn(DIRS,g)){toast("Falta si te debe o le debes");return}
+    if(!isFinite(v)){toast("La cantidad: usa coma o punto y máximo 2 decimales, hasta 999999");return}
+    if(v<=0){toast("La cantidad tiene que ser mayor que 0");return}
+    if(!q){toast("Falta por qué");return}
+    const vv=Math.round(v*100)/100;
+    const cand={p,g,v:vv,q};
+    const dupe=state.items.some(x=>clave(x)===clave(cand)&&x.id!==editId);
+    if(dupe){toast(`Ya tienes anotada esa de ${p}`);return}
+    if(editId){
+      const it=state.items.find(x=>x.id===editId);
+      if(it){Object.assign(it,{p:p.slice(0,40),g,v:vv,q:q.slice(0,60),o});save();render();setModoEdicion(null);toast("Cambios guardados")}
+      return;
+    }
+    if(state.items.length>=CAPP){toast(`Máximo ${CAPP} deudas`);return}
+    state.items.push({id:uid(),p:p.slice(0,40),g,v:vv,q:q.slice(0,60),o});
+    save();render();
+    const per=$("fPer").value;
+    e.target.reset();$("fPer").value=per;$("fImp").focus();
+    toast("Anotada");
+  });
+}
+function setupList(){
+  $("listSec").addEventListener("click",e=>{
+    const ed=e.target.closest("[data-edit]");
+    if(ed){
+      const it=state.items.find(x=>x.id===ed.dataset.edit);
+      if(it){setModoEdicion(it);window.scrollTo({top:0,behavior:"smooth"})}
+      return;
+    }
+    const del=e.target.closest("[data-del]");
+    if(del){
+      const it=state.items.find(x=>x.id===del.dataset.del);
+      if(it&&confirm(`¿Quitar la deuda de ${it.p} (${fmtImp(it.v)}, ${it.q})?`)){
+        state.items=state.items.filter(x=>x.id!==it.id);
+        if(editId===it.id)setModoEdicion(null);
+        save();render();
+      }
+    }
+  });
+}
+
+// ---- compartir (con aviso explicito) ----
+function mergeItems(nuevos){
+  let added=0,noCab=0;
+  for(const it of nuevos){
+    if(state.items.some(x=>clave(x)===clave(it)))continue;
+    if(state.items.length>=CAPP){noCab++;continue}
+    it.id=uid();state.items.push(it);added++;
+  }
+  return {added,noCab};
+}
+function setupShare(){
+  const base="https://aulabrava-lab.github.io/todolisto/deudas/";
+  $("shareBtn").addEventListener("click",()=>{
+    const todos=state.items.map(it=>({p:it.p,g:it.g,v:it.v,q:it.q,o:it.o}));
+    let caben=todos;
+    while(caben.length&&`${base}#c=${b64e({c:caben})}`.length>8000){
+      caben=caben.slice(0,-1);
+    }
+    if(!caben.length){toast("La lista es muy larga para un enlace");return}
+    const fueraN=todos.length-caben.length;
+    const url=`${base}#c=${b64e({c:caben})}`;
+    $("shareUrl").value=url;
+    $("waBtn").href="https://wa.me/?text="+encodeURIComponent("Te paso las deudas apuntadas. Ojo: el enlace lleva dentro los datos (nombres, cantidades y conceptos), compártelo solo con quien corresponda. Para usarlo, ábrelo y elige «Añadir a las mías»: "+url);
+    $("shareBox").classList.add("open");
+    if(fueraN)toast(`No ${fueraN===1?"ha":"han"} cabido ${fueraN}: el enlace lleva solo ${caben.length===1?"la primera":"las "+caben.length+" primeras"}.`);
+  });
+  $("copyBtn").addEventListener("click",async()=>{
+    try{await navigator.clipboard.writeText($("shareUrl").value);toast("Enlace copiado")}catch(e){$("shareUrl").select();document.execCommand("copy");toast("Enlace copiado")}
+  });
+}
+window.addEventListener("beforeprint",()=>{
+  const f=new Date();
+  const dd=String(f.getDate()).padStart(2,"0")+"/"+String(f.getMonth()+1).padStart(2,"0")+"/"+f.getFullYear();
+  $("printHead").innerHTML='<div style="font-weight:800;font-size:1.05rem;margin-bottom:4px">Deudas apuntadas · impreso el '+dd+'</div>'+
+  '<div>Te deben: '+esc($("totDeben").textContent)+' · Debes: '+esc($("totDebo").textContent)+' · Balance: '+esc($("totBal").textContent)+'</div>';
+});
+function importHash(){
+  const h=location.hash||"";if(h.length>20000)return;const m=h.match(/#c=([A-Za-z0-9_-]+)/);if(!m)return;
+  const o=b64d(m[1]);
+  let items=o&&Array.isArray(o.c)?o.c.map(normItem).filter(Boolean).slice(0,CAPP):[];
+  const vistas=new Set();
+  items=items.filter(x=>{const k=clave(x);if(vistas.has(k))return false;vistas.add(k);return true});
+  const clear=()=>{$("shared").innerHTML="";history.replaceState(null,"",location.pathname+location.search)};
+  if(!items.length){toast("El enlace no se ha podido leer");clear();return}
+  const shared=$("shared");
+  shared.innerHTML=`<div class="banner" role="alert">
+    <h2>Te han pasado deudas apuntadas</h2>
+    <p>${items.length===1?"Lleva 1 anotación":"Lleva "+items.length+" anotaciones"}: <strong>${esc(items.slice(0,6).map(x=>`${x.p}: ${DIRS[x.g].toLowerCase()} ${fmtImp(x.v)} (${x.q})`).join(", "))}${items.length>6?"…":""}</strong>.</p>
+    <p>Elige qué hacer. <strong>Añadir a las mías</strong> es lo recomendado: conserva lo que ya tenías anotado. Sustituir borra tu lista actual y se queda solo con la recibida.</p>
+    <div class="row"><button class="btn" id="impAdd">Añadir a las mías</button><button class="btn btn2" id="impSwap">Sustituir mi lista</button><button class="btn btn2" id="impNo">Descartar</button></div>
+  </div>`;
+  window.scrollTo({top:0,behavior:"smooth"});
+  $("impAdd").addEventListener("click",()=>{
+    const r=mergeItems(items);
+    save();render();clear();
+    const a=r.added===1?"Añadida 1":`Añadidas ${r.added}`;
+    let msg=r.added?`${a}. Tu lista sigue intacta.`:"Ya las tenías todas; no se ha tocado nada";
+    if(r.noCab)msg=`${a}; no ${r.noCab===1?"ha":"han"} cabido ${r.noCab} (máximo ${CAPP})`;
+    toast(msg);
+  });
+  $("impSwap").addEventListener("click",()=>{
+    if(!state.items.length||confirm("Vas a borrar tu lista actual y quedarte solo con la recibida. ¿Seguro?")){
+      state.items=items;save();render();clear();toast("Lista sustituida");
+    }
+  });
+  $("impNo").addEventListener("click",()=>{clear();toast("Descartadas; tu lista no ha cambiado")});
+}
+
+// ---- instalación PWA ----
+let deferred=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("installBtn").hidden=false});
+$("installBtn").addEventListener("click",async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$("installBtn").hidden=true}});
+
+// ---- SW ----
+if("serviceWorker" in navigator&&location.protocol==="https:"){
+  navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+
+load();setupForm();setupList();setupShare();render();importHash();
+})();
+</script>
+</body>
+</html>
