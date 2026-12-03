@@ -54,7 +54,7 @@ footer p{margin:6px 0}
 <h2>Crea el tuyo</h2>
 <div class="card">
 <label for="en">Nombre del momento</label><input id="en" placeholder="Ej. Nuestro viaje a Lisboa" maxlength="60">
-<label for="ed">Fecha en que empezó</label><input id="ed" type="date">
+<label for="ed">Fecha del momento (si es futura, cuenta atrás)</label><input id="ed" type="date">
 <label for="et">Hora (opcional)</label><input id="et" type="time">
 <button onclick="mk()" data-goatcounter-click="contador-crear">Crear contador</button>
 <button class="btn o" onclick="cp()" data-goatcounter-click="contador-copiar">Copiar enlace</button>
@@ -93,10 +93,12 @@ var P=new URLSearchParams(location.search);
 var nm=P.get('evento')||P.get('n')||'El año 2026 en marcha';
 var f=(P.get('fecha')||P.get('f')||'2026-01-01')+'T'+(P.get('t')||'00:00')+':00';
 var start=new Date(f);
+var bad=isNaN(start.getTime());
 document.getElementById('ev').textContent=nm;
 var MS=[7,30,50,100,150,200,250,300,365,400,500,600,700,730,800,900,1000];
 function mil(d){if(MS.indexOf(d)>=0)return d;if(d>1000&&d%500===0)return d;if(d>0&&d%1000===0)return d;return 0}
 function tick(){
+if(bad){var fu=document.getElementById('fut');fu.style.display='block';fu.textContent='Fecha no válida. Usa una fecha como 2027-01-06 o créala con el formulario de abajo.';['d','h','m','s'].forEach(function(i){document.getElementById(i).textContent='--'});return}
 var now=new Date(),diff=now-start;
 var fut=document.getElementById('fut');
 var cd=diff<0;if(cd){diff=-diff;fut.style.display='block';fut.textContent='Cuenta atrás: faltan estos días, horas y segundos hasta esa fecha.'}else{fut.style.display='none'}
