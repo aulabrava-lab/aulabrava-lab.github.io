@@ -94,6 +94,7 @@ var nm=P.get('evento')||P.get('n')||'El año 2026 en marcha';
 var f=(P.get('fecha')||P.get('f')||'2026-01-01')+'T'+(P.get('t')||'00:00')+':00';
 var start=new Date(f);
 var bad=isNaN(start.getTime());
+(function(){var m=/^(\d{4})-(\d{2})-(\d{2})T/.exec(f);if(m&&!bad){var c=new Date(+m[1],+m[2]-1,+m[3]);if(c.getMonth()!==+m[2]-1||c.getDate()!==+m[3])bad=true}})();
 document.getElementById('ev').textContent=nm;
 var MS=[7,30,50,100,150,200,250,300,365,400,500,600,700,730,800,900,1000];
 function mil(d){if(MS.indexOf(d)>=0)return d;if(d>1000&&d%500===0)return d;if(d>0&&d%1000===0)return d;return 0}
