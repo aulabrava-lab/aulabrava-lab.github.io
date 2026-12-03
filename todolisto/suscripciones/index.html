@@ -260,7 +260,7 @@ function normSub(s){
   const f=FREQS[s.f]?s.f:"mensual";
   const d=validFecha(s.d)?s.d:todayISO();
   const o=typeof s.o==="string"?s.o.trim().slice(0,60):"";
-  return {id:typeof s.id==="string"&&s.id?s.id.slice(0,24):uid(), n, p, f, d, o};
+  return {id:typeof s.id==="string"&&/^[a-z0-9]{1,24}$/.test(s.id)?s.id:uid(), n, p, f, d, o};
 }
 function alMes(s){return s.p*FREQS[s.f].alMes}
 
@@ -293,9 +293,9 @@ function render(){
       <span class="chip ${c.cls}">${c.txt}</span>
       <div class="info"><b>${esc(s.n)}</b><span>${meta}</span></div>
       <div class="acts">
-        <button class="minibtn pay" data-pay="${s.id}" aria-label="Marcar ${esc(s.n)} como pagada">✓</button>
-        <button class="minibtn" data-edit="${s.id}" aria-label="Editar ${esc(s.n)}">Editar</button>
-        <button class="minibtn del" data-del="${s.id}" aria-label="Quitar ${esc(s.n)}">Quitar</button>
+        <button class="minibtn pay" data-pay="${esc(s.id)}" aria-label="Marcar ${esc(s.n)} como pagada">✓</button>
+        <button class="minibtn" data-edit="${esc(s.id)}" aria-label="Editar ${esc(s.n)}">Editar</button>
+        <button class="minibtn del" data-del="${esc(s.id)}" aria-label="Quitar ${esc(s.n)}">Quitar</button>
       </div>
     </article>`;
   }).join("");

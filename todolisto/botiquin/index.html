@@ -216,7 +216,7 @@ function normItem(it){
   const n=it.n.trim().slice(0,40); if(!n)return null;
   if(!validFecha(it.c))return null;
   const o=typeof it.o==="string"?it.o.trim().slice(0,60):"";
-  return {id:typeof it.id==="string"&&it.id?it.id.slice(0,24):uid(), n, c:it.c, o};
+  return {id:typeof it.id==="string"&&/^[a-z0-9]{1,24}$/.test(it.id)?it.id:uid(), n, c:it.c, o};
 }
 
 function save(){try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}}
@@ -244,8 +244,8 @@ function render(){
       <span class="chip ${c.cls}">${c.txt}</span>
       <div class="info"><b>${esc(it.n)}</b><span>${meta}</span></div>
       <div class="acts">
-        <button class="minibtn" data-edit="${it.id}" aria-label="Editar ${esc(it.n)}">Editar</button>
-        <button class="minibtn del" data-del="${it.id}" aria-label="Quitar ${esc(it.n)}">Quitar</button>
+        <button class="minibtn" data-edit="${esc(it.id)}" aria-label="Editar ${esc(it.n)}">Editar</button>
+        <button class="minibtn del" data-del="${esc(it.id)}" aria-label="Quitar ${esc(it.n)}">Quitar</button>
       </div>
     </article>`;
   }).join("");

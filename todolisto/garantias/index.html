@@ -240,7 +240,7 @@ function normItem(it){
   if(diasEntre(d,todayISO())>0)d=todayISO();
   const t=typeof it.t==="string"?it.t.trim().slice(0,40):"";
   const o=typeof it.o==="string"?it.o.trim().slice(0,60):"";
-  return {id:typeof it.id==="string"&&it.id?it.id.slice(0,24):uid(), n, t, d, g:normGar(it.g), o};
+  return {id:typeof it.id==="string"&&/^[a-z0-9]{1,24}$/.test(it.id)?it.id:uid(), n, t, d, g:normGar(it.g), o};
 }
 // clave de duplicado: mismo aparato comprado el mismo día
 function clave(it){return normNom(it.n)+"|"+it.d}
@@ -274,8 +274,8 @@ function render(){
       <span class="chip ${c.cls}">${c.txt}</span>
       <div class="info"><b>${esc(it.n)}</b><span>${meta}</span></div>
       <div class="acts">
-        <button class="minibtn" data-edit="${it.id}" aria-label="Editar ${esc(it.n)}">Editar</button>
-        <button class="minibtn del" data-del="${it.id}" aria-label="Quitar ${esc(it.n)}">Quitar</button>
+        <button class="minibtn" data-edit="${esc(it.id)}" aria-label="Editar ${esc(it.n)}">Editar</button>
+        <button class="minibtn del" data-del="${esc(it.id)}" aria-label="Quitar ${esc(it.n)}">Quitar</button>
       </div>
     </article>`;
   }).join("");

@@ -238,7 +238,7 @@ function normItem(it){
   // la próxima dosis no puede ser anterior al día de la puesta (tras clavar la puesta futura a hoy)
   if(diasEntre(it.h,d)<0)return null;
   const o=typeof it.o==="string"?it.o.trim().slice(0,60):"";
-  return {id:typeof it.id==="string"&&it.id?it.id.slice(0,24):uid(), p, k:it.k, d, h:it.h, o};
+  return {id:typeof it.id==="string"&&/^[a-z0-9]{1,24}$/.test(it.id)?it.id:uid(), p, k:it.k, d, h:it.h, o};
 }
 // clave de duplicado: misma mascota, mismo tipo y misma próxima fecha
 function clave(it){return normNom(it.p)+"|"+it.k+"|"+it.h}
@@ -268,8 +268,8 @@ function render(){
       <span class="chip ${c.cls}">${c.txt}</span>
       <div class="info"><b>${esc(it.p)}</b><span>${meta}</span></div>
       <div class="acts">
-        <button class="minibtn" data-edit="${it.id}" aria-label="Editar ${esc(it.p)}">Editar</button>
-        <button class="minibtn del" data-del="${it.id}" aria-label="Quitar ${esc(it.p)}">Quitar</button>
+        <button class="minibtn" data-edit="${esc(it.id)}" aria-label="Editar ${esc(it.p)}">Editar</button>
+        <button class="minibtn del" data-del="${esc(it.id)}" aria-label="Quitar ${esc(it.p)}">Quitar</button>
       </div>
     </article>`;
   }).join("");

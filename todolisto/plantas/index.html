@@ -225,7 +225,7 @@ function normPlanta(p){
   let u=validFecha(p.u)?p.u:todayISO();
   if(diasEntre(u,todayISO())>0)u=todayISO();
   const o=typeof p.o==="string"?p.o.trim().slice(0,60):"";
-  return {id:typeof p.id==="string"&&p.id?p.id.slice(0,24):uid(), n, c, u, o};
+  return {id:typeof p.id==="string"&&/^[a-z0-9]{1,24}$/.test(p.id)?p.id:uid(), n, c, u, o};
 }
 // días que quedan para el próximo riego (negativo: se ha pasado)
 function restan(p,hoy){return diasEntre(sumaDias(p.u,p.c),hoy)}
@@ -262,9 +262,9 @@ function render(){
       <span class="chip ${c.cls}">${c.txt}</span>
       <div class="info"><b>${esc(p.n)}</b><span>${meta}</span></div>
       <div class="acts">
-        <button class="minibtn pay" data-pay="${p.id}" aria-label="Marcar ${esc(p.n)} como regada">✓</button>
-        <button class="minibtn" data-edit="${p.id}" aria-label="Editar ${esc(p.n)}">Editar</button>
-        <button class="minibtn del" data-del="${p.id}" aria-label="Quitar ${esc(p.n)}">Quitar</button>
+        <button class="minibtn pay" data-pay="${esc(p.id)}" aria-label="Marcar ${esc(p.n)} como regada">✓</button>
+        <button class="minibtn" data-edit="${esc(p.id)}" aria-label="Editar ${esc(p.n)}">Editar</button>
+        <button class="minibtn del" data-del="${esc(p.id)}" aria-label="Quitar ${esc(p.n)}">Quitar</button>
       </div>
     </article>`;
   }).join("");

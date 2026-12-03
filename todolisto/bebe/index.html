@@ -190,7 +190,7 @@ function normEv(e){
   if(!Number.isFinite(ts)||ts<=0)return null;
   if(ts>Date.now()+5*60000)return null; // nada del futuro
   const n=typeof e.n==="string"?e.n.trim().slice(0,24):"";
-  return {id:typeof e.id==="string"&&e.id?e.id.slice(0,24):uid(), k:e.k, ts, n};
+  return {id:typeof e.id==="string"&&/^[a-z0-9]{1,24}$/.test(e.id)?e.id:uid(), k:e.k, ts, n};
 }
 function pl(n,sing,plu){return n===1?sing:plu}
 function resumenTxt(c){
@@ -272,8 +272,8 @@ function render(){
     <span class="ico" aria-hidden="true">${TIPOS[e.k].ico}</span>
     <span class="que">${TIPOS[e.k].n}${e.n?` <span>· ${esc(e.n)}</span>`:""}</span>
     <span class="hace">${hace(e.ts)}</span>
-    <button class="del" data-edit="${e.id}" aria-label="Editar ${TIPOS[e.k].n}">✎</button>
-    <button class="del" data-del="${e.id}" aria-label="Borrar ${TIPOS[e.k].n}">✕</button>
+    <button class="del" data-edit="${esc(e.id)}" aria-label="Editar ${TIPOS[e.k].n}">✎</button>
+    <button class="del" data-del="${esc(e.id)}" aria-label="Borrar ${TIPOS[e.k].n}">✕</button>
   </div>`).join("");
 }
 

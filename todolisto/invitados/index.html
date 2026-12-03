@@ -202,7 +202,7 @@ function normInv(g){
   const s=EST[g.s]?g.s:"pend";
   const gr=typeof g.g==="string"?g.g.trim().slice(0,40):"";
   const t=typeof g.t==="string"?g.t.trim().slice(0,80):"";
-  return {id:typeof g.id==="string"&&g.id?g.id.slice(0,24):uid(), n, p, s, g:gr, t};
+  return {id:typeof g.id==="string"&&/^[a-z0-9]{1,24}$/.test(g.id)?g.id:uid(), n, p, s, g:gr, t};
 }
 function save(){try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}}
 function load(){try{const r=localStorage.getItem(LS);if(r){const o=JSON.parse(r);if(o&&Array.isArray(o.inv))state.inv=o.inv.map(normInv).filter(Boolean).slice(0,CAP)}}catch(e){}}
@@ -252,9 +252,9 @@ function render(){
   $("lista").innerHTML=lista.map(g=>`<div class="inv">
     <span class="quien">${esc(g.n)}</span>
     <span class="n">${g.p} pers.</span>
-    <button class="del" data-edit="${g.id}" aria-label="Editar ${esc(g.n)}">✎</button>
-    <button class="del" data-del="${g.id}" aria-label="Borrar ${esc(g.n)}">✕</button>
-    <span class="meta"><button class="chip ${g.s}" data-est="${g.id}" aria-label="Cambiar estado de ${esc(g.n)}">${EST[g.s]}</button>${g.g||g.t?`<small>${[g.g?esc(g.g):"",g.t?esc(g.t):""].filter(Boolean).join(" · ")}</small>`:""}</span>
+    <button class="del" data-edit="${esc(g.id)}" aria-label="Editar ${esc(g.n)}">✎</button>
+    <button class="del" data-del="${esc(g.id)}" aria-label="Borrar ${esc(g.n)}">✕</button>
+    <span class="meta"><button class="chip ${g.s}" data-est="${esc(g.id)}" aria-label="Cambiar estado de ${esc(g.n)}">${EST[g.s]}</button>${g.g||g.t?`<small>${[g.g?esc(g.g):"",g.t?esc(g.t):""].filter(Boolean).join(" · ")}</small>`:""}</span>
   </div>`).join("")||`<p class="resumen">Nadie en este grupo.</p>`;
 }
 

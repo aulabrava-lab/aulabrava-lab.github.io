@@ -270,7 +270,7 @@ function normItem(it){
   if(diasEntre(it.b,it.a)<0)return null;
   if(diasNat(it.a,it.b)>400)return null;
   const n=typeof it.n==="string"?it.n.trim().slice(0,40):"";
-  return {id:typeof it.id==="string"&&it.id?it.id.slice(0,24):uid(), n, a:it.a, b:it.b};
+  return {id:typeof it.id==="string"&&/^[a-z0-9]{1,24}$/.test(it.id)?it.id:uid(), n, a:it.a, b:it.b};
 }
 // clave de duplicado: mismo nombre, mismo desde y mismo hasta
 function clave(it){return normNom(it.n||"")+"|"+it.a+"|"+it.b}
@@ -337,8 +337,8 @@ function render(){
         <span class="chip ${c.cls}">${c.txt}</span>
         <div class="info"><b>${esc(it.n||"Vacaciones")}</b><span>${meta}</span></div>
         <div class="acts">
-          <button class="minibtn" data-edit="${it.id}" aria-label="Editar ${esc(it.n||"Vacaciones")}">Editar</button>
-          <button class="minibtn del" data-del="${it.id}" aria-label="Quitar ${esc(it.n||"Vacaciones")}">Quitar</button>
+          <button class="minibtn" data-edit="${esc(it.id)}" aria-label="Editar ${esc(it.n||"Vacaciones")}">Editar</button>
+          <button class="minibtn del" data-del="${esc(it.id)}" aria-label="Quitar ${esc(it.n||"Vacaciones")}">Quitar</button>
         </div>
       </article>`;
     }).join("");

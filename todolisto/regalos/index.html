@@ -204,14 +204,14 @@ function normGift(g){
   const d=typeof g.d==="string"?g.d.trim().slice(0,80):"";
   if(!d)return null;
   const s=EST[g.s]?g.s:"idea";
-  return {id:typeof g.id==="string"&&g.id?g.id.slice(0,24):uid(), d, p:normPrecio(g.p), s};
+  return {id:typeof g.id==="string"&&/^[a-z0-9]{1,24}$/.test(g.id)?g.id:uid(), d, p:normPrecio(g.p), s};
 }
 function normPer(p){
   if(!p||typeof p!=="object")return null;
   const n=typeof p.n==="string"?p.n.trim().slice(0,40):"";
   if(!n)return null;
   const gifts=Array.isArray(p.g)?p.g.map(normGift).filter(Boolean).slice(0,CAPG):[];
-  return {id:typeof p.id==="string"&&p.id?p.id.slice(0,24):uid(), n, g:gifts};
+  return {id:typeof p.id==="string"&&/^[a-z0-9]{1,24}$/.test(p.id)?p.id:uid(), n, g:gifts};
 }
 function save(){try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}}
 function load(){try{const r=localStorage.getItem(LS);if(r){const o=JSON.parse(r);if(o&&Array.isArray(o.per))state.per=o.per.map(normPer).filter(Boolean).slice(0,CAPP)}}catch(e){}}
@@ -272,8 +272,8 @@ function render(){
     return `<section class="persona">
       <div class="cab">
         <h3>${esc(p.n)}</h3>
-        <button class="del" data-editper="${p.id}" aria-label="Cambiar el nombre de ${esc(p.n)}">✎</button>
-        <button class="del" data-delper="${p.id}" aria-label="Borrar a ${esc(p.n)}">✕</button>
+        <button class="del" data-editper="${esc(p.id)}" aria-label="Cambiar el nombre de ${esc(p.n)}">✎</button>
+        <button class="del" data-delper="${esc(p.id)}" aria-label="Borrar a ${esc(p.n)}">✕</button>
         <span class="tot">${p.g.length} ${pl(p.g.length,"regalo","regalos")}${gastP?` · ${euros(gastP)}`:""}</span>
       </div>
       ${p.g.map(g=>`<div class="gift">
@@ -284,9 +284,9 @@ function render(){
         <span class="meta"><button class="chip ${g.s}" data-estgift="${p.id}|${g.id}" aria-label="Cambiar estado de ${esc(g.d)}">${EST[g.s]}</button></span>
       </div>`).join("")}
       <div class="addgift">
-        <input class="d" type="text" maxlength="80" placeholder="Añadir idea de regalo…" data-newd="${p.id}" aria-label="Nuevo regalo para ${esc(p.n)}">
-        <input class="p" type="number" min="0" max="99999" step="0.01" placeholder="€" data-newp="${p.id}" aria-label="Precio">
-        <button class="btn" data-addgift="${p.id}">Añadir</button>
+        <input class="d" type="text" maxlength="80" placeholder="Añadir idea de regalo…" data-newd="${esc(p.id)}" aria-label="Nuevo regalo para ${esc(p.n)}">
+        <input class="p" type="number" min="0" max="99999" step="0.01" placeholder="€" data-newp="${esc(p.id)}" aria-label="Precio">
+        <button class="btn" data-addgift="${esc(p.id)}">Añadir</button>
       </div>
     </section>`;
   }).join("");

@@ -187,7 +187,7 @@ function normCum(c){
   if(dia<1||dia>diasMes(mes,2024))return null; // 2024 bisiesto: acepta 29 feb
   let ano=null;
   if(c.ano!=null&&c.ano!==""){ano=+c.ano;if(!Number.isInteger(ano)||ano<1900||ano>new Date().getFullYear())ano=null}
-  return {id:typeof c.id==="string"&&c.id?c.id.slice(0,24):uid(), n, dia, mes, ano};
+  return {id:typeof c.id==="string"&&/^[a-z0-9]{1,24}$/.test(c.id)?c.id:uid(), n, dia, mes, ano};
 }
 function save(){try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}}
 function load(){try{const r=localStorage.getItem(LS);if(r){const o=JSON.parse(r);if(o&&Array.isArray(o.lista))state.lista=o.lista.map(normCum).filter(Boolean).slice(0,CAP)}}catch(e){}}
@@ -228,7 +228,7 @@ function render(){
         <span>${fmtFecha(c.dia,c.mes)}${edad!=null?` · cumple ${edad}`:""}</span>
       </div>
       <div class="cuenta">${hoyEs?`<b>🎉</b><span>¡hoy!</span>`:`<b>${dias}</b><span>${dias===1?"día":"días"}</span>`}</div>
-      <button class="del" data-del="${c.id}" aria-label="Quitar a ${esc(c.n)}">Quitar</button>
+      <button class="del" data-del="${esc(c.id)}" aria-label="Quitar a ${esc(c.n)}">Quitar</button>
     </article>`;
   }).join("");
 }

@@ -198,7 +198,7 @@ function normMed(m){
   const n=m.n.trim().slice(0,50); if(!n)return null;
   const d=(typeof m.d==="string"?m.d.trim().slice(0,80):"");
   const s=Array.isArray(m.s)?[...new Set(m.s.filter(k=>SLOTS.some(x=>x.k===k)))].slice(0,CAPS):[];
-  return {id:typeof m.id==="string"&&m.id?m.id.slice(0,24):uid(), n, d, s};
+  return {id:typeof m.id==="string"&&/^[a-z0-9]{1,24}$/.test(m.id)?m.id:uid(), n, d, s};
 }
 function save(){try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}}
 function load(){try{const r=localStorage.getItem(LS);if(r){const o=JSON.parse(r);if(o&&Array.isArray(o.meds)){state.meds=o.meds.map(normMed).filter(Boolean).slice(0,CAPM)};if(o&&typeof o.marks==="object"){state.marks=o.marks;pruneMarks()}}}catch(e){}}
@@ -241,12 +241,12 @@ function render(){
     const tom=m.s.length?m.s.map(s=>{
       const sl=SLOTS.find(x=>x.k===s);
       const si=marked(m.id,s,selDate);
-      return `<button class="toma${si?" si":""}" data-m="${m.id}" data-s="${s}" aria-pressed="${si}">${si?"✓ ":""}${sl.n}</button>`;
+      return `<button class="toma${si?" si":""}" data-m="${esc(m.id)}" data-s="${s}" aria-pressed="${si}">${si?"✓ ":""}${sl.n}</button>`;
     }).join(""):`<span style="color:var(--muted);font-size:.88rem">Sin horas asignadas: borra y añade de nuevo marcando alguna.</span>`;
     return `<article class="med">
       <div class="top2">
         <div class="name"><b>${esc(m.n)}</b>${m.d?`<span>${esc(m.d)}</span>`:""}</div>
-        <button class="del" data-del="${m.id}" aria-label="Quitar ${esc(m.n)}">Quitar</button>
+        <button class="del" data-del="${esc(m.id)}" aria-label="Quitar ${esc(m.n)}">Quitar</button>
       </div>
       <div class="tomas">${tom}</div>
     </article>`;

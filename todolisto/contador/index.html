@@ -226,7 +226,7 @@ function normItem(it){
   // lectura de fecha futura (importada): se clava a hoy
   let d=it.d;
   if(diasEntre(d,todayISO())>0)d=todayISO();
-  return {id:typeof it.id==="string"&&it.id?it.id.slice(0,24):uid(), m:it.m, d, v:Math.round(v*100)/100};
+  return {id:typeof it.id==="string"&&/^[a-z0-9]{1,24}$/.test(it.id)?it.id:uid(), m:it.m, d, v:Math.round(v*100)/100};
 }
 // clave de duplicado: mismo contador, mismo día
 function clave(it){return it.m+"|"+it.d}
@@ -265,7 +265,7 @@ function render(){
         <span class="cuando">${fmtFecha(it.d)}</span>
         <span class="valor">${fmtNum(it.v)} ${M.u}</span>
         <span class="delta">${delta}</span>
-        <button class="minibtn del" data-del="${it.id}" aria-label="Quitar lectura del ${fmtFecha(it.d)}">Quitar</button>
+        <button class="minibtn del" data-del="${esc(it.id)}" aria-label="Quitar lectura del ${fmtFecha(it.d)}">Quitar</button>
       </div>`;
     }).join("");
     return `<section class="card meter">

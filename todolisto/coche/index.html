@@ -229,7 +229,7 @@ function normItem(it){
   if(diasNat2000(it.d))return null;
   const v=typeof it.v==="string"?it.v.trim().slice(0,40):"";
   const o=typeof it.o==="string"?it.o.trim().slice(0,60):"";
-  return {id:typeof it.id==="string"&&it.id?it.id.slice(0,24):uid(), v, t:it.t, d:it.d, o};
+  return {id:typeof it.id==="string"&&/^[a-z0-9]{1,24}$/.test(it.id)?it.id:uid(), v, t:it.t, d:it.d, o};
 }
 // clave de duplicado: mismo vehículo, mismo tipo y misma fecha
 function clave(it){return normNom(it.v)+"|"+it.t+"|"+it.d}
@@ -259,8 +259,8 @@ function render(){
       <span class="chip ${c.cls}">${c.txt}</span>
       <div class="info"><b>${esc(titulo)}</b><span>${meta}</span></div>
       <div class="acts">
-        <button class="minibtn" data-edit="${it.id}" aria-label="Editar ${esc(titulo)}">Editar</button>
-        <button class="minibtn del" data-del="${it.id}" aria-label="Quitar ${esc(titulo)}">Quitar</button>
+        <button class="minibtn" data-edit="${esc(it.id)}" aria-label="Editar ${esc(titulo)}">Editar</button>
+        <button class="minibtn del" data-del="${esc(it.id)}" aria-label="Quitar ${esc(titulo)}">Quitar</button>
       </div>
     </article>`;
   }).join("");

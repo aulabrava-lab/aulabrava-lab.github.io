@@ -222,7 +222,7 @@ function normItem(it){
   const p=it.p.trim().slice(0,40); if(!p)return null;
   const q=typeof it.q==="string"?it.q.trim().slice(0,60):""; if(!q)return null;
   const o=typeof it.o==="string"?it.o.trim().slice(0,80):"";
-  return {id:typeof it.id==="string"&&it.id?it.id.slice(0,24):uid(), p, g:it.g, q, s:it.s, o};
+  return {id:typeof it.id==="string"&&/^[a-z0-9]{1,24}$/.test(it.id)?it.id:uid(), p, g:it.g, q, s:it.s, o};
 }
 // clave de duplicado: misma persona, mismo tipo y mismo "a qué"
 function clave(it){return normNom(it.p)+"|"+it.g+"|"+normNom(it.q)}
@@ -256,8 +256,8 @@ function render(){
       <span class="chip ${c.cls}">${c.txt}</span>
       <div class="info"><b>${esc(it.q)}</b><span>${meta}</span></div>
       <div class="acts">
-        <button class="minibtn" data-edit="${it.id}" aria-label="Editar ${esc(it.q)} de ${esc(it.p)}">Editar</button>
-        <button class="minibtn del" data-del="${it.id}" aria-label="Quitar ${esc(it.q)} de ${esc(it.p)}">Quitar</button>
+        <button class="minibtn" data-edit="${esc(it.id)}" aria-label="Editar ${esc(it.q)} de ${esc(it.p)}">Editar</button>
+        <button class="minibtn del" data-del="${esc(it.id)}" aria-label="Quitar ${esc(it.q)} de ${esc(it.p)}">Quitar</button>
       </div>
     </article>`;
   }
