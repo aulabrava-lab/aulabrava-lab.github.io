@@ -1,8 +1,8 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Calculadora de finiquito orientativa: cuánto te corresponde al dejar un trabajo | Aulabrava</title>
-<meta name="description" content="Calcula tu finiquito orientativo al terminar un contrato: días trabajados del mes, pagas extra y vacaciones no disfrutadas. Con las fórmulas a la vista y fuentes oficiales. Gratis.">
+<title>Simulador de salida: despido, baja voluntaria o fin de contrato, comparado y en PDF | Aulabrava</title>
+<meta name="description" content="Compara cuánto te llevarías si te despiden, si te vas tú o si acaba tu contrato: finiquito e indemnización orientativos, con las fórmulas a la vista. Tus datos no salen de tu navegador y te llevas un PDF. Gratis.">
 <link rel="canonical" href="https://aulabrava-lab.github.io/finiquito/">
-<meta property="og:title" content="Calculadora de finiquito orientativa | Aulabrava"><meta property="og:description" content="Días del mes, pagas extra y vacaciones pendientes al dejar un trabajo. Fórmulas a la vista, fuentes oficiales. Gratis."><meta property="og:type" content="website"><meta property="og:url" content="https://aulabrava-lab.github.io/finiquito/"><meta property="og:image" content="https://aulabrava-lab.github.io/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Simulador de salida: despido, baja voluntaria o fin de contrato | Aulabrava"><meta property="og:description" content="Compara qué te llevas en cada caso y descarga un PDF para llevar a la empresa. Tus datos no salen de tu móvil."><meta property="og:type" content="website"><meta property="og:url" content="https://aulabrava-lab.github.io/finiquito/"><meta property="og:image" content="https://aulabrava-lab.github.io/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#0e0c09;color:#efe9db;font:18px/1.6 Georgia,'Times New Roman',serif}
@@ -28,82 +28,198 @@ button{background:#e8c872;color:#141109;border:0;border-radius:8px;padding:14px 
 .note b{color:#e8c872;font-weight:700}
 footer{font:14px/1.6 Arial,sans-serif;color:#8d8467;padding:40px 0 30px}
 footer p{margin:6px 0}
+
+.opt{display:grid;gap:14px;margin-top:18px}
+.opt .c{border:1px solid #3a3325;border-radius:14px;padding:18px;background:#12100a}
+.opt .c.best{border-color:#c9a227;box-shadow:0 0 0 1px #c9a227 inset}
+.opt h3{font-weight:400;font-size:1.25rem;margin:0 0 2px}
+.opt .tag{font:12px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#c9a227;margin:0 0 6px;display:block}
+.opt table{width:100%;border-collapse:collapse;font:15px/1.45 Arial,sans-serif;margin-top:8px}
+.opt td{padding:7px 2px;border-bottom:1px solid #2c271b;color:#cfc6ae}
+.opt td:last-child{text-align:right;white-space:nowrap;color:#efe9db;font-variant-numeric:tabular-nums}
+.opt tr.t td{border-bottom:0;border-top:2px solid #c9a227;font-weight:700;font-size:1.15rem;color:#e8c872;padding-top:10px}
+.opt .inf{font:13.5px/1.5 Arial,sans-serif;color:#a89a78;margin:10px 0 0}
+.opt .na{opacity:.55}
+.opt button{margin-top:12px;padding:11px 16px;font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+.priv{font:14px/1.5 Arial,sans-serif;color:#cfc6ae;background:#16130b;border:1px solid #6b5a2a;border-radius:10px;padding:12px 14px;margin:0 0 16px}
+.priv b{color:#e8c872}
+button.o{background:transparent;color:#e8c872;border:1px solid #6b5a2a}
+.msg{font:15px Arial,sans-serif;color:#b6ab8f;margin:18px 0 0}
+.err{font:14px Arial,sans-serif;color:#ff9c8a;margin:10px 0 0}
+
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora de finiquito orientativa","url":"https://aulabrava-lab.github.io/finiquito/","description":"Calcula el finiquito orientativo al terminar un contrato: días trabajados del mes, pagas extra y vacaciones no disfrutadas.","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"es","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Simulador de salida laboral","url":"https://aulabrava-lab.github.io/finiquito/","description":"Compara despido, baja voluntaria y fin de contrato: finiquito e indemnización orientativos, datos solo en tu navegador y PDF para llevar a la empresa.","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"es","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
 </head><body><div class="w">
 <div class="brand"><span>AULABRAVA</span><a href="/">Todas las herramientas</a></div>
-<h1>Calculadora de finiquito</h1>
-<p class="sub">Cuánto te corresponde, de forma orientativa, al terminar un contrato: los días trabajados del mes, la parte de las pagas extra y las vacaciones no disfrutadas. Las fórmulas están a la vista y todo se calcula en tu navegador.</p>
+<h1>Simulador de salida</h1>
+<p class="sub">Compara, de forma orientativa, cuánto te llevarías si te despiden, si te vas tú o si termina tu contrato. Las fórmulas están a la vista y, si quieres, te llevas un PDF para la conversación con la empresa.</p>
+<div class="priv"><b>Tus datos no salen de tu móvil.</b> Todo se calcula en este navegador y se guarda solo aquí, en tu dispositivo, para que no tengas que repetirlo. Tus datos no se envían a ningún servidor. Puedes borrarlo cuando quieras.</div>
 <div class="card">
-<label for="sal">Salario bruto mensual (€)</label>
-<input id="sal" type="number" min="0" step="0.01" placeholder="Ej. 1500">
-<label for="pag">Pagas al año</label>
-<select id="pag"><option value="14">14 (doce mensualidades + dos extras)</option><option value="12">12 (pagas extra prorrateadas)</option></select>
-<label for="vac">Días de vacaciones al año (por convenio o contrato)</label>
-<input id="vac" type="number" min="0" step="0.5" value="30">
-<label for="dis">Días de vacaciones ya disfrutados este año</label>
-<input id="dis" type="number" min="0" step="0.5" value="0">
-<label for="fin">Fecha de salida (último día trabajado)</label>
-<input id="fin" type="date">
-<label class="check"><input type="checkbox" id="temp" onchange="document.getElementById('iniwrap').style.display=this.checked?'block':'none'"> Es un contrato temporal que llega a su fin: añade la indemnización de 12 días de salario por año trabajado (art. 49.1.c del Estatuto de los Trabajadores).</label>
-<div id="iniwrap" style="display:none">
-<label for="ini">Fecha de inicio del contrato</label>
-<input id="ini" type="date">
+<label for="nom">Tu nombre (opcional, solo para el PDF)</label>
+<input id="nom" type="text" maxlength="60" autocomplete="off" placeholder="Nombre y apellidos">
+<div class="two"><div><label for="sal">Salario bruto mensual (€)</label><input id="sal" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Ej. 1500"></div>
+<div><label for="pag">Pagas al año</label><select id="pag"><option value="14">14 (extras aparte)</option><option value="12">12 (extras prorrateadas)</option></select></div></div>
+<div class="two"><div><label for="ini">Fecha de inicio en la empresa</label><input id="ini" type="date"></div>
+<div><label for="fin">Fecha de salida (último día)</label><input id="fin" type="date"></div></div>
+<label for="pex">Pagas extra ya cobradas este año</label>
+<select id="pex"><option value="a">Según mi salida (supone la de verano cobrada si salgo después de junio)</option><option value="n">Ninguna</option><option value="v">Solo la de verano</option><option value="d">Las dos (verano y Navidad)</option></select>
+<div class="two"><div><label for="vac">Vacaciones al año (días)</label><input id="vac" type="number" min="0" step="0.5" value="30" inputmode="decimal"></div>
+<div><label for="dis">Ya disfrutadas este año (días)</label><input id="dis" type="number" min="0" step="0.5" value="0" inputmode="decimal"></div></div>
+<label for="tip">Tipo de contrato</label>
+<select id="tip"><option value="i">Indefinido</option><option value="t">Temporal (con fecha de fin)</option></select>
+<label for="pre">Si te vas tú: días de preaviso que exige tu convenio y NO darías</label>
+<input id="pre" type="number" min="0" step="1" value="0" inputmode="numeric">
+<div class="err" id="err"></div>
+<button class="o" id="bor" type="button" data-goatcounter-click="finiquito-borrar-datos">Borrar mis datos de este dispositivo</button>
 </div>
-<button onclick="calc()" data-goatcounter-click="finiquito-calcular">Calcular finiquito</button>
-<div class="res" id="res">
-<table>
-<tr><td>Días trabajados del mes de salida</td><td id="rA"></td></tr>
-<tr><td>Parte proporcional de pagas extra</td><td id="rB"></td></tr>
-<tr><td>Vacaciones no disfrutadas</td><td id="rC"></td></tr>
-<tr id="rowD" style="display:none"><td>Indemnización por fin de contrato temporal</td><td id="rD"></td></tr>
-<tr class="total"><td>Finiquito orientativo (bruto)</td><td id="rT"></td></tr>
-</table>
-</div>
-</div>
-<div class="note"><b>Cómo lo calcula.</b> Salario por día = salario bruto mensual ÷ 30. Mes de salida: se cuentan los días trabajados hasta la fecha de salida incluida. Pagas extra: con 14 pagas, se suma la parte del año trabajada de dos pagas (devengo anual, 1 de enero a 31 de diciembre); con 12, ya están prorrateadas en cada nómina. Vacaciones: los días del año que te corresponden por tiempo trabajado menos los disfrutados, pagados a salario por día. Supuestos: salario constante todo el año y año de 365 días.</div>
-<div class="note"><b>Orientativa, no es asesoramiento laboral.</b> No incluye indemnizaciones por despido (salvo la casilla de contrato temporal), pagas de beneficios, pluses ni retenciones: el resultado es bruto. Tu convenio colectivo puede fijar más vacaciones u otro devengo de pagas: ajústalo en los campos. Si hay desacuerdo, puedes pedir que un representante de los trabajadores esté presente al firmar el recibo del finiquito. Fuentes oficiales: <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430">Estatuto de los Trabajadores (BOE)</a>, art. 31 (pagas extra), art. 38 (vacaciones) y art. 49 (extinción del contrato), consultados el 2 de diciembre de 2026.</div>
+<div id="msg" class="msg">Rellena salario, fecha de inicio y fecha de salida para ver la comparación.</div>
+<div class="opt" id="opt"></div>
+<div class="note"><b>Cómo lo calcula.</b> Finiquito (se cobra en todos los casos): días trabajados del mes de salida (salario mensual ÷ 30 por día), parte pendiente de las pagas extra (con 14 pagas: la de verano se devenga de enero a junio y la de Navidad de julio a diciembre, y solo cuenta la que aún no has cobrado) y vacaciones devengadas y no disfrutadas. Indemnización: sobre el salario diario anual (salario con pagas ÷ 365), con los tiempos inferiores a un año prorrateados. Despido improcedente: 33 días por año, con tope de 24 mensualidades (art. 56 del Estatuto de los Trabajadores); si empezaste antes del 12 de febrero de 2012, 45 días por año hasta esa fecha y 33 después, con sus topes. Despido objetivo procedente: 20 días por año, tope de 12 mensualidades (art. 53). Fin de contrato temporal: 12 días por año (art. 49.1.c). Baja voluntaria: sin indemnización, y la empresa puede descontar el preaviso que no des. Texto legal en el <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430" rel="noopener">BOE</a>.</div>
+<div class="note"><b>Orientativo, no es asesoramiento laboral.</b> Los importes son brutos (sin retenciones de IRPF ni cotizaciones) y no incluyen pluses, bonus ni mejoras de tu convenio o contrato, que pueden cambiar el resultado. En un despido disciplinario procedente solo cobras el finiquito. Para impugnar un despido tienes 20 días hábiles desde que se produce. Comprueba la norma vigente en el BOE. Antes de firmar nada, consulta con un sindicato, un abogado laboralista o el SMAC de tu comunidad. Prestación por desempleo: se puede cobrar tras un despido o un fin de contrato si tienes cotizados al menos 360 días en los últimos 6 años; en una baja voluntaria, en general no.</div>
 <footer>
-<p>Gratis, sin registro y sin cookies de seguimiento: los cálculos se hacen en tu navegador y no guardamos ningún dato.</p>
+<p>Gratis y sin registro. Los datos que escribes se quedan en tu navegador; solo contamos visitas y pulsaciones de botones, sin cookies.</p>
 <p>Hecho por Aulabrava · <a href="/privacidad.html">Privacidad</a> · <a href="/">Más herramientas</a></p>
 </footer>
 </div>
 <script>
-function eur(n){return n.toLocaleString('es-ES',{style:'currency',currency:'EUR'})}
-function calc(){
-var sal=parseFloat(document.getElementById('sal').value);
-var pag=parseInt(document.getElementById('pag').value,10);
-var vac=parseFloat(document.getElementById('vac').value)||0;
-var dis=parseFloat(document.getElementById('dis').value)||0;
-var fv=document.getElementById('fin').value;
-if(!sal||sal<=0){document.getElementById('sal').focus();return}
-if(!fv){document.getElementById('fin').focus();return}
-var fin=new Date(fv+'T12:00:00');
-var diaSal=sal/30;
-var y=fin.getFullYear();
-var ene1=new Date(y,0,1);
-var diasAno=Math.round((fin-ene1)/864e5)+1;
-var A=diaSal*fin.getDate();
-var B=pag===14?2*sal*diasAno/365:0;
-var dev=vac*diasAno/365;
-var pend=Math.max(0,dev-dis);
-var C=pend*diaSal;
-var D=0;
-var tmp=document.getElementById('temp').checked;
-var iv=document.getElementById('ini').value;
-if(tmp&&iv){
-var ini=new Date(iv+'T12:00:00');
-var anos=Math.max(0,(fin-ini)/864e5)/365;
-D=12*diaSal*anos;
+var KEY='aulabrava-finiquito-v1',IDS=['nom','sal','pag','ini','fin','pex','vac','dis','tip','pre'];
+function $(i){return document.getElementById(i)}
+function grp(x,dec){var neg=x<0;x=Math.abs(x);var f=x.toFixed(dec).split('.');f[0]=f[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.');return (neg?'-':'')+f.join(',')}
+function eur(n){return grp(n,2)+' €'}
+function num(n,d){var k=d||1,r=Math.round(n*k)/k;return grp(r,k===1?0:String(k).length-1).replace(/,0+$/,'').replace(/(,\d*?)0+$/,'$1')}
+function fd(s){var p=s.split('-');return p[2]+'/'+p[1]+'/'+p[0]}
+function D(s){return new Date(s+'T12:00:00')}
+function save(){try{var o={};IDS.forEach(function(i){o[i]=$(i).value});localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+function load(){try{var o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)IDS.forEach(function(i){if(o[i]!=null)$(i).value=o[i]})}catch(e){}}
+function read(){return{nom:$('nom').value.trim(),sal:parseFloat($('sal').value),pag:parseInt($('pag').value,10),pex:$('pex').value,ini:$('ini').value,fin:$('fin').value,vac:parseFloat($('vac').value)||0,dis:parseFloat($('dis').value)||0,tip:$('tip').value,pre:parseFloat($('pre').value)||0}}
+var CUT=new Date('2012-02-12T12:00:00');
+function sim(v){
+var fin=D(v.fin),ini=D(v.ini),y=fin.getFullYear(),diaSal=v.sal/30;
+var ene=new Date(y,0,1,12);var st=ini>ene?ini:ene;
+var diasAno=Math.round((fin-st)/864e5)+1;
+var ld=new Date(y,fin.getMonth()+1,0).getDate(),dm=(fin.getDate()===ld)?30:Math.min(30,fin.getDate());
+var A=diaSal*dm;
+var pv=0,pn=0,sum=new Date(y,5,30,12),cobV=v.pex==='v'||v.pex==='d'||(v.pex==='a'&&fin>sum),cobN=v.pex==='d';
+function ov(a,b){var s0=ini>a?ini:a,e0=fin<b?fin:b;return Math.max(0,Math.round((e0-s0)/864e5)+1)}
+if(v.pag===14){if(!cobV)pv=v.sal*ov(new Date(y,0,1,12),sum)/181;if(!cobN)pn=v.sal*ov(new Date(y,6,1,12),new Date(y,11,31,12))/184}
+var B=pv+pn;
+var pend=Math.max(0,v.vac*diasAno/365-v.dis),C=pend*diaSal;
+var fq=A+B+C;
+var anual=v.sal*v.pag,diario=anual/365;
+var yrs=Math.max(0,(fin-ini)/864e5+1)/365;
+var yPre=0,yPost=yrs;
+if(ini<CUT){var e=fin<CUT?fin:CUT;yPre=Math.max(0,(e-ini)/864e5)/365;yPost=Math.max(0,(fin-CUT)/864e5)/365}
+var pre45=45*yPre,dImp=pre45+33*yPost,cap=pre45>720?Math.min(pre45,1260):720;dImp=Math.min(dImp,cap);
+var dObj=Math.min(20*yrs,360),dTmp=12*yrs;
+var desc=v.pre*diaSal;
+function sc(k,t,d,ind,dsc,paro,ap,nota){return{k:k,t:t,d:d,ind:ind,dsc:dsc,tot:fq+ind-dsc,paro:paro,ap:ap,nota:nota}}
+return{base:{A:A,B:B,C:C,fq:fq,dias:dm,pv:pv,pn:pn,cobV:cobV,cobN:cobN,pend:pend,diasAno:diasAno,diaSal:diaSal,diario:diario,yrs:yrs},
+list:[
+sc('imp','Despido improcedente',dImp,dImp*diario,0,'Sí, si cumples el mínimo de cotización',true,'La empresa puede elegir readmitirte en lugar de indemnizarte.'),
+sc('obj','Despido objetivo procedente',dObj,dObj*diario,0,'Sí, si cumples el mínimo de cotización',true,'Requiere causa económica, técnica, organizativa o de producción, más 15 días de preaviso o su importe.'),
+sc('vol','Baja voluntaria',0,0,desc,'En general no',true,'Sin indemnización. Se descuenta el preaviso que no des.'),
+sc('fin','Fin de contrato temporal',dTmp,dTmp*diario,0,'Sí, si cumples el mínimo de cotización',v.tip==='t','Solo si tu contrato temporal llega a su fecha de fin.')
+]}
 }
-document.getElementById('rA').textContent=eur(A)+' ('+fin.getDate()+' días)';
-document.getElementById('rB').textContent=pag===14?eur(B):'prorrateadas';
-document.getElementById('rC').textContent=eur(C)+' ('+(Math.round(pend*10)/10).toLocaleString('es-ES')+' días)';
-document.getElementById('rowD').style.display=tmp?'table-row':'none';
-if(tmp)document.getElementById('rD').textContent=eur(D);
-document.getElementById('rT').textContent=eur(A+B+C+D);
-document.getElementById('res').style.display='block';
-}
+function render(){
+var v=read(),err='';
+$('err').textContent='';$('opt').innerHTML='';
+if(!(v.sal>0)||!v.ini||!v.fin){$('msg').style.display='block';$('msg').textContent='Rellena salario, fecha de inicio y fecha de salida para ver la comparación.';return null}
+if(D(v.fin)<D(v.ini)){$('msg').style.display='none';$('err').textContent='La fecha de salida es anterior a la de inicio.';return null}
+$('msg').style.display='none';
+var r=sim(v);window.__r=r;window.__v=v;
+var best=-1,bt=-1;r.list.forEach(function(s,i){if(s.ap&&s.tot>bt){bt=s.tot;best=i}});
+r.list.forEach(function(s,i){
+var c=document.createElement('div');c.className='c'+(i===best?' best':'')+(s.ap?'':' na');
+var h='';
+if(i===best)h+='<span class="tag">Te llevarías más</span>';
+h+='<h3></h3>';
+c.innerHTML=h;c.querySelector('h3').textContent=s.t;
+if(!s.ap){var p=document.createElement('p');p.className='inf';p.textContent='No aplica: tu contrato es indefinido. '+s.nota;c.appendChild(p);$('opt').appendChild(c);return}
+var t=document.createElement('table');
+function row(a,b,cl){var tr=document.createElement('tr');if(cl)tr.className=cl;var x=document.createElement('td');x.textContent=a;var y=document.createElement('td');y.textContent=b;tr.appendChild(x);tr.appendChild(y);t.appendChild(tr)}
+row('Finiquito (días del mes, pagas y vacaciones)',eur(r.base.fq));
+if(s.k!=='vol')row('Indemnización ('+num(s.d,10)+' días)',eur(s.ind));
+if(s.k==='vol'&&s.dsc>0)row('Descuento por preaviso no dado','-'+eur(s.dsc));
+row('Total bruto',eur(s.tot),'t');
+c.appendChild(t);
+var p2=document.createElement('p');p2.className='inf';p2.textContent='Paro: '+s.paro+'. '+s.nota;c.appendChild(p2);
+var b=document.createElement('button');b.type='button';b.textContent='Descargar PDF de este caso';b.setAttribute('data-goatcounter-click','finiquito-pdf-'+s.k);
+b.onclick=function(){pdf(s)};c.appendChild(b);
+$('opt').appendChild(c);
+});
+return r}
+var first=true;
+var last='';
+function upd(){var k=JSON.stringify(read());if(k===last)return;last=k;save();var r=render();if(r&&first){first=false;gc('finiquito-simular')}}
+function gc(n){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:n,title:n,event:true})}catch(e){}}
+/* ---------- PDF sin dependencias ---------- */
+var HW={32:278,33:278,34:355,35:556,36:556,37:889,38:667,39:191,40:333,41:333,42:389,43:584,44:278,45:333,46:278,47:278,58:278,59:278,60:584,61:584,62:584,63:556,64:1015,65:667,66:667,67:722,68:722,69:667,70:611,71:778,72:722,73:278,74:500,75:667,76:556,77:833,78:722,79:778,80:667,81:778,82:722,83:667,84:611,85:722,86:667,87:944,88:667,89:667,90:611,91:278,92:278,93:278,94:469,95:556,96:333,97:556,98:556,99:500,100:556,101:556,102:278,103:556,104:556,105:222,106:222,107:500,108:222,109:833,110:556,111:556,112:556,113:556,114:333,115:500,116:278,117:556,118:500,119:722,120:500,121:500,122:500,123:334,124:260,125:334,126:584};
+function base(ch){var s=ch.normalize('NFD').replace(/[\u0300-\u036f]/g,'');return s.charCodeAt(0)}
+function tw(str,sz,bold){var w=0;for(var i=0;i<str.length;i++){var c=str[i],k=base(c);w+=(k>=48&&k<=57)?556:(HW[k]||556)}return w*sz/1000*(bold?1.06:1)}
+function enc(str){var o='';for(var i=0;i<str.length;i++){var c=str.charCodeAt(i);if(c===8364)c=128;else if(c===8211||c===8212)c=45;else if(c===8220||c===8221)c=34;else if(c===8216||c===8217)c=39;else if(c>255)c=63;
+var ch=String.fromCharCode(c);if(ch==='\\'||ch==='('||ch===')')ch='\\'+ch;o+=ch}return o}
+function wrap(str,sz,max,bold){var ws=str.split(' '),ls=[],l='';ws.forEach(function(w){var t=l?l+' '+w:w;if(tw(t,sz,bold)>max&&l){ls.push(l);l=w}else l=t});if(l)ls.push(l);return ls}
+function PDF(){this.pages=[[]];this.y=800}
+PDF.prototype.add=function(s){this.pages[this.pages.length-1].push(s)};
+PDF.prototype.need=function(h){if(this.y-h<56){this.pages.push([]);this.y=800}};
+PDF.prototype.text=function(x,str,sz,bold,right){var X=right?x-tw(str,sz,bold):x;this.add('BT /F'+(bold?2:1)+' '+sz+' Tf '+X.toFixed(1)+' '+this.y.toFixed(1)+' Td ('+enc(str)+') Tj ET')};
+PDF.prototype.line=function(x1,x2,w){this.add((w||.5)+' w '+x1+' '+this.y.toFixed(1)+' m '+x2+' '+this.y.toFixed(1)+' l S')};
+PDF.prototype.para=function(str,sz,opt){opt=opt||{};var x=opt.x||50,max=(opt.w||495),lh=sz*1.4,self=this;wrap(str,sz,max,opt.bold).forEach(function(l){self.need(lh);self.text(x,l,sz,opt.bold);self.y-=lh})};
+PDF.prototype.build=function(){
+var objs=[],n=this.pages.length;
+objs[1]='<< /Type /Catalog /Pages 2 0 R >>';
+var kids=[];for(var i=0;i<n;i++)kids.push((5+i*2)+' 0 R');
+objs[2]='<< /Type /Pages /Kids ['+kids.join(' ')+'] /Count '+n+' >>';
+objs[3]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
+objs[4]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
+for(i=0;i<n;i++){var st=this.pages[i].join('\n');
+objs[5+i*2]='<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+(6+i*2)+' 0 R >>';
+objs[6+i*2]='<< /Length '+st.length+' >>\nstream\n'+st+'\nendstream'}
+var out='%PDF-1.4\n',offs=[];
+for(i=1;i<objs.length;i++){offs[i]=out.length;out+=i+' 0 obj\n'+objs[i]+'\nendobj\n'}
+var xr=out.length;out+='xref\n0 '+objs.length+'\n0000000000 65535 f \n';
+for(i=1;i<objs.length;i++)out+=('0000000000'+offs[i]).slice(-10)+' 00000 n \n';
+out+='trailer\n<< /Size '+objs.length+' /Root 1 0 R >>\nstartxref\n'+xr+'\n%%EOF';
+var u=new Uint8Array(out.length);for(i=0;i<out.length;i++)u[i]=out.charCodeAt(i)&255;
+return new Blob([u],{type:'application/pdf'})};
+function pdf(s){
+var r=window.__r,v=window.__v,P=new PDF(),L=50,R=545;
+P.text(L,'Simulación de liquidación al terminar la relación laboral',16,true);P.y-=22;
+P.text(L,'Cálculo orientativo en bruto. Caso: '+s.t,11);P.y-=15;
+P.text(L,'Fecha de la simulación: '+new Date().toLocaleDateString('es-ES'),10);P.y-=24;
+P.text(L,'Datos usados',12,true);P.y-=6;P.line(L,R);P.y-=16;
+var rows=[];if(v.nom)rows.push(['Trabajador/a',v.nom]);
+rows.push(['Inicio en la empresa',fd(v.ini)],['Fecha de salida',fd(v.fin)],['Salario bruto mensual',eur(v.sal)+' en '+v.pag+' pagas'],['Vacaciones al año / ya disfrutadas',num(v.vac,10)+' / '+num(v.dis,10)+' días'],['Pagas extra ya cobradas este año',v.pag!==14?'No aplica (prorrateadas)':(r.base.cobV?(r.base.cobN?'Verano y Navidad':'Solo verano'):(r.base.cobN?'Solo Navidad':'Ninguna'))],['Tipo de contrato',v.tip==='t'?'Temporal':'Indefinido']);
+rows.forEach(function(x){P.text(L,x[0],10);P.text(R,x[1],10,false,true);P.y-=15});
+P.y-=10;P.text(L,'Desglose',12,true);P.y-=6;P.line(L,R);P.y-=16;
+function cr(a,b,bold){P.need(16);P.text(L,a,10.5,bold);P.text(R,b,10.5,bold,true);P.y-=16}
+cr('Días trabajados del mes de salida ('+r.base.dias+' días)',eur(r.base.A));
+cr('Pagas extra pendientes',v.pag===14?eur(r.base.B):'prorrateadas en nómina');
+cr('Vacaciones no disfrutadas ('+num(r.base.pend,10)+' días)',eur(r.base.C));
+cr('Finiquito',eur(r.base.fq),true);
+if(s.k!=='vol')cr('Indemnización ('+num(s.d,10)+' días de salario)',eur(s.ind));
+if(s.k==='vol'&&s.dsc>0)cr('Descuento por preaviso no dado ('+num(v.pre,10)+' días)','-'+eur(s.dsc));
+P.line(L,R,1.2);P.y-=16;cr('TOTAL BRUTO ORIENTATIVO',eur(s.tot),true);
+P.y-=8;P.text(L,'Cómo se ha calculado',12,true);P.y-=6;P.line(L,R);P.y-=16;
+P.para('Pagas extra: verano se devenga de enero a junio y Navidad de julio a diciembre (puede variar en tu convenio); se cuenta solo la parte aún no cobrada. Salario diario del mes = salario mensual ÷ 30 = '+eur(r.base.diaSal)+'. Salario diario para la indemnización = salario anual con pagas ÷ 365 = '+eur(r.base.diario)+'. Antigüedad: '+num(r.base.yrs,100)+' años.',9.5);
+var fm={imp:'Despido improcedente: 33 días de salario por año de servicio, máximo 24 mensualidades (art. 56 Estatuto de los Trabajadores). Si el contrato empezó antes del 12/02/2012: 45 días por año hasta esa fecha.',obj:'Despido objetivo procedente: 20 días de salario por año de servicio, máximo 12 mensualidades (art. 53 Estatuto de los Trabajadores).',vol:'Baja voluntaria: sin indemnización. El finiquito incluye los conceptos pendientes; la empresa puede descontar el preaviso no dado según tu convenio.',fin:'Fin de contrato temporal: 12 días de salario por año de servicio (art. 49.1.c Estatuto de los Trabajadores).'};
+P.para(fm[s.k],9.5);
+P.y-=8;P.need(60);P.text(L,'Qué conviene revisar en tu liquidación',12,true);P.y-=6;P.line(L,R);P.y-=16;
+var ck=['Que el documento detalle cada concepto y su importe, y que coincida con las cuentas de arriba.','Que los días del mes, las pagas extra y las vacaciones pendientes sean los correctos.','Que incluya cualquier plus, comisión o bonus que te deban según tu contrato o convenio.'];
+if(s.k==='imp'||s.k==='obj')ck.push('Que la carta de despido indique los hechos o la causa. Plazo para impugnar un despido: 20 días hábiles desde la fecha del despido.');
+if(s.k==='vol')ck.push('Que el preaviso que se descuente sea el que fija tu convenio y no más.');
+ck.push('No firmes si no estás de acuerdo; si firmas, puedes escribir "no conforme" junto a la firma para dejar constancia.');
+ck.forEach(function(t){P.para('- '+t,9.5,{x:56,w:489})});
+P.y-=10;P.para('Documento orientativo hecho por el propio trabajador/a con el simulador de Aulabrava (aulabrava-lab.github.io/finiquito/), en su navegador y sin enviar datos a ningún servidor. No es una liquidación oficial ni asesoramiento laboral. Los importes son brutos y no incluyen retenciones, cotizaciones ni mejoras del convenio.',8.5);
+var b=P.build(),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='simulacion-liquidacion-'+s.k+'.pdf';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},4000)}
+/* ---------- arranque ---------- */
+load();
+IDS.forEach(function(i){$(i).addEventListener('input',upd);$(i).addEventListener('change',upd)});
+$('bor').onclick=function(){try{localStorage.removeItem(KEY)}catch(e){}IDS.forEach(function(i){var e=$(i);e.value=(i==='vac')?'30':(i==='dis'||i==='pre')?'0':(i==='pag')?'14':(i==='tip')?'i':''});window.__r=null;render();last=JSON.stringify(read());$('msg').textContent='Datos borrados de este dispositivo.';$('msg').style.display='block'};
+render();last=JSON.stringify(read());
 </script>
 <script data-goatcounter="https://aulabrava.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>
