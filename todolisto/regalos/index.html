@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lista de regalos por persona: ideas, compras y cuánto llevas gastado, por Aulabrava</title>
+<meta name="description" content="Apunta las ideas de regalo de cada persona, márcalas al comprarlas y lleva la cuenta de cuánto gastas en cada uno. Para cumpleaños, Navidad o cualquier fecha. Gratis, sin registro y sin que nada salga del dispositivo.">
+<meta name="theme-color" content="#0f5c5c">
+<link rel="canonical" href="https://aulabrava-lab.github.io/todolisto/regalos/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230f5c5c'/%3E%3Crect x='6' y='13' width='20' height='13' rx='2.5' fill='none' stroke='%23fff' stroke-width='2.2'/%3E%3Cpath d='M16 13v13M6 17.5h20' stroke='%23fff' stroke-width='2.2'/%3E%3Cpath d='M16 13c-2.5 0-5-1.5-5-3.5C11 7.5 13 6.5 14.5 7.5c1.5 1 1.5 3.5 1.5 5.5zm0 0c2.5 0 5-1.5 5-3.5 0-2-2-3-3.5-2-1.5 1-1.5 3.5-1.5 5.5z' fill='none' stroke='%23e8643c' stroke-width='2.2'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Lista de regalos por persona","applicationCategory":"LifestyleApplication","operatingSystem":"Cualquiera (navegador)","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Ideas de regalo organizadas por persona, con estado de compra y gasto total. Gratis, sin registro y sin que los datos salgan del dispositivo.","url":"https://aulabrava-lab.github.io/todolisto/regalos/","inLanguage":"es"}
+</script>
+<style>
+:root{
+  --bg:#f7f3ea; --card:#ffffff; --ink:#1d2b2b; --muted:#5d6b6a; --line:#e4ddcc;
+  --brand:#0f5c5c; --brand-2:#0b4747; --accent:#e8643c; --accent-soft:#fde6dc;
+  --ok:#27784a; --ok-soft:#e1f3e8; --warn:#b7791f; --warn-soft:#fdf1d6;
+  --shadow:0 1px 2px rgba(20,40,40,.06),0 6px 20px rgba(20,40,40,.07);
+  --r:16px;
+  --font:ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  .chip.idea{color:var(--warn);border-color:var(--warn)}
+  :root{--bg:#10191a;--card:#182324;--ink:#eef3f1;--muted:#a3b3b0;--line:#2a3a3b;--brand:#4cc2b5;--brand-2:#7fd8cd;--accent:#ff8a65;--accent-soft:#3a2620;--ok:#5fd08c;--ok-soft:#173326;--warn:#f0c060;--warn-soft:#352b12;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.3)}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 90px}
+
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;height:58px;padding-bottom:0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:1.1rem;letter-spacing:-.01em}
+.logo svg{width:30px;height:30px;flex:none}
+.logo small{display:block;font-weight:600;font-size:.66rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;line-height:1}
+.spacer{flex:1}
+.iconbtn{border:1px solid var(--line);background:var(--card);border-radius:12px;min-width:44px;min-height:40px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:600;font-size:.92rem}
+.iconbtn:hover{border-color:var(--brand)}
+
+.hero{padding:24px 0 2px;text-align:center}
+.hero .em{font-size:3rem;display:block;margin-bottom:8px}
+.hero h1{font-size:clamp(1.7rem,5.6vw,2.4rem);line-height:1.12;margin:0 0 10px;letter-spacing:-.02em}
+.hero p{color:var(--muted);margin:0 auto;max-width:480px}
+
+.estado{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:18px 0 4px}
+.dato{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:12px 8px;text-align:center}
+.dato b{display:block;font-size:1.25rem;font-weight:800;line-height:1.15}
+.dato span{font-size:.75rem;color:var(--muted);font-weight:600}
+.dato.gast b{color:var(--brand)}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;margin:16px 0}
+.card h2{font-size:1.05rem;margin:0 0 4px}
+.card .hint{color:var(--muted);font-size:.88rem;margin:0 0 12px}
+.campo{margin:0 0 10px}
+.campo label{display:block;font-size:.82rem;font-weight:700;color:var(--muted);margin:0 0 4px}
+.campo input{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);min-height:46px}
+.campo input:focus{border-color:var(--brand);outline:0}
+.fila2{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+
+.opciones{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.opciones button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:700;font-size:.9rem}
+.opciones button:hover{border-color:var(--brand)}
+.opciones button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+
+.persona{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:14px 16px;margin:12px 0}
+.persona .cab{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.persona .cab h3{margin:0;font-size:1.05rem;flex:1;min-width:100px}
+.persona .tot{flex-basis:100%;color:var(--muted);font-size:.82rem;font-weight:700;margin:-6px 0 4px}
+.persona .cab .del,.gift .del{border:1px solid var(--line);background:var(--card);border-radius:10px;min-width:44px;min-height:40px;font-size:.85rem;color:var(--muted);flex:none}
+.persona .cab .del:hover,.gift .del:hover{color:var(--accent);border-color:var(--accent)}
+.gift{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;border-top:1px dashed var(--line);padding:9px 0}
+.gift .que{flex:1;min-width:110px;font-weight:600;overflow-wrap:break-word}
+.gift .pr{flex:none;color:var(--muted);font-size:.85rem;font-weight:700}
+.gift .meta{flex-basis:100%;display:flex;align-items:center;gap:10px}
+.chip{border-radius:999px;padding:5px 12px;font-size:.78rem;font-weight:800;border:1.5px solid;min-height:40px}
+.chip.idea{color:#8a5a12;border-color:#8a5a12;background:var(--warn-soft)}
+.chip.comprado{color:var(--brand);border-color:var(--brand);background:var(--ok-soft)}
+.chip.entregado{color:var(--ok);border-color:var(--ok);background:var(--ok-soft)}
+.addgift{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.addgift input{border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;background:var(--bg);min-height:44px;min-width:0}
+.addgift .d{flex:2;min-width:140px}
+.addgift .p{flex:1;min-width:80px}
+.addgift button{flex:none}
+.resumen{color:var(--muted);font-size:.88rem;font-weight:600;margin:8px 2px 0}
+
+.btn{border:0;border-radius:14px;min-height:50px;padding:0 20px;font-weight:700;font-size:1rem;background:var(--brand);color:#fff}
+@media (prefers-color-scheme:dark){.btn{color:#07211f}}
+.btn:hover{background:var(--brand-2)}
+.btn2{border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.btn2:hover{border-color:var(--brand)}
+.btn.full{width:100%}
+.aviso{border:1.5px solid var(--warn);background:var(--warn-soft);border-radius:12px;padding:10px 12px;font-size:.88rem;margin:0 0 12px}
+.banner{border:1.5px solid var(--warn);background:var(--warn-soft);border-radius:var(--r);padding:16px;margin:16px 0}
+.banner h2{margin:0 0 4px;font-size:1.02rem}
+.banner p{margin:0 0 12px;font-size:.92rem}
+.banner .row{display:flex;gap:8px;flex-wrap:wrap}
+.banner .row .btn,.banner .row .btn2{width:auto;flex:1;min-width:150px}
+.sharebox{display:none;margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+.sharebox.open{display:block}
+.sharebox textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px;font-size:.85rem;min-height:70px;background:var(--bg);color:var(--ink);resize:vertical}
+.sharebox .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.sharebox .row .btn,.sharebox .row .btn2{width:auto;flex:1;min-width:130px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.enlace-app{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;text-decoration:none;font-weight:700;font-size:.9rem;color:var(--ink);background:var(--bg)}
+.enlace-app:hover{border-color:var(--brand)}
+
+footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;text-align:center}
+footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+footer p{margin:6px 0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-size:.92rem;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="./">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0f5c5c"/><rect x="6" y="13" width="20" height="13" rx="2.5" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M16 13v13M6 17.5h20" stroke="#fff" stroke-width="2.2"/><path d="M16 13c-2.5 0-5-1.5-5-3.5C11 7.5 13 6.5 14.5 7.5c1.5 1 1.5 3.5 1.5 5.5zm0 0c2.5 0 5-1.5 5-3.5 0-2-2-3-3.5-2-1.5 1-1.5 3.5-1.5 5.5z" fill="none" stroke="#e8643c" stroke-width="2.2"/></svg>
+    <span>Regalos<small>por Aulabrava</small></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="iconbtn" id="installBtn" hidden>Instalar</button>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="em" aria-hidden="true">🎁</span>
+    <h1>¿Qué le compro a cada uno?</h1>
+    <p>Ideas de regalo por persona, marcadas al comprarlas y con lo que llevas gastado. Para cumpleaños, Navidad o cualquier fecha. Sin registros: todo queda en este dispositivo.</p>
+  </div>
+
+  <div id="shared"></div>
+
+  <div class="estado">
+    <div class="dato"><b id="nPers">0</b><span id="nPersL">personas</span></div>
+    <div class="dato"><b id="nReg">0</b><span id="nRegL">regalos</span></div>
+    <div class="dato gast"><b id="nGast">0 €</b><span>gastado en compras</span></div>
+  </div>
+
+  <section class="card">
+    <h2>Apuntar a alguien</h2>
+    <div class="campo"><label for="fNom">Nombre</label><input id="fNom" type="text" maxlength="40" placeholder="Mamá, el abuelo, Lucía…" autocomplete="off"></div>
+    <button class="btn full" id="addBtn">Apuntar</button>
+  </section>
+
+  <div id="personas"></div>
+
+  <section class="card">
+    <h2>¿Es para Navidad?</h2>
+    <p class="hint">Si lo que quieres es fijar un tope de gasto para estas fiestas y repartirlo, te viene bien nuestra calculadora de presupuesto navideño.</p>
+    <a class="enlace-app" href="https://aulabrava-lab.github.io/presupuesto-navidad/">Abrir Presupuesto de Navidad</a>
+  </section>
+
+  <section class="card" id="shareCard">
+    <h2>Llevar la lista al otro móvil</h2>
+    <p class="hint">Manda el enlace y la lista se copia en el otro móvil: así los dos veis lo mismo. Ojo: no se sincroniza solo después; hay que pasarse el enlace cuando queráis actualizar. No se sube nada a ningún servidor.</p>
+    <p class="aviso"><strong>Aviso de privacidad:</strong> el enlace lleva dentro la lista completa, con nombres, ideas y precios tal cual. Cualquiera que tenga el enlace completo puede leerla: compártelo solo con quien corresponda (¡y nunca con los agasajados!).</p>
+    <button class="btn btn2 full" id="shareBtn">Crear enlace para compartir</button>
+    <div class="sharebox" id="shareBox">
+      <textarea id="shareUrl" readonly rows="3" aria-label="Enlace para compartir"></textarea>
+      <div class="row">
+        <button class="btn" id="copyBtn">Copiar enlace</button>
+        <a class="btn2 btn" id="waBtn" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Una herramienta gratuita de <a href="../">Aulabrava</a>. La lista se guarda solo en este dispositivo.</p>
+    <p>Más de Aulabrava: <a href="../">Todo Listo</a> · <a href="../listas/">Listas listas para usar</a> · <a href="../compra/">Compra Lista</a> · <a href="../amigo/">Amigo Invisible</a> · <a href="../calendario/">Calendario del cole</a> · <a href="../turnos/">Mis Turnos</a> · <a href="../gastos/">Gastos compartidos</a> · <a href="../propositos/">Rachas 2027</a> · <a href="../pastillero/">Pastillero</a> · <a href="../tareas/">Tareas del hogar</a> · <a href="../cumples/">Cumpleaños</a> · <a href="../bebe/">Tomas del bebé</a></p>
+  </footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(()=>{
+"use strict";
+const $=id=>document.getElementById(id);
+const LS="regalos-v1";
+const CAPP=100, CAPG=30;
+const EST={idea:"Idea",comprado:"Comprado",entregado:"Entregado"};
+let state={per:[]};
+
+// ---- utilidades ----
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function b64e(obj){return btoa(unescape(encodeURIComponent(JSON.stringify(obj)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function b64d(s){try{let b=s.replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";return JSON.parse(decodeURIComponent(escape(atob(b))))}catch(e){return null}}
+function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("show"),2400)}
+function normNom(s){return s.trim().toLowerCase().normalize("NFD").replace(/\p{M}/gu,"").replace(/\s+/g," ")}
+function euros(n){return n.toLocaleString("es-ES",{minimumFractionDigits:0,maximumFractionDigits:2})+" €"}
+function normPrecio(v){
+  if(v===""||v===null||v===undefined)return 0;
+  const n=typeof v==="string"?+v.replace(",","."):+v;
+  if(!Number.isFinite(n)||n<0)return 0;
+  return Math.min(99999,Math.round(n*100)/100);
+}
+function normGift(g){
+  if(!g||typeof g!=="object")return null;
+  const d=typeof g.d==="string"?g.d.trim().slice(0,80):"";
+  if(!d)return null;
+  const s=EST[g.s]?g.s:"idea";
+  return {id:typeof g.id==="string"&&g.id?g.id.slice(0,24):uid(), d, p:normPrecio(g.p), s};
+}
+function normPer(p){
+  if(!p||typeof p!=="object")return null;
+  const n=typeof p.n==="string"?p.n.trim().slice(0,40):"";
+  if(!n)return null;
+  const gifts=Array.isArray(p.g)?p.g.map(normGift).filter(Boolean).slice(0,CAPG):[];
+  return {id:typeof p.id==="string"&&p.id?p.id.slice(0,24):uid(), n, g:gifts};
+}
+function save(){try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}}
+function load(){try{const r=localStorage.getItem(LS);if(r){const o=JSON.parse(r);if(o&&Array.isArray(o.per))state.per=o.per.map(normPer).filter(Boolean).slice(0,CAPP)}}catch(e){}}
+function pl(n,sing,plu){return n===1?sing:plu}
+
+// ---- núcleo ----
+function addPer(n){
+  if(!n){toast("Pon al menos un nombre");return false}
+  if(state.per.length>=CAPP){toast(`Lista llena (${CAPP} personas)`);return false}
+  if(state.per.some(x=>normNom(x.n)===normNom(n))){toast("Ese nombre ya está en la lista");return false}
+  state.per.push(normPer({n}));save();render();
+  return true;
+}
+function addGift(pid,d,p){
+  const per=state.per.find(x=>x.id===pid);if(!per)return false;
+  if(!d){toast("Pon al menos qué es el regalo");return false}
+  if(per.g.length>=CAPG){toast(`Esa persona ya tiene ${CAPG} regalos apuntados`);return false}
+  if(per.g.some(g=>normNom(g.d)===normNom(d))){toast("Ese regalo ya está apuntado para esa persona");return false}
+  per.g.push(normGift({d,p}));save();render();
+  return true;
+}
+function totales(){
+  let reg=0,gast=0;
+  for(const p of state.per)for(const g of p.g){reg++;if(g.s!=="idea")gast+=g.p}
+  return {pers:state.per.length,reg,gast};
+}
+function mergeReg(nuevos){
+  let addedP=0,addedG=0,noCabP=0,noCabG=0;
+  const porNom=new Map(state.per.map(x=>[normNom(x.n),x]));
+  for(const np of nuevos){
+    const mia=porNom.get(normNom(np.n));
+    if(!mia){
+      if(state.per.length>=CAPP){noCabP++;noCabG+=np.g.length;continue}
+      np.id=uid();np.g.forEach(g=>g.id=uid());
+      state.per.push(np);porNom.set(normNom(np.n),np);addedP++;addedG+=np.g.length;
+      continue;
+    }
+    const descs=new Set(mia.g.map(g=>normNom(g.d)));
+    for(const g of np.g){
+      if(descs.has(normNom(g.d)))continue;
+      if(mia.g.length>=CAPG){noCabG++;continue}
+      g.id=uid();mia.g.push(g);descs.add(normNom(g.d));addedG++;
+    }
+  }
+  return {addedP,addedG,noCabP,noCabG};
+}
+
+// ---- render ----
+function render(){
+  const t=totales();
+  $("nPers").textContent=t.pers;
+  $("nPersL").textContent=pl(t.pers,"persona","personas");
+  $("nReg").textContent=t.reg;
+  $("nRegL").textContent=pl(t.reg,"regalo","regalos");
+  $("nGast").textContent=euros(t.gast);
+  $("personas").innerHTML=state.per.map(p=>{
+    const gastP=p.g.filter(g=>g.s!=="idea").reduce((a,g)=>a+g.p,0);
+    return `<section class="persona">
+      <div class="cab">
+        <h3>${esc(p.n)}</h3>
+        <button class="del" data-editper="${p.id}" aria-label="Cambiar el nombre de ${esc(p.n)}">✎</button>
+        <button class="del" data-delper="${p.id}" aria-label="Borrar a ${esc(p.n)}">✕</button>
+        <span class="tot">${p.g.length} ${pl(p.g.length,"regalo","regalos")}${gastP?` · ${euros(gastP)}`:""}</span>
+      </div>
+      ${p.g.map(g=>`<div class="gift">
+        <span class="que">${esc(g.d)}</span>
+        <span class="pr">${g.p?euros(g.p):""}</span>
+        <button class="del" data-editgift="${p.id}|${g.id}" aria-label="Editar ${esc(g.d)}">✎</button>
+        <button class="del" data-delgift="${p.id}|${g.id}" aria-label="Borrar ${esc(g.d)}">✕</button>
+        <span class="meta"><button class="chip ${g.s}" data-estgift="${p.id}|${g.id}" aria-label="Cambiar estado de ${esc(g.d)}">${EST[g.s]}</button></span>
+      </div>`).join("")}
+      <div class="addgift">
+        <input class="d" type="text" maxlength="80" placeholder="Añadir idea de regalo…" data-newd="${p.id}" aria-label="Nuevo regalo para ${esc(p.n)}">
+        <input class="p" type="number" min="0" max="99999" step="0.01" placeholder="€" data-newp="${p.id}" aria-label="Precio">
+        <button class="btn" data-addgift="${p.id}">Añadir</button>
+      </div>
+    </section>`;
+  }).join("");
+}
+
+// ---- interacción ----
+function setup(){
+  $("addBtn").addEventListener("click",()=>{
+    if(addPer($("fNom").value.trim())){$("fNom").value="";$("fNom").focus()}
+  });
+  $("personas").addEventListener("click",e=>{
+    const dp=e.target.closest("[data-delper]");
+    if(dp){
+      const p=state.per.find(x=>x.id===dp.dataset.delper);if(!p)return;
+      if(!p.g.length||confirm(`Vas a borrar a ${p.n} y sus ${p.g.length} ${pl(p.g.length,"regalo","regalos")}. ¿Seguro?`)){
+        state.per=state.per.filter(x=>x.id!==p.id);save();render();toast("Borrado");
+      }
+      return;
+    }
+    const ep=e.target.closest("[data-editper]");
+    if(ep){editarPer(ep.dataset.editper);return}
+    const ag=e.target.closest("[data-addgift]");
+    if(ag){
+      const pid=ag.dataset.addgift;
+      const d=document.querySelector(`[data-newd="${pid}"]`);
+      const pr=document.querySelector(`[data-newp="${pid}"]`);
+      if(addGift(pid,d.value.trim(),pr.value)){d.value="";pr.value="";d.focus()}
+      return;
+    }
+    const dg=e.target.closest("[data-delgift]");
+    if(dg){
+      const [pid,gid]=dg.dataset.delgift.split("|");
+      const p=state.per.find(x=>x.id===pid);if(!p)return;
+      p.g=p.g.filter(g=>g.id!==gid);save();render();return;
+    }
+    const eg=e.target.closest("[data-editgift]");
+    if(eg){const [pid,gid]=eg.dataset.editgift.split("|");editarGift(pid,gid);return}
+    const sg=e.target.closest("[data-estgift]");
+    if(sg){
+      const [pid,gid]=sg.dataset.estgift.split("|");
+      const p=state.per.find(x=>x.id===pid);if(!p)return;
+      const g=p.g.find(x=>x.id===gid);if(!g)return;
+      g.s=g.s==="idea"?"comprado":g.s==="comprado"?"entregado":"idea";
+      save();render();
+    }
+  });
+  $("personas").addEventListener("keydown",e=>{
+    if(e.key!=="Enter")return;
+    const d=e.target.closest("[data-newd],[data-newp]");
+    if(!d)return;
+    const pid=d.dataset.newd||d.dataset.newp;
+    const dd=document.querySelector(`[data-newd="${pid}"]`);
+    const pr=document.querySelector(`[data-newp="${pid}"]`);
+    if(addGift(pid,dd.value.trim(),pr.value)){dd.value="";pr.value="";dd.focus()}
+  });
+}
+
+// ---- editar ----
+function editarPer(pid){
+  const p=state.per.find(x=>x.id===pid);if(!p)return;
+  const card=document.createElement("div");
+  card.className="card";card.setAttribute("role","dialog");card.setAttribute("aria-label","Cambiar nombre");
+  card.innerHTML=`<h2>Cambiar el nombre</h2>
+    <div class="campo"><label>Nombre</label><input type="text" id="edN" maxlength="40" value="${esc(p.n)}"></div>
+    <div style="display:flex;gap:8px;margin-top:12px"><button class="btn" data-save style="flex:1">Guardar</button><button class="btn btn2" data-cancel style="flex:1">Cancelar</button></div>`;
+  $("shared").after(card);
+  card.scrollIntoView({behavior:"smooth",block:"center"});
+  card.addEventListener("click",e=>{
+    if(e.target.closest("[data-cancel]")){card.remove();return}
+    if(e.target.closest("[data-save]")){
+      const n=card.querySelector("#edN").value.trim();
+      if(!n){toast("Pon al menos un nombre");return}
+      if(state.per.some(x=>x.id!==pid&&normNom(x.n)===normNom(n))){toast("Ese nombre ya está en la lista");return}
+      p.n=n.slice(0,40);save();render();card.remove();toast("Nombre cambiado");
+    }
+  });
+}
+function editarGift(pid,gid){
+  const p=state.per.find(x=>x.id===pid);if(!p)return;
+  const g=p.g.find(x=>x.id===gid);if(!g)return;
+  const card=document.createElement("div");
+  card.className="card";card.setAttribute("role","dialog");card.setAttribute("aria-label","Editar regalo");
+  card.innerHTML=`<h2>Editar regalo de ${esc(p.n)}</h2>
+    <div class="campo"><label>Regalo</label><input type="text" id="edD" maxlength="80" value="${esc(g.d)}"></div>
+    <div class="campo"><label>Precio (opcional)</label><input type="number" id="edP" min="0" max="99999" step="0.01" value="${g.p||""}"></div>
+    <p class="hint">Estado</p>
+    <div class="opciones" data-est>${Object.keys(EST).map(k=>`<button data-ek="${k}"${k===g.s?' class="on"':""}>${EST[k]}</button>`).join("")}</div>
+    <div style="display:flex;gap:8px;margin-top:12px"><button class="btn" data-save style="flex:1">Guardar</button><button class="btn btn2" data-cancel style="flex:1">Cancelar</button></div>`;
+  $("shared").after(card);
+  card.scrollIntoView({behavior:"smooth",block:"center"});
+  let s=g.s;
+  card.addEventListener("click",e=>{
+    const ek=e.target.closest("[data-ek]");
+    if(ek){s=ek.dataset.ek;card.querySelectorAll("[data-ek]").forEach(b=>b.classList.toggle("on",b.dataset.ek===s));return}
+    if(e.target.closest("[data-cancel]")){card.remove();return}
+    if(e.target.closest("[data-save]")){
+      const d=card.querySelector("#edD").value.trim();
+      if(!d){toast("Pon al menos qué es el regalo");return}
+      if(p.g.some(x=>x.id!==gid&&normNom(x.d)===normNom(d))){toast("Ese regalo ya está apuntado para esa persona");return}
+      g.d=d.slice(0,80);
+      g.p=normPrecio(card.querySelector("#edP").value);
+      g.s=s;
+      save();render();card.remove();toast("Cambios guardados");
+    }
+  });
+}
+
+// ---- compartir ----
+function setupShare(){
+  $("shareBtn").addEventListener("click",()=>{
+    if(!state.per.length){toast("Aún no hay nadie en la lista");return}
+    const base="https://aulabrava-lab.github.io/todolisto/regalos/";
+    const todos=state.per.map(p=>({n:p.n,g:p.g.map(g=>{const o={d:g.d,s:g.s};if(g.p)o.p=g.p;return o})}));
+    let caben=todos;
+    while(caben.length&&`${base}#r=${b64e({p:caben})}`.length>8000){
+      const ult=caben[caben.length-1];
+      if(ult.g.length){caben=caben.slice(0,-1).concat([{n:ult.n,g:ult.g.slice(0,Math.ceil(ult.g.length/2))}])}
+      else caben=caben.slice(0,-1);
+    }
+    if(!caben.length){toast("La lista es muy larga para un enlace");return}
+    const dentroG=caben.reduce((a,p)=>a+p.g.length,0);
+    const fueraP=todos.length-caben.length;
+    const fueraG=todos.reduce((a,p)=>a+p.g.length,0)-dentroG;
+    if(fueraP||fueraG){
+      const partes=[];
+      if(fueraP)partes.push(`${fueraP} ${pl(fueraP,"persona","personas")}`);
+      if(fueraG)partes.push(`${fueraG} ${pl(fueraG,"regalo","regalos")}`);
+      toast(`El enlace no cabe entero: se han quedado fuera ${partes.join(" y ")}`);
+    }
+    const url=`${base}#r=${b64e({p:caben})}`;
+    $("shareUrl").value=url;
+    $("waBtn").href="https://wa.me/?text="+encodeURIComponent("La lista de regalos. Ojo: el enlace lleva dentro la lista completa con nombres y precios, compártelo solo con quien corresponda (¡y nunca con los agasajados!). Para usarla, ábrelo y elige «Añadir a la mía»: "+url);
+    $("shareBox").classList.add("open");
+  });
+  $("copyBtn").addEventListener("click",async()=>{
+    try{await navigator.clipboard.writeText($("shareUrl").value);toast("Enlace copiado")}catch(e){$("shareUrl").select();document.execCommand("copy");toast("Enlace copiado")}
+  });
+}
+function importHash(){
+  const m=(location.hash||"").match(/#r=([A-Za-z0-9_-]+)/);if(!m)return;
+  const o=b64d(m[1]);
+  const pers=o&&Array.isArray(o.p)?o.p.map(normPer).filter(Boolean):[];
+  if(!pers.length){toast("El enlace no se ha podido leer");history.replaceState(null,"",location.pathname+location.search);return}
+  const totalG=pers.reduce((a,p)=>a+p.g.length,0);
+  const shared=$("shared");
+  shared.innerHTML=`<div class="banner" role="alert">
+    <h2>Te han pasado una lista de regalos</h2>
+    <p>Lleva ${pers.length} ${pl(pers.length,"persona","personas")} y ${totalG} ${pl(totalG,"regalo","regalos")}.</p>
+    <p>Elige qué hacer. <strong>Añadir a la mía</strong> es lo recomendado: conserva tu lista y suma las personas y regalos que falten. Sustituir borra tu lista actual y se queda solo con la recibida.</p>
+    <div class="row"><button class="btn" id="impAdd">Añadir a la mía</button><button class="btn btn2" id="impSwap">Sustituir mi lista</button><button class="btn btn2" id="impNo">Descartar</button></div>
+  </div>`;
+  const clear=()=>{shared.innerHTML="";history.replaceState(null,"",location.pathname+location.search)};
+  $("impAdd").addEventListener("click",()=>{
+    const r=mergeReg(pers);
+    save();render();clear();
+    const partes=[];
+    if(r.addedP)partes.push(`${r.addedP} ${pl(r.addedP,"persona","personas")}`);
+    if(r.addedG)partes.push(`${r.addedG} ${pl(r.addedG,"regalo","regalos")}`);
+    if(r.noCabP||r.noCabG){
+      const fuera=[];
+      if(r.noCabP)fuera.push(`${r.noCabP} ${pl(r.noCabP,"persona","personas")} (tope de ${CAPP})`);
+      if(r.noCabG)fuera.push(`${r.noCabG} ${pl(r.noCabG,"regalo","regalos")} (tope de ${CAPG} por persona)`);
+      toast(`${partes.length?`Añadidos ${partes.join(" y ")}; `:""}no han cabido ${fuera.join(" y ")}`);
+    }
+    else toast(partes.length?`Añadidos ${partes.join(" y ")}. Tu lista sigue intacta.`:"Ya estaba todo; no se ha tocado nada");
+  });
+  $("impSwap").addEventListener("click",()=>{
+    if(!state.per.length||confirm("Vas a borrar tu lista actual y quedarte solo con la recibida. ¿Seguro?")){
+      state.per=pers.map(p=>({...p,id:uid(),g:p.g.map(g=>({...g,id:uid()}))}));
+      save();render();clear();toast("Lista sustituida");
+    }
+  });
+  $("impNo").addEventListener("click",()=>{clear();toast("Descartada; tu lista no ha cambiado")});
+}
+
+// ---- instalación PWA ----
+let deferred=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("installBtn").hidden=false});
+$("installBtn").addEventListener("click",async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$("installBtn").hidden=true}});
+
+// ---- SW ----
+if("serviceWorker" in navigator&&location.protocol==="https:"){
+  navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+
+load();setup();setupShare();importHash();render();
+})();
+</script>
+</body>
+</html>
