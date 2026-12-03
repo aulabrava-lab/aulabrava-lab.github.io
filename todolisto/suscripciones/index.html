@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Suscripciones y cuotas: ve cuánto pagas al mes, por Aulabrava</title>
+<meta name="description" content="Anota Netflix, el gimnasio, el móvil y todas tus cuotas, y ve cuánto suman al mes y al año. Aviso del próximo cobro. Gratis, sin registro y sin que nada salga de tu dispositivo.">
+<meta name="theme-color" content="#0f5c5c">
+<link rel="canonical" href="https://aulabrava-lab.github.io/todolisto/suscripciones/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230f5c5c'/%3E%3Cpath d='M9 13a7 7 0 0 1 12-4' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M23 19a7 7 0 0 1-12 4' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M21 5v5h-5' fill='none' stroke='%23e8643c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M11 27v-5h5' fill='none' stroke='%23e8643c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Suscripciones y cuotas","applicationCategory":"FinanceApplication","operatingSystem":"Cualquiera (navegador)","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Anota tus suscripciones y cuotas fijas y ve cuánto suman al mes y al año, con aviso del próximo cobro. Gratis, sin registro y sin que los datos salgan del dispositivo.","url":"https://aulabrava-lab.github.io/todolisto/suscripciones/","inLanguage":"es"}
+</script>
+<style>
+:root{
+  --bg:#f7f3ea; --card:#ffffff; --ink:#1d2b2b; --muted:#5d6b6a; --line:#e4ddcc;
+  --brand:#0f5c5c; --brand-2:#0b4747; --accent:#e8643c; --accent-soft:#fde6dc;
+  --ok:#27784a; --ok-soft:#e1f3e8; --warn:#b7791f; --warn-soft:#fdf1d6;
+  --shadow:0 1px 2px rgba(20,40,40,.06),0 6px 20px rgba(20,40,40,.07);
+  --r:16px;
+  --font:ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#10191a;--card:#182324;--ink:#eef3f1;--muted:#a3b3b0;--line:#2a3a3b;--brand:#4cc2b5;--brand-2:#7fd8cd;--accent:#ff8a65;--accent-soft:#3a2620;--ok:#5fd08c;--ok-soft:#173326;--warn:#f0c060;--warn-soft:#352b12;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.3)}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 90px}
+
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;height:58px;padding-bottom:0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:1.1rem;letter-spacing:-.01em}
+.logo svg{width:30px;height:30px;flex:none}
+.logo small{display:block;font-weight:600;font-size:.66rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;line-height:1}
+.spacer{flex:1}
+.iconbtn{border:1px solid var(--line);background:var(--card);border-radius:12px;min-width:44px;min-height:40px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:600;font-size:.92rem}
+.iconbtn[hidden]{display:none}
+.iconbtn:hover{border-color:var(--brand)}
+
+.hero{padding:26px 0 4px;text-align:center}
+.hero .em{font-size:3rem;display:block;margin-bottom:8px}
+.hero h1{font-size:clamp(1.7rem,5.6vw,2.4rem);line-height:1.12;margin:0 0 10px;letter-spacing:-.02em}
+.hero p{color:var(--muted);margin:0 auto;max-width:480px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;margin:16px 0}
+.card h2{font-size:1.05rem;margin:0 0 4px}
+.card .hint{color:var(--muted);font-size:.88rem;margin:0 0 12px}
+
+.field{margin:10px 0}
+.field label{display:block;font-weight:600;font-size:.88rem;margin:0 0 6px}
+.field input,.field select{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card);font-size:1.02rem;min-height:48px}
+.field input:focus,.field select:focus{border-color:var(--brand);outline:none}
+.frow{display:flex;gap:10px}
+.frow .field{flex:1;min-width:0}
+.btn{border:0;border-radius:14px;min-height:50px;padding:0 20px;font-weight:700;font-size:1rem;background:var(--brand);color:#fff;width:100%}
+@media (prefers-color-scheme:dark){.btn{color:#07211f}}
+.btn:hover{background:var(--brand-2)}
+.btn2{border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.btn2:hover{border-color:var(--brand)}
+
+.sub{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:var(--card);display:flex;align-items:center;gap:12px}
+.sub .info{flex:1;min-width:0}
+.sub .info b{font-size:1.05rem;font-weight:800;display:block;line-height:1.25}
+.sub .info span{color:var(--muted);font-size:.85rem;display:block}
+.sub .acts{display:flex;gap:8px;flex:none}
+.minibtn{border:1px solid var(--line);background:var(--card);border-radius:10px;min-width:44px;min-height:40px;padding:0 10px;font-size:.88rem;font-weight:600;color:var(--muted)}
+.minibtn:hover{color:var(--brand);border-color:var(--brand)}
+.minibtn.pay{color:var(--ok);border-color:var(--ok);background:var(--ok-soft)}
+.minibtn.pay:hover{background:var(--ok);color:#fff}
+.minibtn.del:hover{color:var(--accent);border-color:var(--accent)}
+.chip{flex:none;border-radius:999px;padding:5px 12px;font-size:.78rem;font-weight:800;border:1.5px solid;min-height:40px;display:inline-flex;align-items:center}
+.chip.ok{color:var(--ok);border-color:var(--ok);background:var(--ok-soft)}
+.chip.pronto{color:#8a5a12;border-color:#8a5a12;background:var(--warn-soft)}
+.chip.hoy{color:#fff;border-color:#c2401b;background:#c2401b}
+.chip.pasada{color:var(--muted);border-color:var(--line);background:var(--bg)}
+
+.totales{display:flex;gap:10px;margin:16px 0}
+.tot{flex:1;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:14px;text-align:center}
+.tot b{font-size:1.35rem;display:block;letter-spacing:-.01em}
+.tot span{color:var(--muted);font-size:.82rem;font-weight:600}
+
+.sharebox{display:none;margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+.sharebox.open{display:block}
+.sharebox textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px;font-size:.85rem;min-height:70px;background:var(--bg);color:var(--ink);resize:vertical}
+.sharebox .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.sharebox .row .btn,.sharebox .row .btn2{width:auto;flex:1;min-width:130px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+
+.aviso{border:1.5px solid var(--warn);background:var(--warn-soft);border-radius:12px;padding:10px 12px;font-size:.88rem;margin:0 0 12px}
+.banner{border:1.5px solid var(--warn);background:var(--warn-soft);border-radius:var(--r);padding:16px;margin:16px 0}
+.banner h2{margin:0 0 4px;font-size:1.02rem}
+.banner p{margin:0 0 12px;font-size:.92rem}
+.banner .row{display:flex;gap:8px;flex-wrap:wrap}
+.banner .row .btn,.banner .row .btn2{width:auto;flex:1;min-width:150px}
+
+footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;text-align:center}
+footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+footer p{margin:6px 0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-size:.92rem;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="./">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0f5c5c"/><path d="M9 13a7 7 0 0 1 12-4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M23 19a7 7 0 0 1-12 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M21 5v5h-5" fill="none" stroke="#e8643c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 27v-5h5" fill="none" stroke="#e8643c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Suscripciones y cuotas<small>por Aulabrava</small></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="iconbtn" id="installBtn" hidden>Instalar</button>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="em" aria-hidden="true">💳</span>
+    <h1>¿Cuánto te cobran al mes?</h1>
+    <p>Netflix, el gimnasio, el móvil, el alquiler… Anótalas todas y ve cuánto suman al mes y al año, con aviso del próximo cobro. Sin registros: todo queda en el dispositivo.</p>
+  </div>
+
+  <div id="shared"></div>
+
+  <section class="card">
+    <h2 id="formTitle">Añadir suscripción o cuota</h2>
+    <p class="hint">El nombre, lo que te cobran y cada cuándo. La fecha es la del próximo cargo.</p>
+    <form id="subForm" autocomplete="off">
+      <div class="field">
+        <label for="fNom">Nombre</label>
+        <input id="fNom" required maxlength="40" placeholder="Netflix, gimnasio, seguro del coche…">
+      </div>
+      <div class="frow">
+        <div class="field">
+          <label for="fPre">Importe (€)</label>
+          <input id="fPre" required inputmode="decimal" maxlength="10" placeholder="12,99">
+        </div>
+        <div class="field">
+          <label for="fFre">Cada</label>
+          <select id="fFre">
+            <option value="semanal">semana</option>
+            <option value="mensual" selected>mes</option>
+            <option value="trimestral">trimestre</option>
+            <option value="anual">año</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="fDia">Próximo cobro</label>
+        <input id="fDia" required type="date">
+      </div>
+      <div class="field">
+        <label for="fNota">Nota (opcional)</label>
+        <input id="fNota" maxlength="60" placeholder="Plan familiar, lo paga mamá…">
+      </div>
+      <button class="btn" type="submit" id="addBtn">Añadir cuota</button>
+      <button class="btn btn2" type="button" id="cancelBtn" hidden style="margin-top:8px">Cancelar edición</button>
+    </form>
+  </section>
+
+  <div class="totales" id="totales" hidden>
+    <div class="tot"><b id="totMes">0 €</b><span>al mes (de media)</span></div>
+    <div class="tot"><b id="totAno">0 €</b><span>al año</span></div>
+  </div>
+
+  <section id="listSec"></section>
+
+  <section class="card" id="shareCard" hidden>
+    <h2>Pasar la lista a otro dispositivo o persona</h2>
+    <p class="hint">Por ejemplo, para tenerla también en la tablet o para que tu pareja vea las cuotas de casa. No se sube nada a ningún servidor.</p>
+    <p class="aviso"><strong>Aviso de privacidad:</strong> el enlace lleva dentro los nombres, los importes y las fechas tal cual. Cualquiera que tenga el enlace completo puede leerlos: compártelo solo con quien corresponda.</p>
+    <button class="btn btn2" id="shareBtn">Crear enlace para compartir</button>
+    <div class="sharebox" id="shareBox">
+      <textarea id="shareUrl" readonly rows="3" aria-label="Enlace para compartir"></textarea>
+      <div class="row">
+        <button class="btn" id="copyBtn">Copiar enlace</button>
+        <a class="btn2 btn" id="waBtn" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Una herramienta gratuita de <a href="../">Aulabrava</a>. Tus cuotas se guardan solo en este dispositivo.</p>
+    <p>Los totales son orientativos: las cuotas semanales cuentan 52 semanas al año y cada banco aplica su propio redondeo.</p>
+    <p>Más de Aulabrava: <a href="../">Todo Listo</a> · <a href="../listas/">Listas listas para usar</a> · <a href="../compra/">Compra Lista</a> · <a href="../amigo/">Amigo Invisible</a> · <a href="../calendario/">Calendario del cole</a> · <a href="../turnos/">Mis Turnos</a> · <a href="../gastos/">Gastos compartidos</a> · <a href="../propositos/">Rachas 2027</a> · <a href="../pastillero/">Pastillero</a> · <a href="../tareas/">Tareas del hogar</a> · <a href="../cumples/">Cumpleaños</a> · <a href="../bebe/">Tomas del bebé</a> · <a href="../invitados/">Invitados</a> · <a href="../regalos/">Lista de regalos</a> · <a href="../super/">Comparador del súper</a> · <a href="../plantas/">Riego de plantas</a></p>
+  </footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(()=>{
+"use strict";
+const $=id=>document.getElementById(id);
+const LS="suscripciones-v1";
+const FREQS={semanal:{n:"semana",meses:0,dias:7,alMes:52/12},mensual:{n:"mes",meses:1,dias:0,alMes:1},trimestral:{n:"trimestre",meses:3,dias:0,alMes:1/3},anual:{n:"año",meses:12,dias:0,alMes:1/12}};
+const MESES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const CAPS=60;
+const RE_NUM=/^\d+([.,]\d+)?$/;
+let state={subs:[]};
+let editId=null;
+
+// ---- utilidades ----
+function pad(n){return String(n).padStart(2,"0")}
+function iso(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function todayISO(){return iso(new Date())}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function b64e(obj){return btoa(unescape(encodeURIComponent(JSON.stringify(obj)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function b64d(s){try{let b=s.replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";return JSON.parse(decodeURIComponent(escape(atob(b))))}catch(e){return null}}
+function normNom(s){return s.trim().toLowerCase().normalize("NFD").replace(/\p{M}/gu,"").replace(/\s+/g," ")}
+function euros(n){return n.toLocaleString("es-ES",{minimumFractionDigits:0,maximumFractionDigits:2})+" €"}
+function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("show"),2400)}
+
+// ---- fechas y dinero ----
+// último día del mes (m: 0-11)
+function ultimoDia(y,m){return new Date(y,m+1,0).getDate()}
+// suma meses conservando el día; si no cabe, se queda en el último día del mes
+function addMeses(fecha,meses){
+  const p=fecha.split("-").map(Number);
+  const total=(p[1]-1)+meses;
+  const y=p[0]+Math.floor(total/12);
+  const m=((total%12)+12)%12;
+  const dia=Math.min(p[2],ultimoDia(y,m));
+  return iso(new Date(y,m,dia));
+}
+function siguiente(fecha,f){
+  const fq=FREQS[f];
+  if(fq.dias){
+    const p=fecha.split("-").map(Number);
+    const d=new Date(p[0],p[1]-1,p[2]+fq.dias);
+    return iso(d);
+  }
+  return addMeses(fecha,fq.meses);
+}
+// marca como pagada: avanza periodos hasta que el próximo cobro quede hoy o en futuro
+function avanzaHastaFuturo(s,hoy){
+  let guard=0;
+  do{s.d=siguiente(s.d,s.f)}while(diasHasta(s.d,hoy)<0&&++guard<500);
+  return s.d;
+}
+// días hasta la fecha (fechas locales al mediodía para esquivar el cambio de hora)
+function diasHasta(fecha,hoy){
+  const a=fecha.split("-").map(Number), b=hoy.split("-").map(Number);
+  return Math.round((new Date(a[0],a[1]-1,a[2],12)-new Date(b[0],b[1]-1,b[2],12))/86400000);
+}
+function fmtFecha(fecha){const p=fecha.split("-");return `${+p[2]} ${MESES[+p[1]-1]}`}
+// fecha real: round-trip con Date para rechazar 30 de febrero y similares
+function validFecha(f){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(f||""))return false;
+  const p=f.split("-").map(Number);
+  const d=new Date(p[0],p[1]-1,p[2]);
+  return d.getFullYear()===p[0]&&d.getMonth()===p[1]-1&&d.getDate()===p[2];
+}
+function normSub(s){
+  if(!s||typeof s.n!=="string")return null;
+  const n=s.n.trim().slice(0,40); if(!n)return null;
+  const p=typeof s.p==="number"&&isFinite(s.p)&&s.p>0&&s.p<=99999?Math.round(s.p*100)/100:null;
+  if(p===null)return null;
+  const f=FREQS[s.f]?s.f:"mensual";
+  const d=validFecha(s.d)?s.d:todayISO();
+  const o=typeof s.o==="string"?s.o.trim().slice(0,60):"";
+  return {id:typeof s.id==="string"&&s.id?s.id.slice(0,24):uid(), n, p, f, d, o};
+}
+function alMes(s){return s.p*FREQS[s.f].alMes}
+
+function save(){try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}}
+function load(){try{const r=localStorage.getItem(LS);if(r){const o=JSON.parse(r);if(o&&Array.isArray(o.subs))state.subs=o.subs.map(normSub).filter(Boolean).slice(0,CAPS)}}catch(e){}}
+
+// ---- render ----
+function chipPara(s,hoy){
+  const d=diasHasta(s.d,hoy);
+  if(d<0)return {cls:"pasada",txt:"Pasada"};
+  if(d===0)return {cls:"hoy",txt:"Hoy"};
+  if(d===1)return {cls:"pronto",txt:"Mañana"};
+  if(d<=3)return {cls:"pronto",txt:`En ${d} días`};
+  return {cls:"ok",txt:`En ${d} días`};
+}
+function render(){
+  const hoy=todayISO();
+  const orden=[...state.subs].sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:normNom(a.n)<normNom(b.n)?-1:1);
+  const has=orden.length>0;
+  $("totales").hidden=!has;
+  $("shareCard").hidden=!has;
+  if(!has){$("listSec").innerHTML="";return}
+  const tm=orden.reduce((a,s)=>a+alMes(s),0);
+  $("totMes").textContent=euros(tm);
+  $("totAno").textContent=euros(tm*12);
+  $("listSec").innerHTML=orden.map(s=>{
+    const c=chipPara(s,hoy);
+    const meta=`${euros(s.p)} al ${FREQS[s.f].n} · próximo: ${fmtFecha(s.d)}${s.o?` · ${esc(s.o)}`:""}`;
+    return `<article class="sub">
+      <span class="chip ${c.cls}">${c.txt}</span>
+      <div class="info"><b>${esc(s.n)}</b><span>${meta}</span></div>
+      <div class="acts">
+        <button class="minibtn pay" data-pay="${s.id}" aria-label="Marcar ${esc(s.n)} como pagada">✓</button>
+        <button class="minibtn" data-edit="${s.id}" aria-label="Editar ${esc(s.n)}">Editar</button>
+        <button class="minibtn del" data-del="${s.id}" aria-label="Quitar ${esc(s.n)}">Quitar</button>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+// ---- formulario ----
+function setModoEdicion(s){
+  editId=s?s.id:null;
+  $("formTitle").textContent=s?"Editar suscripción o cuota":"Añadir suscripción o cuota";
+  $("addBtn").textContent=s?"Guardar cambios":"Añadir cuota";
+  $("cancelBtn").hidden=!s;
+  if(s){
+    $("fNom").value=s.n;
+    $("fPre").value=String(s.p).replace(".",",");
+    $("fFre").value=s.f;
+    $("fDia").value=s.d;
+    $("fNota").value=s.o||"";
+    $("fNom").focus();
+  }else{
+    $("subForm").reset();
+  }
+}
+function leeImporte(txt){
+  const v=txt.trim();
+  if(!RE_NUM.test(v))return null;
+  const n=+v.replace(",",".");
+  return n>0&&n<=99999&&isFinite(n)?Math.round(n*100)/100:null;
+}
+function setupForm(){
+  $("cancelBtn").addEventListener("click",()=>setModoEdicion(null));
+  $("subForm").addEventListener("submit",e=>{
+    e.preventDefault();
+    const n=$("fNom").value.trim();
+    const p=leeImporte($("fPre").value);
+    const f=$("fFre").value;
+    const d=$("fDia").value;
+    const o=$("fNota").value.trim().slice(0,60);
+    if(!n){toast("Ponle un nombre");return}
+    if(p===null){toast("Importe no válido: solo números, con punto o coma");return}
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(d)){toast("Falta la fecha del próximo cobro");return}
+    const dupe=state.subs.some(x=>normNom(x.n)===normNom(n)&&x.id!==editId);
+    if(dupe){toast("Ya tienes una cuota con ese nombre");return}
+    if(editId){
+      const s=state.subs.find(x=>x.id===editId);
+      if(s){Object.assign(s,{n:n.slice(0,40),p,f,d,o});save();render();setModoEdicion(null);toast("Cambios guardados")}
+      return;
+    }
+    if(state.subs.length>=CAPS){toast(`Máximo ${CAPS} cuotas`);return}
+    state.subs.push({id:uid(),n:n.slice(0,40),p,f,d,o});
+    save();render();
+    e.target.reset();
+    toast("Cuota añadida");
+  });
+}
+function setupList(){
+  $("listSec").addEventListener("click",e=>{
+    const pay=e.target.closest("[data-pay]");
+    if(pay){
+      const s=state.subs.find(x=>x.id===pay.dataset.pay);
+      if(s){
+        avanzaHastaFuturo(s,todayISO());
+        save();render();
+        toast(`Próximo cobro: ${fmtFecha(s.d)}`);
+      }
+      return;
+    }
+    const ed=e.target.closest("[data-edit]");
+    if(ed){
+      const s=state.subs.find(x=>x.id===ed.dataset.edit);
+      if(s){setModoEdicion(s);window.scrollTo({top:0,behavior:"smooth"})}
+      return;
+    }
+    const del=e.target.closest("[data-del]");
+    if(del){
+      const s=state.subs.find(x=>x.id===del.dataset.del);
+      if(s&&confirm(`¿Quitar "${s.n}" de la lista?`)){
+        state.subs=state.subs.filter(x=>x.id!==s.id);
+        if(editId===s.id)setModoEdicion(null);
+        save();render();
+      }
+    }
+  });
+}
+
+// ---- compartir ----
+function setupShare(){
+  const base="https://aulabrava-lab.github.io/todolisto/suscripciones/";
+  $("shareBtn").addEventListener("click",()=>{
+    const todas=state.subs.map(s=>({n:s.n,p:s.p,f:s.f,d:s.d,o:s.o}));
+    let caben=todas;
+    while(caben.length&&`${base}#s=${b64e({s:caben})}`.length>8000){
+      caben=caben.slice(0,-1);
+    }
+    if(!caben.length){toast("La lista es muy larga para un enlace");return}
+    const fuera=todas.length-caben.length;
+    const url=`${base}#s=${b64e({s:caben})}`;
+    $("shareUrl").value=url;
+    let aviso="";
+    if(fuera)aviso=` No han cabido ${fuera} cuota${fuera===1?"":"s"}: el enlace lleva solo las ${caben.length} primeras.`;
+    $("waBtn").href="https://wa.me/?text="+encodeURIComponent("Te paso la lista de cuotas. Ojo: el enlace lleva dentro los datos (nombres, importes y fechas), compártelo solo con quien corresponda. Para usarlo, ábrelo y elige «Añadir a las mías»: "+url);
+    $("shareBox").classList.add("open");
+    if(fuera)toast(aviso.trim());
+  });
+  $("copyBtn").addEventListener("click",async()=>{
+    try{await navigator.clipboard.writeText($("shareUrl").value);toast("Enlace copiado")}catch(e){$("shareUrl").select();document.execCommand("copy");toast("Enlace copiado")}
+  });
+}
+function mergeSubs(nuevas){
+  let added=0,noCab=0;
+  for(const s of nuevas){
+    if(state.subs.some(x=>normNom(x.n)===normNom(s.n)))continue;
+    if(state.subs.length>=CAPS){noCab++;continue}
+    s.id=uid();state.subs.push(s);added++;
+  }
+  return {added,noCab};
+}
+function importHash(){
+  const h=location.hash||"";const m=h.match(/#s=([A-Za-z0-9_-]+)/);if(!m)return;
+  const o=b64d(m[1]);
+  const subs=o&&Array.isArray(o.s)?o.s.map(normSub).filter(Boolean).slice(0,CAPS):[];
+  const clear=()=>{$("shared").innerHTML="";history.replaceState(null,"",location.pathname+location.search)};
+  if(!subs.length){toast("El enlace no se ha podido leer");clear();return}
+  const shared=$("shared");
+  shared.innerHTML=`<div class="banner" role="alert">
+    <h2>Te han pasado una lista de cuotas</h2>
+    <p>Lleva ${subs.length} cuota${subs.length===1?"":"s"}: <strong>${esc(subs.map(x=>x.n).join(", ").slice(0,160))}</strong>.</p>
+    <p>Elige qué hacer. <strong>Añadir a las mías</strong> es lo recomendado: conserva tus cuotas y sus fechas. Sustituir borra tu lista actual y se queda solo con la recibida.</p>
+    <div class="row"><button class="btn" id="impAdd">Añadir a las mías</button><button class="btn btn2" id="impSwap">Sustituir mi lista</button><button class="btn btn2" id="impNo">Descartar</button></div>
+  </div>`;
+  $("impAdd").addEventListener("click",()=>{
+    const r=mergeSubs(subs);
+    save();render();clear();
+    const a=r.added===1?"Añadida 1":`Añadidas ${r.added}`;
+    if(r.noCab)toast(`${a}; no ${r.noCab===1?"ha":"han"} cabido ${r.noCab} (máximo ${CAPS})`);
+    else toast(r.added?`${a}. Tu lista sigue intacta.`:"Ya las tenías todas; no se ha tocado nada");
+  });
+  $("impSwap").addEventListener("click",()=>{
+    if(!state.subs.length||confirm("Vas a borrar tu lista actual y quedarte solo con la recibida. ¿Seguro?")){
+      state.subs=subs;save();render();clear();toast("Lista sustituida");
+    }
+  });
+  $("impNo").addEventListener("click",()=>{clear();toast("Descartada; tu lista no ha cambiado")});
+}
+
+// ---- refresco al volver a primer plano (cambio de día) ----
+let lastToday=todayISO();
+function refresh(){
+  const h=todayISO();
+  if(h!==lastToday){lastToday=h;render()}
+}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")refresh()});
+window.addEventListener("focus",refresh);
+
+// ---- instalación PWA ----
+let deferred=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("installBtn").hidden=false});
+$("installBtn").addEventListener("click",async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$("installBtn").hidden=true}});
+
+// ---- SW ----
+if("serviceWorker" in navigator&&location.protocol==="https:"){
+  navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+
+load();setupForm();setupList();setupShare();importHash();render();
+})();
+</script>
+</body>
+</html>
