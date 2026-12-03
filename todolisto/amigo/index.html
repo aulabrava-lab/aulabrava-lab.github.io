@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Amigo Invisible: sorteo secreto con enlaces para WhatsApp, por Aulabrava</title>
+<meta name="description" content="Organiza el amigo invisible sin apps ni registros: apunta los nombres, marca quién no puede regalar a quién y reparte un enlace secreto a cada uno. Gratis y sin que nada salga de tu dispositivo.">
+<meta name="theme-color" content="#0f5c5c">
+<link rel="canonical" href="https://aulabrava-lab.github.io/todolisto/amigo/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230f5c5c'/%3E%3Crect x='7' y='14' width='18' height='12' rx='2.5' fill='none' stroke='%23fff' stroke-width='2.2'/%3E%3Cpath d='M16 14v12M7 19.5h18' stroke='%23fff' stroke-width='2.2'/%3E%3Cpath d='M16 14c-2.5 0-4.5-1.2-4.5-3s2-2.6 3.4-1.4c.8.7 1.1 2.4 1.1 4.4zm0 0c2.5 0 4.5-1.2 4.5-3s-2-2.6-3.4-1.4c-.8.7-1.1 2.4-1.1 4.4z' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Amigo Invisible","applicationCategory":"LifestyleApplication","operatingSystem":"Cualquiera (navegador)","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Sorteo de amigo invisible con enlaces secretos para repartir por WhatsApp. Gratis, sin registro y sin que los nombres salgan del dispositivo del organizador.","url":"https://aulabrava-lab.github.io/todolisto/amigo/","inLanguage":"es"}
+</script>
+<style>
+:root{
+  --bg:#f7f3ea; --card:#ffffff; --ink:#1d2b2b; --muted:#5d6b6a; --line:#e4ddcc;
+  --brand:#0f5c5c; --brand-2:#0b4747; --accent:#e8643c; --accent-soft:#fde6dc;
+  --ok:#2f8f5b; --ok-soft:#e1f3e8; --warn:#b7791f; --warn-soft:#fdf1d6;
+  --shadow:0 1px 2px rgba(20,40,40,.06),0 6px 20px rgba(20,40,40,.07);
+  --r:16px;
+  --font:ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#10191a;--card:#182324;--ink:#eef3f1;--muted:#a3b3b0;--line:#2a3a3b;--brand:#4cc2b5;--brand-2:#7fd8cd;--accent:#ff8a65;--accent-soft:#3a2620;--ok:#5fd08c;--ok-soft:#173326;--warn:#f0c060;--warn-soft:#352b12;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.3)}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 90px}
+
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;height:58px;padding-bottom:0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:1.1rem;letter-spacing:-.01em}
+.logo svg{width:30px;height:30px;flex:none}
+.logo small{display:block;font-weight:600;font-size:.66rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;line-height:1}
+.spacer{flex:1}
+.iconbtn{border:1px solid var(--line);background:var(--card);border-radius:12px;min-width:44px;height:40px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:600;font-size:.92rem}
+.iconbtn:hover{border-color:var(--brand)}
+
+.hero{padding:26px 0 4px;text-align:center}
+.hero .em{font-size:3rem;display:block;margin-bottom:8px}
+.hero h1{font-size:clamp(1.7rem,5.6vw,2.4rem);line-height:1.12;margin:0 0 10px;letter-spacing:-.02em}
+.hero p{color:var(--muted);margin:0 auto;max-width:480px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;margin:16px 0}
+.card h2{font-size:1.05rem;margin:0 0 4px}
+.card .hint{color:var(--muted);font-size:.88rem;margin:0 0 12px}
+
+.addrow{display:flex;gap:8px}
+.addrow input{flex:1;border:1.5px solid var(--line);border-radius:14px;padding:13px 16px;background:var(--card);font-size:1.05rem;min-width:0}
+.addrow input:focus{border-color:var(--brand);outline:none}
+.btnadd{border:0;border-radius:14px;padding:0 18px;min-height:50px;font-weight:700;background:var(--brand);color:#fff;font-size:1rem}
+@media (prefers-color-scheme:dark){.btnadd{color:#07211f}}
+.btnadd:hover{background:var(--brand-2)}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:600;font-size:.95rem}
+.chip button{border:0;background:none;color:var(--muted);font-size:1rem;padding:0;line-height:1;min-width:40px;min-height:40px;margin:-8px -12px -8px -2px}
+.chip button:hover{color:#c0392b}
+.chip.pair{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 40%,var(--line));color:var(--accent)}
+
+.exrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.exrow select{flex:1;min-width:120px;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;background:var(--card)}
+.exrow .x{color:var(--muted);font-weight:700}
+
+.optgrid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:520px){.optgrid{grid-template-columns:1fr 1fr 1fr}}
+.optgrid label{display:block;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:4px}
+.optgrid input{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;background:var(--card)}
+
+.btn{border:0;border-radius:14px;padding:13px 20px;min-height:50px;font-weight:700;background:var(--brand);color:#fff;display:inline-flex;gap:8px;align-items:center;justify-content:center;font-size:1rem;text-decoration:none}
+@media (prefers-color-scheme:dark){.btn{color:#07211f}}
+.btn:hover{background:var(--brand-2)}
+.btn.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
+.btn.warn{background:transparent;color:var(--warn);border:1.5px solid var(--warn)}
+.btn.big{width:100%;font-size:1.08rem;padding:16px}
+
+.plist{display:grid;gap:10px;margin:14px 0}
+.prow{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow)}
+.prow .nm{flex:1;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prow .iconbtn{flex:none;height:40px}
+.prow.sent{border-color:var(--ok)}
+.prow.sent .nm::after{content:"✓ enviado";color:var(--ok);font-size:.78rem;margin-left:8px;font-weight:600}
+
+.foot{margin-top:36px;color:var(--muted);font-size:.86rem;border-top:1px solid var(--line);padding-top:16px}
+.foot p{margin:6px 0}
+
+/* reveal */
+.reveal{text-align:center;padding:40px 0 10px}
+.reveal .em{font-size:3.4rem;display:block;margin-bottom:14px}
+.reveal h1{font-size:1.5rem;margin:0 0 8px}
+.reveal .who{font-size:clamp(2.2rem,9vw,3.4rem);font-weight:800;letter-spacing:-.02em;color:var(--brand);margin:14px 0;line-height:1.1}
+.reveal .ev{color:var(--muted);margin:10px 0 0}
+.giftbtn{margin:26px auto 0;display:inline-flex}
+.hidden-who{display:none}
+.shown .hidden-who{display:block}
+.shown .pre-reveal{display:none}
+
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:600;font-size:.95rem;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50;max-width:88vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.err{background:var(--warn-soft);border:1px solid var(--warn);color:var(--warn);border-radius:12px;padding:10px 14px;font-size:.92rem;margin:10px 0;display:none}
+.err.show{display:block}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="https://aulabrava-lab.github.io/todolisto/">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0f5c5c"/><rect x="7" y="14" width="18" height="12" rx="2.5" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M16 14v12M7 19.5h18" stroke="#fff" stroke-width="2.2"/><path d="M16 14c-2.5 0-4.5-1.2-4.5-3s2-2.6 3.4-1.4c.8.7 1.1 2.4 1.1 4.4zm0 0c2.5 0 4.5-1.2 4.5-3s-2-2.6-3.4-1.4c-.8.7-1.1 2.4-1.1 4.4z" fill="none" stroke="#fff" stroke-width="2"/></svg>
+    <span>Amigo Invisible<small>por Aulabrava</small></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="iconbtn" id="btnInstall" hidden>Instalar</button>
+</div></header>
+
+<main class="wrap" id="main"></main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+'use strict';
+const APP = 'https://aulabrava-lab.github.io/todolisto/amigo/';
+const KEY = 'amigo-invisible-v1';
+const main = document.getElementById('main');
+let mem = null;
+function esc(s){ return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+
+/* ---------- estado ---------- */
+let state = (function(){ try { return JSON.parse(localStorage.getItem(KEY)) || null; } catch(e){ return mem; } })()
+  || { names: [], excl: [], price: '', date: '', place: '', pairs: null, sent: {} };
+function save(){ const s = JSON.stringify(state); try { localStorage.setItem(KEY, s); } catch(e){ mem = state; } }
+
+/* ---------- sorteo: derangement con exclusiones ---------- */
+function draw(names, excl){
+  const ex = new Set();
+  excl.forEach(([a, b]) => { ex.add(a + '|' + b); ex.add(b + '|' + a); });
+  const targets = names.slice();
+  /* intentos aleatorios primero */
+  for (let t = 0; t < 800; t++) {
+    for (let i = targets.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [targets[i], targets[j]] = [targets[j], targets[i]];
+    }
+    let ok = true;
+    for (let i = 0; i < names.length; i++) {
+      if (targets[i] === names[i] || ex.has(names[i] + '|' + targets[i])) { ok = false; break; }
+    }
+    if (ok) { const r = {}; names.forEach((n, i) => r[n] = targets[i]); return r; }
+  }
+  /* respaldo: backtracking determinista */
+  const order = names.slice().sort((a, b) =>
+    names.filter(n => n === b || ex.has(b + '|' + n)).length - names.filter(n => n === a || ex.has(a + '|' + n)).length);
+  const used = new Set(), res = {};
+  function bt(k){
+    if (k === order.length) return true;
+    const who = order[k];
+    const opts = names.filter(n => n !== who && !used.has(n) && !ex.has(who + '|' + n));
+    for (let i = opts.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]]; }
+    for (const t of opts) { res[who] = t; used.add(t); if (bt(k + 1)) return true; used.delete(t); delete res[who]; }
+    return false;
+  }
+  return bt(0) ? res : null;
+}
+
+/* ---------- enlaces secretos ---------- */
+function b64urlEncode(obj){
+  const json = JSON.stringify(obj);
+  const b = btoa(String.fromCharCode(...new TextEncoder().encode(json)));
+  return b.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function b64urlDecode(s){
+  const b = s.replace(/-/g, '+').replace(/_/g, '/');
+  const bin = atob(b + '='.repeat((4 - b.length % 4) % 4));
+  return JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))));
+}
+function linkFor(name){
+  const payload = { n: name, t: state.pairs[name] };
+  const e = {};
+  if (state.price) e.p = state.price;
+  if (state.date) e.f = state.date;
+  if (state.place) e.l = state.place;
+  if (Object.keys(e).length) payload.e = e;
+  return APP + '#/r/' + b64urlEncode(payload);
+}
+function waLink(name){
+  const txt = '🎁 Amigo invisible: aquí tienes tu enlace secreto, ' + name + '. Ábrelo tú solo/a: ' + linkFor(name);
+  return 'https://wa.me/?text=' + encodeURIComponent(txt);
+}
+
+/* ---------- vistas ---------- */
+function viewSetup(){
+  const chips = state.names.map(n =>
+    '<span class="chip">' + esc(n) + '<button data-rm="' + esc(n) + '" aria-label="Quitar a ' + esc(n) + '">✕</button></span>').join('');
+  const pairs = state.excl.map(([a, b], i) =>
+    '<span class="chip pair">' + esc(a) + ' ↔ ' + esc(b) + '<button data-rmpair="' + i + '" aria-label="Quitar esta pareja">✕</button></span>').join('');
+  const opts = state.names.map(n => '<option>' + esc(n) + '</option>').join('');
+  main.innerHTML = `
+  <div class="hero"><span class="em">🎁</span>
+    <h1>El amigo invisible, sin líos</h1>
+    <p>Apunta los nombres, sortea y reparte un enlace secreto a cada uno. Sin registros, sin servidores: los nombres no salen de tu dispositivo.</p>
+  </div>
+  <div class="card">
+    <h2>1 · ¿Quién participa?</h2>
+    <p class="hint">Mínimo 3 personas. Escribe un nombre y pulsa Añadir (o Enter, o pega varios separados por comas).</p>
+    <div class="addrow"><input id="inpName" type="text" autocomplete="off" enterkeyhint="done" placeholder="María, Luis, Carmen..." aria-label="Nombre de quien participa"><button class="btnadd" id="btnAddName">Añadir</button></div>
+    <div class="chips" id="nameChips">${chips}</div>
+  </div>
+  <div class="card">
+    <h2>2 · ¿Quién no puede regalar a quién? <span style="color:var(--muted);font-weight:400;font-size:.85rem">(opcional)</span></h2>
+    <p class="hint">Parejas, hermanos... lo típico: que no se regalen entre ellos.</p>
+    ${state.names.length >= 2 ? `
+    <div class="exrow">
+      <select id="selA" aria-label="Primera persona">${opts}</select><span class="x">↔</span>
+      <select id="selB" aria-label="Segunda persona">${opts}</select>
+      <button class="iconbtn" id="btnAddPair">Añadir</button>
+    </div>` : '<p class="hint">Añade primero al menos 2 participantes.</p>'}
+    <div class="chips">${pairs}</div>
+  </div>
+  <div class="card">
+    <h2>3 · Los detalles <span style="color:var(--muted);font-weight:400;font-size:.85rem">(opcional)</span></h2>
+    <p class="hint">Se los verá cada uno al abrir su enlace.</p>
+    <div class="optgrid">
+      <div><label for="inpPrice">Presupuesto</label><input id="inpPrice" type="text" placeholder="10 €" value="${esc(state.price)}"></div>
+      <div><label for="inpDate">Fecha del intercambio</label><input id="inpDate" type="text" placeholder="24 de diciembre" value="${esc(state.date)}"></div>
+      <div><label for="inpPlace">Lugar</label><input id="inpPlace" type="text" placeholder="Casa de la abuela" value="${esc(state.place)}"></div>
+    </div>
+  </div>
+  <div class="err" id="err"></div>
+  <button class="btn big" id="btnDraw">Sortear 🎲</button>
+  <div class="foot">
+    <p>Una herramienta gratuita de <a href="https://aulabrava-lab.github.io/" rel="noopener">Aulabrava</a>, hermana de <a href="https://aulabrava-lab.github.io/todolisto/">Todo Listo</a> y <a href="https://aulabrava-lab.github.io/todolisto/compra/">Compra Lista</a>.</p>
+    <p>El sorteo se hace en tu dispositivo y cada enlace lleva su resultado dentro: no hay servidor que guarde nada. Si vuelves a sortear, reparte los enlaces nuevos.</p>
+  </div>`;
+
+  const inp = document.getElementById('inpName');
+  const addNames = () => {
+    const parts = inp.value.split(',').map(s => s.trim()).filter(Boolean);
+    let added = 0;
+    parts.forEach(p => {
+      if (state.names.length >= 50) return;
+      if (state.names.some(n => norm(n) === norm(p))) return;
+      state.names.push(p.charAt(0).toUpperCase() + p.slice(1)); added++;
+    });
+    inp.value = '';
+    if (added) { save(); viewSetup(); document.getElementById('inpName').focus(); }
+    else if (parts.length) toast('Ese nombre ya está apuntado');
+  };
+  document.getElementById('btnAddName').addEventListener('click', addNames);
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') addNames(); });
+  main.querySelectorAll('[data-rm]').forEach(b => b.addEventListener('click', () => {
+    const n = b.dataset.rm;
+    state.names = state.names.filter(x => x !== n);
+    state.excl = state.excl.filter(([a, bb]) => a !== n && bb !== n);
+    save(); viewSetup();
+  }));
+  const btnPair = document.getElementById('btnAddPair');
+  if (btnPair) btnPair.addEventListener('click', () => {
+    const a = document.getElementById('selA').value, b = document.getElementById('selB').value;
+    if (a === b) return toast('Elige dos personas distintas');
+    if (state.excl.some(([x, y]) => (x === a && y === b) || (x === b && y === a))) return toast('Esa pareja ya está apuntada');
+    state.excl.push([a, b]); save(); viewSetup();
+  });
+  main.querySelectorAll('[data-rmpair]').forEach(b => b.addEventListener('click', () => {
+    state.excl.splice(+b.dataset.rmpair, 1); save(); viewSetup();
+  }));
+  ['inpPrice', 'inpDate', 'inpPlace'].forEach(id => {
+    document.getElementById(id).addEventListener('input', e => {
+      state[{inpPrice: 'price', inpDate: 'date', inpPlace: 'place'}[id]] = e.target.value; save();
+    });
+  });
+  document.getElementById('btnDraw').addEventListener('click', () => {
+    const err = document.getElementById('err');
+    state.price = document.getElementById('inpPrice').value.trim();
+    state.date = document.getElementById('inpDate').value.trim();
+    state.place = document.getElementById('inpPlace').value.trim();
+    if (state.names.length < 3) { err.textContent = 'Hacen falta al menos 3 participantes.'; err.classList.add('show'); return; }
+    const res = draw(state.names, state.excl);
+    if (!res) { err.textContent = 'Con esas exclusiones no hay sorteo posible. Quita alguna y prueba otra vez.'; err.classList.add('show'); return; }
+    state.pairs = res; state.sent = {}; save();
+    location.hash = '#/enlaces';
+  });
+}
+
+function viewLinks(){
+  if (!state.pairs) { location.hash = ''; return; }
+  const rows = state.names.map(n => `
+    <div class="prow${state.sent[n] ? ' sent' : ''}" data-name="${esc(n)}">
+      <span class="nm">${esc(n)}</span>
+      <button class="iconbtn" data-act="wa">WhatsApp</button>
+      <button class="iconbtn" data-act="copy">Copiar</button>
+    </div>`).join('');
+  main.innerHTML = `
+  <div class="hero"><span class="em">🎉</span>
+    <h1>Sorteo hecho. A repartir enlaces</h1>
+    <p>Cada enlace es secreto y solo enseña a quién le regala esa persona. Envíale a cada uno el suyo por WhatsApp y no abras los de los demás.</p>
+  </div>
+  <div class="plist">${rows}</div>
+  <div class="card">
+    <h2>¿Algo ha salido mal?</h2>
+    <p class="hint">Si alguien pierde su enlace, vuelve a esta página y cópialo otra vez: el sorteo se guarda en este dispositivo.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn warn" id="btnSpoil">Ver el sorteo completo</button>
+      <button class="btn ghost" id="btnAgain">Volver a sortear</button>
+      <button class="btn ghost" id="btnReset">Empezar de cero</button>
+    </div>
+    <div class="err" id="spoilBox"></div>
+  </div>
+  <div class="foot">
+    <p>Una herramienta gratuita de <a href="https://aulabrava-lab.github.io/" rel="noopener">Aulabrava</a>. El sorteo solo vive en este dispositivo.</p>
+  </div>`;
+
+  main.querySelectorAll('.prow').forEach(row => {
+    const n = row.dataset.name;
+    row.querySelector('[data-act="wa"]').addEventListener('click', () => {
+      window.open(waLink(n), '_blank', 'noopener');
+      state.sent[n] = true; save(); row.classList.add('sent');
+    });
+    row.querySelector('[data-act="copy"]').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('🎁 Amigo invisible: tu enlace secreto, ' + n + ': ' + linkFor(n));
+        toast('Enlace de ' + n + ' copiado');
+        state.sent[n] = true; save(); row.classList.add('sent');
+      } catch(e){ toast('No se pudo copiar'); }
+    });
+  });
+  let arm = 0;
+  document.getElementById('btnSpoil').addEventListener('click', () => {
+    const box = document.getElementById('spoilBox');
+    arm++;
+    if (arm === 1) { box.textContent = 'Ojo: esto destripa TODAS las parejas, incluida la tuya. Pulsa otra vez si de verdad lo necesitas.'; box.classList.add('show'); return; }
+    box.classList.remove('show');
+    box.style.display = 'block';
+    box.innerHTML = '<b>Sorteo completo:</b><br>' + state.names.map(n => esc(n) + ' → ' + esc(state.pairs[n])).join('<br>');
+  });
+  document.getElementById('btnAgain').addEventListener('click', () => {
+    const res = draw(state.names, state.excl);
+    if (!res) return toast('Con esas exclusiones no hay sorteo posible');
+    state.pairs = res; state.sent = {}; save();
+    toast('Nuevo sorteo listo: reparte los enlaces NUEVOS'); viewLinks();
+  });
+  document.getElementById('btnReset').addEventListener('click', () => {
+    state = { names: [], excl: [], price: '', date: '', place: '', pairs: null, sent: {} };
+    save(); location.hash = '';
+  });
+}
+
+function viewReveal(data){
+  let p;
+  try { p = b64urlDecode(data); } catch(e) { p = null; }
+  if (!p || !p.n || !p.t) {
+    main.innerHTML = '<div class="reveal"><span class="em">🎁</span><h1>Este enlace no vale</h1><p class="ev">Puede que esté incompleto o sea de un sorteo viejo. Pídele a quien organiza que te lo reenvíe.</p><p style="margin-top:22px"><a class="btn" href="./">Organizar un amigo invisible</a></p></div>';
+    return;
+  }
+  const ev = [];
+  if (p.e && p.e.p) ev.push('Presupuesto: <b>' + esc(p.e.p) + '</b>');
+  if (p.e && p.e.f) ev.push('Intercambio: <b>' + esc(p.e.f) + '</b>');
+  if (p.e && p.e.l) ev.push('Lugar: <b>' + esc(p.e.l) + '</b>');
+  main.innerHTML = `
+  <div class="reveal" id="rev">
+    <span class="em">🎁</span>
+    <div class="pre-reveal">
+      <h1>Hola, ${esc(p.n)}</h1>
+      <p class="ev">Esto es solo para tus ojos. Cuando estés a solas...</p>
+      <button class="btn big giftbtn" id="btnShow">Descubrir a quién le regalo</button>
+    </div>
+    <div class="hidden-who">
+      <h1>${esc(p.n)}, te ha tocado regalar a...</h1>
+      <div class="who">${esc(p.t)}</div>
+      ${ev.length ? '<p class="ev">' + ev.join(' · ') + '</p>' : ''}
+      <p class="ev" style="margin-top:18px">🤫 Que no se te escape. Y si necesitas apuntar ideas de regalo, tienes <a href="https://aulabrava-lab.github.io/todolisto/">Todo Listo</a>.</p>
+    </div>
+  </div>
+  <div class="foot">
+    <p>Sorteo hecho con Amigo Invisible, de <a href="https://aulabrava-lab.github.io/" rel="noopener">Aulabrava</a>. <a href="./">Organiza el tuyo</a>: gratis y sin registro.</p>
+  </div>`;
+  document.getElementById('btnShow').addEventListener('click', () => {
+    document.getElementById('rev').classList.add('shown');
+  });
+}
+
+/* ---------- router ---------- */
+function route(){
+  const h = location.hash;
+  if (h.startsWith('#/r/')) return viewReveal(decodeURIComponent(h.slice(4)));
+  if (h.startsWith('#/enlaces')) return viewLinks();
+  if (state.pairs) return viewLinks();
+  return viewSetup();
+}
+window.addEventListener('hashchange', route);
+
+/* ---------- utilidades ---------- */
+let toastT = null;
+function toast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2400);
+}
+
+let deferredInstall = null;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault(); deferredInstall = e;
+  document.getElementById('btnInstall').hidden = false;
+});
+document.getElementById('btnInstall').addEventListener('click', async () => {
+  if (!deferredInstall) return;
+  deferredInstall.prompt();
+  try { await deferredInstall.userChoice; } catch(e){}
+  deferredInstall = null;
+  document.getElementById('btnInstall').hidden = true;
+});
+window.addEventListener('appinstalled', () => { deferredInstall = null; document.getElementById('btnInstall').hidden = true; });
+
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+
+route();
+</script>
+</body>
+</html>
