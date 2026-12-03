@@ -1,5 +1,5 @@
 /* Amigo Invisible: service worker. Guarda la app en el dispositivo para que funcione sin conexión. */
-const VERSION = 'amigo-invisible-v9';
+const VERSION = 'amigo-invisible-v10';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './icon-180.png'];
 
 self.addEventListener('install', e => {
