@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de gastos compartidos: quién debe a quién | Aulabrava</title>
+<meta name="description" content="Divide gastos de viajes, pisos o cenas entre amigos. Apunta quién pagó cada cosa y la calculadora te dice quién debe a quién con el mínimo de transferencias. Gratis, sin registro, compartible por enlace.">
+<link rel="canonical" href="https://aulabrava-lab.github.io/gastos-compartidos/">
+<style>
+body{font-family:system-ui,Segoe UI,Roboto,sans-serif;margin:0;background:#f6f7f9;color:#1d2433}
+header,main,footer{max-width:820px;margin:auto;padding:16px}
+h1{font-size:1.6rem;margin:.2em 0}h2{font-size:1.05rem;margin:.2em 0 .5em}.sub,.note{color:#556;font-size:.85rem}
+.card{background:#fff;border-radius:10px;padding:14px;margin:12px 0;box-shadow:0 1px 3px #0002}
+input,select,button{font:inherit;padding:6px 8px;border:1px solid #bbc;border-radius:6px}
+button{background:#1f5fbf;color:#fff;border:0;cursor:pointer}button.sec{background:#e6e9f0;color:#1d2433}
+.row{display:flex;gap:8px;align-items:center;margin:6px 0;flex-wrap:wrap}
+.chips span{display:inline-flex;align-items:center;background:#e6e9f0;border-radius:20px;padding:0 0 0 12px;margin:2px;min-height:40px}
+.chips span button{background:none;color:#c0262d;font-weight:700;min-width:40px;padding:0}.chips span button:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #1f5fbf;outline-offset:2px}
+.ex{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #eef;padding:6px 0;font-size:.92rem}
+.ex button{padding:2px 8px}.pos{color:#1b7a3a}.neg{color:#c0262d}.big{font-weight:700}
+label.ck{margin-right:10px;font-size:.9rem;white-space:nowrap}
+@media print{.noprint{display:none}body{background:#fff}.card{box-shadow:none}}
+input,select,button{min-height:40px;box-sizing:border-box}input[type=checkbox]{min-height:0;width:28px;height:28px;vertical-align:middle}
+#imp{border:2px solid #1f5fbf}
+</style></head><body>
+<header><h1>Gastos compartidos: quién debe a quién</h1>
+<div class="sub">Viajes, pisos, cenas. Sin registro. Lo que apuntas va en el enlace que compartes, no en un servidor; solo el email del formulario de aviso sale a un servidor.</div></header>
+<main>
+<div class="card noprint" id="imp" hidden></div>
+<div class="card noprint"><h2>1. Personas</h2><div class="chips" id="pp"></div>
+<div class="row"><input id="pn" placeholder="Nombre" maxlength="40"><button id="pa">Añadir</button></div></div>
+<div class="card noprint"><h2>2. Gasto</h2>
+<div class="row"><input id="ed" placeholder="Concepto (cena, gasolina...)" style="flex:1;min-width:160px"><input id="ea" type="number" min="0.01" max="1000000" step="0.01" inputmode="decimal" placeholder="Importe €" style="width:110px"></div>
+<div class="row">Pagó <select id="ep"></select></div>
+<div class="row" id="es"></div>
+<div class="row"><button id="eadd">Añadir gasto</button></div><div class="note" id="err"></div></div>
+<div class="card"><h2>Gastos</h2><div id="ex"></div><div class="row"><span>Total</span><span class="big" id="tot">0,00 €</span></div></div>
+<div class="card"><h2>Saldos</h2><div id="bal"></div></div>
+<div class="card"><h2>Cómo saldar</h2><div id="set"></div></div>
+<div class="card noprint"><div class="row"><button id="sh">Copiar enlace para compartir</button><button class="sec" id="prt">Imprimir</button><button class="sec" id="rst">Empezar de cero</button></div>
+<div class="note" id="shm">El enlace contiene todos los datos de este reparto. Quien lo abra ve los nombres y gastos, así que compártelo solo con el grupo.</div></div>
+<div class="card note">Los repartos se hacen en céntimos. Si el importe no se divide exacto, el céntimo sobrante va a las primeras personas de la lista que participan. La calculadora es orientativa y no sustituye a un acuerdo entre las personas.</div>
+<div class="card noprint"><b>¿Quieres que te avisemos cuando añadamos más herramientas de este tipo?</b>
+<form method="post" action="https://formsubmit.co/marcos.iatools@gmail.com">
+<input type="hidden" name="_subject" value="Aulabrava: aviso gastos-compartidos"><input type="hidden" name="_template" value="table"><input type="hidden" name="herramienta" value="gastos-compartidos">
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+<div class="row"><input type="email" name="email" required placeholder="tu@email.com" autocomplete="email" style="flex:1;min-width:200px"><button>Avísame</button></div>
+<label class="note"><input type="checkbox" name="consentimiento" value="si" required style="min-height:0;width:28px;height:28px;vertical-align:middle"> Acepto que Aulabrava use mi email para avisarme de esta herramienta.</label></form>
+<div class="note" style="margin-top:8px">Privacidad: tu email se envía a un servidor externo fuera de la UE (FormSubmit) que nos lo reenvía. Responsable: Aulabrava. Contacto: marcos.iatools@gmail.com. Finalidad: avisarte de esta y otras herramientas gratuitas. Para darte de baja o borrar tu email, escribe a ese contacto con la palabra "baja". Lo que apuntas en la herramienta no se envía.</div></div>
+</main><footer class="note">Aulabrava · herramienta gratuita</footer>
+<script>
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+const fm=c=>(c/100).toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+let S={p:[],e:[]};
+function enc(){return btoa(unescape(encodeURIComponent(JSON.stringify(S))))}
+const MAXP=50,MAXE=500,MAXC=100000000;
+function valid(o){try{if(!o||!Array.isArray(o.p)||!Array.isArray(o.e)||o.p.length>MAXP||o.e.length>MAXE)return null;
+ const p=o.p.map(x=>String(x).trim().slice(0,40));if(new Set(p).size!==p.length||p.some(x=>!x))return null;
+ const e=[];for(const x of o.e){if(!x||!Number.isInteger(x.c)||x.c<1||x.c>MAXC||!Number.isInteger(x.w)||x.w<0||x.w>=p.length||!Array.isArray(x.s)||!x.s.length)return null;
+  const s=x.s;if(!s.every(k=>Number.isInteger(k)&&k>=0&&k<p.length)||new Set(s).size!==s.length)return null;
+  e.push({d:String(x.d).slice(0,80),c:x.c,w:x.w,s:s.slice().sort((a,b)=>a-b)})}
+ return{p,e}}catch(err){return null}}
+let PEND=null;
+const has=x=>x.p.length||x.e.length,tt=x=>x.e.reduce((a,y)=>a+y.c,0);
+function load(){let loc=null;try{loc=valid(JSON.parse(localStorage.getItem('aulabrava_gastos_v1')||'null'))}catch(e){}
+ if(loc)S=loc;
+ const h=location.hash.slice(1);if(!h)return;
+ let inc=null;try{if(h.length<=20000)inc=valid(JSON.parse(decodeURIComponent(escape(atob(h)))))}catch(e){}
+ if(!inc){$('err').textContent='El enlace no es válido o está dañado, no se ha cargado.';history.replaceState(null,'',location.pathname+location.search);return}
+ if(has(S)&&JSON.stringify(S)!==JSON.stringify(inc))PEND=inc;else S=inc}
+function showPend(){const b=$('imp');if(!PEND){b.hidden=true;return}b.hidden=false;
+ b.innerHTML=`<b>Has abierto un enlace con otro reparto</b><div class="note">Enlace: ${PEND.p.length} personas, ${PEND.e.length} gastos, total ${fm(tt(PEND))}. Tu reparto guardado: ${S.p.length} personas, ${S.e.length} gastos, total ${fm(tt(S))}. No se ha cambiado nada todavía.</div>
+ <div class="row"><button type="button" id="ia">Añadir a lo mío</button><button type="button" class="sec" id="is">Sustituir lo mío</button><button type="button" class="sec" id="id">Descartar enlace</button></div>`;
+ $('id').onclick=()=>{PEND=null;history.replaceState(null,'',location.pathname+location.search);sv();R()};
+ $('is').onclick=()=>{if(!confirm('¿Sustituir tu reparto guardado por el del enlace? Se pierde el actual.'))return;S=PEND;PEND=null;sv();R()};
+ $('ia').onclick=()=>{const nz=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim().toUpperCase(),p=S.p.slice(),fus=[],map=PEND.p.map(n=>{let i=p.findIndex(q=>nz(q)===nz(n));if(i<0){p.push(n);i=p.length-1}else fus.push(n+' = '+p[i]);return i});window._fus=fus;
+  if(p.length>MAXP||S.e.length+PEND.e.length>MAXE){$('err').textContent='Juntos superarían el límite de personas o gastos.';return}
+  const e=S.e.concat(PEND.e.map(x=>({d:x.d,c:x.c,w:map[x.w],s:x.s.map(k=>map[k]).sort((a,b)=>a-b)})));
+  const r=valid({p,e});if(!r){$('err').textContent='No se pudieron juntar los repartos.';return}S=r;PEND=null;sv();R();if(window._fus&&window._fus.length)$('err').textContent='Se han fundido personas con el mismo nombre: '+window._fus.join('; ')+'.'}}
+function sv(){try{localStorage.setItem('aulabrava_gastos_v1',JSON.stringify(S))}catch(e){}if(PEND)return;try{const h=enc();if(h.length<=8000)history.replaceState(null,'','#'+h);else history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+function split(c,ids){const n=ids.length,b=Math.floor(c/n),r=c-b*n,o={};ids.forEach((id,i)=>o[id]=b+(i<r?1:0));return o}
+function calc(){const bal=S.p.map(()=>0);S.e.forEach(x=>{if(!S.p[x.w]&&S.p[x.w]!==''||!x.s.length)return;bal[x.w]+=x.c;const sp=split(x.c,x.s);for(const k in sp)bal[k]-=sp[k]});return bal}
+function settle(bal){const d=[],c=[];bal.forEach((v,i)=>{if(v<0)d.push([i,-v]);else if(v>0)c.push([i,v])});
+ d.sort((a,b)=>b[1]-a[1]);c.sort((a,b)=>b[1]-a[1]);const r=[];let i=0,j=0;
+ while(i<d.length&&j<c.length){const m=Math.min(d[i][1],c[j][1]);r.push([d[i][0],c[j][0],m]);d[i][1]-=m;c[j][1]-=m;if(!d[i][1])i++;if(!c[j][1])j++}return r}
+function R(){
+ showPend();
+ $('pp').innerHTML=S.p.map((n,i)=>`<span>${E(n)}<button type="button" class="x" data-i="${i}" aria-label="Quitar a ${E(n)}">×</button></span>`).join('')||'<span class="note">Añade al menos 2 personas</span>';
+ document.querySelectorAll('#pp .x').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(S.e.some(x=>x.w==i||x.s.includes(i))){alert('Esa persona tiene gastos. Borra primero sus gastos.');return}
+  S.p.splice(i,1);S.e.forEach(x=>{if(x.w>i)x.w--;x.s=x.s.map(k=>k>i?k-1:k)});sv();R()});
+ $('ep').innerHTML=S.p.map((n,i)=>`<option value="${i}">${E(n)}</option>`).join('');
+ $('es').innerHTML='Para: '+S.p.map((n,i)=>`<label class="ck"><input type="checkbox" class="sp" value="${i}" checked> ${E(n)}</label>`).join('');
+ $('ex').innerHTML=S.e.map((x,i)=>`<div class="ex"><span>${E(x.d)}<br><span class="note">Pagó ${E(S.p[x.w])} · entre ${x.s.map(k=>E(S.p[k])).join(', ')}</span></span><span>${fm(x.c)} <button class="sec noprint" data-x="${i}">×</button></span></div>`).join('')||'<span class="note">Aún no hay gastos</span>';
+ document.querySelectorAll('#ex button').forEach(b=>b.onclick=()=>{S.e.splice(+b.dataset.x,1);sv();R()});
+ $('tot').textContent=fm(S.e.reduce((a,x)=>a+x.c,0));
+ const bal=calc();
+ $('bal').innerHTML=S.p.map((n,i)=>`<div class="row"><span style="flex:1">${E(n)}</span><span class="${bal[i]>0?'pos':bal[i]<0?'neg':''} big">${bal[i]>0?'le deben ':bal[i]<0?'debe ':''}${fm(Math.abs(bal[i]))}</span></div>`).join('')||'-';
+ const st=settle(bal);
+ $('set').innerHTML=st.length?st.map(t=>`<div class="row">${E(S.p[t[0]])} paga <b>${fm(t[2])}</b> a ${E(S.p[t[1]])}</div>`).join(''):'<span class="note">Todo saldado o sin gastos.</span>';
+}
+$('pa').onclick=()=>{const v=$('pn').value.trim();if(!v)return;if(S.p.includes(v)){alert('Ese nombre ya existe');return}if(S.p.length>=MAXP||PEND){return}S.p.push(v.slice(0,40));$('pn').value='';sv();R()};
+$('pn').onkeydown=e=>{if(e.key==='Enter')$('pa').click()};
+$('eadd').onclick=()=>{const d=$('ed').value.trim()||'Gasto',c=Math.round(parseFloat($('ea').value)*100),w=+$('ep').value,s=[...document.querySelectorAll('.sp:checked')].map(x=>+x.value);
+ if(S.p.length<2){$('err').textContent='Añade al menos 2 personas.';return}
+ if(!(c>0)||c>MAXC){$('err').textContent='Pon un importe mayor que 0 y de hasta 1.000.000 €.';return}
+ if(PEND){$('err').textContent='Decide primero qué hacer con el enlace abierto.';return}
+ if(!s.length){$('err').textContent='Elige entre quién se reparte.';return}
+ $('err').textContent='';S.e.push({d,c,w,s});$('ed').value='';$('ea').value='';sv();R()};
+$('sh').onclick=async()=>{if(PEND){$('shm').textContent='Decide primero qué hacer con el enlace abierto.';return}sv();if(enc().length>8000){$('shm').textContent='Este reparto es demasiado largo para un enlace. Reduce gastos o descárgalo imprimiendo.';return}try{await navigator.clipboard.writeText(location.href);$('shm').textContent='Enlace copiado. Pégalo en el chat del grupo.'}catch(e){prompt('Copia este enlace:',location.href)}};
+$('rst').onclick=()=>{if(confirm('¿Empezar de cero?')){S={p:[],e:[]};sv();R()}};
+$('prt').onclick=()=>print();
+load();R();
+</script></body></html>

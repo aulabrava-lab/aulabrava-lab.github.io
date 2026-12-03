@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planificador de regalos de Reyes con tope de gasto | Aulabrava</title>
+<meta name="description" content="Lista de regalos de Reyes con presupuesto: pon tu tope, apunta para quién, qué y cuánto, marca lo comprado y mira cuánto te queda. Gratis, sin registro.">
+<link rel="canonical" href="https://aulabrava-lab.github.io/regalos-reyes/">
+<style>
+body{font-family:system-ui,Segoe UI,Roboto,sans-serif;margin:0;background:#f6f7f9;color:#1d2433}
+header,main,footer{max-width:860px;margin:auto;padding:16px}
+h1{font-size:1.6rem;margin:.2em 0}.sub,.note{color:#556;font-size:.85rem}
+.card{background:#fff;border-radius:10px;padding:14px;margin:12px 0;box-shadow:0 1px 3px #0002}
+input,button{font:inherit;padding:6px 8px;border:1px solid #bbc;border-radius:6px}
+button{background:#1f5fbf;color:#fff;border:0;cursor:pointer}button.sec{background:#e6e9f0;color:#1d2433}
+.row{display:flex;gap:8px;align-items:center;margin:6px 0;flex-wrap:wrap}
+.g{display:grid;grid-template-columns:40px 1fr 1.4fr 100px 44px;gap:6px;align-items:center;margin:5px 0}
+.g input[type=number]{text-align:right;width:100%;box-sizing:border-box}.g input[type=text]{width:100%;box-sizing:border-box}
+.done input[type=text]{text-decoration:line-through;color:#667}
+.big{font-size:1.2rem;font-weight:700}.over{color:#c0262d}.ok{color:#1b7a3a}
+@media(max-width:560px){.g{grid-template-columns:40px 1fr 90px 44px}.g .what{grid-column:2/4;grid-row:2}}
+@media print{.noprint{display:none}body{background:#fff}.card{box-shadow:none}}
+input,select,button{min-height:40px;box-sizing:border-box}input[type=checkbox]{min-height:0;width:28px;height:28px;vertical-align:middle}
+.g input[type=checkbox]{width:28px;height:28px}.g button{min-width:44px}
+</style></head><body>
+<header><h1>Regalos de Reyes con tope de gasto</h1>
+<div class="sub">Apunta para quién, qué y cuánto. Marca lo comprado. Lo que apuntas se queda en tu navegador; solo el email del formulario de aviso sale a un servidor.</div></header>
+<main>
+<div class="card"><div class="row"><b>Mi tope total</b><input type="number" id="cap" min="0" max="10000000" step="1" placeholder="p. ej. el que tú decidas" style="width:200px;text-align:right"> €</div>
+<div class="row"><span>Previsto: <span class="big" id="pl">0,00 €</span></span><span>Comprado: <span class="big" id="bo">0,00 €</span></span><span>Te queda del tope: <span class="big" id="lf">-</span></span></div>
+<div class="note" id="msg"></div></div>
+<div class="card" id="lst"></div>
+<div class="card noprint"><div class="row"><button id="add">Añadir regalo</button><button class="sec" id="prt">Imprimir</button><button class="sec" id="rst">Vaciar todo</button></div></div>
+<div class="card noprint"><b>¿Quieres que te avisemos antes de las fechas clave de compra?</b>
+<form method="post" action="https://formsubmit.co/marcos.iatools@gmail.com">
+<input type="hidden" name="_subject" value="Aulabrava: aviso regalos-reyes"><input type="hidden" name="_template" value="table"><input type="hidden" name="herramienta" value="regalos-reyes">
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+<div class="row"><input type="email" name="email" required placeholder="tu@email.com" autocomplete="email" style="flex:1;min-width:200px"><button>Avísame</button></div>
+<label class="note"><input type="checkbox" name="consentimiento" value="si" required style="min-height:0;width:28px;height:28px;vertical-align:middle"> Acepto que Aulabrava use mi email para avisarme de esta herramienta.</label></form>
+<div class="note" style="margin-top:8px">Privacidad: tu email se envía a un servidor externo fuera de la UE (FormSubmit) que nos lo reenvía. Responsable: Aulabrava. Contacto: marcos.iatools@gmail.com. Finalidad: avisarte de esta y otras herramientas gratuitas. Para darte de baja o borrar tu email, escribe a ese contacto con la palabra "baja". Lo que apuntas en la herramienta no se envía.</div></div>
+</main><footer class="note">Aulabrava · herramienta gratuita</footer>
+<script>
+const K='aulabrava_reyes_v1';let S={cap:'',g:[{p:'',w:'',c:'',d:false}]};
+try{const o=JSON.parse(localStorage.getItem(K)||'null');
+ if(o&&Array.isArray(o.g)&&o.g.length&&o.g.every(x=>x&&typeof x==='object')&&(o.cap===''||isFinite(+o.cap)))S={cap:String(o.cap),g:o.g.map(x=>({p:String(x.p||''),w:String(x.w||''),c:(x.c===''||isFinite(+x.c))?String(x.c):'',d:!!x.d}))}}catch(e){}
+const $=i=>document.getElementById(i),f=x=>x.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' €',sv=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+function R(){$('cap').value=S.cap;
+ $('lst').innerHTML=S.g.map((x,i)=>`<div class="g ${x.d?'done':''}"><input type="checkbox" data-i="${i}" data-f="d" ${x.d?'checked':''} title="Comprado" aria-label="Comprado: regalo ${i+1}"><input type="text" data-i="${i}" data-f="p" aria-label="Para quién, regalo ${i+1}" placeholder="Para quién" value="${(x.p||'').replace(/"/g,'&quot;')}"><input class="what" type="text" data-i="${i}" data-f="w" aria-label="Qué regalo, regalo ${i+1}" placeholder="Qué regalo" value="${(x.w||'').replace(/"/g,'&quot;')}"><input type="number" min="0" max="10000000" step="0.01" inputmode="decimal" data-i="${i}" data-f="c" aria-label="Precio en euros, regalo ${i+1}" placeholder="€" value="${x.c}"><button class="sec noprint" data-x="${i}" aria-label="Quitar regalo ${i+1}">×</button></div>`).join('');
+ document.querySelectorAll('#lst input').forEach(e=>e.oninput=()=>{const x=S.g[+e.dataset.i];let v=e.type=='checkbox'?e.checked:e.value;if(e.dataset.f==='c'&&v!==''&&(!isFinite(+v)||+v<0||+v>1e7)){v='';e.value=''}x[e.dataset.f]=v;sv();if(e.type=='checkbox')R();else T()});
+ document.querySelectorAll('#lst button').forEach(b=>b.onclick=()=>{if(!confirm('¿Quitar este regalo?'))return;S.g.splice(+b.dataset.x,1);if(!S.g.length)S.g.push({p:'',w:'',c:'',d:false});sv();R()});T()}
+function T(){const pl=S.g.reduce((a,x)=>a+(parseFloat(x.c)||0),0),bo=S.g.reduce((a,x)=>a+(x.d?(parseFloat(x.c)||0):0),0),cap=parseFloat(S.cap);
+ $('pl').textContent=f(pl);$('bo').textContent=f(bo);const lf=$('lf'),m=$('msg');
+ if(isNaN(cap)){lf.textContent='-';lf.className='big';m.textContent='Pon un tope para ver cuánto te queda.'}
+ else{const r=cap-pl;lf.textContent=f(r);lf.className='big '+(r<0?'over':'ok');m.textContent=r<0?'Lo previsto supera tu tope en '+f(-r)+'.':'Lo previsto cabe en tu tope.'}}
+$('cap').oninput=e=>{let v=e.target.value;if(v!==''&&(!isFinite(+v)||+v<0||+v>1e7)){v='';e.target.value=''}S.cap=v;sv();T()};
+$('add').onclick=()=>{S.g.push({p:'',w:'',c:'',d:false});sv();R()};
+$('rst').onclick=()=>{if(confirm('¿Vaciar todo?')){S={cap:'',g:[{p:'',w:'',c:'',d:false}]};sv();R()}};
+$('prt').onclick=()=>print();R();
+</script></body></html>

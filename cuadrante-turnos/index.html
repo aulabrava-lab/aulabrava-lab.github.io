@@ -2,28 +2,31 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cuadrante de turnos mensual gratis | Aulabrava</title>
 <meta name="description" content="Cuadrante de turnos mensual para pequeños negocios: añade personas, pulsa en cada día para cambiar el turno, cuenta horas y exporta a CSV o imprime. Gratis, sin registro, los datos no salen de tu navegador.">
+<link rel="canonical" href="https://aulabrava-lab.github.io/cuadrante-turnos/">
 <style>
 body{font-family:system-ui,Segoe UI,Roboto,sans-serif;margin:0;background:#f6f7f9;color:#1d2433}
 header,main,footer{max-width:1100px;margin:auto;padding:16px}
 h1{font-size:1.6rem;margin:.2em 0}.sub{color:#556}
 .card{background:#fff;border-radius:10px;padding:14px;margin:12px 0;box-shadow:0 1px 3px #0002}
-label{font-size:.85rem;margin-right:10px}input,select,button{font:inherit;padding:6px 8px;border:1px solid #bbc;border-radius:6px}
-button{background:#1f5fbf;color:#fff;border:0;cursor:pointer}button.sec{background:#e6e9f0;color:#1d2433}
-.tw{overflow:auto}table{border-collapse:collapse;font-size:.8rem}
-th,td{border:1px solid #d5d8e0;padding:2px;text-align:center;min-width:30px}
-td.n{text-align:left;min-width:110px;padding:4px 6px;position:sticky;left:0;background:#fff}
-td.c{cursor:pointer;user-select:none}.wk{background:#eef1f7}
-.M{background:#ffe8a3}.T{background:#bfe3ff}.N{background:#c9c3f5}.L{background:#fff}.V{background:#c7efc9}
+label{font-size:.85rem;margin-right:10px}input,select,button{font:inherit;padding:6px 8px;border:1px solid #bbc;border-radius:6px;min-height:40px;box-sizing:border-box}
+input[type=checkbox]{min-height:0;width:28px;height:28px;vertical-align:middle}
+button{background:#1f5fbf;color:#fff;border:0;cursor:pointer;padding:6px 14px}button.sec{background:#e6e9f0;color:#1d2433}
+.row{display:flex;gap:8px;align-items:center;margin:6px 0;flex-wrap:wrap}
+.tw{overflow:auto}table{border-collapse:collapse;font-size:.85rem}
+th,td{border:1px solid #d5d8e0;padding:2px;text-align:center;min-width:40px}
+td.c{cursor:pointer;user-select:none;height:40px;min-width:40px}td.n{text-align:left;min-width:120px;padding:4px 6px;position:sticky;left:0;background:#fff;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wk{background:#eef1f7}.M{background:#ffe8a3}.T{background:#bfe3ff}.N{background:#c9c3f5}.L{background:#fff}.V{background:#c7efc9}
 .legend span{display:inline-block;padding:2px 8px;margin:2px;border-radius:5px;font-size:.8rem}
-.note{font-size:.8rem;color:#556}
-@media print{.noprint{display:none}body{background:#fff}.card{box-shadow:none}}
-</style><link rel="canonical" href="https://aulabrava-lab.github.io/cuadrante-turnos/"><meta property="og:title" content="Cuadrante de turnos mensual gratis | Aulabrava"><meta property="og:description" content="Cuadrante de turnos mensual para pequeños negocios: añade personas, pulsa en cada día para cambiar el turno, cuenta horas y exporta a CSV o imprime. Gratis, sin registro, los datos no salen de tu navegador."><meta property="og:type" content="website"><meta property="og:url" content="https://aulabrava-lab.github.io/cuadrante-turnos/"><meta property="og:image" content="https://aulabrava-lab.github.io/og.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Cuadrante de turnos mensual gratis", "url": "https://aulabrava-lab.github.io/cuadrante-turnos/", "description": "Cuadrante de turnos mensual para pequeños negocios: añade personas, pulsa en cada día para cambiar el turno, cuenta horas y exporta a CSV o imprime. Gratis, sin registro, los datos no salen de tu navegador.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script></head><body>
-<header><div class="sub"><a href="/" style="color:inherit">Aulabrava</a></div><h1>Cuadrante de turnos mensual</h1>
-<div class="sub">Para bares, tiendas, clínicas y pequeños equipos. Gratis, sin registro. Los datos se quedan en tu navegador.</div></header>
+.note{font-size:.8rem;color:#556}.pt{display:none}
+@media print{.noprint{display:none!important}header{display:none}body{background:#fff}.card{box-shadow:none}.pt{display:block;font-weight:700;font-size:1.1rem;margin-bottom:6px}.tw{overflow:visible}td.n{position:static}td.c{height:auto;min-width:0}th,td{min-width:0;font-size:.7rem}}
+</style></head><body>
+<header><h1>Cuadrante de turnos mensual</h1>
+<div class="sub">Para bares, tiendas, clínicas y pequeños equipos. Gratis, sin registro. Lo que apuntas se queda en tu navegador; solo el email del formulario de aviso sale a un servidor.</div></header>
 <main>
+<div class="pt" id="pt"></div>
 <div class="card noprint">
 <label>Mes <input type="month" id="mes"></label>
-<label>Añadir persona <input id="nom" placeholder="Nombre"></label><button id="add">Añadir</button>
+<label>Añadir persona <input id="nom" placeholder="Nombre" maxlength="40"></label><button id="add">Añadir</button>
 <button class="sec" id="del">Quitar última</button>
 <button class="sec" id="csv">Descargar CSV</button>
 <button class="sec" id="prt">Imprimir</button>
@@ -38,39 +41,55 @@ td.c{cursor:pointer;user-select:none}.wk{background:#eef1f7}
 <div class="card tw"><table id="tb"></table></div>
 <div class="card note">Las horas son sumas simples de lo que marcas. No comprueba descansos legales, jornada máxima ni convenio: revisa tu convenio colectivo y la norma laboral vigente en fuentes oficiales (BOE, <a href="https://www.mites.gob.es" rel="noopener">Ministerio de Trabajo</a>) antes de fijar turnos.</div>
 <div class="card noprint"><b>¿Quieres versiones con descansos y festivos por provincia?</b>
-<form id="wl" method="post" action="https://api.web3forms.com/submit"><input type="hidden" name="access_key" value="ec8566a2-997e-42ec-95de-10b1a513db5e"><input type="hidden" name="subject" value="Cuadrante turnos: lista de espera"><input type="checkbox" name="botcheck" style="display:none"><input type="hidden" name="mvp" value="cuadrante-turnos">
-<input type="email" name="email" required placeholder="tu@email.com"> <button>Avísame</button><label style="display:flex;gap:6px;align-items:flex-start;font-size:12px;margin-top:8px"><input type="checkbox" name="privacidad" required style="margin-top:2px"> Acepto la <a href="/privacidad.html">política de privacidad</a>.</label></form>
-<div class="note">Solo usaremos tu email para avisarte de esta herramienta, segun la <a href="/privacidad.html">politica de privacidad</a>. Responsable: contacto de Aulabrava. Puedes pedir la baja en cualquier momento.</div></div>
+<form method="post" action="https://formsubmit.co/marcos.iatools@gmail.com">
+<input type="hidden" name="_subject" value="Aulabrava: aviso cuadrante-turnos"><input type="hidden" name="_template" value="table"><input type="hidden" name="herramienta" value="cuadrante-turnos">
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+<div class="row"><input type="email" name="email" required placeholder="tu@email.com" autocomplete="email" style="flex:1;min-width:200px"><button>Avísame</button></div>
+<label class="note"><input type="checkbox" name="consentimiento" value="si" required style="min-height:0;width:28px;height:28px;vertical-align:middle"> Acepto que Aulabrava use mi email para avisarme de esta herramienta.</label></form>
+<div class="note" style="margin-top:8px">Privacidad: tu email se envía a un servidor externo fuera de la UE (FormSubmit) que nos lo reenvía. Responsable: Aulabrava. Contacto: marcos.iatools@gmail.com. Finalidad: avisarte de esta y otras herramientas gratuitas. Para darte de baja o borrar tu email, escribe a ese contacto con la palabra "baja". Lo que apuntas en la herramienta no se envía.</div></div>
 </main><footer class="note">Aulabrava · herramienta gratuita</footer>
 <script>
-const K='aulabrava_cuadrante_v1',ORD=['','M','T','N','V'];
-let S=JSON.parse(localStorage.getItem(K)||'null')||{mes:new Date().toISOString().slice(0,7),p:[],d:{}};
-const $=i=>document.getElementById(i);
-function save(){localStorage.setItem(K,JSON.stringify(S))}
-function H(c){return parseFloat($('h'+c)?$('h'+c).value:0)||0}
+const K='aulabrava_cuadrante_v1',ORD=['','M','T','N','V'],$=i=>document.getElementById(i);
+const MN=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function lm(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
+const DH={M:8,T:8,N:8,V:0};
+let S={mes:lm(),p:[],d:{},h:Object.assign({},DH)};
+try{const o=JSON.parse(localStorage.getItem(K)||'null');
+ if(o&&/^\d{4}-(0[1-9]|1[0-2])$/.test(o.mes)&&Array.isArray(o.p)&&o.d&&typeof o.d==='object'&&!Array.isArray(o.d)){
+  S={mes:o.mes,p:o.p.slice(0,200).map(x=>String(x).slice(0,40)),d:{},h:Object.assign({},DH)};
+  if(o.h&&typeof o.h==='object')for(const c in DH){const v=+o.h[c];if(isFinite(v)&&v>=0&&v<=24)S.h[c]=v}
+  for(const k in o.d){const[m,pi]=k.split('|');if(ORD.includes(o.d[k])&&+pi>=0&&+pi<S.p.length)S.d[k]=o.d[k]}}}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+const r2=x=>Math.round(x*100)/100,fx=x=>r2(x).toLocaleString('es-ES');
 function render(){
- $('mes').value=S.mes;const[y,m]=S.mes.split('-').map(Number);const n=new Date(y,m,0).getDate();
+ $('mes').value=S.mes;for(const c in S.h)$('h'+c).value=S.h[c];
+ const[y,m]=S.mes.split('-').map(Number),n=new Date(y,m,0).getDate();
+ $('pt').textContent='Cuadrante de '+MN[m-1]+' de '+y+' · horas por turno: M '+fx(S.h.M)+' h, T '+fx(S.h.T)+' h, N '+fx(S.h.N)+' h, V '+fx(S.h.V)+' h';
  const dn=['D','L','M','X','J','V','S'];let h='<tr><th>Persona</th>';
  for(let i=1;i<=n;i++){const w=new Date(y,m-1,i).getDay();h+=`<th class="${w%6==0?'wk':''}">${i}<br>${dn[w]}</th>`}
  h+='<th>Horas</th></tr>';
- S.p.forEach((nm,pi)=>{let tot=0;h+=`<tr><td class="n">${nm.replace(/[<>&]/g,'')}</td>`;
-  for(let i=1;i<=n;i++){const k=S.mes+'|'+pi+'|'+i,v=S.d[k]||'';if(v)tot+=H(v);
-   h+=`<td class="c ${v||'L'}" data-k="${k}">${v}</td>`}
-  h+=`<td><b>${tot}</b></td></tr>`});
+ S.p.forEach((nm,pi)=>{let tot=0;h+=`<tr><td class="n" title="${esc(nm)}">${esc(nm)}</td>`;
+  for(let i=1;i<=n;i++){const k=S.mes+'|'+pi+'|'+i,v=S.d[k]||'';if(v)tot+=S.h[v]||0;
+   h+=`<td class="c ${v||'L'}" data-k="${k}" role="button" tabindex="0" aria-label="${esc(nm)}, día ${i}: ${v||'libre'}">${v}</td>`}
+  h+=`<td><b>${fx(tot)}</b></td></tr>`});
  $('tb').innerHTML=h;
- document.querySelectorAll('td.c').forEach(td=>td.onclick=()=>{const k=td.dataset.k,c=S.d[k]||'';
-  const nx=ORD[(ORD.indexOf(c)+1)%ORD.length];if(nx)S.d[k]=nx;else delete S.d[k];save();render()});
+ document.querySelectorAll('td.c').forEach(td=>{const f=()=>{const k=td.dataset.k,c=S.d[k]||'';
+  const nx=ORD[(ORD.indexOf(c)+1)%ORD.length];if(nx)S.d[k]=nx;else delete S.d[k];save();render()};td.onclick=f;td.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
 }
-$('mes').onchange=e=>{S.mes=e.target.value||S.mes;save();render()};
-$('add').onclick=()=>{const v=$('nom').value.trim();if(v){S.p.push(v);$('nom').value='';save();render()}};
-$('del').onclick=()=>{S.p.pop();save();render()};
-$('rst').onclick=()=>{if(confirm('¿Vaciar todo?')){S={mes:S.mes,p:[],d:{}};save();render()}};
-['M','T','N','V'].forEach(c=>$('h'+c).onchange=render);
+$('mes').onchange=e=>{if(/^\d{4}-\d\d$/.test(e.target.value)){S.mes=e.target.value;save();render()}};
+$('add').onclick=()=>{const v=$('nom').value.trim().slice(0,40);if(v&&S.p.length<200){S.p.push(v);$('nom').value='';save();render()}};
+$('nom').onkeydown=e=>{if(e.key==='Enter')$('add').click()};
+$('del').onclick=()=>{if(!S.p.length)return;const pi=S.p.length-1;if(!confirm('¿Quitar a '+S.p[pi]+' y todos sus turnos de todos los meses?'))return;
+ for(const k in S.d)if(+k.split('|')[1]===pi)delete S.d[k];S.p.pop();save();render()};
+$('rst').onclick=()=>{if(confirm('¿Vaciar todo (personas y turnos)?')){S={mes:S.mes,p:[],d:{},h:S.h};save();render()}};
+['M','T','N','V'].forEach(c=>$('h'+c).oninput=e=>{let v=parseFloat(e.target.value);if(e.target.value!==''&&(!isFinite(v)||v<0||v>24)){v=!isFinite(v)||v<0?0:24;e.target.value=v}S.h[c]=isFinite(v)?v:0;save();render()});
 $('prt').onclick=()=>print();
+const sf=v=>/^[=+\-@\t\r]/.test(String(v))?"'"+v:v,q=v=>'"'+String(v).replace(/"/g,'""')+'"';
 $('csv').onclick=()=>{const[y,m]=S.mes.split('-').map(Number),n=new Date(y,m,0).getDate();
- let r=['Persona,'+Array.from({length:n},(_,i)=>i+1).join(',')+',Horas'];
- S.p.forEach((nm,pi)=>{let t=0,c=[];for(let i=1;i<=n;i++){const v=S.d[S.mes+'|'+pi+'|'+i]||'';if(v)t+=H(v);c.push(v)}
-  r.push('"'+nm.replace(/"/g,'""')+'",'+c.join(',')+','+t)});
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([r.join('\n')],{type:'text/csv'}));a.download='cuadrante-'+S.mes+'.csv';a.click()};
+ let r=[q('Persona')+';'+Array.from({length:n},(_,i)=>q(i+1)).join(';')+';'+q('Horas')];
+ S.p.forEach((nm,pi)=>{let t=0,c=[];for(let i=1;i<=n;i++){const v=S.d[S.mes+'|'+pi+'|'+i]||'';if(v)t+=S.h[v]||0;c.push(q(v))}
+  r.push(q(sf(nm))+';'+c.join(';')+';'+q(String(r2(t)).replace('.',',')))});
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+r.join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='cuadrante-'+S.mes+'.csv';a.click()};
 render();
-</script><script data-goatcounter="https://aulabrava.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>
+</script></body></html>
