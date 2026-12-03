@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lecturas del contador: cuánta luz, agua o gas gastas, por Aulabrava</title>
+<meta name="description" content="Apunta las lecturas de tus contadores de luz, agua y gas y ve cuánto has gastado entre una y otra. Así detectas subidas antes de la factura. Gratis, sin registro y sin que nada salga de tu dispositivo.">
+<meta name="theme-color" content="#0f5c5c">
+<link rel="canonical" href="https://aulabrava-lab.github.io/todolisto/contador/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230f5c5c'/%3E%3Crect x='6' y='9' width='20' height='14' rx='3' fill='%23fff'/%3E%3Cpath d='M9 19v-4M13 19v-6M17 19v-3M21 19v-7' stroke='%230f5c5c' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='23' r='5' fill='%23e8643c'/%3E%3Cpath d='M22.2 23l1.2 1.2 2.4-2.4' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Lecturas del contador","applicationCategory":"UtilitiesApplication","operatingSystem":"Cualquiera (navegador)","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Apunta las lecturas de tus contadores de luz, agua y gas y ve cuánto has gastado entre una y otra. Gratis, sin registro y sin que los datos salgan del dispositivo.","url":"https://aulabrava-lab.github.io/todolisto/contador/","inLanguage":"es"}
+</script>
+<style>
+:root{
+  --bg:#f7f3ea; --card:#ffffff; --ink:#1d2b2b; --muted:#5d6b6a; --line:#e4ddcc;
+  --brand:#0f5c5c; --brand-2:#0b4747; --accent:#e8643c; --accent-soft:#fde6dc;
+  --ok:#27784a; --ok-soft:#e1f3e8; --warn:#b7791f; --warn-soft:#fdf1d6;
+  --shadow:0 1px 2px rgba(20,40,40,.06),0 6px 20px rgba(20,40,40,.07);
+  --r:16px;
+  --font:ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#10191a;--card:#182324;--ink:#eef3f1;--muted:#a3b3b0;--line:#2a3a3b;--brand:#4cc2b5;--brand-2:#7fd8cd;--accent:#ff8a65;--accent-soft:#3a2620;--ok:#5fd08c;--ok-soft:#173326;--warn:#f0c060;--warn-soft:#352b12;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.3)}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 90px}
+
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;height:58px;padding-bottom:0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:1.1rem;letter-spacing:-.01em}
+.logo svg{width:30px;height:30px;flex:none}
+.logo small{display:block;font-weight:600;font-size:.66rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;line-height:1}
+.spacer{flex:1}
+.iconbtn{border:1px solid var(--line);background:var(--card);border-radius:12px;min-width:44px;min-height:40px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:600;font-size:.92rem}
+.iconbtn[hidden]{display:none}
+.iconbtn:hover{border-color:var(--brand)}
+
+.hero{padding:26px 0 4px;text-align:center}
+.hero .em{font-size:3rem;display:block;margin-bottom:8px}
+.hero h1{font-size:clamp(1.7rem,5.6vw,2.4rem);line-height:1.12;margin:0 0 10px;letter-spacing:-.02em}
+.hero p{color:var(--muted);margin:0 auto;max-width:480px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;margin:16px 0}
+.card h2{font-size:1.05rem;margin:0 0 4px}
+.card .hint{color:var(--muted);font-size:.88rem;margin:0 0 12px}
+
+.field{margin:10px 0}
+.field label{display:block;font-weight:600;font-size:.88rem;margin:0 0 6px}
+.field input,.field select{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card);font-size:1.02rem;min-height:48px}
+.field input:focus,.field select:focus{border-color:var(--brand);outline:none}
+.frow{display:flex;gap:10px}
+.frow .field{flex:1;min-width:0}
+.btn{border:0;border-radius:14px;min-height:50px;padding:0 20px;font-weight:700;font-size:1rem;background:var(--brand);color:#fff;width:100%}
+@media (prefers-color-scheme:dark){.btn{color:#07211f}}
+.btn:hover{background:var(--brand-2)}
+.btn2{border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.btn2:hover{border-color:var(--brand)}
+
+.meter h3{margin:0 0 2px;font-size:1.02rem}
+.meter .big{font-size:1.5rem;font-weight:800;letter-spacing:-.01em}
+.meter .diff{color:var(--muted);font-size:.9rem;margin:2px 0 10px}
+.meter .diff b{color:var(--brand)}
+.lectura{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px dashed var(--line);font-size:.94rem}
+.lectura .cuando{color:var(--muted);flex:none;min-width:86px}
+.lectura .valor{flex:1;min-width:0;font-weight:700}
+.lectura .delta{color:var(--muted);font-size:.85rem;flex:none}
+.minibtn{border:1px solid var(--line);background:var(--card);border-radius:10px;min-width:44px;min-height:40px;padding:0 10px;font-size:.88rem;font-weight:600;color:var(--muted)}
+.minibtn:hover{color:var(--brand);border-color:var(--brand)}
+.minibtn.del:hover{color:var(--accent);border-color:var(--accent)}
+
+.tips{list-style:none;margin:0;padding:0}
+.tips li{display:flex;gap:10px;padding:9px 0;border-top:1px dashed var(--line);font-size:.94rem}
+.tips li:first-child{border-top:0}
+.tips .em{flex:none;font-size:1.15rem;line-height:1.4}
+
+.sharebox{display:none;margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+.sharebox.open{display:block}
+.sharebox textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px;font-size:.85rem;min-height:70px;background:var(--bg);color:var(--ink);resize:vertical}
+.sharebox .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.sharebox .row .btn,.sharebox .row .btn2{width:auto;flex:1;min-width:130px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+
+.aviso{border:1.5px solid var(--warn);background:var(--warn-soft);border-radius:12px;padding:10px 12px;font-size:.88rem;margin:0 0 12px}
+.banner{border:1.5px solid var(--warn);background:var(--warn-soft);border-radius:var(--r);padding:16px;margin:16px 0}
+.banner h2{margin:0 0 4px;font-size:1.02rem}
+.banner p{margin:0 0 12px;font-size:.92rem}
+.banner .row{display:flex;gap:8px;flex-wrap:wrap}
+.banner .row .btn,.banner .row .btn2{width:auto;flex:1;min-width:150px}
+
+footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;text-align:center}
+footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+footer p{margin:6px 0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-size:.92rem;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="./">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0f5c5c"/><rect x="6" y="9" width="20" height="14" rx="3" fill="#fff"/><path d="M9 19v-4M13 19v-6M17 19v-3M21 19v-7" stroke="#0f5c5c" stroke-width="2.2" stroke-linecap="round"/><circle cx="24" cy="23" r="5" fill="#e8643c"/><path d="M22.2 23l1.2 1.2 2.4-2.4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Lecturas del contador<small>por Aulabrava</small></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="iconbtn" id="installBtn" hidden>Instalar</button>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="em" aria-hidden="true">💡</span>
+    <h1>¿Cuánta luz gastamos este mes?</h1>
+    <p>Apunta la lectura de cada contador cuando la mires y verás cuánto has gastado entre una y otra. Así pillas las subidas antes de la factura. Sin registros: todo queda en el dispositivo.</p>
+  </div>
+
+  <div id="shared"></div>
+
+  <section class="card">
+    <h2>Anotar una lectura</h2>
+    <p class="hint">El contador, el día y el número tal cual aparece (con decimales, si los tiene).</p>
+    <form id="itemForm" autocomplete="off">
+      <div class="frow">
+        <div class="field">
+          <label for="fMeter">Contador</label>
+          <select id="fMeter">
+            <option value="luz" selected>💡 Luz (kWh)</option>
+            <option value="agua">🚿 Agua (m³)</option>
+            <option value="gas">🔥 Gas (m³)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fDia">Fecha</label>
+          <input id="fDia" required type="date">
+        </div>
+      </div>
+      <div class="field">
+        <label for="fValor">Lectura</label>
+        <input id="fValor" required inputmode="decimal" placeholder="12345 o 12345,6">
+      </div>
+      <button class="btn" type="submit" id="addBtn">Anotar lectura</button>
+    </form>
+  </section>
+
+  <section id="listSec"></section>
+
+  <section class="card" id="shareCard" hidden>
+    <h2>Tener las lecturas en otro dispositivo</h2>
+    <p class="hint">Por ejemplo, para consultarlas también desde la tablet. No se sube nada a ningún servidor.</p>
+    <p class="aviso"><strong>Aviso de privacidad:</strong> el enlace lleva dentro las lecturas y las fechas tal cual, y el consumo de una casa dice cuándo hay gente en ella. Cualquiera que tenga el enlace completo puede leerlo: compártelo solo con quien corresponda.</p>
+    <button class="btn btn2" id="shareBtn">Crear enlace para compartir</button>
+    <div class="sharebox" id="shareBox">
+      <textarea id="shareUrl" readonly rows="3" aria-label="Enlace para compartir"></textarea>
+      <div class="row">
+        <button class="btn" id="copyBtn">Copiar enlace</button>
+        <a class="btn2 btn" id="waBtn" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Para que las lecturas sirvan de algo</h2>
+    <ul class="tips">
+      <li><span class="em" aria-hidden="true">📅</span><span>Apunta siempre el mismo día del mes (por ejemplo, el día 1): comparar periodos parecidos es lo que deja ver las subidas.</span></li>
+      <li><span class="em" aria-hidden="true">🧾</span><span>Compara tu consumo con el de la factura: si la compañía estima en vez de leer, tus números son la prueba.</span></li>
+      <li><span class="em" aria-hidden="true">🔍</span><span>Una subida rara en el agua puede ser una fuga; en la luz, un aparato que se queda encendido.</span></li>
+      <li><span class="em" aria-hidden="true">🔢</span><span>Los contadores solo suben: si una lectura te da menos que la anterior, repásala antes de anotarla.</span></li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>Una herramienta gratuita de <a href="../">Aulabrava</a>. Tus lecturas se guardan solo en este dispositivo.</p>
+    <p>Más de Aulabrava: <a href="../">Todo Listo</a> · <a href="../listas/">Listas listas para usar</a> · <a href="../compra/">Compra Lista</a> · <a href="../amigo/">Amigo Invisible</a> · <a href="../calendario/">Calendario del cole</a> · <a href="../turnos/">Mis Turnos</a> · <a href="../gastos/">Gastos compartidos</a> · <a href="../propositos/">Rachas 2027</a> · <a href="../pastillero/">Pastillero</a> · <a href="../tareas/">Tareas del hogar</a> · <a href="../cumples/">Cumpleaños</a> · <a href="../bebe/">Tomas del bebé</a> · <a href="../invitados/">Invitados</a> · <a href="../regalos/">Lista de regalos</a> · <a href="../super/">Comparador del súper</a> · <a href="../suscripciones/">Suscripciones</a> · <a href="../plantas/">Riego de plantas</a> · <a href="../botiquin/">Botiquín</a> · <a href="../prestadas/">Cosas prestadas</a> · <a href="../presupuesto/">Presupuesto familiar</a> · <a href="../garantias/">Garantías y tickets</a></p>
+  </footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(()=>{
+"use strict";
+const $=id=>document.getElementById(id);
+const LS="contador-v1";
+const CAPP=200;
+const MESES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const METERS={luz:{em:"💡",n:"Luz",u:"kWh"},agua:{em:"🚿",n:"Agua",u:"m³"},gas:{em:"🔥",n:"Gas",u:"m³"}};
+let state={items:[]};
+
+// ---- utilidades ----
+function pad(n){return String(n).padStart(2,"0")}
+function iso(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function todayISO(){return iso(new Date())}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function b64e(obj){return btoa(unescape(encodeURIComponent(JSON.stringify(obj)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function b64d(s){try{let b=s.replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";return JSON.parse(decodeURIComponent(escape(atob(b))))}catch(e){return null}}
+function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("show"),2400)}
+
+// ---- fechas y números ----
+function validFecha(f){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(f||""))return false;
+  const p=f.split("-").map(Number);
+  const d=new Date(p[0],p[1]-1,p[2]);
+  return d.getFullYear()===p[0]&&d.getMonth()===p[1]-1&&d.getDate()===p[2];
+}
+function diasEntre(hasta,desde){
+  const a=hasta.split("-").map(Number), b=desde.split("-").map(Number);
+  return Math.round((new Date(a[0],a[1]-1,a[2],12)-new Date(b[0],b[1]-1,b[2],12))/86400000);
+}
+function fmtFecha(fecha){const p=fecha.split("-");return `${+p[2]} ${MESES[+p[1]-1]} ${p[0]}`}
+// número con coma o punto, sin negativos ni notación rara; -1 si no vale
+function parseValor(s){
+  s=String(s||"").trim();
+  if(!/^\d{1,9}([.,]\d{1,2})?$/.test(s))return -1;
+  return parseFloat(s.replace(",","."));
+}
+function fmtNum(v){return v.toLocaleString("es-ES",{maximumFractionDigits:2})}
+function normItem(it){
+  if(!it||!METERS[it.m])return null;
+  if(!validFecha(it.d))return null;
+  const v=typeof it.v==="number"?it.v:parseValor(it.v);
+  if(!(v>=0))return null;
+  // lectura de fecha futura (importada): se clava a hoy
+  let d=it.d;
+  if(diasEntre(d,todayISO())>0)d=todayISO();
+  return {id:typeof it.id==="string"&&it.id?it.id.slice(0,24):uid(), m:it.m, d, v:Math.round(v*100)/100};
+}
+// clave de duplicado: mismo contador, mismo día
+function clave(it){return it.m+"|"+it.d}
+
+function save(){try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}}
+function load(){try{const r=localStorage.getItem(LS);if(r){const o=JSON.parse(r);if(o&&Array.isArray(o.items))state.items=o.items.map(normItem).filter(Boolean).slice(0,CAPP)}}catch(e){}}
+
+// lecturas de un contador, de la más vieja a la más nueva
+function deContador(m){
+  return state.items.filter(x=>x.m===m).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);
+}
+function fmtDelta(dif,dias,u){
+  const s=dif<0?"":"+";
+  if(dias<=0)return `${s}${fmtNum(dif)} ${u} (mismo día)`;
+  if(dias===1)return `${s}${fmtNum(dif)} ${u} en 1 día`;
+  if(dias<31)return `${s}${fmtNum(dif)} ${u} en ${dias} días`;
+  const m=Math.round(dias/30.44);
+  return `${s}${fmtNum(dif)} ${u} en ${m===1?"1 mes":m+" meses"}`;
+}
+
+// ---- render ----
+function render(){
+  const has=state.items.length>0;
+  $("shareCard").hidden=!has;
+  if(!has){$("listSec").innerHTML="";return}
+  $("listSec").innerHTML=Object.keys(METERS).map(m=>{
+    const arr=deContador(m);
+    if(!arr.length)return "";
+    const M=METERS[m];
+    const last=arr[arr.length-1], prev=arr.length>1?arr[arr.length-2]:null;
+    const diff=prev?fmtDelta(Math.round((last.v-prev.v)*100)/100,diasEntre(last.d,prev.d),M.u):"Primera lectura: a partir de la siguiente verás el gasto";
+    const hist=[...arr].reverse().slice(0,8).map((it,idx,rev)=>{
+      const ant=rev[idx+1];
+      const delta=ant?fmtDelta(Math.round((it.v-ant.v)*100)/100,diasEntre(it.d,ant.d),M.u):"";
+      return `<div class="lectura">
+        <span class="cuando">${fmtFecha(it.d)}</span>
+        <span class="valor">${fmtNum(it.v)} ${M.u}</span>
+        <span class="delta">${delta}</span>
+        <button class="minibtn del" data-del="${it.id}" aria-label="Quitar lectura del ${fmtFecha(it.d)}">Quitar</button>
+      </div>`;
+    }).join("");
+    return `<section class="card meter">
+      <h3>${M.em} ${M.n}</h3>
+      <div class="big">${fmtNum(last.v)} ${M.u}</div>
+      <p class="diff">Última lectura el ${fmtFecha(last.d)} · <b>${diff}</b></p>
+      ${arr.length>1?hist:""}
+    </section>`;
+  }).join("");
+}
+
+// ---- formulario ----
+function setupForm(){
+  $("fDia").value=todayISO();
+  $("itemForm").addEventListener("submit",e=>{
+    e.preventDefault();
+    const m=$("fMeter").value;
+    const d=$("fDia").value;
+    const v=parseValor($("fValor").value);
+    if(!validFecha(d)){toast("Falta la fecha");return}
+    if(diasEntre(d,todayISO())>0){toast("La fecha no puede ser de futuro");return}
+    if(!(v>=0)){toast("La lectura debe ser un número (con punto o coma para decimales)");return}
+    if(state.items.some(x=>clave(x)===clave({m,d}))){toast("Ya hay una lectura de ese contador ese día");return}
+    const arr=deContador(m);
+    const prev=[...arr].reverse().find(x=>x.d<d);
+    const next=arr.find(x=>x.d>d);
+    if(prev&&v<prev.v){toast(`Menos que la lectura anterior (${fmtNum(prev.v)}): repásala`);return}
+    if(next&&v>next.v){toast(`Más que la lectura siguiente (${fmtNum(next.v)}): repásala`);return}
+    if(state.items.length>=CAPP){toast(`Máximo ${CAPP} lecturas`);return}
+    state.items.push({id:uid(),m,d,v:Math.round(v*100)/100});
+    save();render();
+    e.target.reset();$("fMeter").value=m;$("fDia").value=todayISO();
+    toast("Lectura anotada");
+  });
+}
+function setupList(){
+  $("listSec").addEventListener("click",e=>{
+    const del=e.target.closest("[data-del]");
+    if(del){
+      const it=state.items.find(x=>x.id===del.dataset.del);
+      if(it&&confirm(`¿Quitar la lectura del ${fmtFecha(it.d)} (${METERS[it.m].n})?`)){
+        state.items=state.items.filter(x=>x.id!==it.id);
+        save();render();
+      }
+    }
+  });
+}
+
+// ---- compartir ----
+function setupShare(){
+  const base="https://aulabrava-lab.github.io/todolisto/contador/";
+  $("shareBtn").addEventListener("click",()=>{
+    const todos=state.items.map(it=>({m:it.m,d:it.d,v:it.v}));
+    let caben=todos;
+    while(caben.length&&`${base}#c=${b64e({c:caben})}`.length>8000){
+      caben=caben.slice(0,-1);
+    }
+    if(!caben.length){toast("La lista es muy larga para un enlace");return}
+    const fueraN=todos.length-caben.length;
+    const url=`${base}#c=${b64e({c:caben})}`;
+    $("shareUrl").value=url;
+    let aviso="";
+    if(fueraN)aviso=`No ${fueraN===1?"ha":"han"} cabido ${fueraN}: el enlace lleva solo ${caben.length===1?"la primera":"las "+caben.length+" primeras"}.`;
+    $("waBtn").href="https://wa.me/?text="+encodeURIComponent("Te paso mis lecturas de los contadores. Ojo: el enlace lleva dentro los datos (lecturas y fechas), compártelo solo con quien corresponda. Para usarlo, ábrelo y elige «Añadir a las mías»: "+url);
+    $("shareBox").classList.add("open");
+    if(fueraN)toast(aviso);
+  });
+  $("copyBtn").addEventListener("click",async()=>{
+    try{await navigator.clipboard.writeText($("shareUrl").value);toast("Enlace copiado")}catch(e){$("shareUrl").select();document.execCommand("copy");toast("Enlace copiado")}
+  });
+}
+function mergeItems(nuevos){
+  let added=0,noCab=0,noEnc=0;
+  for(const it of nuevos){
+    if(state.items.some(x=>clave(x)===clave(it)))continue;
+    if(state.items.length>=CAPP){noCab++;continue}
+    const serie=state.items.filter(x=>x.m===it.m);
+    let prev=null,next=null;
+    for(const x of serie){
+      if(x.d<it.d&&(!prev||x.d>prev.d))prev=x;
+      if(x.d>it.d&&(!next||x.d<next.d))next=x;
+    }
+    if((prev&&it.v<prev.v)||(next&&it.v>next.v)){noEnc++;continue}
+    it.id=uid();state.items.push(it);added++;
+  }
+  return {added,noCab,noEnc};
+}
+function importHash(){
+  const h=location.hash||"";const m=h.match(/#c=([A-Za-z0-9_-]+)/);if(!m)return;
+  const o=b64d(m[1]);
+  const items=o&&Array.isArray(o.c)?o.c.map(normItem).filter(Boolean).slice(0,CAPP):[];
+  const clear=()=>{$("shared").innerHTML="";history.replaceState(null,"",location.pathname+location.search)};
+  if(!items.length){toast("El enlace no se ha podido leer");clear();return}
+  const shared=$("shared");
+  shared.innerHTML=`<div class="banner" role="alert">
+    <h2>Te han pasado lecturas de contadores</h2>
+    <p>Lleva ${items.length} ${items.length===1?"lectura":"lecturas"}: <strong>${esc(items.slice(0,6).map(x=>`${METERS[x.m].n} ${fmtNum(x.v)} (${fmtFecha(x.d)})`).join(", "))}${items.length>6?"…":""}</strong>.</p>
+    <p>Elige qué hacer. <strong>Añadir a las mías</strong> es lo recomendado: conserva lo que ya tenías anotado. Sustituir borra tus lecturas actuales y se queda solo con las recibidas.</p>
+    <div class="row"><button class="btn" id="impAdd">Añadir a las mías</button><button class="btn btn2" id="impSwap">Sustituir mis lecturas</button><button class="btn btn2" id="impNo">Descartar</button></div>
+  </div>`;
+  $("impAdd").addEventListener("click",()=>{
+    const r=mergeItems(items);
+    save();render();clear();
+    const a=r.added===1?"Añadida 1":`Añadidas ${r.added}`;
+    let msg=r.added?`${a}. Tus lecturas siguen intactas.`:"Ya las tenías todas; no se ha tocado nada";
+    if(r.noCab)msg=`${a}; no ${r.noCab===1?"ha":"han"} cabido ${r.noCab} (máximo ${CAPP})`;
+    if(r.noEnc)msg+=` ${r.noEnc===1?"1 lectura no encajaba con las tuyas y se ha descartado":`${r.noEnc} lecturas no encajaban con las tuyas y se han descartado`}.`;
+    toast(msg);
+  });
+  $("impSwap").addEventListener("click",()=>{
+    if(!state.items.length||confirm("Vas a borrar tus lecturas actuales y quedarte solo con las recibidas. ¿Seguro?")){
+      state.items=items;save();render();clear();toast("Lecturas sustituidas");
+    }
+  });
+  $("impNo").addEventListener("click",()=>{clear();toast("Descartadas; tus lecturas no han cambiado")});
+}
+
+// ---- refresco al volver a primer plano (cambio de día) ----
+let lastToday=todayISO();
+function refresh(){
+  const h=todayISO();
+  if(h!==lastToday){lastToday=h;render()}
+}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")refresh()});
+window.addEventListener("focus",refresh);
+
+// ---- instalación PWA ----
+let deferred=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("installBtn").hidden=false});
+$("installBtn").addEventListener("click",async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$("installBtn").hidden=true}});
+
+// ---- SW ----
+if("serviceWorker" in navigator&&location.protocol==="https:"){
+  navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+
+load();setupForm();setupList();setupShare();importHash();render();
+})();
+</script>
+</body>
+</html>
