@@ -1926,7 +1926,7 @@ function paintAsk(){
   askT=setTimeout(()=>{
     const el=$('#askprev'),i=$('#ask');if(!el||!i)return;
     const q=i.value.trim();
-    if(q.length<4){el.innerHTML='';return}
+    if(q.length<4){if(!(q.length<3&&el.querySelector('.askwarn')))el.innerHTML='';return}
     el.innerHTML=previewHtml(analyzePlan(q));
   },120);
 }
@@ -2001,7 +2001,7 @@ async function provWorker(q){
   if(!r.ok)throw new Error('http '+r.status);
   return aiParse(JSON.stringify(await r.json()));
 }
-async function runAI(q,say){
+async function runAI0(q,say){
   const key=getKey();let keyBad=false;
   if(key){
     say('Pensando tu plan con tu clave de Gemini…');
@@ -2012,6 +2012,26 @@ async function runAI(q,say){
   say('Probando con otra IA gratuita…');
   try{const r=await provPoll(q);r.src='Pollinations';return {r,keyBad}}catch(e){}
   return {r:null,keyBad};
+}
+
+/* Sin fechas en la frase no se habla de clima ni de estación: filtro del lado del cliente */
+const AI_DATES=/(^|[^a-záéíóúñ])(enero|febrero|marzo|abril|mayo|junio|julio|agosto|se[pt]tiembre|octubre|noviembre|diciembre|verano|invierno|primavera|oto[ñn]o|navidad|semana santa|pascua|nochevieja|fin de a[ñn]o|puente)(?![a-záéíóúñ])|(\b\d{1,2}\s*[\/-]\s*\d{1,2}\b|\bdel\s+\d{1,2}\s+al\s+\d{1,2}\b|\b20\d{2}\b)/i;
+const AI_METEO_T=/(^|[^a-záéíóúñ])(clima|meteorol[a-záéíóúñ]*|previsi[oó]n del tiempo|tiempo que haga)(?![a-záéíóúñ])/i;
+const AI_METEO=/(^|[^a-záéíóúñ])(clima|meteorol[a-záéíóúñ]*|previsi[oó]n del tiempo|primavera|verano|oto[ñn]o|invierno|estaci[oó]n del a[ñn]o|tiempo que haga)(?![a-záéíóúñ])/i;
+function aiNoDates(q){return !AI_DATES.test(q||'')}
+function aiStrip(t){t=String(t||'');return (t.match(/[^.!?]+[.!?]*\s*/g)||[t]).filter(x=>!AI_METEO.test(x)).join('').trim()}
+function aiClean(r,q){
+  if(!r||!aiNoDates(q))return r;
+  const cats=[];let n=0;
+  r.cats.forEach(c=>{const items=[];c.items.forEach(it=>{if(AI_METEO_T.test(it.t))return;items.push({t:it.t,n:aiStrip(it.n)});n++});if(items.length)cats.push({name:c.name,items})});
+  if(n<3)return r;
+  const o=Object.assign({},r,{cats,resumen:aiStrip(r.resumen)||r.resumen});
+  return o;
+}
+async function runAI(q,say){
+  const x=await runAI0(q,say);
+  if(x&&x.r)x.r=aiClean(x.r,q);
+  return x;
 }
 let phraseTok=0;
 function localFlow(q,note){
@@ -2644,7 +2664,7 @@ document.addEventListener('click',e=>{
   if(act==='menu')return openMenu(l);
 });
 document.addEventListener('submit',e=>{
-  if(e.target.id==='askf'){e.preventDefault();const q=$('#ask').value.trim();if(q.length<3){const pv=$('#askprev');if(pv)pv.innerHTML='<p class="hint askwarn" role="alert">Escribe tu plan para crear la lista. Por ejemplo: «fin de semana en la nieve con dos niños».</p>';return $('#ask').focus()}go('frase/'+encodeURIComponent(q))}
+  if(e.target.id==='askf'){e.preventDefault();clearTimeout(askT);const q=$('#ask').value.trim();if(q.length<3){const pv=$('#askprev');if(pv)pv.innerHTML='<p class="hint askwarn" role="alert">Escribe tu plan para crear la lista. Por ejemplo: «fin de semana en la nieve con dos niños».</p>';return $('#ask').focus()}go('frase/'+encodeURIComponent(q))}
 });
 document.addEventListener('input',e=>{
   if(e.target.id==='ask')paintAsk();
