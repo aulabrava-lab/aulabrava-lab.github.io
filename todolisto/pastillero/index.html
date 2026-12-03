@@ -91,6 +91,7 @@ a{color:var(--brand)}
 .sharebox .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
 .sharebox .row .btn,.sharebox .row .btn2{width:auto;flex:1;min-width:130px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 
+.aviso{border:1.5px solid var(--warn);background:var(--warn-soft);border-radius:12px;padding:10px 12px;font-size:.88rem;margin:0 0 12px}
 .banner{border:1.5px solid var(--warn);background:var(--warn-soft);border-radius:var(--r);padding:16px;margin:16px 0}
 .banner h2{margin:0 0 4px;font-size:1.02rem}
 .banner p{margin:0 0 12px;font-size:.92rem}
@@ -151,9 +152,9 @@ footer p{margin:6px 0}
 
   <section class="card" id="shareCard" hidden>
     <h2>Dejárselo listo a otra persona</h2>
-    <p class="hint">Prepara el pastillero y manda el enlace: quien lo abra (por ejemplo, en el móvil de un familiar) recibe los medicamentos ya anotados. El enlace lleva los datos dentro: no se sube nada a ningún servidor.</p>
-    <p class="hint" style="margin:0">Estamos reforzando el aviso de privacidad de esta función: el enlace lleva dentro los datos del pastillero. Vuelve a estar disponible en breve.</p>
-    <button class="btn btn2" id="shareBtn" disabled style="opacity:.5">Crear enlace para compartir</button>
+    <p class="hint">Prepara el pastillero y manda el enlace: quien lo abra (por ejemplo, en el móvil de un familiar) recibe los medicamentos ya anotados. No se sube nada a ningún servidor.</p>
+    <p class="aviso"><strong>Aviso de privacidad:</strong> el enlace lleva dentro los nombres, las pautas y las horas tal cual. Cualquiera que tenga el enlace completo puede leerlos: compártelo solo con quien corresponda.</p>
+    <button class="btn btn2" id="shareBtn">Crear enlace para compartir</button>
     <div class="sharebox" id="shareBox">
       <textarea id="shareUrl" readonly rows="3" aria-label="Enlace para compartir"></textarea>
       <div class="row">
@@ -297,12 +298,21 @@ function setupShare(){
     const url=`https://aulabrava-lab.github.io/todolisto/pastillero/#p=${p}`;
     if(url.length>8000){toast("Demasiados datos para un enlace");return}
     $("shareUrl").value=url;
-    $("waBtn").href="https://wa.me/?text="+encodeURIComponent("Te dejo el pastillero preparado. Ábrelo en el móvil y pulsa «Cargar en este dispositivo»: "+url);
+    $("waBtn").href="https://wa.me/?text="+encodeURIComponent("Te dejo el pastillero preparado. Ojo: el enlace lleva dentro los datos (nombres, pautas y horas), compártelo solo con quien corresponda. Para usarlo, ábrelo y elige «Añadir a los míos»: "+url);
     $("shareBox").classList.add("open");
   });
   $("copyBtn").addEventListener("click",async()=>{
     try{await navigator.clipboard.writeText($("shareUrl").value);toast("Enlace copiado")}catch(e){$("shareUrl").select();document.execCommand("copy");toast("Enlace copiado")}
   });
+}
+function mergeMeds(nuevos){
+  let added=0,noCab=0;
+  for(const m of nuevos){
+    if(state.meds.some(x=>x.n.toLowerCase()===m.n.toLowerCase()))continue;
+    if(state.meds.length>=CAPM){noCab++;continue}
+    m.id=uid();state.meds.push(m);added++;
+  }
+  return {added,noCab};
 }
 function importHash(){
   const h=location.hash||"";const m=h.match(/#p=([A-Za-z0-9_-]+)/);if(!m)return;
@@ -312,14 +322,23 @@ function importHash(){
   const shared=$("shared");
   shared.innerHTML=`<div class="banner" role="alert">
     <h2>Te han preparado un pastillero</h2>
-    <p>Lleva ${meds.length} medicamento${meds.length===1?"":"s"}: ${esc(meds.map(x=>x.n).join(", ").slice(0,120))}. ¿Lo cargas en este dispositivo? Si aquí ya hay un pastillero, se sustituirá.</p>
-    <div class="row"><button class="btn" id="impOk">Cargar en este dispositivo</button><button class="btn btn2" id="impNo">Descartar</button></div>
+    <p>Lleva ${meds.length} medicamento${meds.length===1?"":"s"}: <strong>${esc(meds.map(x=>x.n).join(", ").slice(0,160))}</strong>.</p>
+    <p>Elige qué hacer. <strong>Añadir a los míos</strong> es lo recomendado: conserva tus medicamentos y todo tu historial de tomas. Sustituir borra tu pastillero actual y su historial, y se queda solo con el recibido.</p>
+    <div class="row"><button class="btn" id="impAdd">Añadir a los míos</button><button class="btn btn2" id="impSwap">Sustituir mi pastillero</button><button class="btn btn2" id="impNo">Descartar</button></div>
   </div>`;
   const clear=()=>{shared.innerHTML="";history.replaceState(null,"",location.pathname+location.search)};
-  $("impOk").addEventListener("click",()=>{
-    state.meds=meds;state.marks={};save();render();clear();toast("Pastillero cargado");
+  $("impAdd").addEventListener("click",()=>{
+    const r=mergeMeds(meds);
+    save();render();clear();
+    if(r.noCab)toast(`Añadidos ${r.added}; no han cabido ${r.noCab} (máximo ${CAPM})`);
+    else toast(r.added?`Añadidos ${r.added}. Tu historial sigue intacto.`:"Ya los tenías todos; no se ha tocado nada");
   });
-  $("impNo").addEventListener("click",clear);
+  $("impSwap").addEventListener("click",()=>{
+    if(!state.meds.length||confirm("Vas a borrar tu pastillero actual y TODO su historial de tomas, y quedarte solo con el recibido. ¿Seguro?")){
+      state.meds=meds;state.marks={};save();render();clear();toast("Pastillero sustituido");
+    }
+  });
+  $("impNo").addEventListener("click",()=>{clear();toast("Descartado; tu pastillero no ha cambiado")});
 }
 
 // ---- refresco al volver a primer plano (avance de día/semana) ----
