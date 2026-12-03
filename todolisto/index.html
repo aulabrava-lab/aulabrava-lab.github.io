@@ -2017,9 +2017,9 @@ async function runAI0(q,say){
 /* Sin fechas en la frase no se habla de clima ni de estación: filtro del lado del cliente */
 const AI_DATES=/(^|[^a-záéíóúñ])(enero|febrero|marzo|abril|mayo|junio|julio|agosto|se[pt]tiembre|octubre|noviembre|diciembre|verano|invierno|primavera|oto[ñn]o|navidad|semana santa|pascua|nochevieja|fin de a[ñn]o|puente)(?![a-záéíóúñ])|(\b\d{1,2}\s*[\/-]\s*\d{1,2}\b|\bdel\s+\d{1,2}\s+al\s+\d{1,2}\b|\b20\d{2}\b)/i;
 const AI_METEO_T=/(^|[^a-záéíóúñ])(clima|meteorol[a-záéíóúñ]*|previsi[oó]n del tiempo|tiempo que haga)(?![a-záéíóúñ])/i;
-const AI_METEO=/(^|[^a-záéíóúñ])(clima|meteorol[a-záéíóúñ]*|previsi[oó]n|temperaturas?|fr[ií]o|fr[ií]a|fr[ií]os|calor|helad[ao]s?|primavera|verano|oto[ñn]o|invierno|estaci[oó]n del a[ñn]o|tiempo que haga|enero|febrero|marzo|abril|mayo|junio|julio|agosto|se[pt]tiembre|octubre|noviembre|diciembre)(?![a-záéíóúñ])/i;
+const AI_METEO=/(^|[^a-záéíóúñ])(clima|meteorol[a-záéíóúñ]*|previsi[oó]n|temperaturas?|fr[ií]o|fr[ií]a|fr[ií]os|calor|fresc[oa]s?|helad[ao]s?|primavera|verano|oto[ñn]o|invierno|estaci[oó]n del a[ñn]o|tiempo que haga|enero|febrero|marzo|abril|mayo|junio|julio|agosto|se[pt]tiembre|octubre|noviembre|diciembre)(?![a-záéíóúñ])/i;
 function aiNoDates(q){return !AI_DATES.test(q||'')}
-function aiStrip(t){t=String(t||'');return (t.match(/[^.!?]+[.!?]*\s*/g)||[t]).filter(x=>!AI_METEO.test(x)).join('').trim()}
+function aiStrip(t){t=String(t||'');return (t.match(/[^.!?]+[.!?]*\s*/g)||[t]).filter(x=>!AI_METEO.test(x.replace(/en calor/gi,''))).join('').trim()}
 function aiClean(r,q){
   if(!r||!aiNoDates(q))return r;
   const cats=[];let n=0;
