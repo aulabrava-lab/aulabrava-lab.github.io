@@ -1,0 +1,18 @@
+{
+  "name": "Semana Resuelta · Menú, compra y recetas",
+  "short_name": "Semana Resuelta",
+  "description": "Menú semanal, lista de la compra con precios reales de tu supermercado, comparativa entre cadenas y recetas paso a paso. Gratis, sin registro y sin conexión.",
+  "id": "/menu/",
+  "start_url": "/menu/",
+  "scope": "/menu/",
+  "display": "standalone",
+  "lang": "es",
+  "categories": ["food", "shopping", "utilities"],
+  "background_color": "#0E2A47",
+  "theme_color": "#0E2A47",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
