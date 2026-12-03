@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Invitados y confirmaciones: la lista de tu boda, bautizo o fiesta, por Aulabrava</title>
+<meta name="description" content="Apunta a los invitados de tu boda, bautizo o fiesta y lleva la cuenta de quién ha confirmado, quién no y cuántas personas serán. Gratis, sin registro y sin que nada salga del dispositivo.">
+<meta name="theme-color" content="#0f5c5c">
+<link rel="canonical" href="https://aulabrava-lab.github.io/todolisto/invitados/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230f5c5c'/%3E%3Ccircle cx='12' cy='12' r='4' fill='none' stroke='%23fff' stroke-width='2.2'/%3E%3Cpath d='M4.5 25c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5' fill='none' stroke='%23fff' stroke-width='2.2'/%3E%3Cpath d='M21 13l2.5 2.5L28 11' fill='none' stroke='%23e8643c' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Invitados y confirmaciones","applicationCategory":"LifestyleApplication","operatingSystem":"Cualquiera (navegador)","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Lista de invitados con confirmaciones para bodas, bautizos y fiestas: quién viene, quién no y cuántas personas serán. Gratis, sin registro y sin que los datos salgan del dispositivo.","url":"https://aulabrava-lab.github.io/todolisto/invitados/","inLanguage":"es"}
+</script>
+<style>
+:root{
+  --bg:#f7f3ea; --card:#ffffff; --ink:#1d2b2b; --muted:#5d6b6a; --line:#e4ddcc;
+  --brand:#0f5c5c; --brand-2:#0b4747; --accent:#e8643c; --accent-soft:#fde6dc;
+  --ok:#27784a; --ok-soft:#e1f3e8; --warn:#b7791f; --warn-soft:#fdf1d6; --no:#a34a3a; --no-soft:#fbe4de;
+  --shadow:0 1px 2px rgba(20,40,40,.06),0 6px 20px rgba(20,40,40,.07);
+  --r:16px;
+  --font:ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  .chip.pend{color:var(--warn);border-color:var(--warn)}
+  :root{--bg:#10191a;--card:#182324;--ink:#eef3f1;--muted:#a3b3b0;--line:#2a3a3b;--brand:#4cc2b5;--brand-2:#7fd8cd;--accent:#ff8a65;--accent-soft:#3a2620;--ok:#5fd08c;--ok-soft:#173326;--warn:#f0c060;--warn-soft:#352b12;--no:#ff9b85;--no-soft:#3a211b;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.3)}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 90px}
+
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;height:58px;padding-bottom:0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:1.1rem;letter-spacing:-.01em}
+.logo svg{width:30px;height:30px;flex:none}
+.logo small{display:block;font-weight:600;font-size:.66rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;line-height:1}
+.spacer{flex:1}
+.iconbtn{border:1px solid var(--line);background:var(--card);border-radius:12px;min-width:44px;min-height:40px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:600;font-size:.92rem}
+.iconbtn:hover{border-color:var(--brand)}
+
+.hero{padding:24px 0 2px;text-align:center}
+.hero .em{font-size:3rem;display:block;margin-bottom:8px}
+.hero h1{font-size:clamp(1.7rem,5.6vw,2.4rem);line-height:1.12;margin:0 0 10px;letter-spacing:-.02em}
+.hero p{color:var(--muted);margin:0 auto;max-width:480px}
+
+.estado{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:18px 0 4px}
+.dato{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:12px 8px;text-align:center}
+.dato b{display:block;font-size:1.25rem;font-weight:800;line-height:1.15}
+.dato span{font-size:.75rem;color:var(--muted);font-weight:600}
+.dato.ok b{color:var(--ok)}
+.dato.pend b{color:var(--warn)}
+.dato.no b{color:var(--no)}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;margin:16px 0}
+.card h2{font-size:1.05rem;margin:0 0 4px}
+.card .hint{color:var(--muted);font-size:.88rem;margin:0 0 12px}
+.campo{margin:0 0 10px}
+.campo label{display:block;font-size:.82rem;font-weight:700;color:var(--muted);margin:0 0 4px}
+.campo input{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);min-height:46px}
+.campo input:focus{border-color:var(--brand);outline:0}
+.fila2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+.opciones{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.opciones button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:700;font-size:.9rem}
+.opciones button:hover{border-color:var(--brand)}
+.opciones button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+
+.inv{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;border-bottom:1px dashed var(--line);padding:12px 2px}
+.inv:last-child{border-bottom:0}
+.inv .quien{flex:1;min-width:120px;font-weight:700;overflow-wrap:break-word}
+.inv .n{flex:none;color:var(--muted);font-size:.85rem;font-weight:600}
+.inv .del{border:1px solid var(--line);background:var(--card);border-radius:10px;min-width:44px;min-height:40px;font-size:.85rem;color:var(--muted);flex:none}
+.inv .del:hover{color:var(--accent);border-color:var(--accent)}
+.inv .meta{flex-basis:100%;display:flex;align-items:center;gap:10px}
+.inv .meta small{color:var(--muted);font-weight:500;font-size:.8rem;overflow-wrap:break-word}
+.chip{flex:none;border-radius:999px;padding:5px 12px;font-size:.78rem;font-weight:800;border:1.5px solid;min-height:40px}
+.chip.pend{color:#8a5a12;border-color:#8a5a12;background:var(--warn-soft)}
+.chip.ok{color:var(--ok);border-color:var(--ok);background:var(--ok-soft)}
+.chip.no{color:var(--no);border-color:var(--no);background:var(--no-soft)}
+.resumen{color:var(--muted);font-size:.88rem;font-weight:600;margin:8px 2px 0}
+
+.btn{border:0;border-radius:14px;min-height:50px;padding:0 20px;font-weight:700;font-size:1rem;background:var(--brand);color:#fff;width:100%}
+@media (prefers-color-scheme:dark){.btn{color:#07211f}}
+.btn:hover{background:var(--brand-2)}
+.btn2{border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.btn2:hover{border-color:var(--brand)}
+.aviso{border:1.5px solid var(--warn);background:var(--warn-soft);border-radius:12px;padding:10px 12px;font-size:.88rem;margin:0 0 12px}
+.banner{border:1.5px solid var(--warn);background:var(--warn-soft);border-radius:var(--r);padding:16px;margin:16px 0}
+.banner h2{margin:0 0 4px;font-size:1.02rem}
+.banner p{margin:0 0 12px;font-size:.92rem}
+.banner .row{display:flex;gap:8px;flex-wrap:wrap}
+.banner .row .btn,.banner .row .btn2{width:auto;flex:1;min-width:150px}
+.sharebox{display:none;margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+.sharebox.open{display:block}
+.sharebox textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px;font-size:.85rem;min-height:70px;background:var(--bg);color:var(--ink);resize:vertical}
+.sharebox .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.sharebox .row .btn,.sharebox .row .btn2{width:auto;flex:1;min-width:130px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+
+footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;text-align:center}
+footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+footer p{margin:6px 0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-size:.92rem;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="./">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0f5c5c"/><circle cx="12" cy="12" r="4" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M4.5 25c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M21 13l2.5 2.5L28 11" fill="none" stroke="#e8643c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Invitados<small>por Aulabrava</small></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="iconbtn" id="installBtn" hidden>Instalar</button>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="em" aria-hidden="true">💌</span>
+    <h1>¿Quién viene y quién no?</h1>
+    <p>La lista de invitados de tu boda, bautizo, comunión o fiesta, con sus confirmaciones. Sin registros: todo queda en este dispositivo.</p>
+  </div>
+
+  <div id="shared"></div>
+
+  <div class="estado">
+    <div class="dato ok"><b id="nOk">0</b><span id="nOkL">personas confirmadas</span></div>
+    <div class="dato pend"><b id="nPend">0</b><span id="nPendL">por confirmar</span></div>
+    <div class="dato no"><b id="nNo">0</b><span id="nNoL">no vienen</span></div>
+  </div>
+
+  <section class="card">
+    <h2>Apuntar a alguien</h2>
+    <div class="campo"><label for="fNom">Nombre o familia</label><input id="fNom" type="text" maxlength="60" placeholder="Familia García, los primos de Alicante…" autocomplete="off"></div>
+    <div class="fila2">
+      <div class="campo"><label for="fPers">Personas</label><input id="fPers" type="number" min="1" max="20" value="2" inputmode="numeric"></div>
+      <div class="campo"><label for="fGrupo">Grupo (opcional)</label><input id="fGrupo" type="text" maxlength="40" placeholder="Familia de ella, trabajo…" autocomplete="off"></div>
+    </div>
+    <div class="campo"><label for="fNota">Nota (opcional: alergias, menú infantil…)</label><input id="fNota" type="text" maxlength="80" autocomplete="off"></div>
+    <button class="btn" id="addBtn">Apuntar como pendiente</button>
+  </section>
+
+  <section class="card" id="listaCard" hidden>
+    <h2>La lista</h2>
+    <p class="resumen" id="resumen"></p>
+    <div class="opciones" id="filtros">
+      <button data-f="todos" class="on">Todos</button>
+      <button data-f="pend">Pendientes</button>
+      <button data-f="ok">Confirmados</button>
+      <button data-f="no">No vienen</button>
+    </div>
+    <div id="lista"></div>
+  </section>
+
+  <section class="card" id="shareCard">
+    <h2>Llevar la lista al otro móvil</h2>
+    <p class="hint">Manda el enlace y la lista se copia en el otro móvil: así los dos veis lo mismo. Ojo: no se sincroniza solo después; hay que pasarse el enlace cuando queráis actualizar. No se sube nada a ningún servidor.</p>
+    <p class="aviso"><strong>Aviso de privacidad:</strong> el enlace lleva dentro la lista completa, con nombres, grupos y notas tal cual. Cualquiera que tenga el enlace completo puede leerla: compártelo solo con quien corresponda.</p>
+    <button class="btn btn2" id="shareBtn">Crear enlace para compartir</button>
+    <div class="sharebox" id="shareBox">
+      <textarea id="shareUrl" readonly rows="3" aria-label="Enlace para compartir"></textarea>
+      <div class="row">
+        <button class="btn" id="copyBtn">Copiar enlace</button>
+        <a class="btn2 btn" id="waBtn" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Una herramienta gratuita de <a href="../">Aulabrava</a>. La lista se guarda solo en este dispositivo.</p>
+    <p>Más de Aulabrava: <a href="../">Todo Listo</a> · <a href="../listas/">Listas listas para usar</a> · <a href="../compra/">Compra Lista</a> · <a href="../amigo/">Amigo Invisible</a> · <a href="../calendario/">Calendario del cole</a> · <a href="../turnos/">Mis Turnos</a> · <a href="../gastos/">Gastos compartidos</a> · <a href="../propositos/">Rachas 2027</a> · <a href="../pastillero/">Pastillero</a> · <a href="../tareas/">Tareas del hogar</a> · <a href="../cumples/">Cumpleaños</a> · <a href="../bebe/">Tomas del bebé</a></p>
+  </footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(()=>{
+"use strict";
+const $=id=>document.getElementById(id);
+const LS="invitados-v1";
+const CAP=300;
+const EST={pend:"Pendiente",ok:"Confirmado",no:"No viene"};
+let state={inv:[]};
+let filtro="todos";
+
+// ---- utilidades ----
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function b64e(obj){return btoa(unescape(encodeURIComponent(JSON.stringify(obj)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function b64d(s){try{let b=s.replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";return JSON.parse(decodeURIComponent(escape(atob(b))))}catch(e){return null}}
+function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("show"),2400)}
+function normNom(s){return s.trim().toLowerCase().normalize("NFD").replace(/\p{M}/gu,"").replace(/\s+/g," ")}
+function normInv(g){
+  if(!g||typeof g!=="object")return null;
+  const n=typeof g.n==="string"?g.n.trim().slice(0,60):"";
+  if(!n)return null;
+  const p=Math.min(20,Math.max(1,Math.round(+g.p)||1));
+  const s=EST[g.s]?g.s:"pend";
+  const gr=typeof g.g==="string"?g.g.trim().slice(0,40):"";
+  const t=typeof g.t==="string"?g.t.trim().slice(0,80):"";
+  return {id:typeof g.id==="string"&&g.id?g.id.slice(0,24):uid(), n, p, s, g:gr, t};
+}
+function save(){try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}}
+function load(){try{const r=localStorage.getItem(LS);if(r){const o=JSON.parse(r);if(o&&Array.isArray(o.inv))state.inv=o.inv.map(normInv).filter(Boolean).slice(0,CAP)}}catch(e){}}
+function pl(n,sing,plu){return n===1?sing:plu}
+
+// ---- núcleo ----
+function addInv(n,p,g,t){
+  if(!n){toast("Pon al menos un nombre");return false}
+  if(state.inv.length>=CAP){toast(`Lista llena (${CAP}); borra alguno antes de apuntar más`);return false}
+  if(state.inv.some(x=>normNom(x.n)===normNom(n))){toast("Ese nombre ya está en la lista");return false}
+  state.inv.push(normInv({n,p,g,t}));save();render();
+  toast(`${n} apuntado como pendiente`);
+  return true;
+}
+function mergeInv(nuevos){
+  let added=0,noCab=0;
+  const claves=new Set(state.inv.map(x=>normNom(x.n)));
+  for(const e of nuevos){
+    if(claves.has(normNom(e.n)))continue;
+    if(state.inv.length>=CAP){noCab++;continue}
+    e.id=uid();state.inv.push(e);claves.add(normNom(e.n));added++;
+  }
+  return {added,noCab};
+}
+
+// ---- render ----
+function cuentas(){
+  const c={okP:0,okN:0,pendN:0,noN:0,total:state.inv.length};
+  for(const g of state.inv){
+    if(g.s==="ok"){c.okP+=g.p;c.okN++}
+    else if(g.s==="pend")c.pendN++;
+    else c.noN++;
+  }
+  return c;
+}
+function render(){
+  const c=cuentas();
+  $("nOk").textContent=c.okP;
+  $("nOkL").textContent=pl(c.okP,"persona confirmada","personas confirmadas");
+  $("nPend").textContent=c.pendN;
+  $("nPendL").textContent=pl(c.pendN,"por confirmar","por confirmar");
+  $("nNo").textContent=c.noN;
+  $("listaCard").hidden=!state.inv.length;
+  const grupos=[...new Set(state.inv.map(g=>g.g).filter(Boolean))];
+  $("resumen").textContent=state.inv.length?`${state.inv.length} ${pl(state.inv.length,"entrada","entradas")} en la lista${grupos.length?` · ${grupos.join(", ")}`:""}`:"";
+  const lista=filtro==="todos"?state.inv:state.inv.filter(g=>g.s===filtro);
+  $("lista").innerHTML=lista.map(g=>`<div class="inv">
+    <span class="quien">${esc(g.n)}</span>
+    <span class="n">${g.p} pers.</span>
+    <button class="del" data-edit="${g.id}" aria-label="Editar ${esc(g.n)}">✎</button>
+    <button class="del" data-del="${g.id}" aria-label="Borrar ${esc(g.n)}">✕</button>
+    <span class="meta"><button class="chip ${g.s}" data-est="${g.id}" aria-label="Cambiar estado de ${esc(g.n)}">${EST[g.s]}</button>${g.g||g.t?`<small>${[g.g?esc(g.g):"",g.t?esc(g.t):""].filter(Boolean).join(" · ")}</small>`:""}</span>
+  </div>`).join("")||`<p class="resumen">Nadie en este grupo.</p>`;
+}
+
+// ---- alta y lista ----
+function setupAlta(){
+  $("addBtn").addEventListener("click",()=>{
+    if(addInv($("fNom").value.trim(),+$("fPers").value,$("fGrupo").value,$("fNota").value)){
+      $("fNom").value="";$("fGrupo").value="";$("fNota").value="";$("fPers").value="2";$("fNom").focus();
+    }
+  });
+  $("filtros").addEventListener("click",e=>{
+    const b=e.target.closest("[data-f]");if(!b)return;
+    filtro=b.dataset.f;
+    $("filtros").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));
+    render();
+  });
+  $("lista").addEventListener("click",e=>{
+    const bd=e.target.closest("[data-del]");
+    if(bd){state.inv=state.inv.filter(x=>x.id!==bd.dataset.del);save();render();return}
+    const be=e.target.closest("[data-edit]");
+    if(be){editarInv(be.dataset.edit);return}
+    const bs=e.target.closest("[data-est]");
+    if(bs){
+      const g=state.inv.find(x=>x.id===bs.dataset.est);if(!g)return;
+      g.s=g.s==="pend"?"ok":g.s==="ok"?"no":"pend";
+      save();render();
+    }
+  });
+}
+
+// ---- editar ----
+function editarInv(id){
+  const g=state.inv.find(x=>x.id===id);if(!g)return;
+  const card=document.createElement("div");
+  card.className="card";card.setAttribute("role","dialog");card.setAttribute("aria-label","Editar invitado");
+  card.innerHTML=`<h2>Editar a ${esc(g.n)}</h2>
+    <div class="campo"><label>Nombre o familia</label><input type="text" id="edN" maxlength="60" value="${esc(g.n)}"></div>
+    <div class="fila2">
+      <div class="campo"><label>Personas</label><input type="number" id="edP" min="1" max="20" value="${g.p}" inputmode="numeric"></div>
+      <div class="campo"><label>Grupo</label><input type="text" id="edG" maxlength="40" value="${esc(g.g)}"></div>
+    </div>
+    <div class="campo"><label>Nota</label><input type="text" id="edT" maxlength="80" value="${esc(g.t)}"></div>
+    <p class="hint">Estado</p>
+    <div class="opciones" data-est>${Object.keys(EST).map(k=>`<button data-ek="${k}"${k===g.s?' class="on"':""}>${EST[k]}</button>`).join("")}</div>
+    <div class="row" style="display:flex;gap:8px;margin-top:12px"><button class="btn" data-save style="flex:1">Guardar</button><button class="btn btn2" data-cancel style="flex:1">Cancelar</button></div>`;
+  $("shared").after(card);
+  card.scrollIntoView({behavior:"smooth",block:"center"});
+  let s=g.s;
+  card.addEventListener("click",e=>{
+    const ek=e.target.closest("[data-ek]");
+    if(ek){s=ek.dataset.ek;card.querySelectorAll("[data-ek]").forEach(b=>b.classList.toggle("on",b.dataset.ek===s));return}
+    if(e.target.closest("[data-cancel]")){card.remove();return}
+    if(e.target.closest("[data-save]")){
+      const n=card.querySelector("#edN").value.trim();
+      if(!n){toast("Pon al menos un nombre");return}
+      const dup=state.inv.some(x=>x.id!==id&&normNom(x.n)===normNom(n));
+      if(dup){toast("Ese nombre ya está en la lista");return}
+      g.n=n.slice(0,60);
+      g.p=Math.min(20,Math.max(1,Math.round(+card.querySelector("#edP").value)||1));
+      g.g=card.querySelector("#edG").value.trim().slice(0,40);
+      g.t=card.querySelector("#edT").value.trim().slice(0,80);
+      g.s=s;
+      save();render();card.remove();toast("Cambios guardados");
+    }
+  });
+}
+
+// ---- compartir ----
+function setupShare(){
+  $("shareBtn").addEventListener("click",()=>{
+    if(!state.inv.length){toast("Aún no hay nadie en la lista");return}
+    const base="https://aulabrava-lab.github.io/todolisto/invitados/";
+    const todos=state.inv.map(g=>{const o={n:g.n,p:g.p,s:g.s};if(g.g)o.g=g.g;if(g.t)o.t=g.t;return o});
+    let caben=todos;
+    while(caben.length&&`${base}#i=${b64e({v:caben})}`.length>8000)caben=caben.slice(0,Math.ceil(caben.length/2));
+    if(!caben.length){toast("La lista es muy larga para un enlace");return}
+    const fuera=todos.length-caben.length;
+    if(fuera)toast(`El enlace lleva ${caben.length} entradas; ${fuera} se han quedado fuera por longitud`);
+    const url=`${base}#i=${b64e({v:caben})}`;
+    $("shareUrl").value=url;
+    $("waBtn").href="https://wa.me/?text="+encodeURIComponent("La lista de invitados. Ojo: el enlace lleva dentro la lista completa con nombres y notas, compártelo solo con quien corresponda. Para usarla, ábrelo y elige «Añadir a la mía»: "+url);
+    $("shareBox").classList.add("open");
+  });
+  $("copyBtn").addEventListener("click",async()=>{
+    try{await navigator.clipboard.writeText($("shareUrl").value);toast("Enlace copiado")}catch(e){$("shareUrl").select();document.execCommand("copy");toast("Enlace copiado")}
+  });
+}
+function importHash(){
+  const m=(location.hash||"").match(/#i=([A-Za-z0-9_-]+)/);if(!m)return;
+  const o=b64d(m[1]);
+  const invs=o&&Array.isArray(o.v)?o.v.map(normInv).filter(Boolean):[];
+  if(!invs.length){toast("El enlace no se ha podido leer");history.replaceState(null,"",location.pathname+location.search);return}
+  const c=invs.filter(g=>g.s==="ok").reduce((a,g)=>a+g.p,0);
+  const shared=$("shared");
+  shared.innerHTML=`<div class="banner" role="alert">
+    <h2>Te han pasado una lista de invitados</h2>
+    <p>Lleva ${invs.length} ${pl(invs.length,"entrada","entradas")} (${c} ${pl(c,"persona confirmada","personas confirmadas")}).</p>
+    <p>Elige qué hacer. <strong>Añadir a la mía</strong> es lo recomendado: conserva tu lista y suma los nombres que falten. Sustituir borra tu lista actual y se queda solo con la recibida.</p>
+    <div class="row"><button class="btn" id="impAdd">Añadir a la mía</button><button class="btn btn2" id="impSwap">Sustituir mi lista</button><button class="btn btn2" id="impNo">Descartar</button></div>
+  </div>`;
+  const clear=()=>{shared.innerHTML="";history.replaceState(null,"",location.pathname+location.search)};
+  $("impAdd").addEventListener("click",()=>{
+    const r=mergeInv(invs);
+    save();render();clear();
+    if(r.noCab)toast(`Añadidos ${r.added}; no han cabido ${r.noCab} (tope de ${CAP})`);
+    else toast(r.added?`Añadidos ${r.added}. Tu lista sigue intacta.`:"Ya estaban todos; no se ha tocado nada");
+  });
+  $("impSwap").addEventListener("click",()=>{
+    if(!state.inv.length||confirm("Vas a borrar tu lista actual y quedarte solo con la recibida. ¿Seguro?")){
+      state.inv=invs.map(e=>({...e,id:uid()}));
+      save();render();clear();toast("Lista sustituida");
+    }
+  });
+  $("impNo").addEventListener("click",()=>{clear();toast("Descartada; tu lista no ha cambiado")});
+}
+
+// ---- instalación PWA ----
+let deferred=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("installBtn").hidden=false});
+$("installBtn").addEventListener("click",async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$("installBtn").hidden=true}});
+
+// ---- SW ----
+if("serviceWorker" in navigator&&location.protocol==="https:"){
+  navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+
+load();setupAlta();setupShare();importHash();render();
+})();
+</script>
+</body>
+</html>
