@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Alergias e intolerancias de la familia, por Aulabrava</title>
+<meta name="description" content="Anota las alergias e intolerancias de cada persona de la familia y tenlas a mano para el cole, las comidas y los cumples. Gratis, sin registro y sin que nada salga de tu dispositivo.">
+<meta name="theme-color" content="#0f5c5c">
+<link rel="canonical" href="https://aulabrava-lab.github.io/todolisto/alergias/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230f5c5c'/%3E%3Ccircle cx='16' cy='10' r='3' fill='%23fff'/%3E%3Ccircle cx='10.5' cy='19' r='3' fill='%23fff'/%3E%3Ccircle cx='21.5' cy='19' r='3' fill='%23fff'/%3E%3Ccircle cx='16' cy='16' r='3.4' fill='%23e8643c'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Alergias e intolerancias de la familia","applicationCategory":"LifestyleApplication","operatingSystem":"Cualquiera (navegador)","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Anota las alergias e intolerancias de cada persona de la familia y tenlas a mano para el cole, las comidas y los cumples. Gratis, sin registro y sin que los datos salgan del dispositivo.","url":"https://aulabrava-lab.github.io/todolisto/alergias/","inLanguage":"es"}
+</script>
+<style>
+:root{
+  --bg:#f7f3ea; --card:#ffffff; --ink:#1d2b2b; --muted:#5d6b6a; --line:#e4ddcc;
+  --brand:#0f5c5c; --brand-2:#0b4747; --accent:#e8643c; --accent-soft:#fde6dc;
+  --ok:#27784a; --ok-soft:#e1f3e8; --warn:#b7791f; --warn-text:#8a5a12; --warn-soft:#fdf1d6;
+  --shadow:0 1px 2px rgba(20,40,40,.06),0 6px 20px rgba(20,40,40,.07);
+  --r:16px;
+  --font:ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#10191a;--card:#182324;--ink:#eef3f1;--muted:#a3b3b0;--line:#2a3a3b;--brand:#4cc2b5;--brand-2:#7fd8cd;--accent:#ff8a65;--accent-soft:#3a2620;--ok:#5fd08c;--ok-soft:#173326;--warn:#f0c060; --warn-text:#f0c060;--warn-soft:#352b12;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.3)}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 90px}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;height:58px;padding-bottom:0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:1.1rem;letter-spacing:-.01em}
+.logo svg{width:30px;height:30px;flex:none}
+.logo small{display:block;font-weight:600;font-size:.66rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;line-height:1}
+.spacer{flex:1}
+.iconbtn{border:1px solid var(--line);background:var(--card);border-radius:12px;min-width:44px;min-height:40px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:600;font-size:.92rem}
+.iconbtn[hidden]{display:none}
+.iconbtn:hover{border-color:var(--brand)}
+.hero{padding:26px 0 4px;text-align:center}
+.hero .em{font-size:3rem;display:block;margin-bottom:8px}
+.hero h1{font-size:clamp(1.7rem,5.6vw,2.4rem);line-height:1.12;margin:0 0 10px;letter-spacing:-.02em}
+.hero p{color:var(--muted);margin:0 auto;max-width:480px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;margin:16px 0}
+.card h2{font-size:1.05rem;margin:0 0 4px}
+.card .hint{color:var(--muted);font-size:.88rem;margin:0 0 12px}
+.field{margin:10px 0}
+.field label{display:block;font-weight:600;font-size:.88rem;margin:0 0 6px}
+.field input,.field select{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card);font-size:1.02rem;min-height:48px}
+.field input:focus,.field select:focus{border-color:var(--brand);outline:none}
+.frow{display:flex;gap:10px}
+.frow .field{flex:1;min-width:0}
+.btn{border:0;border-radius:14px;min-height:50px;padding:0 20px;font-weight:700;font-size:1rem;background:var(--brand);color:#fff;width:100%}
+@media (prefers-color-scheme:dark){.btn{color:#07211f}}
+.btn:hover{background:var(--brand-2)}
+.btn2{border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.btn2:hover{border-color:var(--brand)}
+.persona{margin:18px 0 6px;font-size:.95rem;font-weight:800;color:var(--brand);text-transform:capitalize}
+.item{border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;background:var(--card);display:flex;align-items:center;gap:12px}
+.item .info{flex:1;min-width:0}
+.item .info b{font-size:1.05rem;font-weight:800;display:block;line-height:1.25}
+.item .info span{color:var(--muted);font-size:.85rem;display:block}
+.item .acts{display:flex;gap:8px;flex:none}
+@media (max-width:480px){
+  .item{flex-wrap:wrap}
+  .item .acts{width:100%;justify-content:flex-end}
+}
+.minibtn{border:1px solid var(--line);background:var(--card);border-radius:10px;min-width:44px;min-height:40px;padding:0 10px;font-size:.88rem;font-weight:600;color:var(--muted)}
+.minibtn:hover{color:var(--brand);border-color:var(--brand)}
+.minibtn.del:hover{color:var(--accent);border-color:var(--accent)}
+.chip{flex:none;border-radius:999px;padding:5px 12px;font-size:.78rem;font-weight:800;border:1.5px solid;min-height:40px;display:inline-flex;align-items:center}
+.chip.ok{color:var(--ok);border-color:var(--ok);background:var(--ok-soft)}
+.chip.pronto{color:var(--warn-text);border-color:var(--warn-text);background:var(--warn-soft)}
+.chip.mal{color:#fff;border-color:#c2401b;background:#c2401b}
+.tips{list-style:none;margin:0;padding:0}
+.tips li{display:flex;gap:10px;padding:9px 0;border-top:1px dashed var(--line);font-size:.94rem}
+.tips li:first-child{border-top:0}
+.tips .em{flex:none;font-size:1.15rem;line-height:1.4}
+.tools-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.tools-row .btn,.tools-row .btn2{width:auto;flex:1;min-width:140px}
+.aviso{border:1.5px solid var(--warn);background:var(--warn-soft);border-radius:12px;padding:10px 12px;font-size:.88rem;margin:16px 0}
+.banner{border:1.5px solid var(--warn);background:var(--warn-soft);border-radius:var(--r);padding:16px;margin:16px 0}
+.banner h2{margin:0 0 4px;font-size:1.02rem}
+.banner p{margin:0 0 12px;font-size:.92rem}
+.banner .row{display:flex;gap:8px;flex-wrap:wrap}
+.banner .row .btn,.banner .row .btn2{width:auto;flex:1;min-width:150px}
+footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;text-align:center}
+footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+footer p{margin:6px 0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-size:.92rem;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media print{
+  .top,.card,.banner,footer,.toast,.iconbtn,.aviso,.hero .em{display:none !important}
+  body{background:#fff}
+  .wrap{padding:0;max-width:none}
+  .hero{display:block}
+  .hero p{display:none}
+  #listSec{display:block !important}
+  .item{break-inside:avoid;border-color:#999;color:#000}
+  .item .info span{color:#333}
+  .chip{border-color:#666 !important;color:#000 !important;background:#fff !important}
+  .persona{color:#000}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="./">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0f5c5c"/><circle cx="16" cy="10" r="3" fill="#fff"/><circle cx="10.5" cy="19" r="3" fill="#fff"/><circle cx="21.5" cy="19" r="3" fill="#fff"/><circle cx="16" cy="16" r="3.4" fill="#e8643c"/></svg>
+    <span>Alergias<small>por Aulabrava</small></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="iconbtn" id="installBtn" hidden>Instalar</button>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="em" aria-hidden="true">🌼</span>
+    <h1>¿Qué no puede tomar cada uno?</h1>
+    <p>Anota las alergias e intolerancias de cada persona de la familia y tenlas a mano para el cole, las comidas fuera y los cumples. Sin registros: todo queda en el dispositivo.</p>
+  </section>
+
+  <p class="aviso"><strong>Aviso de privacidad:</strong> esto son datos de salud de tu familia, incluidos menores. Se guardan únicamente en este dispositivo: no hay registro, cuentas ni servidores, y la app no crea enlaces para compartir. Para pasar la lista a alguien (el cole, los abuelos), imprímela o descarga la copia y entrégala tú en mano.</p>
+
+  <section class="card">
+    <h2 id="formTitle">Anotar una alergia o intolerancia</h2>
+    <p class="hint">La persona, qué no puede tomar o tocar tal cual te lo dijo el médico, y cómo de serio es.</p>
+    <form id="itemForm" novalidate>
+      <div class="frow">
+        <div class="field">
+          <label for="fPer">Persona</label>
+          <input id="fPer" type="text" maxlength="40" placeholder="Martín, Ana…" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="fTipo">Es</label>
+          <select id="fTipo">
+            <option value="alergia">Alergia</option>
+            <option value="intolerancia">Intolerancia</option>
+          </select>
+        </div>
+      </div>
+      <div class="frow">
+        <div class="field">
+          <label for="fQue">A qué</label>
+          <input id="fQue" type="text" maxlength="60" placeholder="Frutos secos, lactosa, polen…" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="fSev">Gravedad</label>
+          <select id="fSev">
+            <option value="leve">Leve</option>
+            <option value="moderada" selected>Moderada</option>
+            <option value="grave">Grave</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="fNota">Nota (opcional)</label>
+        <input id="fNota" type="text" maxlength="80" placeholder="Qué pasa si lo toma, qué mirar en las etiquetas…" autocomplete="off">
+      </div>
+      <button class="btn" id="addBtn" type="submit">Anotar</button>
+      <button class="btn btn2" id="cancelBtn" type="button" hidden style="margin-top:8px">Cancelar</button>
+    </form>
+  </section>
+
+  <section id="listSec" aria-live="polite"></section>
+
+  <div id="shared"></div>
+
+  <section class="card" id="toolsCard" hidden>
+    <h2>Imprimir o guardar una copia</h2>
+    <p class="hint">Para el cole, los abuelos o tu carpeta de salud: se queda en papel o en un archivo en tu dispositivo. La copia es un archivo de datos que solo sirve para restaurarla en esta app.</p>
+    <div class="tools-row">
+      <button class="btn" id="printBtn">Imprimir la lista</button>
+      <button class="btn btn2" id="expBtn">Descargar copia</button>
+      <button class="btn btn2" id="impBtn">Restaurar copia</button>
+    </div>
+    <input type="file" id="impFile" accept="application/json,.json" hidden>
+  </section>
+
+  <section class="card">
+    <h2>Lo que conviene saber</h2>
+    <p class="hint">Esta app no da consejo médico: solo guarda lo que tú anotes. Las pruebas, los nombres exactos y las pautas son siempre cosa del médico.</p>
+    <ul class="tips">
+      <li><span class="em" aria-hidden="true">🩺</span><span>Alergia e intolerancia no son lo mismo y se diagnostican con pruebas: apunta aquí lo que te haya confirmado el médico, con el nombre que él use.</span></li>
+      <li><span class="em" aria-hidden="true">🏫</span><span>Para el cole o una colonia, imprime la lista y entrégala en mano; así decides tú quién la ve.</span></li>
+      <li><span class="em" aria-hidden="true">🏷️</span><span>En la nota puedes apuntar qué mirar en las etiquetas (trazas, «puede contener…») para revisar la compra más rápido.</span></li>
+      <li><span class="em" aria-hidden="true">⚠️</span><span>Si aparece una reacción nueva o una duda sobre si algo le sienta mal, consulta al médico: no lo decidas por esta lista.</span></li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>Una herramienta gratuita de <a href="../">Aulabrava</a>. Los datos de salud de tu familia se guardan solo en este dispositivo.</p>
+    <p>Más de Aulabrava: <a href="../">Todo Listo</a> · <a href="../listas/">Listas listas para usar</a> · <a href="../compra/">Compra Lista</a> · <a href="../amigo/">Amigo Invisible</a> · <a href="../calendario/">Calendario del cole</a> · <a href="../turnos/">Mis Turnos</a> · <a href="../gastos/">Gastos compartidos</a> · <a href="../propositos/">Rachas 2027</a> · <a href="../pastillero/">Pastillero</a> · <a href="../tareas/">Tareas del hogar</a> · <a href="../cumples/">Cumpleaños</a> · <a href="../bebe/">Tomas del bebé</a> · <a href="../invitados/">Invitados</a> · <a href="../regalos/">Lista de regalos</a> · <a href="../super/">Comparador del súper</a> · <a href="../suscripciones/">Suscripciones</a> · <a href="../plantas/">Riego de plantas</a> · <a href="../botiquin/">Botiquín</a> · <a href="../prestadas/">Cosas prestadas</a> · <a href="../presupuesto/">Presupuesto familiar</a> · <a href="../garantias/">Garantías y tickets</a> · <a href="../contador/">Lecturas del contador</a> · <a href="../mascotas/">Mascotas</a> · <a href="../vacaciones/">Vacaciones del año</a> · <a href="../coche/">Coche</a></p>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(()=>{
+"use strict";
+const $=id=>document.getElementById(id);
+const LS="alergias-v1";
+const CAPP=100;
+const TIPOS={alergia:"Alergia",intolerancia:"Intolerancia"};
+const SEV={leve:"Leve",moderada:"Moderada",grave:"Grave"};
+let state={items:[]};
+let editId=null;
+
+// ---- utilidades ----
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function normNom(s){return s.trim().toLowerCase().normalize("NFD").replace(/\p{M}/gu,"").replace(/\s+/g," ")}
+function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("show"),2400)}
+
+function normItem(it){
+  if(!it||typeof it.p!=="string"||!Object.hasOwn(TIPOS,it.g)||!Object.hasOwn(SEV,it.s))return null;
+  const p=it.p.trim().slice(0,40); if(!p)return null;
+  const q=typeof it.q==="string"?it.q.trim().slice(0,60):""; if(!q)return null;
+  const o=typeof it.o==="string"?it.o.trim().slice(0,80):"";
+  return {id:typeof it.id==="string"&&it.id?it.id.slice(0,24):uid(), p, g:it.g, q, s:it.s, o};
+}
+// clave de duplicado: misma persona, mismo tipo y mismo "a qué"
+function clave(it){return normNom(it.p)+"|"+it.g+"|"+normNom(it.q)}
+// chip por gravedad
+function chipSev(s){
+  if(s==="grave")return {cls:"mal",txt:"Grave"};
+  if(s==="moderada")return {cls:"pronto",txt:"Moderada"};
+  return {cls:"ok",txt:"Leve"};
+}
+
+function save(){try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}}
+function load(){try{const r=localStorage.getItem(LS);if(r){const o=JSON.parse(r);if(o&&Array.isArray(o.items))state.items=o.items.map(normItem).filter(Boolean).slice(0,CAPP)}}catch(e){}}
+
+// ---- render: agrupado por persona ----
+function render(){
+  const has=state.items.length>0;
+  $("toolsCard").hidden=!has;
+  if(!has){$("listSec").innerHTML="";return}
+  const peso={grave:0,moderada:1,leve:2};
+  const orden=[...state.items].sort((a,b)=>normNom(a.p)<normNom(b.p)?-1:normNom(a.p)>normNom(b.p)?1:(peso[a.s]-peso[b.s]||(clave(a)<clave(b)?-1:1)));
+  let html="",ult="";
+  for(const it of orden){
+    const per=normNom(it.p);
+    if(per!==ult){
+      ult=per;
+      html+=`<h3 class="persona">${esc(it.p)}</h3>`;
+    }
+    const c=chipSev(it.s);
+    const meta=`${TIPOS[it.g]}${it.o?` · ${esc(it.o)}`:""}`;
+    html+=`<article class="item">
+      <span class="chip ${c.cls}">${c.txt}</span>
+      <div class="info"><b>${esc(it.q)}</b><span>${meta}</span></div>
+      <div class="acts">
+        <button class="minibtn" data-edit="${it.id}" aria-label="Editar ${esc(it.q)} de ${esc(it.p)}">Editar</button>
+        <button class="minibtn del" data-del="${it.id}" aria-label="Quitar ${esc(it.q)} de ${esc(it.p)}">Quitar</button>
+      </div>
+    </article>`;
+  }
+  $("listSec").innerHTML=html;
+}
+
+// ---- formulario ----
+function setModoEdicion(it){
+  editId=it?it.id:null;
+  $("formTitle").textContent=it?"Editar":"Anotar una alergia o intolerancia";
+  $("addBtn").textContent=it?"Guardar cambios":"Anotar";
+  $("cancelBtn").hidden=!it;
+  if(it){
+    $("fPer").value=it.p;
+    $("fTipo").value=it.g;
+    $("fQue").value=it.q;
+    $("fSev").value=it.s;
+    $("fNota").value=it.o||"";
+    $("fPer").focus();
+  }else{
+    $("itemForm").reset();
+  }
+}
+function setupForm(){
+  $("cancelBtn").addEventListener("click",()=>setModoEdicion(null));
+  $("itemForm").addEventListener("submit",e=>{
+    e.preventDefault();
+    const p=$("fPer").value.trim();
+    const g=$("fTipo").value;
+    const q=$("fQue").value.trim();
+    const s=$("fSev").value;
+    const o=$("fNota").value.trim().slice(0,80);
+    if(!p){toast("Falta la persona");return}
+    if(!q){toast("Falta a qué");return}
+    if(!SEV[s]){toast("Falta la gravedad");return}
+    const cand={p,g,q};
+    const dupe=state.items.some(x=>clave(x)===clave(cand)&&x.id!==editId);
+    if(dupe){toast(`Ya tienes anotada esa para ${p}`);return}
+    if(editId){
+      const it=state.items.find(x=>x.id===editId);
+      if(it){Object.assign(it,{p:p.slice(0,40),g,q:q.slice(0,60),s,o});save();render();setModoEdicion(null);toast("Cambios guardados")}
+      return;
+    }
+    if(state.items.length>=CAPP){toast(`Máximo ${CAPP} anotaciones`);return}
+    state.items.push({id:uid(),p:p.slice(0,40),g,q:q.slice(0,60),s,o});
+    save();render();
+    const per=$("fPer").value;
+    e.target.reset();$("fPer").value=per;$("fQue").focus();
+    toast("Anotada");
+  });
+}
+function setupList(){
+  $("listSec").addEventListener("click",e=>{
+    const ed=e.target.closest("[data-edit]");
+    if(ed){
+      const it=state.items.find(x=>x.id===ed.dataset.edit);
+      if(it){setModoEdicion(it);window.scrollTo({top:0,behavior:"smooth"})}
+      return;
+    }
+    const del=e.target.closest("[data-del]");
+    if(del){
+      const it=state.items.find(x=>x.id===del.dataset.del);
+      if(it&&confirm(`¿Quitar «${it.q}» de ${it.p}?`)){
+        state.items=state.items.filter(x=>x.id!==it.id);
+        if(editId===it.id)setModoEdicion(null);
+        save();render();
+      }
+    }
+  });
+}
+
+// ---- imprimir y copia local (sin enlaces) ----
+function mergeItems(nuevos){
+  let added=0,noCab=0;
+  for(const it of nuevos){
+    if(state.items.some(x=>clave(x)===clave(it)))continue;
+    if(state.items.length>=CAPP){noCab++;continue}
+    it.id=uid();state.items.push(it);added++;
+  }
+  return {added,noCab};
+}
+function setupTools(){
+  $("printBtn").addEventListener("click",()=>window.print());
+  $("expBtn").addEventListener("click",()=>{
+    const datos=state.items.map(it=>({p:it.p,g:it.g,q:it.q,s:it.s,o:it.o}));
+    const blob=new Blob([JSON.stringify({app:"todolisto-alergias",version:1,items:datos},null,1)],{type:"application/json"});
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);
+    a.download="alergias-familia.json";
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    toast("Copia descargada en este dispositivo");
+  });
+  $("impBtn").addEventListener("click",()=>$("impFile").click());
+  $("impFile").addEventListener("change",e=>{
+    const f=e.target.files&&e.target.files[0];
+    e.target.value="";
+    if(!f)return;
+    if(f.size>1048576){toast("Ese archivo es demasiado grande para ser una copia de esta app");return}
+    const rd=new FileReader();
+    rd.onload=()=>{
+      let o=null;
+      try{o=JSON.parse(rd.result)}catch(err){}
+      let items=o&&Array.isArray(o.items)?o.items.map(normItem).filter(Boolean).slice(0,CAPP):[];
+      const vistas=new Set();
+      items=items.filter(x=>{const k=clave(x);if(vistas.has(k))return false;vistas.add(k);return true});
+      if(!items.length){toast("Ese archivo no es una copia de esta app");return}
+      const shared=$("shared");
+      const clear=()=>{$("shared").innerHTML=""};
+      shared.innerHTML=`<div class="banner" role="alert">
+        <h2>Restaurar una copia</h2>
+        <p>La copia lleva ${items.length===1?"1 anotación":items.length+" anotaciones"}: <strong>${esc(items.slice(0,6).map(x=>`${x.p} (${x.q})`).join(", "))}${items.length>6?"…":""}</strong>.</p>
+        <p>Elige qué hacer. <strong>Añadir a las mías</strong> es lo recomendado: conserva lo que ya tenías. Sustituir borra tu lista actual y se queda solo con la copia.</p>
+        <div class="row"><button class="btn" id="impAdd">Añadir a las mías</button><button class="btn btn2" id="impSwap">Sustituir mi lista</button><button class="btn btn2" id="impNo">Descartar</button></div>
+      </div>`;
+      window.scrollTo({top:0,behavior:"smooth"});
+      $("impAdd").addEventListener("click",()=>{
+        const r=mergeItems(items);
+        save();render();clear();
+        const a=r.added===1?"Añadida 1":`Añadidas ${r.added}`;
+        let msg=r.added?`${a}. Tu lista sigue intacta.`:"Ya las tenías todas; no se ha tocado nada";
+        if(r.noCab)msg=`${a}; no ${r.noCab===1?"ha":"han"} cabido ${r.noCab} (máximo ${CAPP})`;
+        toast(msg);
+      });
+      $("impSwap").addEventListener("click",()=>{
+        if(!state.items.length||confirm("Vas a borrar tu lista actual y quedarte solo con la copia. ¿Seguro?")){
+          state.items=items;save();render();clear();toast("Lista restaurada");
+        }
+      });
+      $("impNo").addEventListener("click",()=>{clear();toast("Descartada; tu lista no ha cambiado")});
+    };
+    rd.onerror=()=>toast("No se ha podido leer el archivo");
+    rd.readAsText(f);
+  });
+}
+
+// ---- instalación PWA ----
+let deferred=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("installBtn").hidden=false});
+$("installBtn").addEventListener("click",async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$("installBtn").hidden=true}});
+
+// ---- SW ----
+if("serviceWorker" in navigator&&location.protocol==="https:"){
+  navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+
+load();setupForm();setupList();setupTools();render();
+})();
+</script>
+</body>
+</html>

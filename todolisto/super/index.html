@@ -120,7 +120,7 @@ footer p{margin:6px 0}
 
   <footer>
     <p>Una herramienta gratuita de <a href="../">Aulabrava</a>. Los números que pones se guardan solo en este dispositivo.</p>
-    <p>Más de Aulabrava: <a href="../">Todo Listo</a> · <a href="../listas/">Listas listas para usar</a> · <a href="../compra/">Compra Lista</a> · <a href="../amigo/">Amigo Invisible</a> · <a href="../calendario/">Calendario del cole</a> · <a href="../turnos/">Mis Turnos</a> · <a href="../gastos/">Gastos compartidos</a> · <a href="../propositos/">Rachas 2027</a> · <a href="../pastillero/">Pastillero</a> · <a href="../tareas/">Tareas del hogar</a> · <a href="../cumples/">Cumpleaños</a> · <a href="../bebe/">Tomas del bebé</a> · <a href="../invitados/">Invitados</a> · <a href="../regalos/">Lista de regalos</a> · <a href="../suscripciones/">Suscripciones</a> · <a href="../plantas/">Riego de plantas</a> · <a href="../botiquin/">Botiquín</a> · <a href="../prestadas/">Cosas prestadas</a> · <a href="../presupuesto/">Presupuesto familiar</a> · <a href="../garantias/">Garantías y tickets</a> · <a href="../contador/">Lecturas del contador</a> · <a href="../mascotas/">Mascotas</a> · <a href="../vacaciones/">Vacaciones del año</a> · <a href="../coche/">Coche</a></p>
+    <p>Más de Aulabrava: <a href="../">Todo Listo</a> · <a href="../listas/">Listas listas para usar</a> · <a href="../compra/">Compra Lista</a> · <a href="../amigo/">Amigo Invisible</a> · <a href="../calendario/">Calendario del cole</a> · <a href="../turnos/">Mis Turnos</a> · <a href="../gastos/">Gastos compartidos</a> · <a href="../propositos/">Rachas 2027</a> · <a href="../pastillero/">Pastillero</a> · <a href="../tareas/">Tareas del hogar</a> · <a href="../cumples/">Cumpleaños</a> · <a href="../bebe/">Tomas del bebé</a> · <a href="../invitados/">Invitados</a> · <a href="../regalos/">Lista de regalos</a> · <a href="../suscripciones/">Suscripciones</a> · <a href="../plantas/">Riego de plantas</a> · <a href="../botiquin/">Botiquín</a> · <a href="../prestadas/">Cosas prestadas</a> · <a href="../presupuesto/">Presupuesto familiar</a> · <a href="../garantias/">Garantías y tickets</a> · <a href="../contador/">Lecturas del contador</a> · <a href="../mascotas/">Mascotas</a> · <a href="../vacaciones/">Vacaciones del año</a> · <a href="../coche/">Coche</a> · <a href="../alergias/">Alergias</a></p>
   </footer>
 </main>
 <div class="toast" id="toast" role="status"></div>
@@ -173,7 +173,7 @@ function analiza(prods){
     const hayAlgo=(p.precio||"").trim()!==""||(p.cant||"").trim()!=="";
     if(!hayAlgo)return;
     if(!(precio>0)||!(cant>0)){avisos.push(`${LETRAS[i]}: faltan el precio o la cantidad (o no son números mayores que 0)`);return}
-    if(!UNIDADES[p.u]){avisos.push(`${LETRAS[i]}: unidad desconocida`);return}
+    if(!Object.hasOwn(UNIDADES,p.u)){avisos.push(`${LETRAS[i]}: unidad desconocida`);return}
     listos.push({i,n:p.n.trim(),u:p.u,fam:UNIDADES[p.u].f,unit:precioUnitario(precio,cant,p.u)});
   });
   const fams=[...new Set(listos.map(x=>x.fam))];
