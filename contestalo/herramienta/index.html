@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Borradores de respuestas a reseñas y WhatsApp | Aulabrava</title>
+<meta name="description" content="Pega una reseña o un mensaje de WhatsApp y obtén un borrador de respuesta con tono humano. Tú revisas y tú publicas. Sin servidor: tu clave de IA se queda en tu navegador.">
+<style>
+:root{--az:#12355b;--az2:#1d5a96;--cl:#eef4fa;--tx:#1b2430;--mu:#5b6776;--ok:#1f7a4d;--al:#a4561a}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--tx);background:#f7f9fc}
+header{background:var(--az);color:#fff;padding:22px 16px}
+header .w,main{max-width:860px;margin:0 auto}
+header h1{margin:0;font-size:1.45rem}
+header p{margin:6px 0 0;color:#cfe0f2}
+main{padding:16px}
+.card{background:#fff;border:1px solid #dbe3ed;border-radius:12px;padding:16px;margin:14px 0}
+.card h2{margin:0 0 10px;font-size:1.1rem;color:var(--az)}
+label{display:block;font-weight:600;margin:10px 0 4px;font-size:.92rem}
+input,select,textarea{width:100%;padding:10px;border:1px solid #b9c6d6;border-radius:8px;font:inherit;background:#fff}
+textarea{min-height:110px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.row{grid-template-columns:1fr}}
+button{background:var(--az2);color:#fff;border:0;border-radius:8px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer;margin-top:12px}
+button.sec{background:#fff;color:var(--az2);border:1px solid var(--az2)}
+button:disabled{opacity:.5}
+.note{font-size:.85rem;color:var(--mu)}
+.warn{background:#fff4e8;border:1px solid #f0c9a0;color:#6b3a0c;border-radius:8px;padding:10px;margin-top:10px;font-size:.92rem}
+.ok{background:#e9f6ef;border:1px solid #b6dec7;color:#14532d;border-radius:8px;padding:10px;margin-top:10px;font-size:.92rem}
+#out{white-space:pre-wrap;background:var(--cl);border-radius:8px;padding:12px;min-height:60px}
+.tabs{display:flex;gap:8px}
+.tabs button{margin:0}
+.tabs button.on{background:var(--az);color:#fff}
+footer{max-width:860px;margin:0 auto;padding:10px 16px 40px;font-size:.82rem;color:var(--mu)}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>Borradores de respuestas para tu negocio</h1>
+<p>Pega una reseña o un mensaje. Recibes un borrador. Tú lo lees, lo cambias si hace falta y lo publicas o lo envías.</p>
+</div></header>
+<main>
+
+<div class="card">
+<h2>1. Tu clave de IA (se queda en este navegador)</h2>
+<div class="row">
+<div><label for="prov">Proveedor</label>
+<select id="prov">
+<option value="openai">OpenAI (gpt-4o-mini)</option>
+<option value="anthropic">Anthropic (claude-haiku)</option>
+<option value="gemini">Google Gemini (gemini-2.0-flash)</option>
+</select></div>
+<div><label for="key">Clave de API</label><input id="key" type="password" autocomplete="off" placeholder="Pega tu clave"></div>
+</div>
+<label for="model">Modelo (editable; si falla, escribe uno vigente de tu proveedor)</label><input id="model" placeholder="Vacío = modelo por defecto">
+<label><input type="checkbox" id="rem" style="width:auto"> Recordar la clave en este dispositivo</label>
+<p class="note">Si marcas «Recordar», la clave se guarda en este navegador y quien use este dispositivo podrá usarla. No lo marques en ordenadores compartidos.</p>
+<p class="note">No hay servidor. El texto que pegues se envía solo al proveedor que elijas, con tu clave. Aulabrava no ve ni guarda nada. Si tu cliente es un negocio, firma antes con el proveedor su acuerdo de tratamiento de datos y no pegues datos de salud ni datos sensibles.</p>
+</div>
+
+<div class="card">
+<h2>2. Tu negocio y tu tono</h2>
+<div class="row">
+<div><label for="neg">Nombre del negocio</label><input id="neg" placeholder="Ej.: Bar La Plaza"></div>
+<div><label for="firma">Firma</label><input id="firma" placeholder="Ej.: Marta, del equipo de La Plaza"></div>
+</div>
+<div class="row">
+<div><label for="sec">Sector</label>
+<select id="sec"><option>restaurante o bar</option><option>clínica o consulta</option><option>peluquería o centro de estética</option><option>tienda</option><option>hotel o alojamiento</option><option>taller o servicios a domicilio</option><option>otro negocio local</option></select></div>
+<div><label for="ton">Tono</label>
+<select id="ton"><option>cercano y cálido</option><option>profesional y sereno</option><option>divertido sin pasarse</option><option>formal</option></select></div>
+</div>
+<label for="reglas">Reglas de la casa (opcional)</label>
+<textarea id="reglas" style="min-height:70px" placeholder="Ej.: tuteamos siempre. Nunca ofrecemos descuentos por escrito. Para quejas damos el teléfono 600 000 000."></textarea>
+<label for="datos">Datos reales que la IA puede usar (opcional)</label>
+<textarea id="datos" style="min-height:70px" placeholder="Ej.: horario, teléfono, política de reservas. Solo se usa lo que escribas aquí; no se inventa nada más."></textarea>
+<button class="sec" id="guardar">Guardar mis ajustes</button>
+</div>
+
+<div class="card">
+<div class="tabs">
+<button id="t1" class="on">Reseña de Google</button>
+<button id="t2" class="sec">Mensaje de WhatsApp</button>
+</div>
+<div id="p1">
+<div class="row">
+<div><label for="est">Estrellas</label>
+<select id="est"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div>
+<div><label for="nom">Nombre del cliente (si aparece)</label><input id="nom" placeholder="Ej.: Lucía"></div>
+</div>
+<label for="rev">Texto de la reseña</label>
+<textarea id="rev" placeholder="Pega aquí la reseña tal cual"></textarea>
+</div>
+<div id="p2" hidden>
+<label for="msg">Mensaje del cliente</label>
+<textarea id="msg" placeholder="Pega aquí el mensaje"></textarea>
+<label for="disc">Aviso de IA (obligatorio en el primer mensaje si contesta una IA sin revisión humana)</label>
+<input id="disc" value="Hola, soy el asistente virtual de [NEGOCIO] (una IA). Si prefieres hablar con una persona, escribe PERSONA.">
+<label><input type="checkbox" id="primero" style="width:auto" checked> Es el primer mensaje de esta conversación (incluir el aviso)</label>
+</div>
+<button id="go">Crear borrador</button>
+<div id="alerta"></div>
+</div>
+
+<div class="card">
+<h2>Borrador</h2>
+<div id="out">Aquí aparecerá el borrador.</div>
+<div class="warn">Es un borrador. Léelo entero antes de usarlo: comprueba nombres, horarios y cualquier promesa. Para reseñas, la herramienta no publica nada; copias y pegas tú en Google.</div>
+<button class="sec" id="copiar">Copiar</button>
+</div>
+</main>
+<footer>
+Aulabrava. Herramienta de apoyo, sin garantía de resultados. La respuesta final es siempre responsabilidad del negocio. Esta herramienta no escribe reseñas ni opiniones de clientes y no debe usarse para eso: las reseñas falsas incumplen las normas de Google y la ley.
+</footer>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var modo='resena';
+var campos=['neg','firma','sec','ton','reglas','datos','prov','model'];
+try{var s=JSON.parse(localStorage.getItem('aula_ajustes')||'{}');campos.forEach(function(c){if(s[c])$(c).value=s[c]});
+var k=localStorage.getItem('aula_key');if(k){$('key').value=k;$('rem').checked=true}}catch(e){}
+$('guardar').onclick=function(){var s={};campos.forEach(function(c){s[c]=$(c).value});localStorage.setItem('aula_ajustes',JSON.stringify(s));
+if($('rem').checked)localStorage.setItem('aula_key',$('key').value);else localStorage.removeItem('aula_key');alert('Guardado en este dispositivo.')};
+function tab(m){modo=m;$('p1').hidden=m!=='resena';$('p2').hidden=m!=='wa';$('t1').className=m==='resena'?'on':'sec';$('t2').className=m==='wa'?'on':'sec'}
+$('t1').onclick=function(){tab('resena')};$('t2').onclick=function(){tab('wa')};
+
+var SENS=/(abogad|denunci|demanda|juzgado|polic[ií]a|sanidad|intoxica|vomit|hospital|alergi|enferm|diagn[oó]stic|medicaci|tratamiento|embaraz|menor|ni[nñ]o|amenaz|discrimin|racis|acoso|agresi[oó]n|consumo|hoja de reclamaci)/i;
+function alerta(t){var a=$('alerta');a.innerHTML='';if(SENS.test(t)){a.innerHTML='<div class="warn"><b>Ojo:</b> el texto menciona un tema delicado (salud, legal, menores o acusaciones graves). No respondas con IA sin pensarlo: lee el borrador con calma, no confirmes ni niegues hechos y, si hace falta, habla con el cliente por teléfono o consulta a un profesional.</div>'}}
+
+function sistema(){
+var neg=$('neg').value||'[NEGOCIO]',firma=$('firma').value||'El equipo';
+var r='Eres quien gestiona la comunicación de "'+neg+'", un negocio local de tipo: '+$('sec').value+'. Escribes en español de España, con tono '+$('ton').value+'. Suena a una persona real que trabaja allí: frases cortas, nada de lenguaje corporativo, nada de "lamentamos las molestias ocasionadas" ni "estimado cliente". No uses emojis salvo que el cliente los use. No uses guiones largos. ';
+r+='REGLAS DURAS: 1) No inventes nada: ni hechos, ni horarios, ni precios, ni nombres de empleados, ni descuentos, ni compensaciones. Solo puedes usar los datos que aparecen en "DATOS REALES". 2) No confirmes ni niegues hechos concretos de una queja que no puedas comprobar; di que lo vais a revisar. 3) Nunca pidas ni ofrezcas nada a cambio de una reseña. 4) No pidas datos personales ni de salud en público; invita a contactar por teléfono o por mensaje privado. 5) Nunca finjas ser el cliente ni escribas opiniones de clientes. 6) No prometas lo que no esté en los datos reales.';
+if($('reglas').value)r+=' REGLAS DE LA CASA: '+$('reglas').value;
+r+=' DATOS REALES: '+($('datos').value||'(ninguno; no des datos concretos)')+'. Firma: '+firma+'.';
+return r}
+
+function usuario(){
+if(modo==='resena'){
+var e=parseInt($('est').value,10),n=$('nom').value;
+var g=e>=4?'Reseña positiva: agradece algo concreto que el cliente menciona, sin repetir su texto entero. 40 a 70 palabras.':e===3?'Reseña neutra: agradece, reconoce el punto mejorable sin ponerte a la defensiva y di qué vais a mirar. 50 a 80 palabras.':'Reseña negativa: empieza reconociendo lo vivido, discúlpate solo si la queja es clara y sin admitir culpas legales, no discutas, ofrece una vía concreta para hablar fuera de Google solo si hay datos de contacto reales. 60 a 90 palabras.';
+return 'Escribe la respuesta pública del negocio a esta reseña de '+e+' estrellas'+(n?' de '+n:'')+'. '+g+' Devuelve solo el texto de la respuesta.\n\nRESEÑA:\n'+$('rev').value}
+var d=$('primero').checked?' Empieza el mensaje con exactamente este aviso, en su propia línea: "'+$('disc').value+'". Luego responde.':'';
+return 'Responde a este mensaje de WhatsApp de un cliente. Máximo 60 palabras, claro y amable. Si no tienes el dato en DATOS REALES, di que lo consultas y que una persona le responderá, y añade al final la etiqueta [REVISAR]. Si el cliente pide hablar con una persona, está enfadado o trata un tema de salud, dinero o legal, responde solo con una frase de derivación y añade [REVISAR].'+d+' Devuelve solo el texto.\n\nMENSAJE:\n'+$('msg').value}
+
+async function llamar(sys,usr){
+var p=$('prov').value,key=$('key').value.trim(),mod=$('model').value.trim();
+if(!key)throw new Error('Falta la clave de API.');
+var r,j;
+if(p==='openai'){
+r=await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify({model:mod||'gpt-4o-mini',temperature:0.7,messages:[{role:'system',content:sys},{role:'user',content:usr}]})});
+j=await r.json();if(!r.ok)throw new Error((j.error&&j.error.message)||r.status);return j.choices[0].message.content}
+if(p==='anthropic'){
+r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:mod||'claude-3-5-haiku-latest',max_tokens:500,system:sys,messages:[{role:'user',content:usr}]})});
+j=await r.json();if(!r.ok)throw new Error((j.error&&j.error.message)||r.status);return j.content[0].text}
+r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(mod||'gemini-2.0-flash')+':generateContent?key='+encodeURIComponent(key),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents:[{role:'user',parts:[{text:usr}]}]})});
+j=await r.json();if(!r.ok)throw new Error((j.error&&j.error.message)||r.status);return j.candidates[0].content.parts[0].text}
+
+$('go').onclick=async function(){
+var txt=modo==='resena'?$('rev').value:$('msg').value;
+if(!txt.trim()){alert('Pega primero el texto.');return}
+alerta(txt);var b=$('go');b.disabled=true;b.textContent='Escribiendo...';$('out').textContent='';
+try{var t=await llamar(sistema(),usuario());$('out').textContent=t.trim()}
+catch(e){$('out').textContent='No se pudo crear el borrador: '+e.message+'. Revisa la clave y la conexión.'}
+b.disabled=false;b.textContent='Crear borrador'};
+$('copiar').onclick=function(){var t=$('out').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){alert('Copiado.')},function(){var r=document.createRange();r.selectNodeContents($('out'));var s=getSelection();s.removeAllRanges();s.addRange(r)})};
+})();
+</script>
+</body>
+</html>
