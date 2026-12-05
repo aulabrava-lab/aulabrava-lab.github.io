@@ -1,0 +1,51 @@
+# .github/workflows/seo-checks.yml  (repo aulabrava-lab/aulabrava-lab.github.io, rama que publica Pages)
+# Coste cero: repo publico, minutos de Actions gratis. Sin secretos: la clave IndexNow ya es publica en /<clave>.txt.
+name: seo-checks
+on:
+  push:
+    paths: ['**.html', 'sitemap.xml']
+  schedule:
+    - cron: '17 6 * * 1'   # lunes 06:17 UTC: auditoria semanal del contador
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: seo-checks
+  cancel-in-progress: false
+jobs:
+  contador:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Paginas sin contador GoatCounter
+        run: |
+          miss=$(grep -rL 'aulabrava.goatcounter.com/count' --include='*.html' . | grep -v '^./kit/' | grep -v '^./.git' || true)
+          n=$(printf '%s\n' "$miss" | grep -c . || true)
+          echo "Paginas HTML sin contador: $n"
+          printf '%s\n' "$miss" | head -100 || true
+          echo "### Paginas sin contador: $n" >> "$GITHUB_STEP_SUMMARY"
+          printf '%s\n' "$miss" | head -100 >> "$GITHUB_STEP_SUMMARY" || true
+          # no falla el job: informa. Cambiar a 'exit 1' si se quiere bloquear.
+  indexnow:
+    if: github.event_name == 'push'
+    needs: contador
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Enviar URLs cambiadas a IndexNow
+        env:
+          HOST: aulabrava-lab.github.io
+          KEY: d38a67e39a9ffef3c93d7fac12a8d57b
+        run: |
+          BEFORE='${{ github.event.before }}'
+          if [ -z "$BEFORE" ] || [ "$BEFORE" = 0000000000000000000000000000000000000000 ] || ! git cat-file -e "$BEFORE" 2>/dev/null; then BEFORE=$(git rev-parse HEAD^ 2>/dev/null || git rev-parse HEAD); fi
+          files=$(git diff --name-only --diff-filter=AM "$BEFORE" '${{ github.sha }}' -- '*.html' | grep -v '^kit/' || true)
+          [ -z "$files" ] && { echo "Sin HTML cambiado"; exit 0; }
+          urls=$(printf '%s\n' "$files" | sed -E 's#(^|/)index\.html$#\1#; s#^#https://'"$HOST"'/#' | head -9000)
+          # esperar a que Pages publique y comprobar que la clave responde 200
+          sleep 90
+          [ "$(curl -s -o /dev/null -w '%{http_code}' https://$HOST/$KEY.txt)" = 200 ] || { echo "Clave no responde 200"; exit 1; }
+          json=$(printf '%s\n' "$urls" | jq -R . | jq -s --arg h "$HOST" --arg k "$KEY" '{host:$h,key:$k,keyLocation:("https://"+$h+"/"+$k+".txt"),urlList:.}')
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' -d "$json")
+          echo "IndexNow HTTP $code ($(printf '%s\n' "$urls" | wc -l) URLs). Sin promesa de indexacion."
