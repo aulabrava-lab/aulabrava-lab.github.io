@@ -8,7 +8,7 @@ header,main,footer{max-width:1100px;margin:auto;padding:16px}
 h1{font-size:1.6rem;margin:.2em 0}.sub{color:#556}
 .card{background:#fff;border-radius:10px;padding:14px;margin:12px 0;box-shadow:0 1px 3px #0002}
 label{font-size:.85rem;margin-right:10px}input,select,button{font:inherit;padding:6px 8px;border:1px solid #bbc;border-radius:6px;min-height:40px;box-sizing:border-box}
-input[type=checkbox]{min-height:0;width:28px;height:28px;vertical-align:middle}
+input[type=checkbox]{min-height:0;width:40px;height:40px;vertical-align:middle}
 button{background:#1f5fbf;color:#fff;border:0;cursor:pointer;padding:6px 14px}button.sec{background:#e6e9f0;color:#1d2433}
 .row{display:flex;gap:8px;align-items:center;margin:6px 0;flex-wrap:wrap}
 .tw{overflow:auto}table{border-collapse:collapse;font-size:.85rem}
@@ -18,7 +18,7 @@ td.c{cursor:pointer;user-select:none;height:40px;min-width:40px}td.n{text-align:
 .legend span{display:inline-block;padding:2px 8px;margin:2px;border-radius:5px;font-size:.8rem}
 .note{font-size:.8rem;color:#556}.pt{display:none}
 @media print{.noprint{display:none!important}header{display:none}body{background:#fff}.card{box-shadow:none}.pt{display:block;font-weight:700;font-size:1.1rem;margin-bottom:6px}.tw{overflow:visible}td.n{position:static}td.c{height:auto;min-width:0}th,td{min-width:0;font-size:.7rem}}
-</style></head><body>
+input,select,button{min-height:44px}input[type=checkbox]{width:40px;height:40px;min-height:0}.g input[type=checkbox]{width:40px;height:40px}label.note:has(input[type=checkbox]),label.ck{display:flex;align-items:center;gap:10px;min-height:48px}label.ck{white-space:normal}input[type=checkbox]{flex:none}.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px}.tw::-webkit-scrollbar{height:10px}.tw::-webkit-scrollbar-thumb{background:#8a93a8;border-radius:6px}th,td{min-width:34px}td.c{min-width:34px}td.n{min-width:84px;max-width:100px}.hint{display:none;font-size:.85rem;color:#556;margin:6px 2px 0}@media(max-width:700px){.hint{display:block}}</style></head><body>
 <header><h1>Cuadrante de turnos mensual</h1>
 <div class="sub">Para bares, tiendas, clínicas y pequeños equipos. Gratis, sin registro. Lo que apuntas se queda en tu navegador; solo el email del formulario de aviso sale a un servidor.</div></header>
 <main>
@@ -37,15 +37,15 @@ td.c{cursor:pointer;user-select:none;height:40px;min-width:40px}td.n{text-align:
 <label>V <input type="number" id="hV" value="0" min="0" max="24" step="0.5" style="width:60px"></label></div>
 <div class="legend">Pulsa en un día para cambiar: <span class="M">M mañana</span><span class="T">T tarde</span><span class="N">N noche</span><span class="V">V vacaciones/baja</span><span class="L">L libre (vacío)</span></div>
 </div>
-<div class="card tw"><table id="tb"></table></div>
+<div class="card tw"><table id="tb"></table></div><div class="hint noprint">Desliza la tabla hacia los lados para ver todos los días del mes.</div>
 <div class="card note">Las horas son sumas simples de lo que marcas. No comprueba descansos legales, jornada máxima ni convenio: revisa tu convenio colectivo y la norma laboral vigente en fuentes oficiales (BOE, <a href="https://www.mites.gob.es" rel="noopener">Ministerio de Trabajo</a>) antes de fijar turnos.</div>
 <div class="card noprint"><b>¿Quieres versiones con descansos y festivos por provincia?</b>
 <form method="post" action="https://formsubmit.co/d83d3f2c3ab2a77c18049a852606d836">
 <input type="hidden" name="_subject" value="Aulabrava: aviso cuadrante-turnos"><input type="hidden" name="_template" value="table"><input type="hidden" name="herramienta" value="cuadrante-turnos">
 <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 <div class="row"><input type="email" name="email" required placeholder="tu@email.com" autocomplete="email" style="flex:1;min-width:200px"><button>Avísame</button></div>
-<input type="text" name="mensaje" maxlength="200" aria-label="Mensaje opcional" placeholder="Mensaje (opcional; &quot;baja&quot; borra tu email)" style="width:100%;margin:6px 0">
-<label class="note"><input type="checkbox" name="consentimiento" value="si" required style="min-height:0;width:28px;height:28px;vertical-align:middle"> Acepto que Aulabrava use mi email para avisarme de esta herramienta.</label></form>
+<input type="text" name="mensaje" maxlength="200" aria-label="Mensaje opcional" placeholder="Mensaje (opcional)" style="width:100%;margin:6px 0">
+<label class="note"><input type="checkbox" name="consentimiento" value="si" required style="min-height:0;width:40px;height:40px;vertical-align:middle"> Acepto que Aulabrava use mi email para avisarme de esta herramienta.</label></form>
 <div class="note" style="margin-top:8px">Privacidad: tu email se envía a un servidor externo fuera de la UE (FormSubmit) que nos lo reenvía. Responsable: Aulabrava. Contacto y baja de datos: a través del formulario de esta misma página (escribe "baja" en el campo de mensaje, con tu email). Finalidad: avisarte de esta y otras herramientas gratuitas. Lo que apuntas en la herramienta no se envía.</div></div>
 </main><footer class="note">Aulabrava · herramienta gratuita</footer>
 <script>
