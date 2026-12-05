@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Paginas sin contador GoatCounter
         run: |
-          miss=$(grep -rL 'aulabrava.goatcounter.com/count' --include='*.html' . | grep -v '^./kit/' | grep -v '^./.git' || true)
+          miss=$(grep -rL 'aulabrava-marcos.goatcounter.com/count' --include='*.html' . | grep -v '^./kit/' | grep -v '^./.git' || true)
           n=$(printf '%s\n' "$miss" | grep -c . || true)
           echo "Paginas HTML sin contador: $n"
           printf '%s\n' "$miss" | head -100 || true
