@@ -16,9 +16,9 @@ button{background:#1f5fbf;color:#fff;border:0;cursor:pointer}button.sec{backgrou
 .big{font-size:1.2rem;font-weight:700}.over{color:#c0262d}.ok{color:#1b7a3a}
 @media(max-width:560px){.g{grid-template-columns:40px 1fr 90px 44px}.g .what{grid-column:2/4;grid-row:2}}
 @media print{.noprint{display:none}body{background:#fff}.card{box-shadow:none}}
-input,select,button{min-height:40px;box-sizing:border-box}input[type=checkbox]{min-height:0;width:28px;height:28px;vertical-align:middle}
+input,select,button{min-height:40px;box-sizing:border-box}input[type=checkbox]{min-height:0;width:40px;height:40px;vertical-align:middle}
 .g input[type=checkbox]{width:28px;height:28px}.g button{min-width:44px}
-</style></head><body>
+input,select,button{min-height:44px}input[type=checkbox]{width:40px;height:40px;min-height:0}.g input[type=checkbox]{width:40px;height:40px}label.note:has(input[type=checkbox]),label.ck{display:flex;align-items:center;gap:10px;min-height:48px}label.ck{white-space:normal}input[type=checkbox]{flex:none}</style></head><body>
 <header><h1>Regalos de Reyes con tope de gasto</h1>
 <div class="sub">Apunta para quién, qué y cuánto. Marca lo comprado. Lo que apuntas se queda en tu navegador; solo el email del formulario de aviso sale a un servidor.</div></header>
 <main>
@@ -32,8 +32,8 @@ input,select,button{min-height:40px;box-sizing:border-box}input[type=checkbox]{m
 <input type="hidden" name="_subject" value="Aulabrava: aviso regalos-reyes"><input type="hidden" name="_template" value="table"><input type="hidden" name="herramienta" value="regalos-reyes">
 <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 <div class="row"><input type="email" name="email" required placeholder="tu@email.com" autocomplete="email" style="flex:1;min-width:200px"><button>Avísame</button></div>
-<input type="text" name="mensaje" maxlength="200" aria-label="Mensaje opcional" placeholder="Mensaje (opcional; &quot;baja&quot; borra tu email)" style="width:100%;margin:6px 0">
-<label class="note"><input type="checkbox" name="consentimiento" value="si" required style="min-height:0;width:28px;height:28px;vertical-align:middle"> Acepto que Aulabrava use mi email para avisarme de esta herramienta.</label></form>
+<input type="text" name="mensaje" maxlength="200" aria-label="Mensaje opcional" placeholder="Mensaje (opcional)" style="width:100%;margin:6px 0">
+<label class="note"><input type="checkbox" name="consentimiento" value="si" required style="min-height:0;width:40px;height:40px;vertical-align:middle"> Acepto que Aulabrava use mi email para avisarme de esta herramienta.</label></form>
 <div class="note" style="margin-top:8px">Privacidad: tu email se envía a un servidor externo fuera de la UE (FormSubmit) que nos lo reenvía. Responsable: Aulabrava. Contacto y baja de datos: a través del formulario de esta misma página (escribe "baja" en el campo de mensaje, con tu email). Finalidad: avisarte de esta y otras herramientas gratuitas. Lo que apuntas en la herramienta no se envía.</div></div>
 </main><footer class="note">Aulabrava · herramienta gratuita</footer>
 <script>
