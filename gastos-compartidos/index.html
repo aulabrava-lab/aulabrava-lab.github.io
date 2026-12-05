@@ -16,9 +16,9 @@ button{background:#1f5fbf;color:#fff;border:0;cursor:pointer}button.sec{backgrou
 .ex button{padding:2px 8px}.pos{color:#1b7a3a}.neg{color:#c0262d}.big{font-weight:700}
 label.ck{margin-right:10px;font-size:.9rem;white-space:nowrap}
 @media print{.noprint{display:none}body{background:#fff}.card{box-shadow:none}}
-input,select,button{min-height:40px;box-sizing:border-box}input[type=checkbox]{min-height:0;width:28px;height:28px;vertical-align:middle}
+input,select,button{min-height:40px;box-sizing:border-box}input[type=checkbox]{min-height:0;width:40px;height:40px;vertical-align:middle}
 #imp{border:2px solid #1f5fbf}
-</style></head><body>
+input,select,button{min-height:44px}input[type=checkbox]{width:40px;height:40px;min-height:0}.g input[type=checkbox]{width:40px;height:40px}label.note:has(input[type=checkbox]),label.ck{display:flex;align-items:center;gap:10px;min-height:48px}label.ck{white-space:normal}input[type=checkbox]{flex:none}</style></head><body>
 <header><h1>Gastos compartidos: quién debe a quién</h1>
 <div class="sub">Viajes, pisos, cenas. Sin registro. Lo que apuntas va en el enlace que compartes, no en un servidor; solo el email del formulario de aviso sale a un servidor.</div></header>
 <main>
@@ -26,7 +26,7 @@ input,select,button{min-height:40px;box-sizing:border-box}input[type=checkbox]{m
 <div class="card noprint"><h2>1. Personas</h2><div class="chips" id="pp"></div>
 <div class="row"><input id="pn" placeholder="Nombre" maxlength="40"><button id="pa">Añadir</button></div></div>
 <div class="card noprint"><h2>2. Gasto</h2>
-<div class="row"><input id="ed" placeholder="Concepto (cena, gasolina...)" style="flex:1;min-width:160px"><input id="ea" type="number" min="0.01" max="1000000" step="0.01" inputmode="decimal" placeholder="Importe €" style="width:110px"></div>
+<div class="row"><input id="ed" placeholder="Concepto" style="flex:1;min-width:160px"><input id="ea" type="number" min="0.01" max="1000000" step="0.01" inputmode="decimal" placeholder="Importe €" style="width:130px"></div>
 <div class="row">Pagó <select id="ep"></select></div>
 <div class="row" id="es"></div>
 <div class="row"><button id="eadd">Añadir gasto</button></div><div class="note" id="err"></div></div>
@@ -41,8 +41,8 @@ input,select,button{min-height:40px;box-sizing:border-box}input[type=checkbox]{m
 <input type="hidden" name="_subject" value="Aulabrava: aviso gastos-compartidos"><input type="hidden" name="_template" value="table"><input type="hidden" name="herramienta" value="gastos-compartidos">
 <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 <div class="row"><input type="email" name="email" required placeholder="tu@email.com" autocomplete="email" style="flex:1;min-width:200px"><button>Avísame</button></div>
-<input type="text" name="mensaje" maxlength="200" aria-label="Mensaje opcional" placeholder="Mensaje (opcional; &quot;baja&quot; borra tu email)" style="width:100%;margin:6px 0">
-<label class="note"><input type="checkbox" name="consentimiento" value="si" required style="min-height:0;width:28px;height:28px;vertical-align:middle"> Acepto que Aulabrava use mi email para avisarme de esta herramienta.</label></form>
+<input type="text" name="mensaje" maxlength="200" aria-label="Mensaje opcional" placeholder="Mensaje (opcional)" style="width:100%;margin:6px 0">
+<label class="note"><input type="checkbox" name="consentimiento" value="si" required style="min-height:0;width:40px;height:40px;vertical-align:middle"> Acepto que Aulabrava use mi email para avisarme de esta herramienta.</label></form>
 <div class="note" style="margin-top:8px">Privacidad: tu email se envía a un servidor externo fuera de la UE (FormSubmit) que nos lo reenvía. Responsable: Aulabrava. Contacto y baja de datos: a través del formulario de esta misma página (escribe "baja" en el campo de mensaje, con tu email). Finalidad: avisarte de esta y otras herramientas gratuitas. Lo que apuntas en la herramienta no se envía.</div></div>
 </main><footer class="note">Aulabrava · herramienta gratuita</footer>
 <script>
