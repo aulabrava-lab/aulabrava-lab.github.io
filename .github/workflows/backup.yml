@@ -1,0 +1,26 @@
+name: backup-diario
+on:
+  schedule:
+    - cron: "23 3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Empaquetar repo con historial
+        run: |
+          d=$(date -u +%Y-%m-%d)
+          git bundle create "../aulabrava-$d.bundle" --all
+          tar -czf "../aulabrava-$d.tar.gz" --exclude=.git .
+          mkdir -p out && mv ../aulabrava-$d.bundle ../aulabrava-$d.tar.gz out/
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: backup-aulabrava
+          path: out/*
+          retention-days: 30
