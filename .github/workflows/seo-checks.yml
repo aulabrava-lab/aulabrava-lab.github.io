@@ -26,6 +26,16 @@ jobs:
           echo "### Paginas sin contador: $n" >> "$GITHUB_STEP_SUMMARY"
           printf '%s\n' "$miss" | head -100 >> "$GITHUB_STEP_SUMMARY" || true
           # no falla el job: informa. Cambiar a 'exit 1' si se quiere bloquear.
+      - name: Paginas sin canonical y titulos duplicados (solo informa)
+        run: |
+          files=$(find . -name '*.html' -not -path './kit/*' -not -path './.git/*' -not -name 'google*.html')
+          nc=$(grep -L 'rel="canonical"' $files | head -100 || true)
+          echo "### Sin rel=canonical: $(printf '%s\n' "$nc" | grep -c .)" >> "$GITHUB_STEP_SUMMARY"
+          printf '%s\n' "$nc" >> "$GITHUB_STEP_SUMMARY"
+          for f in $files; do t=$(grep -o -i -m1 '<title>[^<]*' "$f" | cut -c8-); echo "$t"; done | sort | uniq -d | head -50 > dup.txt
+          echo "### Titulos repetidos: $(grep -c . dup.txt)" >> "$GITHUB_STEP_SUMMARY"
+          cat dup.txt >> "$GITHUB_STEP_SUMMARY"
+          # no falla el job: informa.
   indexnow:
     if: github.event_name == 'push'
     needs: contador
