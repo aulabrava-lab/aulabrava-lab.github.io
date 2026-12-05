@@ -83,6 +83,6 @@ const fmt=v=>{const p=(Math.round(v*100)/100).toString().split(".");const g=p[0]
 r.oninput=()=>{const v=parseEs(r.value);if(isNaN(v)){o.textContent="";return}if(v<0){o.textContent="Introduce una cifra positiva.";return}
 for(const[n,u,mn,mx,op]of T){if(op=="<="?v<=u:v<u){o.innerHTML="Rendimientos: <b>"+fmt(v)+" €</b> al mes.<br>Tu tramo: <b>"+n+"</b><br>Base de cotización: entre <b>"+mn+" €</b> y <b>"+mx+" €</b> al mes (tabla 2026 vigente).";return}}};
 </script>
-<script data-goatcounter="https://aulabrava.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://aulabrava-marcos.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

@@ -39,4 +39,4 @@ document.getElementById("tx").textContent="Asunto: "+su+"\n\n"+b;document.getEle
 var o=document.getElementById("ok");o.style.display="block";o.scrollIntoView({block:"center"});location.href="mailto:"+A+"?subject="+encodeURIComponent(su)+"&body="+encodeURIComponent(b);return false}
 function cp(b){var t=document.getElementById("tx").textContent;function d(ok){b.textContent=ok?"Copiado":"No se pudo copiar: selecciona el texto";setTimeout(function(){b.textContent="Copiar"},2000)}
 try{if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){d(1)},function(){d(0)})}else{var r=document.createRange();r.selectNode(document.getElementById("tx"));getSelection().removeAllRanges();getSelection().addRange(r);d(document.execCommand("copy"))}}catch(e){d(0)}}</script>
-<script data-goatcounter="https://aulabrava.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>
+<script data-goatcounter="https://aulabrava-marcos.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>

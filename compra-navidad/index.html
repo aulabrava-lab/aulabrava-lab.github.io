@@ -45,4 +45,4 @@ function q(it,p){let v=it[1]*p;if(it[2]=="g"){return v>=1000?(v/1000).toFixed(1)
 function ren(){const a=+$("a").value||0,k=+$("k").value||0,p=a+k*.5;$("l").innerHTML=I.map((it,i)=>{const kid=it[0].match(/Vino|cava/);const pp=kid?a:p;return '<label class="it'+(D[i]?" on":"")+'"><input type="checkbox" '+(D[i]?"checked":"")+' onchange="D['+i+']=this.checked;localStorage.setItem(\'cn\',JSON.stringify(D));ren()"><span>'+it[0]+"</span><b>"+q(it,pp)+"</b></label>"}).join("")}
 function wa(){const a=+$("a").value||0,k=+$("k").value||0,p=a+k*.5;const t="Lista de la compra de Navidad ("+a+" adultos, "+k+" niños):\n"+I.map(it=>"- "+it[0]+": "+q(it,it[0].match(/Vino|cava/)?a:p)).join("\n");window.open("https://wa.me/?text="+encodeURIComponent(t))}
 $("a").oninput=$("k").oninput=ren;ren();
-</script><script data-goatcounter="https://aulabrava.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>
+</script><script data-goatcounter="https://aulabrava-marcos.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>

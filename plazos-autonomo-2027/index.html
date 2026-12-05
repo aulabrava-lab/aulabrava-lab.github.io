@@ -61,6 +61,6 @@ const L=[["4T de 2026","2027-02-01"],["1T de 2027","2027-04-20"],["2T de 2027","
 document.getElementById("nx").innerHTML=h||"Los plazos de 2027 de esta página ya han pasado. Consulta el calendario oficial de la AEAT."})();
 function ics(){const p=n=>n.replace(/-/g,"");let s="BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Aulabrava//plazos//ES\r\n";L.forEach(([n,d],i)=>{const e=new Date(d+"T00:00:00");e.setDate(e.getDate()+1);const f=e.getFullYear()+("0"+(e.getMonth()+1)).slice(-2)+("0"+e.getDate()).slice(-2);s+="BEGIN:VEVENT\r\nUID:plazo"+i+"@aulabrava\r\nDTSTAMP:20261201T000000Z\r\nDTSTART;VALUE=DATE:"+p(d)+"\r\nDTEND;VALUE=DATE:"+f+"\r\nSUMMARY:Último día modelos 303 y 130 ("+n+")\r\nDESCRIPTION:Comprueba el calendario oficial de la AEAT.\r\nEND:VEVENT\r\n"});s+="END:VCALENDAR\r\n";const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([s],{type:"text/calendar"}));a.download="plazos-autonomo-2027.ics";a.click()}
 </script>
-<script data-goatcounter="https://aulabrava.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://aulabrava-marcos.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
