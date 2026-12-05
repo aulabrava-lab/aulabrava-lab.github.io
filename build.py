@@ -153,8 +153,8 @@ CAT.insert(2, ["Planificador de oposiciones", "Calcula el ritmo semanal de estud
 CAT.insert(0, ["Propósitos de Año Nuevo 2027", "Lista imprimible y plan por meses para tus propósitos de 2027. Gratis, sin registro.", "propositos-2027/", "Navidad"])
 CAT.insert(0, ["Plazos del autónomo 2027", "Modelos 303 y 130 y el resto de plazos trimestrales de 2027, fecha a fecha. Gratis.", "plazos-autonomo-2027/", "Dinero"])
 CAT.insert(0, ["Kit de Navidad para tu IA (PDF gratis)", "Seis instrucciones para copiar en tu IA: misterio con pistas, felicitaciones, menú, regalos, trivial y brindis. Gratis (0 €+).", "https://aulabrava.gumroad.com/l/kitnavidad", "Tienda"])
-CAT.insert(0, ["Cuaderno de Navidad con Pipo (6-12 años)", "Actividades de Navidad con el duende Pipo: letras, lógica y juegos, con soluciones. 4,99 €. Código LANZAMIENTO20: -20% hasta el 10 dic.", "https://aulabrava.gumroad.com/l/cuadernonavidad", "Tienda"])
-CAT.insert(0, ["PACK COMPLETO Navidad (10 PDF)", "Los 6 productos de la línea en un solo ZIP: más de 200 páginas imprimibles. 12,99 €. Código LANZAMIENTO20: -20% hasta el 10 dic.", "https://aulabrava.gumroad.com/l/ogwpwn", "Tienda"])
+CAT.insert(0, ["Cuaderno de Navidad con Pipo (6-12 años)", "Actividades de Navidad con el duende Pipo: letras, lógica y juegos, con soluciones. 4,49 €. Código LANZAMIENTO20: -20% hasta el 10 dic.", "https://aulabrava.gumroad.com/l/cuadernonavidad", "Tienda"])
+CAT.insert(0, ["PACK COMPLETO Navidad (10 PDF)", "Los 6 productos de la línea en un solo ZIP: más de 200 páginas imprimibles. 14,99 €. Código LANZAMIENTO20: -20% hasta el 10 dic.", "https://aulabrava.gumroad.com/l/ogwpwn", "Tienda"])
 _ni = next(k for k, c in enumerate(CAT) if c[3] == "Negocio")
 for _c in reversed([
  ["Servicios y presupuesto para pymes", "Respuestas con IA a reseñas y WhatsApp, webs de una página, automatizaciones y plantillas. Pide presupuesto sin compromiso.", "servicios/", "Negocio"],
