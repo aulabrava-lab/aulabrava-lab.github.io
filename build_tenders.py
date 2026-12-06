@@ -118,7 +118,7 @@ print("ok", len(items), "licitaciones", len(pages), "pages")
 if PAUSA:
     import re as _re, os as _os
     _note = '<p class="bd"><b>Lista de espera en pausa.</b> De momento no recogemos emails ni enviamos avisos. Los datos de esta web se actualizan cada día.</p>'
-    _fre = _re.compile(r'<form action="https://api\.web3forms\.com/submit".*?</form>', _re.S)
+    _fre = _re.compile(r'<form[^>]*action="https://api\.web3forms\.com/submit".*?</form>', _re.S)
     _n = 0
     for _root, _d, _fs in _os.walk("."):
         if _root.startswith("./.git") or _root.startswith("./.github"):
