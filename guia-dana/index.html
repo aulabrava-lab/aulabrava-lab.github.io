@@ -1,0 +1,2098 @@
+<html lang="es"><head>
+  
+  <script>document.addEventListener('securitypolicyviolation',function(e){try{var u=e.blockedURI||'',s=e.sourceFile||'';if(!/^https?:/i.test(u)||/^(chrome|moz|safari|safari-web)-extension(:|$)/i.test(s)){return;}window.parent.postMessage({version:'1.0',action:'ResourceBlocked',payload:{uri:u,directive:e.effectiveDirective||''}},'*');}catch(_){}});</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="handbook">
+  <title>Guía preventiva ante DANA: Santiago de la Ribera, Mar Menor y Vega Baja</title>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Handbook) */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      /* Ink */
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      /* Rules */
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      /* Accents */
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      /* Semantic & Meteoalerta tokens */
+      --positive: #00703c;
+      --positive-bg: #e6f2ec;
+      --warning: #b54d05;
+      --alert-yellow: #b58900;
+      --alert-yellow-bg: #fff5cc;
+      --alert-orange: #c75a0a;
+      --alert-orange-bg: #fde8d7;
+      --alert-red: #d4351c;
+      --alert-red-bg: #fbe3df;
+      --focus: #ffdd00;
+
+      /* Fonts */
+      --font-headline: 'Public Sans', sans-serif;
+      --font-body: 'Public Sans', sans-serif;
+      --font-label: 'Public Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --button-ground: 0 2px 0 #091526;
+      --button-ground-secondary: 0 2px 0 #858686;
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+      /* Type scale (Narrative Handbook, mobile-first readable) */
+      --display-size: clamp(1.85rem, 1.35rem + 2.4vw, 2.75rem);
+      --headline-size: clamp(1.375rem, 1.15rem + 1vw, 1.875rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.3125rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem);
+      --label-size: 0.78125rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg) var(--space-md) var(--space-2xl);
+      max-width: 760px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+    }
+    h1 {
+      font-size: var(--display-size);
+      font-weight: 800;
+      margin-top: var(--space-md);
+      margin-bottom: var(--space-sm);
+    }
+    h2 {
+      font-size: var(--headline-size);
+      font-weight: 800;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin-bottom: var(--space-xs);
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+    p:last-child { margin-bottom: 0; }
+    ul, ol {
+      margin: 0 0 var(--space-md) 0;
+      padding-left: var(--space-lg);
+      max-width: 65ch;
+    }
+    li { margin-bottom: var(--space-xs); }
+
+    .caption {
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      line-height: 1.45;
+    }
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+    .mono-route {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--tertiary);
+      padding: var(--space-xs) var(--space-sm);
+      word-break: break-word;
+      display: inline-block;
+      color: var(--on-surface);
+    }
+
+    /* Links (internal navigation) */
+    a {
+      color: var(--tertiary);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+    a:hover {
+      text-decoration-thickness: 3px;
+    }
+    a:visited {
+      color: var(--secondary);
+    }
+    a:focus-visible {
+      outline: none;
+      background: var(--focus-yellow);
+      color: var(--on-surface);
+      text-decoration: none;
+      box-shadow: var(--focus-underline);
+    }
+
+    /* Handbook top index rule */
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .status-tag {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-radius: var(--rounded);
+    }
+    .status-tag--yellow {
+      background: var(--alert-yellow-bg);
+      color: var(--on-surface);
+      border-left: 4px solid var(--alert-yellow);
+    }
+    .status-tag--orange {
+      background: var(--alert-orange-bg);
+      color: var(--on-surface);
+      border-left: 4px solid var(--alert-orange);
+    }
+    .status-tag--red {
+      background: var(--alert-red-bg);
+      color: var(--on-surface);
+      border-left: 4px solid var(--alert-red);
+    }
+    .status-tag--positive {
+      background: var(--positive-bg);
+      color: var(--on-surface);
+      border-left: 4px solid var(--positive);
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 30px;
+      padding: 0 var(--space-xs);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    /* Inset callouts */
+    .inset {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .inset--urgent {
+      border-left: 5px solid var(--error);
+      background: var(--alert-red-bg);
+    }
+    .inset--positive {
+      border-left: 5px solid var(--positive);
+      background: var(--positive-bg);
+    }
+
+    /* Emergency numbers strip */
+    .emergency-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+    .key-figure {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .key-figure--red {
+      border-left-color: var(--error);
+    }
+    .key-figure__label {
+      display: block;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .key-figure__val {
+      display: block;
+      font-size: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+      font-weight: 800;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    /* Buttons */
+    button, .button {
+      font-family: inherit;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      line-height: 1.2;
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      box-shadow: var(--button-ground);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+      text-align: left;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+    }
+    button:hover, .button:hover {
+      background: var(--tertiary);
+    }
+    button:active, .button:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+    .button--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--button-ground-secondary);
+      border: 1px solid var(--outline-variant);
+    }
+    .button--secondary:hover {
+      background: var(--surface-container);
+    }
+    .button--secondary[aria-pressed="true"],
+    .button--filter.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--button-ground);
+    }
+    .button--small {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.875rem;
+    }
+    button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Form controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .field-hint {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+    .input-row > .field-group {
+      flex: 1 1 240px;
+    }
+    input[type="search"],
+    input[type="text"],
+    input[type="number"] {
+      font-family: inherit;
+      font-size: 1rem;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      width: 100%;
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Quick navigation */
+    .quick-nav {
+      border-top: 2px solid var(--on-surface);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-md) 0;
+    }
+    .quick-nav__title {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-sm);
+    }
+    .quick-nav__list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .quick-nav__link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      color: var(--tertiary);
+      font-weight: 700;
+      font-size: 0.875rem;
+      text-decoration: none;
+    }
+    .quick-nav__link:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      text-decoration: underline;
+    }
+    .quick-nav__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    /* 4-Level Pre-warning Stepper */
+    .level-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .level-tab {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 2px solid var(--outline-variant);
+      box-shadow: var(--button-ground-secondary);
+      padding: var(--space-sm);
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+      gap: var(--space-xs);
+    }
+    .level-tab:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .level-tab.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--button-ground);
+    }
+    .level-tab__num {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .level-tab__title {
+      font-size: 0.9375rem;
+      font-weight: 800;
+    }
+    .level-detail-panel {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Simulator */
+    .sim-box {
+      border: 2px solid var(--outline);
+      padding: var(--space-md);
+      background: var(--background);
+    }
+    .sim-inputs {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .sim-control {
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .sim-control__head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+    .sim-num-wrap {
+      width: 110px;
+      flex-shrink: 0;
+    }
+    .threshold-bar {
+      position: relative;
+      height: 14px;
+      background: var(--surface-container);
+      border: 1px solid var(--outline);
+      margin-top: var(--space-xs);
+      overflow: hidden;
+    }
+    .threshold-bar__fill {
+      height: 100%;
+      background: var(--data-1);
+      transition: width var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .threshold-bar__fill--yellow { background: var(--alert-yellow); }
+    .threshold-bar__fill--orange { background: var(--alert-orange); }
+    .threshold-bar__fill--red { background: var(--alert-red); }
+    .sim-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    /* Tables (Handbook rules: no vertical lines, no zebra) */
+    .table-wrap {
+      overflow-x: auto;
+      margin: var(--space-md) 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+      text-align: left;
+    }
+    th, td {
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    thead th {
+      border-bottom: 2px solid var(--on-surface);
+      font-weight: 700;
+      font-size: 0.9375rem;
+    }
+    th.num, td.num {
+      text-align: right;
+      font-weight: 700;
+    }
+    .cell-yellow {
+      background: var(--alert-yellow-bg);
+      border-left: 4px solid var(--alert-yellow);
+    }
+    .cell-orange {
+      background: var(--alert-orange-bg);
+      border-left: 4px solid var(--alert-orange);
+    }
+    .cell-red {
+      background: var(--alert-red-bg);
+      border-left: 4px solid var(--alert-red);
+    }
+
+    /* Collapsible Sections (<details>) */
+    details.handbook-section {
+      border-top: 2px solid var(--on-surface);
+      padding-top: var(--space-md);
+    }
+    details.handbook-section > summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      min-height: 48px;
+      padding: var(--space-xs) 0;
+    }
+    details.handbook-section > summary::-webkit-details-marker {
+      display: none;
+    }
+    .summary-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .summary-toggle {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--tertiary);
+      text-decoration: underline;
+      flex-shrink: 0;
+    }
+    .section-body {
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-sm);
+    }
+
+    /* Summary Lists */
+    .summary-list {
+      margin: 0 0 var(--space-md) 0;
+      padding: 0;
+      list-style: none;
+    }
+    .summary-list__row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .summary-list__key {
+      font-weight: 700;
+      min-width: 180px;
+      flex: 1 1 200px;
+    }
+    .summary-list__val {
+      flex: 2 1 260px;
+    }
+
+    /* Municipal Cards (no shadows, hairline borders) */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .muni-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-md);
+    }
+    .muni-card {
+      border: 1px solid var(--outline-variant);
+      border-left: 5px solid var(--primary);
+      padding: var(--space-md);
+      background: var(--background);
+    }
+    .muni-card--vegabaja {
+      border-left-color: var(--data-3);
+    }
+    .muni-card__head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+    .muni-card__meta {
+      font-size: 0.9375rem;
+      margin-top: var(--space-xs);
+    }
+
+    /* Checklist */
+    .progress-panel {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+    .progress-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .progress-counter {
+      font-size: 1.375rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .progress-track {
+      width: 100%;
+      height: 16px;
+      background: var(--surface-container);
+      border: 2px solid var(--outline);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--positive);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .checklist-items {
+      list-style: none;
+      margin: 0 0 var(--space-md) 0;
+      padding: 0;
+    }
+    .checklist-item {
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-sm) 0;
+    }
+    .checklist-label {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      cursor: pointer;
+      min-height: 44px;
+      padding: var(--space-xs) 0;
+    }
+    .checklist-label input[type="checkbox"] {
+      width: 24px;
+      height: 24px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .checklist-item.is-done .checklist-title {
+      text-decoration: line-through;
+      color: var(--on-surface-variant);
+    }
+    .checklist-cat {
+      display: block;
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+    }
+
+    /* Sources index (50 sources) */
+    .source-row {
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-sm) 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xs);
+    }
+    .source-row__top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .source-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 24px;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 800;
+      font-size: 0.8125rem;
+      font-variant-numeric: tabular-nums;
+      padding: 0 var(--space-xs);
+    }
+    .source-route-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+
+    .back-top {
+      display: inline-block;
+      margin-top: var(--space-sm);
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+
+    .is-hidden {
+      display: none !important;
+    }
+    .search-highlight {
+      outline: 2px solid var(--tertiary);
+      outline-offset: 2px;
+    }
+    .feedback-msg {
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--positive);
+      margin-top: var(--space-xs);
+      min-height: 1.4em;
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-xl);
+        gap: var(--space-md);
+      }
+      .inset, .level-detail-panel, .progress-panel {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+ <script>
+window.notebookAppApi = {
+  saveState: function(s){ try { localStorage.setItem('dana-guia-state', s); } catch(e){} return Promise.resolve(); },
+  getState: function(){ try { return Promise.resolve(localStorage.getItem('dana-guia-state')); } catch(e){ return Promise.resolve(null); } },
+  deleteState: function(){ try { localStorage.removeItem('dana-guia-state'); } catch(e){} return Promise.resolve(); }
+};
+</script>
+</head>
+ <body>
+  <main class="page-grid" id="top">
+   <header>
+    <div class="index-header">
+     <span>Guía operativa DANA · Mar Menor y Vega Baja</span> <span class="status-tag">Zona 733005 · 6 dic 2026</span>
+    </div>
+    <h1>Guía preventiva e informativa ante DANA</h1>
+    <p class="caption">Santiago de la Ribera (San Javier), comarca del Mar Menor, Región de Murcia y Vega Baja del Segura. Documento estructurado con los 4 niveles de preaviso, umbrales Meteoalerta, hidrología SAIH, planes INUNMUR y 112CV, teléfonos municipales, movilidad y lista interactiva de preparación.</p>
+    <div class="emergency-strip" aria-label="Teléfonos prioritarios de emergencia">
+     <div class="key-figure key-figure--red">
+      <span class="key-figure__label">Emergencias (Murcia y Comunitat Valenciana)</span> <span class="key-figure__val">112</span> <span class="caption">Teléfono único 24 horas · 112 RM y 112CV</span>
+     </div>
+     <div class="key-figure">
+      <span class="key-figure__label">Protección Civil San Javier (Santiago de la Ribera)</span> <span class="key-figure__val">968 570 880</span> <span class="caption">Centro de Seguridad · Av. Aviación Española s/n</span>
+     </div>
+    </div>
+   </header>
+   <!-- Buscador y Navegación rápida -->
+   <section aria-label="Buscador y navegación rápida">
+    <div class="input-row">
+     <div class="field-group">
+      <label class="field-label" for="global-search">Buscar municipio, organismo, carretera, teléfono o fuente</label> <span class="field-hint">Ejemplo: Albujón, 733005, Los Alcázares, Orihuela, SAIH, INUNMUR, N-332</span> <input type="search" id="global-search" oninput="handleSearch(this.value)" autocomplete="off">
+     </div>
+     <button type="button" class="button--secondary" onclick="clearSearch()">Limpiar</button>
+    </div>
+    <p class="caption" id="search-status" aria-live="polite">Mostrando toda la guía y las 50 fuentes del cuaderno.</p>
+    <nav class="quick-nav" aria-label="Menú de navegación rápida">
+     <div class="quick-nav__title">Acceso rápido a secciones</div>
+     <ul class="quick-nav__list">
+      <li><a class="quick-nav__link" href="#preaviso">4 niveles (733005)</a></li>
+      <li><a class="quick-nav__link" href="#sec-aemet" onclick="openSection('sec-aemet')">01 · AEMET</a></li>
+      <li><a class="quick-nav__link" href="#sec-hidrologia" onclick="openSection('sec-hidrologia')">02 · Hidrología CHS</a></li>
+      <li><a class="quick-nav__link" href="#sec-planes" onclick="openSection('sec-planes')">03 · INUNMUR y 112CV</a></li>
+      <li><a class="quick-nav__link" href="#sec-municipios" onclick="openSection('sec-municipios')">04 · Municipios (12)</a></li>
+      <li><a class="quick-nav__link" href="#sec-trafico" onclick="openSection('sec-trafico')">05 · Tráfico</a></li>
+      <li><a class="quick-nav__link" href="#sec-consejos" onclick="openSection('sec-consejos')">06 · Consejos</a></li>
+      <li><a class="quick-nav__link" href="#sec-herramientas" onclick="openSection('sec-herramientas')">07 · Monitorización</a></li>
+      <li><a class="quick-nav__link" href="#sec-checklist" onclick="openSection('sec-checklist')">08 · Checklist</a></li>
+      <li><a class="quick-nav__link" href="#sec-fuentes" onclick="openSection('sec-fuentes')">09 · 50 fuentes</a></li>
+     </ul>
+     <div class="quick-nav__actions">
+      <button type="button" class="button--secondary button--small" onclick="toggleAllSections(true)">Expandir todas las secciones</button> <button type="button" class="button--secondary button--small" onclick="toggleAllSections(false)">Contraer todas</button>
+     </div>
+    </nav>
+   </section>
+   <!-- Sistema de Preaviso en 4 Niveles + Simulador Meteoalerta -->
+   <section id="preaviso" aria-labelledby="preaviso-title" data-searchable="preaviso 4 niveles san javier 733005 meteoalerta mapas probabilisticos avisos especiales rss saih chs inunmur 112">
+    <div class="summary-left" style="margin-bottom: var(--space-sm);">
+     <span class="step-badge">4N</span>
+     <h2 id="preaviso-title">Sistema de preaviso en 4 niveles · San Javier (Zona 733005)</h2>
+    </div>
+    <p><strong>Realismo operacional:</strong> los avisos oficiales de AEMET se emiten con un máximo de <strong>48–60 horas</strong> de antelación (<em>«Mi aviso a 48 h»</em>). Para anticiparse más allá de ese horizonte, la vigilancia se divide en cuatro fases encadenadas para la zona Meteoalerta <strong>733005 (Campo de Cartagena y Mazarrón)</strong>:</p>
+    <div class="level-tabs" role="tablist" aria-label="Seleccionar nivel de preaviso">
+     <button type="button" class="level-tab is-active" id="tab-lvl-1" role="tab" aria-selected="true" onclick="selectLevel(1)"> <span class="level-tab__num">Nivel 1 · 3–7 días</span> <span class="level-tab__title">Vigilancia</span> </button> <button type="button" class="level-tab" id="tab-lvl-2" role="tab" aria-selected="false" onclick="selectLevel(2)"> <span class="level-tab__num">Nivel 2 · 2–5 días</span> <span class="level-tab__title">Episodio en formación</span> </button> <button type="button" class="level-tab" id="tab-lvl-3" role="tab" aria-selected="false" onclick="selectLevel(3)"> <span class="level-tab__num">Nivel 3 · 24–60 h</span> <span class="level-tab__title">Aviso oficial</span> </button> <button type="button" class="level-tab" id="tab-lvl-4" role="tab" aria-selected="false" onclick="selectLevel(4)"> <span class="level-tab__num">Nivel 4 · En curso</span> <span class="level-tab__title">Episodio activo</span> </button>
+    </div>
+    <div class="level-detail-panel" id="level-detail-box" aria-live="polite">
+     <span class="status-tag" id="lvl-tag">Nivel 1 · Vigilancia (3–7 días)</span>
+     <h3 id="lvl-heading" style="margin-top: var(--space-xs);">Mapas probabilísticos de AEMET</h3>
+     <p id="lvl-desc">En este horizonte todavía no existen avisos oficiales Meteoalerta. Se vigila la probabilidad de superar umbrales de lluvia intensa o viento para anticipar posibles episodios de DANA.</p>
+     <p style="margin-bottom: var(--space-xs);"><strong>Recurso oficial:</strong> <a class="mono-route" href="https://www.aemet.es/es/eltiempo/prediccion/mapas_probabilisticos" target="_blank" rel="noopener noreferrer">www.aemet.es/es/eltiempo/prediccion/mapas_probabilisticos</a></p>
+     <p id="lvl-action"><strong>Qué hacer:</strong> Revisar la tendencia diaria, limpiar bajantes y comprobar el botiquín y la lista de preparación familiar.</p>
+    </div>
+    <!-- Simulador interactivo de umbrales 733005 -->
+    <div class="sim-box">
+     <h3>Comprobador de umbrales Meteoalerta · Campo de Cartagena y Mazarrón (733005)</h3>
+     <p class="caption">Ajusta valores de lluvia o rachas de viento para comprobar qué nivel de aviso (Amarillo, Naranja o Rojo) se activa en Santiago de la Ribera y San Javier. Nota: <strong>1 mm = 1 litro por m²</strong>.</p>
+     <div class="sim-inputs">
+      <div class="sim-control">
+       <div class="sim-control__head">
+        <div class="field-group">
+         <label class="field-label" for="sim-rain12-range">Lluvia acumulada en 12 horas (mm)</label> <span class="field-hint">Umbrales: Amarillo 60 mm · Naranja 100 mm · Rojo 180 mm</span>
+        </div>
+        <div class="sim-num-wrap">
+         <label class="field-label" for="sim-rain12-num">mm / 12h</label> <input type="number" id="sim-rain12-num" min="0" max="240" value="35" oninput="syncRain12FromNumber(this.value)">
+        </div>
+       </div>
+       <input type="range" id="sim-rain12-range" min="0" max="240" value="35" oninput="syncRain12FromSlider(this.value)">
+       <div class="threshold-bar" aria-hidden="true">
+        <div class="threshold-bar__fill" id="bar-rain12" style="width: 15%;"></div>
+       </div>
+      </div>
+      <div class="sim-control">
+       <div class="sim-control__head">
+        <div class="field-group">
+         <label class="field-label" for="sim-rain1-range">Lluvia acumulada en 1 hora (mm)</label> <span class="field-hint">Umbrales: Amarillo 15 mm · Naranja 30 mm · Rojo 60 mm</span>
+        </div>
+        <div class="sim-num-wrap">
+         <label class="field-label" for="sim-rain1-num">mm / 1h</label> <input type="number" id="sim-rain1-num" min="0" max="90" value="10" oninput="syncRain1FromNumber(this.value)">
+        </div>
+       </div>
+       <input type="range" id="sim-rain1-range" min="0" max="90" value="10" oninput="syncRain1FromSlider(this.value)">
+       <div class="threshold-bar" aria-hidden="true">
+        <div class="threshold-bar__fill" id="bar-rain1" style="width: 11%;"></div>
+       </div>
+      </div>
+      <div class="sim-control" style="border-bottom: 0;">
+       <div class="sim-control__head">
+        <div class="field-group">
+         <label class="field-label" for="sim-wind-range">Racha máxima de viento (km/h)</label> <span class="field-hint">Umbrales: Amarillo 70 km/h · Naranja 90 km/h · Rojo 130 km/h</span>
+        </div>
+        <div class="sim-num-wrap">
+         <label class="field-label" for="sim-wind-num">km/h</label> <input type="number" id="sim-wind-num" min="0" max="160" value="45" oninput="syncWindFromNumber(this.value)">
+        </div>
+       </div>
+       <input type="range" id="sim-wind-range" min="0" max="160" value="45" oninput="syncWindFromSlider(this.value)">
+       <div class="threshold-bar" aria-hidden="true">
+        <div class="threshold-bar__fill" id="bar-wind" style="width: 28%;"></div>
+       </div>
+      </div>
+     </div>
+     <div class="sim-presets" aria-label="Escenarios de prueba rápidos">
+      <button type="button" class="button--secondary button--small" onclick="applySimPreset(35, 10, 45)">Sin aviso</button> <button type="button" class="button--secondary button--small" onclick="applySimPreset(65, 18, 72)">Aviso Amarillo</button> <button type="button" class="button--secondary button--small" onclick="applySimPreset(115, 35, 95)">Aviso Naranja</button> <button type="button" class="button--secondary button--small" onclick="applySimPreset(185, 62, 132)">Aviso Rojo</button>
+     </div>
+     <div class="inset inset--positive" id="sim-result" style="margin-top: var(--space-md);" aria-live="polite">
+      <span class="status-tag status-tag--positive" id="sim-badge">Sin aviso oficial</span>
+      <p id="sim-summary" style="margin-top: var(--space-xs);">Los valores simulados no superan los umbrales Meteoalerta para la zona 733005. Mantener vigilancia en Nivel 1 o 2 según horizonte.</p>
+     </div>
+    </div>
+   </section>
+   <!-- Sección 01: Avisos AEMET y predicción municipal -->
+   <details class="handbook-section" id="sec-aemet" data-searchable="aemet avisos amarillo naranja rojo 733005 san javier torrevieja rss mapas probabilisticos radar prediccion maritima" open="">
+    <summary> <span class="summary-left"> <span class="step-badge">01</span> 
+      <h2>Avisos AEMET y predicción municipal</h2> </span> <span class="summary-toggle">Mostrar / ocultar</span> </summary>
+    <div class="section-body">
+     <p>La Agencia Estatal de Meteorología (AEMET) canaliza los avisos para el litoral del Mar Menor bajo la zona <strong>733005 · Campo de Cartagena y Mazarrón</strong>, con lectura oficial de referencia en la <em>Chuleta DANA · Santiago de la Ribera (San Javier)</em> y el documento <em>METEOALERTA_ANX1 (versión 1, 31-may-2022)</em>.</p>
+     <div class="table-wrap">
+      <table>
+       <thead>
+        <tr>
+         <th>Fenómeno (Zona 733005)</th>
+         <th class="num">Amarillo</th>
+         <th class="num">Naranja</th>
+         <th class="num">Rojo</th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td>Lluvia acumulada en 12 horas</td>
+         <td class="num cell-yellow">60 mm</td>
+         <td class="num cell-orange">100 mm</td>
+         <td class="num cell-red">180 mm</td>
+        </tr>
+        <tr>
+         <td>Lluvia acumulada en 1 hora</td>
+         <td class="num cell-yellow">15 mm</td>
+         <td class="num cell-orange">30 mm</td>
+         <td class="num cell-red">60 mm</td>
+        </tr>
+        <tr>
+         <td>Racha máxima de viento</td>
+         <td class="num cell-yellow">70 km/h</td>
+         <td class="num cell-orange">90 km/h</td>
+         <td class="num cell-red">130 km/h</td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+     <ul class="summary-list">
+      <li class="summary-list__row"><span class="summary-list__key">Mapas probabilísticos (3–7 días)</span> <span class="summary-list__val"><a class="mono-route" href="https://www.aemet.es/es/eltiempo/prediccion/mapas_probabilisticos" target="_blank" rel="noopener noreferrer">www.aemet.es/es/eltiempo/prediccion/mapas_probabilisticos</a></span></li>
+      <li class="summary-list__row"><span class="summary-list__key">Anexo oficial de umbrales Meteoalerta</span> <span class="summary-list__val"><span class="mono-route">www.aemet.es/documentos/es/eltiempo/prediccion/avisos/plan_meteoalerta/METEOALERTA_ANX1_Umbrales_y_niveles_de_aviso.pdf</span></span></li>
+      <li class="summary-list__row"><span class="summary-list__key">Avisos especiales, Región de Murcia y RSS</span> <span class="summary-list__val">Boletines oficiales a 24–60 h («Mi aviso a 48 h») y canal RSS de avisos AEMET para la Región de Murcia y la Comunitat Valenciana.</span></li>
+      <li class="summary-list__row"><span class="summary-list__key">Predicción municipal San Javier y Torrevieja</span> <span class="summary-list__val">Seguimiento horario municipal de lluvia, viento y probabilidad de precipitación en AEMET para San Javier (Mar Menor) y Torrevieja (Vega Baja).</span></li>
+      <li class="summary-list__row"><span class="summary-list__key">Radar AEMET y Predicción marítima</span> <span class="summary-list__val">Radar de reflectividad en tiempo real y boletín marítimo <em>Costa de Valencia y Murcia</em> (<a class="mono-route" href="https://www.aemet.es/es/eltiempo/prediccion/maritima?area=val1&opc1=0&opc3=1" target="_blank" rel="noopener noreferrer">www.aemet.es/es/eltiempo/prediccion/maritima</a>).</span></li>
+     </ul>
+     <a class="back-top" href="#top">Volver al índice ↑</a>
+    </div>
+   </details>
+   <!-- Sección 02: Hidrología CHS y Ramblas -->
+   <details class="handbook-section" id="sec-hidrologia" data-searchable="hidrologia chs confederacion hidrografica segura saih ivisor rambla albujon carthagonova n-301 rm-f51 rm-f36 rm-f38 rm-f35 n-332 balsas" open="">
+    <summary> <span class="summary-left"> <span class="step-badge">02</span> 
+      <h2>Hidrología: SAIH CHS, iVisor y ramblas del Mar Menor</h2> </span> <span class="summary-toggle">Mostrar / ocultar</span> </summary>
+    <div class="section-body">
+     <p>Durante el episodio en curso (Nivel 4), la confirmación de lluvia real caída por cuenca y la vigilancia de avenidas se realiza a través de la <strong>Confederación Hidrográfica del Segura (CHS)</strong>:</p>
+     <ul class="summary-list">
+      <li class="summary-list__row"><span class="summary-list__key">SAIH CHS · Informe horario de precipitaciones</span> <span class="summary-list__val"><a class="mono-route" href="https://www.chsegura.es/es/cuenca/redes-de-control/saih/informe-horario-de-precipitaciones/" target="_blank" rel="noopener noreferrer">www.chsegura.es/es/cuenca/redes-de-control/saih/informe-horario-de-precipitaciones/</a> — Registro oficial hora a hora en pluviómetros de la cuenca.</span></li>
+      <li class="summary-list__row"><span class="summary-list__key">iVisor CHS</span> <span class="summary-list__val">Visor geográfico hidrológico de la CHS para consultar estaciones, caudales en ramblas y niveles en tiempo real.</span></li>
+     </ul>
+     <div class="inset inset--urgent">
+      <h3>Punto crítico documentado: Rambla del Albujón</h3>
+      <p>Según el Plan de Emergencia Municipal de Cartagena (doc. 90418), el principal riesgo hidrológico en el entorno son los arrastres de las ramblas en sus encuentros con vías de circulación. La <strong>Rambla del Albujón</strong>, que vierte sus aguas al Mar Menor junto al <strong>Camping Carthagonova</strong>, se desborda a la entrada por El Albujón (donde su capacidad se reduce por suciedad acumulada) y se abre por el cono de deyección inundando poblaciones hasta la desembocadura.</p>
+      <p><strong>Vías afectadas por su desbordamiento:</strong> N-301, RM-F51, vía férrea Madrid-Cartagena, RM-F36, RM-F38, RM-F35 a la altura de La Puebla y N-332 en su desembocadura.</p>
+     </div>
+     <p style="margin-top: var(--space-md);">El inventario municipal registra además <strong>23 embalses y balsas de riego</strong> de gran capacidad en el Campo de Cartagena (entre 100.000 m³ y 390.000 m³ en El Plan/La Guía, La Aljorra, San Félix, El Algar y Lentiscar/El Carmolí) y los acuíferos de Bocaoria, La Azohía, Tiñoso, Escombreras, La Unión-Portman y Campo de Cartagena.</p>
+     <a class="back-top" href="#top">Volver al índice ↑</a>
+    </div>
+   </details>
+   <!-- Sección 03: Planes de emergencia INUNMUR y 112CV -->
+   <details class="handbook-section" id="sec-planes" data-searchable="inunmur 112 region murcia 112cv generalitat valenciana platemur meteomur copla evalmur cecarm seveso apps" open="">
+    <summary> <span class="summary-left"> <span class="step-badge">03</span> 
+      <h2>Planes de emergencia: INUNMUR y 112CV</h2> </span> <span class="summary-toggle">Mostrar / ocultar</span> </summary>
+    <div class="section-body">
+     <h3>Plan INUNMUR (112 Región de Murcia)</h3>
+     <p>El <strong>Plan Especial de Protección Civil ante Inundaciones (INUNMUR)</strong> establece la organización y los procedimientos de actuación de los recursos y servicios públicos ante emergencias por inundaciones en la Región de Murcia provocadas por precipitaciones importantes, rotura o avería en presas, o avenidas extraordinarias en cauces que drenen al espacio regional.</p>
+     <ul class="summary-list">
+      <li class="summary-list__row"><span class="summary-list__key">Planes territoriales y de riesgo relacionados</span> <span class="summary-list__val">PLATEMUR (territorial), METEOMUR (fenómenos meteorológicos), COPLA (rescate y salvamento en playas), EVALMUR (evaluación, albergue y abastecimiento), CONMAMUR (contaminación marina), INFOMUR (incendios), SISMIMUR (terremotos), TRANSMUR (mercancías peligrosas) y planes Seveso (Escombreras PLANQUIES, La Aljorra PLANQUISA, Pozo Estrecho PLANQUIBREN).</span></li>
+      <li class="summary-list__row"><span class="summary-list__key">Nivel 2 y CECARM</span> <span class="summary-list__val">Cuando un episodio supera la capacidad de respuesta municipal se activa el Nivel 2 solicitando medios al CECARM (vehículos de evacuación, albergue del grupo de Acción Social y helicóptero autonómico para traslados urgentes).</span></li>
+      <li class="summary-list__row"><span class="summary-list__key">Aplicaciones oficiales 112 Región de Murcia</span> <span class="summary-list__val">App 112 Región de Murcia · App 112 Recursos · App COPLA (disponibles en el área de Difusión del 112 RM).</span></li>
+      <li class="summary-list__row"><span class="summary-list__key">112CV (Generalitat Valenciana)</span> <span class="summary-list__val">Plataforma autonómica de coordinación de emergencias (teléfono <strong>112</strong>) para los municipios de la Vega Baja del Segura (Torrevieja, Guardamar del Segura, Pilar de la Horadada y Orihuela).</span></li>
+      <li class="summary-list__row"><span class="summary-list__key">Protección Civil nacional</span> <span class="summary-list__val"><span class="mono-route">www.proteccioncivil.es/</span> — Seguimiento estatal de avisos rojos y naranjas.</span></li>
+     </ul>
+     <a class="back-top" href="#top">Volver al índice ↑</a>
+    </div>
+   </details>
+   <!-- Sección 04: Servicios de emergencia municipales -->
+   <details class="handbook-section" id="sec-municipios" open="" data-searchable="san javier santiago ribera los alcazares san pedro pinatar torre pacheco cartagena la union fuente alamo murcia torrevieja guardamar segura pilar horadada orihuela samur policia bomberos guardia civil">
+    <summary> <span class="summary-left"> <span class="step-badge">04</span> 
+      <h2>Servicios de emergencia municipales (12 municipios)</h2> </span> <span class="summary-toggle">Mostrar / ocultar</span> </summary>
+    <div class="section-body">
+     <p class="caption">Directorio de Protección Civil, Ayuntamientos y cuerpos de seguridad para el Mar Menor, Murcia y la Vega Baja. En todos ellos, el teléfono prioritario ante riesgo vital o emergencia es el <strong
+>112</strong>.</p>
+     <div class="filter-bar" role="group" aria-label="Filtrar municipios por comarca">
+      <button type="button" class="button--secondary button--small button--filter is-active" data-area="all" onclick="filterMunicipalities('all', this)">Todos (12)</button> <button type="button" class="button--secondary button--small button--filter" data-area="marmenor" onclick="filterMunicipalities('marmenor', this)">Mar Menor y Campo de Cartagena (7)</button> <button type="button" class="button--secondary button--small button--filter" data-area="murcia" onclick="filterMunicipalities('murcia', this)">Murcia (1)</button> <button type="button" class="button--secondary button--small button--filter" data-area="vegabaja" onclick="filterMunicipalities('vegabaja', this)">Vega Baja (4)</button>
+     </div>
+     <div class="muni-list" id="muni-list">
+      <article class="muni-card" data-area="marmenor" data-searchable="san javier santiago de la ribera la manga 968 570 880 samur salvamento maritimo avpc">
+       <div class="muni-card__head">
+        <h3>San Javier (Santiago de la Ribera y La Manga)</h3>
+        <span class="status-tag">Zona 733005 · 112 RM</span>
+       </div>
+       <p class="muni-card__meta"><strong>Emergencias:</strong> 112 · <strong>Centro de Seguridad y Protección Civil:</strong> <span class="tabular">968 570 880</span> · Fax: <span class="tabular">968 335 517</span></p>
+       <p class="muni-card__meta"><strong>Dirección:</strong> Avd. Aviación Española s/n, 30730 San Javier · <strong>Email:</strong> proteccion.civil@sanjavier.es (Voluntarios: avpc@sanjavier.es)</p>
+       <p class="caption">Opera Terminal de Mando y Control del 112, Servicio de Playas todo el año en Santiago de la Ribera y La Manga (con baño asistido PMR), SAMUR (base en San Javier todo el año y refuerzo en La Manga) y Salvamento Marítimo 24h/365 días. Web: <a class="mono-route" href="https://www.sanjavier.es/es/seccion-44-112-servicio-de-emergencias-municipal-sem" target="_blank" rel="noopener noreferrer">www.sanjavier.es/es/seccion-44-112-servicio-de-emergencias-municipal-sem</a></p>
+      </article>
+      <article class="muni-card" data-area="marmenor" data-searchable="los alcazares 968 17 19 19 968 57 50 47 proteccion civil voluntarios">
+       <div class="muni-card__head">
+        <h3>Los Alcázares</h3>
+        <span class="status-tag">Mar Menor · 112 RM</span>
+       </div>
+       <p class="muni-card__meta"><strong>Emergencias:</strong> 112 · <strong>Protección Civil (llamadas generales):</strong> <span class="tabular">968 17 19 19</span> · Fax: <span class="tabular">968 17 14 17</span> · <strong>Ayuntamiento:</strong> <span class="tabular">968 57 50 47</span></p>
+       <p class="muni-card__meta"><strong>Dirección:</strong> Avda. de la Libertad s/n (Ayto. n.º 40), 30710 Los Alcázares · <strong>Email:</strong> proteccioncivil@ayto.di3d.es / info@losalcazares.es</p>
+       <p class="caption">Servicio operativo 24 horas todos los días del año (administrativo de 10:00 a 14:00 h). Personal adscrito: 1 Coordinador, 1 Coordinador-Auxiliar, 24 Agentes de Emergencias y 90 Voluntarios. Web: <span class="mono-route">losalcazares.es/proteccion-civil/</span></p>
+      </article>
+      <article class="muni-card" data-area="marmenor" data-searchable="san pedro del pinatar mar menor 112">
+       <div class="muni-card__head">
+        <h3>San Pedro del Pinatar</h3>
+        <span class="status-tag">Zona 733005 · 112 RM</span>
+       </div>
+       <p class="muni-card__meta"><strong>Emergencias:</strong> 112 (112 Región de Murcia · Plan INUNMUR)</p>
+       <p class="caption">Municipio del arco norte del Mar Menor integrado en la zona Meteoalerta 733005 (Campo de Cartagena y Mazarrón). Nota de fuentes: teléfono directo municipal no incluido en los extractos cargados; activar coordinación a través del 112 RM.</p>
+      </article>
+      <article class="muni-card" data-area="marmenor" data-searchable="torre pacheco campo cartagena mar menor 112">
+       <div class="muni-card__head">
+        <h3>Torre Pacheco</h3>
+        <span class="status-tag">Campo de Cartagena · 112 RM</span>
+       </div>
+       <p class="muni-card__meta"><strong>Emergencias:</strong> 112 (112 Región de Murcia · Plan INUNMUR)</p>
+       <p class="caption">Municipio interior del Campo de Cartagena en la cuenca vertiente al Mar Menor. Nota de fuentes: teléfono directo municipal no incluido en los extractos cargados; centralizar avisos por 112 RM.</p>
+      </article>
+      <article class="muni-card" data-area="marmenor" data-searchable="cartagena 968 128 921 bomberos 968 128 888 080 policia 091 guardia civil 062 albujon escombreras hidrantes">
+       <div class="muni-card__head">
+        <h3>Cartagena</h3>
+        <span class="status-tag">Mar Menor Sur · 112 RM</span>
+       </div>
+       <p class="muni-card__meta"><strong>Emergencias:</strong> 112 · <strong>Protección Civil Cartagena:</strong> <span class="tabular">968 128 921</span> · <strong>Bomberos:</strong> <span class="tabular">080 / 968 128 888</span></p>
+       <p class="muni-card__meta"><strong>Policía Nacional:</strong> <span class="tabular">091 / 968 320 722</span> · <strong>Guardia Civil:</strong> <span class="tabular">062 / 968 501 117</span> · <strong>Alcaldía / Seguridad Ciudadana:</strong> <span class="tabular">968 12 88 14 / 968 12 88 77</span></p>
+       <p class="caption">Plan de Emergencia Municipal (doc. 90418): vigilancia de Rambla del Albujón, red corporativa móvil (500 líneas), red de hidrantes en Cabo de Palos, Islas Menores, Los Nietos, Los Urrutias, Mar de Cristal y El Algar, y riesgos químicos en Valle de Escombreras. Ruta: <span class="mono-route">www.cartagena.es/gestion/documentos/90418.pdf</span></p>
+      </article>
+      <article class="muni-card" data-area="marmenor" data-searchable="la union campo cartagena mar menor 112">
+       <div class="muni-card__head">
+        <h3>La Unión</h3>
+        <span class="status-tag">Campo de Cartagena · 112 RM</span>
+       </div>
+       <p class="muni-card__meta"><strong>Emergencias:</strong> 112 (112 Región de Murcia · Plan INUNMUR)</p>
+       <p class="caption">Municipio del arco sur-oriental del Campo de Cartagena (acuífero La Unión-Portman citado en doc. 90418) dentro de la zona Meteoalerta 733005. Nota de fuentes: teléfono directo municipal no incluido en los extractos cargados; contactar vía 112 RM.</p>
+      </article>
+      <article class="muni-card" data-area="marmenor" data-searchable="fuente alamo 968 597 001 968 597 201 968 597 035 guardia civil">
+       <div class="muni-card__head">
+        <h3>Fuente Álamo de Murcia</h3>
+        <span class="status-tag">Campo de Cartagena · 112 RM</span>
+       </div>
+       <p class="muni-card__meta"><strong>Emergencias:</strong> 112 · <strong>Ayuntamiento:</strong> <span class="tabular">968 597 001 / 968 597 201</span> · <strong>Guardia Civil (Puesto local):</strong> <span class="tabular">968 597 035</span> (<span class="tabular">062</span>)</p>
+       <p class="muni-card__meta"><strong>Dirección:</strong> Plaza Constitución, 1, 30320 Fuente Álamo · <strong>Email:</strong> informacion@ayto-fuentealamo.es</p>
+       <p class="caption">Directorio oficial de Seguridad Ciudadana con teléfonos de Bomberos (080), Policía Nacional (091) y Protección Civil Murcia/Cartagena. Web: <span class="mono-route">ayto-fuentealamo.es/seguridad-ciudadana/direcciones-utiles-de-seguridad-ciudadana/</span></p>
+      </article>
+      <article class="muni-card" data-area="murcia" data-searchable="murcia capital 968 358 705 bomberos 968 256 066 policia 968 355 413 guardia civil 968 235 595 murcia al instante">
+       <div class="muni-card__head">
+        <h3>Murcia (Capital y coordinación regional)</h3>
+        <span class="status-tag">Capital · 112 RM</span>
+       </div>
+       <p class="muni-card__meta"><strong>Emergencias:</strong> 112 · <strong>Protección Civil Murcia:</strong> <span class="tabular">968 358 705</span> · <strong>Bomberos Murcia:</strong> <span class="tabular">080 / 968 256 066</span></p>
+       <p class="muni-card__meta"><strong>Policía Nacional Murcia:</strong> <span class="tabular">091 / 968 355 413</span> · <strong>Guardia Civil Murcia:</strong> <span class="tabular">062 / 968 235 595</span></p>
+       <p class="caption">Portal municipal <em>Murcia al Instante</em> con datos en tiempo real de pluviometría, meteorología, tráfico, eventos de tráfico, transporte público y calidad del aire.</p>
+      </article>
+      <article class="muni-card muni-card--vegabaja" data-area="vegabaja" data-searchable="torrevieja vega baja 112cv prediccion municipal aemet">
+       <div class="muni-card__head">
+        <h3>Torrevieja</h3>
+        <span class="status-tag">Vega Baja · 112CV</span>
+       </div>
+       <p class="muni-card__meta"><strong>Emergencias:</strong> 112 (112CV Generalitat Valenciana)</p>
+       <p class="caption">Municipio litoral de referencia en la Vega Baja con predicción municipal específica en AEMET. Nota de fuentes: teléfono directo municipal no incluido en los extractos cargados; usar 112CV.</p>
+      </article>
+      <article class="muni-card muni-card--vegabaja" data-area="vegabaja" data-searchable="guardamar del segura 965 72 90 14 699 27 33 39 puntos encuentro">
+       <div class="muni-card__head">
+        <h3>Guardamar del Segura</h3>
+        <span class="status-tag">Vega Baja · 112CV</span>
+       </div>
+       <p class="muni-card__meta"><strong>Emergencias:</strong> 112 · <strong>Ayuntamiento:</strong> <span class="tabular">+34 965 72 90 14</span> (L–V 9:00–14:00 h) · <strong>WhatsApp:</strong> <span class="tabular">699 27 33 39</span></p>
+       <p class="muni-card__meta"><strong>Dirección:</strong> Pza. Constitución, 5, 03140 Guardamar del Segura · <strong>Email:</strong> alcaldia@alcaldiaguardamar.com</p>
+       <p class="caption">Plan Territorial de Emergencias municipal con puntos de encuentro y vías de evacuación señalizadas. Web: <a class="mono-route" href="https://www.guardamardelsegura.es/plan-territorial-de-emergencias-guardamar-del-segura/" target="_blank" rel="noopener noreferrer">www.guardamardelsegura.es/plan-territorial-de-emergencias-guardamar-del-segura/</a></p>
+      </article>
+      <article class="muni-card muni-card--vegabaja" data-area="vegabaja" data-searchable="pilar de la horadada vega baja 112cv">
+       <div class="muni-card__head">
+        <h3>Pilar de la Horadada</h3>
+        <span class="status-tag">Vega Baja · 112CV</span>
+       </div>
+       <p class="muni-card__meta"><strong>Emergencias:</strong> 112 (112CV Generalitat Valenciana)</p>
+       <p class="caption">Municipio colindante con San Pedro del Pinatar y la cuenca litoral norte del Mar Menor. Nota de fuentes: teléfono directo municipal no incluido en los extractos cargados; activar emergencia vía 112CV.</p>
+      </article>
+      <article class="muni-card muni-card--vegabaja" data-area="vegabaja" data-searchable="orihuela 96 530 41 37 96 607 61 00 proteccion civil los huertos">
+       <div class="muni-card__head">
+        <h3>Orihuela</h3>
+        <span class="status-tag">Vega Baja · 112CV</span>
+       </div>
+       <p class="muni-card__meta"><strong>Emergencias:</strong> 112 · <strong>Protección Civil Orihuela:</strong> <span class="tabular">96 530 41 37</span> · Fax: <span class="tabular">96 530 13 60</span> · <strong>Ayuntamiento:</strong> <span class="tabular">96 607 61 00</span></p>
+       <p class="muni-card__meta"><strong>Sede Protección Civil:</strong> Camino viejo de Almoradí s/n, Paraje Los Huertos (abierta 07:00–21:00 h ininterrumpido) · <strong>Email:</strong> proteccioncivil@orihuela.es</p>
+       <p class="caption">Portal con guías específicas de atención a afectados por inundaciones, conducción con lluvia, fuertes vientos, lluvias intensas y primeros auxilios. Web: <span class="mono-route">www.orihuela.es/presidencia-y-direccion/proteccion-civil/</span></p>
+      </article>
+     </div>
+     <a class="back-top" href="#top">Volver al índice ↑</a>
+    </div>
+   </details>
+   <!-- Sección 05: Estado del tráfico y movilidad -->
+   <details class="handbook-section" id="sec-trafico" data-searchable="trafico movilidad dgt etraffic carm carreteras cercanias renfe murcia alicante n-301 n-332 rm-f35 rm-f36 rm-f38 rm-f51" open="">
+    <summary> <span class="summary-left"> <span class="step-badge">05</span> 
+      <h2>Estado del tráfico y movilidad</h2> </span> <span class="summary-toggle">Mostrar / ocultar</span> </summary>
+    <div class="section-body">
+     <p>Antes de desplazarse en episodios de Nivel 3 o Nivel 4, comprobar cortes activos en la red viaria estatal, regional y ferroviaria:</p>
+     <ul class="summary-list">
+      <li class="summary-list__row"><span class="summary-list__key">DGT · Mapa de tráfico eTraffic</span> <span class="summary-list__val"><a class="mono-route" href="https://etraffic.dgt.es/etrafficWEB/" target="_blank" rel="noopener noreferrer">etraffic.dgt.es/etrafficWEB/</a> — Incidencias y cortes de carreteras en tiempo real.</span></li>
+      <li class="summary-list__row"><span class="summary-list__key">DGT · Información general de circulación</span> <span class="summary-list__val">Seguimiento de restricciones en autovías y carreteras nacionales (N-332, N-301).</span></li>
+      <li class="summary-list__row"><span class="summary-list__key">CARM · Red de carreteras regionales</span> <span class="summary-list__val">Avisos de corte en vías autonómicas del Campo de Cartagena y Mar Menor (RM-F51, RM-F36, RM-F38, RM-F35).</span></li>
+      <li class="summary-list__row"><span class="summary-list__key">Cercanías Renfe Murcia / Alicante</span> <span class="summary-list__val">Estado del servicio ferroviario en el corredor Murcia–Alicante (Vega Baja) y línea Madrid–Cartagena, expuesta a cortes en el cruce con la Rambla del Albujón.</span></li>
+     </ul>
+     <a class="back-top" href="#top">Volver al índice ↑</a>
+    </div>
+   </details>
+   <!-- Sección 06: Consejos preventivos y de seguridad -->
+   <details class="handbook-section" id="sec-consejos" data-searchable="consejos proteccion civil cruz roja ume salvamento maritimo delegacion gobierno antes durante despues pas evacuacion confinamiento" open="">
+    <summary> <span class="summary-left"> <span class="step-badge">06</span> 
+      <h2>Consejos preventivos y de seguridad (Antes, Durante y Después)</h2> </span> <span class="summary-toggle">Mostrar / ocultar</span> </summary>
+    <div class="section-body">
+     <p class="caption">Síntesis operativa basada en Protección Civil (nacional y municipal de Guardamar del Segura, Orihuela y Cartagena), Cruz Roja, UME, Salvamento Marítimo y Delegación del Gobierno en Murcia.</p>
+     <div class="filter-bar" role="group" aria-label="Filtrar consejos por fase">
+      <button type="button" class="button--secondary button--small button--filter is-active" onclick="filterAdvice('all', this)">Todas las fases</button> <button type="button" class="button--secondary button--small button--filter" onclick="filterAdvice('antes', this)">Antes</button> <button type="button" class="button--secondary button--small button--filter" onclick="filterAdvice('durante', this)">Durante</button> <button type="button" class="button--secondary button--small button--filter" onclick="filterAdvice('despues', this)">Después</button>
+     </div>
+     <div id="advice-blocks">
+      <div class="inset" data-phase="antes" style="margin-bottom: var(--space-md);">
+       <span class="status-tag">Fase 1 · Antes del episodio</span>
+       <h3 style="margin-top: var(--space-xs);">Preparación familiar, vivienda y entorno litoral</h3>
+       <ul>
+        <li><strong>Plan Familiar de Emergencia:</strong> acordar responsabilidades y localizar el <strong>Punto de Encuentro</strong> y las vías de evacuación de tu municipio (p. ej. visor municipal en Guardamar del Segura).</li>
+        <li><strong>Documentación y botiquín:</strong> preparar documentación personal, medicinas habituales (especialmente para personas enfermas o con movilidad reducida), linterna, pilas y radio a pilas.</li>
+        <li><strong>Vivienda y embarcaciones:</strong> limpiar bajantes y desagües; revisar cierres de ventanas y persianas; consultar la predicción marítima de AEMET / Puertos del Estado y asegurar amarres si procede.</li>
+       </ul>
+      </div>
+      <div class="inset inset--urgent" data-phase="durante" style="margin-bottom: var(--space-md);">
+       <span class="status-tag status-tag--red">Fase 2 · Durante la DANA</span>
+       <h3 style="margin-top: var(--space-xs);">Autoprotección, método PAS, confinamiento y evacuación</h3>
+       <ul>
+        <li><strong>Calma y método PAS:</strong> actuar sin pánico y aplicar <strong>Proteger, Alertar y Socorrer</strong>. Atender la megafonía de vehículos municipales, Policía Local, Protección Civil, Cruz Roja o UME.</li>
+        <li><strong>Confinamiento en vivienda o local (Plan de Cartagena):</strong> quedarse en casa o refugiarse en el local cerrado más próximo; si conduces, aparcar sin bloquear la calle; cerrar puertas, ventanas y bajar persianas; desconectar gas y electricidad si hay riesgo de agua o daños y sintonizar emisoras locales en radio a pilas.</li>
+        <li><strong>Conducción y ramblas:</strong> no cruzar nunca cauces, ramblas ni pasos inundados (Orihuela · Lluvias intensas / Conducción con lluvia).</li>
+        <li><strong>En orden de evacuación:</strong> dirigirse a los puntos de reunión <strong>sin utilizar vehículos propios</strong>, recoger a los menores que se encuentren en el camino y llevar solo documentación y medicinas personales. Enfermos e impedidos deben llamar a emergencias y esperar ambulancia.</li>
+        <li><strong>Litoral y mar:</strong> respetar cierres de playas (COPLA) y avisar a 112 / Salvamento Marítimo ante incidencias en costa.</li>
+       </ul>
+      </div>
+      <div class="inset inset--positive" data-phase="despues">
+       <span class="status-tag status-tag--positive">Fase 3 · Después del episodio</span>
+       <h3 style="margin-top: var(--space-xs);">Retorno seguro, suministros y reparación</h3>
+       <ul>
+        <li><strong>Esperar el fin oficial:</strong> no regresar a zonas evacuadas ni dar por terminado el riesgo hasta comunicación oficial de las autoridades.</li>
+        <li><strong>Inspección de suministros:</strong> evitar el uso de luz o gas si la instalación puede haber sufrido daños por agua o golpes hasta su revisión.</li>
+        <li><strong>Atención a afectados y reconstrucción:</strong> consultar canales oficiales municipales (como la sección de Atención a afectados por inundaciones en Orihuela) y la Delegación del Gobierno en la Región de Murcia (Comisionado especial para la reconstrucción y reparación de daños provocados por la DANA).</li>
+       </ul>
+      </div>
+     </div>
+     <a class="back-top" href="#top">Volver al índice ↑</a>
+    </div>
+   </details>
+   <!-- Sección 07: Herramientas complementarias y monitorización -->
+   <details class="handbook-section" id="sec-herramientas" data-searchable="canal mar menor ign terremotos calidad del aire siam imida windy puertos del estado salvamento" open="">
+    <summary> <span class="summary-left"> <span class="step-badge">07</span> 
+      <h2>Herramientas complementarias y monitorización</h2> </span> <span class="summary-toggle">Mostrar / ocultar</span> </summary>
+    <div class="section-body">
+     <ul class="summary-list">
+      <li class="summary-list__row"><span class="summary-list__key">Canal Mar Menor (CARM)</span> <span class="summary-list__val">Seguimiento ambiental del Mar Menor, actuaciones y comunicados oficiales de la Comunidad Autónoma (<a class="mono-route" href="https://canalmarmenor.carm.es/" target="_blank" rel="noopener noreferrer">canalmarmenor.carm.es/</a>).</span></li>
+      <li class="summary-list__row"><span class="summary-list__key">Puertos del Estado · Portus</span> <span class="summary-list__val">Oleaje, nivel del mar y oscilaciones en tiempo real y predicción (<a class="mono-route" href="https://www.puertos.es" target="_blank" rel="noopener noreferrer">www.puertos.es/</a>).</span></li>
+      <li class="summary-list__row"><span class="summary-list__key">Catálogo de Terremotos IGN</span> <span class="summary-list__val">Monitorización sísmica oficial del Instituto Geográfico Nacional (complementaria al plan SISMIMUR).</span></li>
+      <li class="summary-list__row"><span class="summary-list__key">Calidad del Aire Región de Murcia</span> <span class="summary-list__val">Índice de Calidad del Aire, estaciones de control y superaciones de umbrales (D.G. de Planificación, Evaluación y Control Ambiental).</span></li>
+      <li class="summary-list__row"><span class="summary-list__key">SIAM / IMIDA (Agroclima)</span> <span class="summary-list__val">Red agrometeorológica de la Región de Murcia: lluvia, viento y humedad en estaciones del Campo de Cartagena y el Mar Menor.</span></li>
+      <li class="summary-list__row"><span class="summary-list__key">Windy</span> <span class="summary-list__val">Visualización de modelos meteorológicos (viento y lluvia previstos a varios días vista), útil en el nivel 1 de vigilancia.</span></li>
+     </ul>
+     <a class="back-top" href="#top">Volver al índice ↑</a>
+    </div>
+   </details>
+   <!-- Sección 08: Lista interactiva de preparación (Checklist) -->
+   <details class="handbook-section" id="sec-checklist" open="" data-searchable="checklist lista comprobacion preparacion mochila radio pilas documentacion medicinas puntos encuentro">
+    <summary> <span class="summary-left"> <span class="step-badge">08</span> 
+      <h2>Lista interactiva de preparación ante DANA</h2> </span> <span class="summary-toggle">Mostrar / ocultar</span> </summary>
+    <div class="section-body">
+     <div class="progress-panel">
+      <div class="progress-header">
+       <div>
+        <span class="field-label" style="display: block;">Progreso de preparación familiar</span> <span class="caption" id="checklist-subtitle">Marca cada acción completada. Tu progreso se guarda automáticamente en el cuaderno.</span>
+       </div>
+       <span class="progress-counter" id="checklist-counter" aria-live="polite">1 / 12 acciones · 8%</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="8" id="checklist-progressbar">
+       <div class="progress-fill" id="checklist-fill" style="width: 8%;"></div>
+      </div>
+     </div>
+     <div class="filter-bar" role="group" aria-label="Filtrar lista de comprobación">
+      <button type="button" class="button--secondary button--small button--filter is-active" onclick="filterChecklist('all', this)">Todas (12)</button> <button type="button" class="button--secondary button--small button--filter" onclick="filterChecklist('alertas', this)">Alertas y contactos</button> <button type="button" class="button--secondary button--small button--filter" onclick="filterChecklist('hogar', this)">Hogar y suministros</button> <button type="button" class="button--secondary button--small button--filter" onclick="filterChecklist('evacuacion', this)">Evacuación y movilidad</button>
+     </div>
+     <ul class="checklist-items" id="checklist-list"><li class="checklist-item is-done"><label class="checklist-label"><input type="checkbox" data-id="chk_01"><span><span class="checklist-cat">Alertas y contactos</span><span class="checklist-title">Guardar en el móvil el 112 y el Centro de Seguridad de San Javier (968 570 880) o el de tu municipio</span></span></label></li><li class="checklist-item"><label class="checklist-label"><input type="checkbox" data-id="chk_02"><span><span class="checklist-cat">Alertas y contactos</span><span class="checklist-title">Conocer los umbrales de la zona 733005 (60/100/180 mm en 12h y 15/30/60 mm en 1h)</span></span></label></li><li class="checklist-item"><label class="checklist-label"><input type="checkbox" data-id="chk_03"><span><span class="checklist-cat">Alertas y contactos</span><span class="checklist-title">Configurar consulta de avisos AEMET (ventana 48–60 h) y mapas probabilísticos (3–7 días)</span></span></label></li><li class="checklist-item"><label class="checklist-label"><input type="checkbox" data-id="chk_04"><span><span class="checklist-cat">Alertas y contactos</span><span class="checklist-title">Instalar la App 112 Región de Murcia (y/o App COPLA en litoral) o seguir 112CV en Vega Baja</span></span></label></li><li class="checklist-item"><label class="checklist-label"><input type="checkbox" data-id="chk_05"><span><span class="checklist-cat">Hogar y suministros</span><span class="checklist-title">Preparar documentación personal y medicinas esenciales en una bolsa de fácil acceso</span></span></label></li><li class="checklist-item"><label class="checklist-label"><input type="checkbox" data-id="chk_06"><span><span class="checklist-cat">Hogar y suministros</span><span class="checklist-title">Disponer de radio a pilas y linterna con pilas cargadas para escuchar emisoras locales</span></span></label></li><li class="checklist-item"><label class="checklist-label"><input type="checkbox" data-id="chk_07"><span><span class="checklist-cat">Hogar y suministros</span><span class="checklist-title">Revisar botiquín de primeros auxilios según las guías de Protección Civil</span></span></label></li><li class="checklist-item"><label class="checklist-label"><input type="checkbox" data-id="chk_08"><span><span class="checklist-cat">Hogar y suministros</span><span class="checklist-title">Localizar llaves de corte de gas y cuadro eléctrico para desconectar ante riesgo de inundación</span></span></label></li><li class="checklist-item"><label class="checklist-label"><input type="checkbox" data-id="chk_09"><span><span class="checklist-cat">Hogar y suministros</span><span class="checklist-title">Limpiar imbornales, terrazas y bajantes y comprobar cierre estanco de puertas y persianas</span></span></label></li><li class="checklist-item"><label class="checklist-label"><input type="checkbox" data-id="chk_10"><span><span class="checklist-cat">Evacuación y movilidad</span><span class="checklist-title">Acordar un Plan Familiar de Emergencia e identificar el Punto de Encuentro municipal</span></span></label></li><li class="checklist-item"><label class="checklist-label"><input type="checkbox" data-id="chk_11"><span><span class="checklist-cat">Evacuación y movilidad</span><span class="checklist-title">Identificar rutas alternativas libres de ramblas (evitar cruce de Rambla del Albujón, N-332 y RM-F35)</span></span></label></li><li class="checklist-item"><label class="checklist-label"><input type="checkbox" data-id="chk_12"><span><span class="checklist-cat">Evacuación y movilidad</span><span class="checklist-title">Recordar que en evacuación oficial no se deben usar vehículos propios y se aplica el método PAS</span></span></label></li></ul>
+     <div class="quick-nav__actions">
+      <button type="button" onclick="exportChecklist()">Exportar lista (.txt)</button> <button type="button" class="button--secondary" id="reset-checklist-btn" onclick="resetChecklist(this)">Reiniciar lista</button>
+     </div>
+     <p class="feedback-msg" id="checklist-feedback" aria-live="polite"></p>
+     <a class="back-top" href="#top">Volver al índice ↑</a>
+    </div>
+   </details>
+   <!-- Sección 09: Todas las fuentes (Índice de 50 fuentes) -->
+   <details class="handbook-section" id="sec-fuentes" data-searchable="fuentes cuaderno 50 enlaces aemet chs 112 inunmur dgt puertos carm" open="">
+    <summary> <span class="summary-left"> <span class="step-badge">09</span> 
+      <h2>Todas las fuentes del cuaderno (50 referencias)</h2> </span> <span class="summary-toggle">Mostrar / ocultar</span> </summary>
+    <div class="section-body">
+     <p class="caption">Todas las fuentes son enlaces clicables que se abren en una pestaña nueva. La chuleta es un documento del cuaderno (archivo subido), sin enlace web.</p>
+     <div class="filter-bar" role="group" aria-label="Filtrar las 50 fuentes por categoría">
+      <button type="button" class="button--secondary button--small button--filter is-active" onclick="filterSources('all', this)">Todas (50)</button> <button type="button" class="button--secondary button--small button--filter" onclick="filterSources('AEMET', this)">AEMET (10)</button> <button type="button" class="button--secondary button--small button--filter" onclick="filterSources('Hidrología', this)">Hidrología (4)</button> <button type="button" class="button--secondary button--small button--filter" onclick="filterSources('Emergencias', this)">Emergencias (10)</button> <button type="button" class="button--secondary button--small button--filter" onclick="filterSources('Municipios', this)">Municipios (15)</button> <button type="button" class="button--secondary button--small button--filter" onclick="filterSources('Movilidad y Entorno', this)">Movilidad y Entorno (11)</button>
+     </div>
+     <p class="caption" id="sources-count-status">Mostrando 50 de 50 fuentes.</p>
+     <p class="feedback-msg" id="copy-feedback" aria-live="polite"></p>
+     <div id="sources-container"><div class="source-row"><div class="source-row__top"><span class="source-num">01</span> <strong>Chuleta DANA · Santiago de la Ribera (San Javier)</strong> <span class="status-tag">Emergencias</span></div><p class="caption" style="margin: 0px;">Ficha operativa del cuaderno con teléfonos 112 y 968 570 880, umbrales AEMET zona 733005 y pasos de actuación. Es un documento subido al cuaderno, no una web.</p><div class="source-route-bar"><span class="mono-route">2-Chuleta DANA Santiago de la Ribera-4b4e29bb.pdf</span></div></div><div class="source-row"><div class="source-row__top"><span class="source-num">02</span> <strong>AEMET · Avisos Región de Murcia</strong> <span class="status-tag">AEMET</span></div><p class="caption" style="margin: 0px;">Mapa oficial de avisos vigentes (amarillo, naranja, rojo) para la Región de Murcia. La referencia del nivel 3 de la escalera.</p><div class="source-route-bar"><a class="mono-route" href="https://www.aemet.es/es/eltiempo/prediccion/avisos?w=murcia" target="_blank" rel="noopener noreferrer">https://www.aemet.es/es/eltiempo/prediccion/avisos?w=murcia</a><button type="button" class="button--secondary button--small" onclick="copyRouteText('https://www.aemet.es/es/eltiempo/prediccion/avisos?w=murcia', '02')">Copiar ruta</button></div></div><div class="source-row"><div class="source-row__top"><span class="source-num">03</span> <strong>AEMET · Canal RSS de avisos de Murcia</strong> <span class="status-tag">AEMET</span></div><p class="caption" style="margin: 0px;">Canal RSS con los avisos de la Región de Murcia en cuanto AEMET los publica; útil para alertas automáticas.</p><div class="source-route-bar"><a class="mono-route" href="https://www.aemet.es/es/rss_info/avisos/mur" target="_blank" rel="noopener noreferrer">https://www.aemet.es/es/rss_info/avisos/mur</a><button type="button" class="button--secondary button--small" onclick="copyRouteText('https://www.aemet.es/es/rss_info/avisos/mur', '03')">Copiar ruta</button></div></div><div class="source-row"><div class="source-row__top"><span class="source-num">04</span> <strong>AEMET · Avisos provincia de Alicante</strong> <span class="status-tag">AEMET</span></div><p class="caption" style="margin: 0px;">Avisos vigentes para Alicante: cubre la Vega Baja (Torrevieja, Guardamar, Pilar de la Horadada, Orihuela).</p><div class="source-route-bar"><a class="mono-route" href="https://www.aemet.es/es/eltiempo/prediccion/avisos?w=alicante" target="_blank" rel="noopener noreferrer">https://www.aemet.es/es/eltiempo/prediccion/avisos?w=alicante</a><button type="button" class="button--secondary button--small" onclick="copyRouteText('https://www.aemet.es/es/eltiempo/prediccion/avisos?w=alicante', '04')">Copiar ruta</button></div></div><div class="source-row"><div class="source-row__top"><span class="source-num">05</span> <strong>AEMET · Canal RSS de avisos de la Comunitat Valenciana</strong> <span class="status-tag">AEMET</span></div><p class="caption" style="margin: 0px;">Canal RSS con los avisos de la Comunitat Valenciana en cuanto AEMET los publica.</p><div class="source-route-bar"><a class="mono-route" href="https://www.aemet.es/es/rss_info/avisos/val" target="_blank" rel="noopener noreferrer">https://www.aemet.es/es/rss_info/avisos/val</a><button type="button" class="button--secondary button--small" onclick="copyRouteText('https://www.aemet.es/es/rss_info/avisos/val', '05')">Copiar ruta</button></div></div><div class="source-row"><div class="source-row__top"><span class="source-num">06</span> <strong>AEMET · Mapa nacional de avisos</strong> <span class="status-tag">AEMET</span></div><p class="caption" style="margin: 0px;">Vista nacional de avisos activos y avisos especiales de fenómenos meteorológicos adversos.</p><div class="source-route-bar"><a class="mono-route" href="https://www.aemet.es/es/eltiempo/prediccion/avisos" target="_blank" rel="noopener noreferrer">https://www.aemet.es/es/eltiempo/prediccion/avisos</a><button type="button" class="button--secondary button--small" onclick="copyRouteText('https://www.aemet.es/es/eltiempo/prediccion/avisos', '06')">Copiar ruta</button></div></div><div class="source-row"><div class="source-row__top"><span class="source-num">07</span> <strong>AEMET · Predicción municipal de San Javier</strong> <span class="status-tag">AEMET</span></div><p class="caption" style="margin: 0px;">Predicción a 7 días para San Javier: lluvia prevista, viento y probabilidad de precipitación por tramos.</p><div class="source-route-bar"><a class="mono-route" href="https://www.aemet.es/es/eltiempo/prediccion/municipios/san-javier-id30035" target="_blank" rel="noopener noreferrer">https://www.aemet.es/es/eltiempo/prediccion/municipios/san-javier-id30035</a><button type="button" class="button--secondary button--small" onclick="copyRouteText('https://www.aemet.es/es/eltiempo/prediccion/municipios/san-javier-id30035', '07')">Copiar ruta</button></div></div><div class="source-row"><div class="source-row__top"><span class="source-num">08</span> <strong>AEMET · Predicción municipal de Torrevieja</strong> <span class="status-tag">AEMET</span></div><p class="caption" style="margin: 0px;">Predicción a 7 días para Torrevieja: lluvia prevista, viento y probabilidad de precipitación por tramos.</p><div class="source-route-bar"><a class="mono-route" href="https://www.aemet.es/es/eltiempo/prediccion/municipios/torrevieja-id03133" target="_blank" rel="noopener noreferrer">https://www.aemet.es/es/eltiempo/prediccion/municipios/torrevieja-id03133</a><button type="button" class="button--secondary button--small" onclick="copyRouteText('https://www.aemet.es/es/eltiempo/prediccion/municipios/torrevieja-id03133', '08')">Copiar ruta</button></div></div><div class="source-row"><div class="source-row__top"><span class="source-num">09</span> <strong>AEMET · Radar meteorológico</strong> <span class="status-tag">AEMET</span></div><p class="caption" style="margin: 0px;">Radar de precipitación en tiempo casi real: muestra dónde está lloviendo ahora y hacia dónde se mueven las tormentas.</p><div class="source-route-bar"><a class="mono-route" href="https://www.aemet.es/es/eltiempo/observacion/radar" target="_blank" rel="noopener noreferrer">https://www.aemet.es/es/eltiempo/observacion/radar</a><button type="button" class="button--secondary button--small" onclick="copyRouteText('https://www.aemet.es/es/eltiempo/observacion/radar', '09')">Copiar ruta</button></div></div><div class="source-row"><div class="source-row__top"><span class="source-num">10</span> <strong>AEMET · Predicción marítima · Costa de Valencia y Murcia</strong> <span class="status-tag">AEMET</span></div><p class="caption" style="margin: 0px;">Predicción marítima oficial para el litoral de Valencia y Murcia: viento, estado de la mar y avisos costeros.</p><div class="source-route-bar"><a class="mono-route" href="https://www.aemet.es/es/eltiempo/prediccion/maritima?area=val1&amp;opc1=0&amp;opc3=1" target="_blank" rel="noopener noreferrer">https://www.aemet.es/es/eltiempo/prediccion/maritima?area=val1&amp;opc1=0&amp;opc3=1</a><button type="button" class="button--secondary button--small" onclick="copyRouteText('https://www.aemet.es/es/eltiempo/prediccion/maritima?area=val1&amp;opc1=0&amp;opc3=1', '10')">Copiar ruta</button></div></div><div class="source-row"><div class="source-row__top"><span class="source-num">11</span> <strong>AEMET · Anexo 1 Meteoalerta: umbrales y niveles de aviso</strong> <span class="status-tag">AEMET</span></div><p class="caption" style="margin: 0px;">Documento oficial con los umbrales exactos por zona (lluvia 1 h y 12 h, racha, nieve, costeros). Base de los umbrales 733005 de esta guía.</p><div class="source-route-bar"><a class="mono-route" href="https://www.aemet.es/documentos/es/eltiempo/prediccion/avisos/plan_meteoalerta/METEOALERTA_ANX1_Umbrales_y_niveles_de_aviso.pdf" target="_blank" rel="noopener noreferrer">https://www.aemet.es/documentos/es/eltiempo/prediccion/avisos/plan_meteoalerta/METEOALERTA_ANX1_Umbrales_y_niveles_de_aviso.pdf</a><button type="button" class="button--secondary button--small" onclick="copyRouteText('https://www.aemet.es/documentos/es/eltiempo/prediccion/avisos/plan_meteoalerta/METEOALERTA_ANX1_Umbrales_y_niveles_de_aviso.pdf', '11')">Copiar ruta</button></div></div><div class="source-row"><div class="source-row__top"><span class="source-num">12</span> <strong>112 Región de Murcia · Portal institucional</strong> <span class="status-tag">Emergencias</span></div><p class="caption" style="margin: 0px;">Portal del servicio de emergencias de la Región de Murcia: planes activos, consejos de autoprotección y difusión en episodios.</p><div class="source-route-bar"><a class="mono-route" href="https://www.112rmurcia.es/" target="_blank" rel="noopener noreferrer">https://www.112rmurcia.es/</a><button type="button" class="button--secondary button--small" onclick="copyRouteText('https://www.112rmurcia.es/', '12')">Copiar ruta</button></div></div><div class="source-row"><div class="source-row__top"><span class="source-num">13</span> <strong>112 Región de Murcia · Plan INUNMUR</strong> <span class="status-tag">Emergencias</span></div><p class="caption" style="margin: 0px;">Plan Especial de Emergencias por Inundación de la Región de Murcia: fases (preemergencia, emergencia) y medidas por fase.</p><div class="source-route-bar"><a class="mono-route" href="https://www.112rmurcia.es/articulo/inunmur" target="_blank" rel="noopener noreferrer">https://www.112rmurcia.es/articulo/inunmur</a><button type="button" class="button--secondary button--small" onclick="copyRouteText('https://www.112rmurcia.es/articulo/inunmur', '13')">Copiar ruta</button></div></div><div class="source-row"><div class="source-row__top"><span class="source-num">14</span> <strong>CARM · Planificación de Emergencias de Protección Civil</strong> <span class="status-tag">Emergencias</span></div><p class="caption" style="margin: 0px;">Página de la Comunidad Autónoma con los planes autonómicos vigentes (INUNMUR, PLATEMUR, METEOMUR, COPLA y sectoriales).</p><div class="source-route-bar"><a class="mono-route" href="https://www.carm.es/web/pagina?IDCONTENIDO=897&amp;IDTIPO=100&amp;RASTRO=c363%24m" target="_blank" rel="noopener noreferrer">https://www.carm.es/web/pagina?IDCONTENIDO=897&amp;IDTIPO=100&amp;RASTRO=c363%24m</a><button type="button" class="button--secondary button--small" onclick="copyRouteText('https://www.carm.es/web/pagina?IDCONTENIDO=897&amp;IDTIPO=100&amp;RASTRO=c363%24m', '14')">Copiar ruta</button></div></div><div class="source-row"><div class="source-row__top"><span class="source-num">15</span> <strong>Protección Civil · Ministerio del Interior</strong> <span class="status-tag">Emergencias</span></div><p class="caption" style="margin: 0px;">Portal estatal de Protección Civil: alertas, consejos de autoprotección y seguimiento de emergencias de ámbito nacional.</p><div class="source-route-bar"><a class="mono-route" href="https://www.proteccioncivil.es/" target="_blank" rel="noopener noreferrer">https://www.proteccioncivil.es/</a><button type="button" class="button--secondary button--small" onclick="copyRouteText('https://www.proteccioncivil.es/', '15')">Copiar ruta</button></div></div><div class="source-row"><div class="source-row__top"><span class="source-num">16</span> <strong>112CV · Emergencias Generalitat Valenciana</strong> <span class="status-tag">Emergencias</span></div><p class="caption" style="margin: 0px;">Portal del 112 de la Comunitat Valenciana: avisos y situación de emergencias para la Vega Baja.</p><div class="source-route-bar"><a class="mono-route" href="https://www.112cv.gva.es" target="_blank" rel="noopener noreferrer">https://www.112cv.gva.es</a><button type="button" class="button--secondary button--small" onclick="copyRouteText('https://www.112cv.gva.es', '16')">Copiar ruta</button></div></div><div class="source-row"><div class="source-row__top"><span class="source-num">17</span> <strong>112CV · Emergencias activas</strong> <span class="status-tag">Emergencias</span></div><p class="caption" style="margin: 0px;">Listado en directo de las emergencias activas gestionadas por el 112 valenciano.</p><div class="source-route-bar"><a class="mono-route" href="https://www.112cv.gva.es/es/emergencias" target="_blank" rel="noopener noreferrer">https://www.112cv.gva.es/es/emergencias</a><button type="button" class="button--secondary button--small" onclick="copyRouteText('https://www.112cv.gva.es/es/emergencias', '17')">Copiar ruta</button></div></div><div class="source-row"><div class="source-row__top"><span class="source-num">18</span> <strong>Cruz Roja Española · Emergencias</strong> <span class="status-tag">Emergencias</span></div><p class="caption" style="margin: 0px;">Actuación de Cruz Roja en emergencias: albergues, apoyo a evacuados y ayuda humanitaria en episodios DANA.</p><div class="source-route-bar"><a class="mono-route" href="https://www2.cruzroja.es/emergencias" target="_blank" rel="noopener noreferrer">https://www2.cruzroja.es/emergencias</a><button type="button" class="button--secondary button--small" onclick="copyRouteText('https://www2.cruzroja.es/emergencias', '18')">Copiar ruta</button></div></div><div class="source-row"><div class="source-row__top"><span class="source-num">19</span> <strong>Unidad Militar de Emergencias (UME)</strong> <span class="status-tag">Emergencias</span></div><p class="caption" style="margin: 0px;">Unidad de las Fuerzas Armadas para emergencias graves: interviene en inundaciones cuando se activa su apoyo.</p><div class="source-route-bar"><a class="mono-route" href="https://ume.defensa.gob.es/" target="_blank" rel="noopener noreferrer">https://ume.defensa.gob.es/</a><button type="button" class="button--secondary button--small" onclick="copyRouteText('https://ume.defensa.gob.es/', '19')">Copiar ruta</button></div></div><div class="source-row"><div class="source-row__top"><span class="source-num">20</span> <strong>Delegación del Gobierno en la Región de Murcia</strong> <span class="status-tag">Emergencias</span></div><p class="caption" style="margin: 0px;">Portal de la Delegación del Gobierno en Murcia: coordinación estatal y declaraciones en episodios de emergencia.</p><div class="source-route-bar"><a class="mono-route" href="https://mptmd.gob.es/portal/delegaciones_gobierno/delegaciones/murcia" target="_blank" rel="noopener noreferrer">https://mptmd.gob.es/portal/delegaciones_gobierno/delegaciones/murcia</a><button type="button" class="button--secondary button--small" onclick="copyRouteText('https://mptmd.gob.es/portal/delegaciones_gobierno/delegaciones/murcia', '20')">Copiar ruta</button></div></div><div class="source-row"><div class="source-row__top"><span class="source-num">21</span> <strong>CHS · Informe horario de precipitaciones (SAIH)</strong> <span class="status-tag">Hidrología</span></div><p class="caption" style="margin: 0px;">Lluvia medida hora a hora por las estaciones del SAIH del Segura: el dato real acumulado en Rambla Salada, Albujón y Mar Menor.</p><div class="source-route-bar"><a class="mono-route" href="https://www.chsegura.es/es/cuenca/redes-de-control/saih/informe-horario-de-precipitaciones/" target="_blank" rel="noopener noreferrer">https://www.chsegura.es/es/cuenca/redes-de-control/saih/informe-horario-de-precipitaciones/</a><button type="button" class="button--secondary button--small" onclick="copyRouteText('https://www.chsegura.es/es/cuenca/redes-de-control/saih/informe-horario-de-precipitaciones/', '21')">Copiar ruta</button></div></div><div class="source-row"><div class="source-row__top"><span class="source-num">22</span> <strong>CHS · iVisor hidrológico</strong> <span class="status-tag">Hidrología</span></div><p class="caption" style="margin: 0px;">Visor con niveles de ríos y ramblas, caudales y estado de embalses en tiempo real; clave para ver la respuesta de las ramblas.</p><div class="source-route-bar"><a class="mono-route" href="https://www.chsegura.es/es/cuenca/redes-de-control/saih/ivisor/" target="_blank" rel="noopener noreferrer">https://www.chsegura.es/es/cuenca/redes-de-control/saih/ivisor/</a><button type="button" class="button--secondary button--small" onclick="copyRouteText('https://www.chsegura.es/es/cuenca/redes-de-control/saih/ivisor/', '22')">Copiar ruta</button></div></div><div class="source-row"><div class="source-row__top"><span class="source-num">23</span> <strong>Confederación Hidrográfica del Segura · Portal</strong> <span class="status-tag">Hidrología</span></div><p class="caption" style="margin: 0px;">Portal de la CHS: comunicados oficiales, desembalses y estado hidrológico de la cuenca.</p><div class="source-route-bar"><a class="mono-route" href="https://www.chsegura.es" target="_blank" rel="noopener noreferrer">https://www.chsegura.es</a><button type="button" class="button--secondary button--small" onclick="copyRouteText('https://www.chsegura.es', '23')">Copiar ruta</button></div></div><div class="source-row"><div class="source-row__top"><span class="source-num">24</span> <strong>Canal Mar Menor (CARM)</strong> <span class="status-tag">Hidrología</span></div><p class="caption" style="margin: 0px;">Canal oficial de la Comunidad Autónoma sobre el Mar Menor: estado de la laguna, actuaciones y comunicados en episodios de lluvia.</p><div class="source-route-bar"><a class="mono-route" href="https://canalmarmenor.carm.es/" target="_blank" rel="noopener noreferrer">https://canalmarmenor.carm.es/</a><button type="button" class="button--secondary button--small" onclick="copyRouteText('https://canalmarmenor.carm.es/', '24')">Copiar ruta</button></div></div><div class="source-row"><div class="source-row__top"><span class="source-num">25</span> <strong>Ayuntamiento de San Javier · Servicio de Emergencias Municipal (SEM)</strong> <span class="status-tag">Municipios</span></div><p class="caption" style="margin: 0px;">Servicio municipal de emergencias de San Javier: activaciones, consejos locales y canales de aviso para Santiago de la Ribera.</p><div class="source-route-bar"><a class="mono-route" href="https://www.sanjavier.es/es/seccion-44-112-servicio-de-emergencias-municipal-sem" target="_blank" rel="noopener noreferrer">https://www.sanjavier.es/es/seccion-44-112-servicio-de-emergencias-municipal-sem</a><button type="button" class="button--secondary button--small" onclick="copyRouteText('https://www.sanjavier.es/es/seccion-44-112-servicio-de-emergencias-municipal-sem', '25')">Copiar ruta</button></div></div><div class="source-row"><div class="source-row__top"><span class="source-num">26</span> <strong>Ayuntamiento de San Javier · Portal</strong> <span class="status-tag">Municipios</span></div><p class="caption" style="margin: 0px;">Portal municipal: noticias y bandos durante episodios de lluvia (cortes de calles, cierres de paseos).</p><div class="source-route-bar"><a class="mono-route" href="https://www.sanjavier.es" target="_blank" rel="noopener noreferrer">https://www.sanjavier.es</a><button type="button" class="button--secondary button--small" onclick="copyRouteText('https://www.sanjavier.es', '26')">Copiar ruta</button></div></div><div class="source-row"><div class="source-row__top"><span class="source-num">27</span> <strong>Ayuntamiento de San Pedro del Pinatar · Protección Civil</strong> <span class="status-tag">Municipios</span></div><p class="caption" style="margin: 0px;">Protección Civil de San Pedro del Pinatar: avisos locales para la ribera norte del Mar Menor.</p><div class="source-route-bar"><a class="mono-route" href="https://www.sanpedrodelpinatar.es/concejalias/proteccion-civil/" target="_blank" rel="noopener noreferrer">https://www.sanpedrodelpinatar.es/concejalias/proteccion-civil/</a><button type="button" class="button--secondary button--small" onclick="copyRouteText('https://www.sanpedrodelpinatar.es/concejalias/proteccion-civil/', '27')">Copiar ruta</button></div></div><div class="source-row"><div class="source-row__top"><span class="source-num">28</span> <strong>Ayuntamiento de Los Alcázares · Protección Civil</strong> <span class="status-tag">Municipios</span></div><p class="caption" style="margin: 0px;">Protección Civil de Los Alcázares, municipio con historial de inundaciones por ramblas en episodios DANA.</p><div class="source-route-bar"><a class="mono-route" href="https://losalcazares.es/proteccion-civil/" target="_blank" rel="noopener noreferrer">https://losalcazares.es/proteccion-civil/</a><button type="button" class="button--secondary button--small" onclick="copyRouteText('https://losalcazares.es/proteccion-civil/', '28')">Copiar ruta</button></div></div><div class="source-row"><div class="source-row__top"><span class="source-num">29</span> <strong>Ayuntamiento de Cartagena · Bomberos</strong> <span class="status-tag">Municipios</span></div><p class="caption" style="margin: 0px;">Servicio de bomberos de Cartagena: actuaciones e información operativa en episodios de lluvia en el Campo de Cartagena.</p><div class="source-route-bar"><a class="mono-route" href="https://www.cartagena.es/bomberos.asp" target="_blank" rel="noopener noreferrer">https://www.cartagena.es/bomberos.asp</a><button type="button" class="button--secondary button--small" onclick="copyRouteText('https://www.cartagena.es/bomberos.asp', '29')">Copiar ruta</button></div></div><div class="source-row"><div class="source-row__top"><span class="source-num">30</span> <strong>Cartagena · Plan de Emergencia Municipal por Inundaciones (PDF)</strong> <span class="status-tag">Municipios</span></div><p class="caption" style="margin: 0px;">Documento del plan municipal de inundaciones de Cartagena: zonas de riesgo y protocolo de actuación.</p><div class="source-route-bar"><a class="mono-route" href="https://www.cartagena.es/gestion/documentos/90418.pdf" target="_blank" rel="noopener noreferrer">https://www.cartagena.es/gestion/documentos/90418.pdf</a><button type="button" class="button--secondary button--small" onclick="copyRouteText('https://www.cartagena.es/gestion/documentos/90418.pdf', '30')">Copiar ruta</button></div></div><div class="source-row"><div class="source-row__top"><span class="source-num">31</span> <strong>Ayuntamiento de Murcia · Portal</strong> <span class="status-tag">Municipios</span></div><p class="caption" style="margin: 0px;">Portal del Ayuntamiento de Murcia: avisos y servicios municipales durante episodios adversos.</p><div class="source-route-bar"><a class="mono-route" href="https://web.murcia.es" target="_blank" rel="noopener noreferrer">https://web.murcia.es</a><button type="button" class="button--secondary button--small" onclick="copyRouteText('https://web.murcia.es', '31')">Copiar ruta</button></div></div><div class="source-row"><div class="source-row__top"><span class="source-num">32</span> <strong>Sede electrónica de Murcia · Protección Civil</strong> <span class="status-tag">Municipios</span></div><p class="caption" style="margin: 0px;">Trámites e información de Protección Civil del municipio de Murcia en su sede electrónica.</p><div class="source-route-bar"><a class="mono-route" href="https://sede.murcia.es/ficha-categoria/10022" target="_blank" rel="noopener noreferrer">https://sede.murcia.es/ficha-categoria/10022</a><button type="button" class="button--secondary button--small" onclick="copyRouteText('https://sede.murcia.es/ficha-categoria/10022', '32')">Copiar ruta</button></div></div><div class="source-row"><div class="source-row__top"><span class="source-num">33</span> <strong>Ayuntamiento de Pilar de la Horadada · Sede electrónica</strong> <span class="status-tag">Municipios</span></div><p class="caption" style="margin: 0px;">Sede electrónica de Pilar de la Horadada: bandos y avisos municipales en episodios de lluvia.</p><div class="source-route-bar"><a class="mono-route" href="https://sede.pilardelahoradada.org" target="_blank" rel="noopener noreferrer">https://sede.pilardelahoradada.org</a><button type="button" class="button--secondary button--small" onclick="copyRouteText('https://sede.pilardelahoradada.org', '33')">Copiar ruta</button></div></div><div class="source-row"><div class="source-row__top"><span class="source-num">34</span> <strong>Ayuntamiento de Orihuela · Portal</strong> <span class="status-tag">Municipios</span></div><p class="caption" style="margin: 0px;">Portal del Ayuntamiento de Orihuela: comunicados en episodios que afectan a la costa y la vega.</p><div class="source-route-bar"><a class="mono-route" href="https://www.orihuela.es" target="_blank" rel="noopener noreferrer">https://www.orihuela.es</a><button type="button" class="button--secondary button--small" onclick="copyRouteText('https://www.orihuela.es', '34')">Copiar ruta</button></div></div><div class="source-row"><div class="source-row__top"><span class="source-num">35</span> <strong>Orihuela · Protección Civil</strong> <span class="status-tag">Municipios</span></div><p class="caption" style="margin: 0px;">Protección Civil de Orihuela: avisos y actuación municipal en episodios DANA.</p><div class="source-route-bar"><a class="mono-route" href="https://www.orihuela.es/presidencia-y-direccion/proteccion-civil/" target="_blank" rel="noopener noreferrer">https://www.orihuela.es/presidencia-y-direccion/proteccion-civil/</a><button type="button" class="button--secondary button--small" onclick="copyRouteText('https://www.orihuela.es/presidencia-y-direccion/proteccion-civil/', '35')">Copiar ruta</button></div></div><div class="source-row"><div class="source-row__top"><span class="source-num">36</span> <strong>Ayuntamiento de La Unión · Contactos</strong> <span class="status-tag">Municipios</span></div><p class="caption" style="margin: 0px;">Directorio de contactos del Ayuntamiento de La Unión, municipio del entorno minero del Mar Menor.</p><div class="source-route-bar"><a class="mono-route" href="https://www.ayto-launion.org/atencion-ciudadana/directorio-de-contactos/" target="_blank" rel="noopener noreferrer">https://www.ayto-launion.org/atencion-ciudadana/directorio-de-contactos/</a><button type="button" class="button--secondary button--small" onclick="copyRouteText('https://www.ayto-launion.org/atencion-ciudadana/directorio-de-contactos/', '36')">Copiar ruta</button></div></div><div class="source-row"><div class="source-row__top"><span class="source-num">37</span> <strong>Fuente Álamo · Seguridad Ciudadana</strong> <span class="status-tag">Municipios</span></div><p class="caption" style="margin: 0px;">Direcciones y teléfonos útiles de seguridad ciudadana de Fuente Álamo.</p><div class="source-route-bar"><a class="mono-route" href="https://ayto-fuentealamo.es/seguridad-ciudadana/direcciones-utiles-de-seguridad-ciudadana/" target="_blank" rel="noopener noreferrer">https://ayto-fuentealamo.es/seguridad-ciudadana/direcciones-utiles-de-seguridad-ciudadana/</a><button type="button" class="button--secondary button--small" onclick="copyRouteText('https://ayto-fuentealamo.es/seguridad-ciudadana/direcciones-utiles-de-seguridad-ciudadana/', '37')">Copiar ruta</button></div></div><div class="source-row"><div class="source-row__top"><span class="source-num">38</span> <strong>Guardamar del Segura · Plan Territorial de Emergencias</strong> <span class="status-tag">Municipios</span></div><p class="caption" style="margin: 0px;">Plan territorial de emergencias de Guardamar: desembocadura del Segura, con historial de riadas.</p><div class="source-route-bar"><a class="mono-route" href="https://www.guardamardelsegura.es/plan-territorial-de-emergencias-guardamar-del-segura/" target="_blank" rel="noopener noreferrer">https://www.guardamardelsegura.es/plan-territorial-de-emergencias-guardamar-del-segura/</a><button type="button" class="button--secondary button--small" onclick="copyRouteText('https://www.guardamardelsegura.es/plan-territorial-de-emergencias-guardamar-del-segura/', '38')">Copiar ruta</button></div></div><div class="source-row"><div class="source-row__top"><span class="source-num">39</span> <strong>Torrevieja · Protección Civil</strong> <span class="status-tag">Municipios</span></div><p class="caption" style="margin: 0px;">Protección Civil de Torrevieja: avisos locales y autoprotección para la zona sur de la Vega Baja.</p><div class="source-route-bar"><a class="mono-route" href="https://torrevieja.es/es/seguridad-ciudadana/Proteccion-civil" target="_blank" rel="noopener noreferrer">https://torrevieja.es/es/seguridad-ciudadana/Proteccion-civil</a><button type="button" class="button--secondary button--small" onclick="copyRouteText('https://torrevieja.es/es/seguridad-ciudadana/Proteccion-civil', '39')">Copiar ruta</button></div></div><div class="source-row"><div class="source-row__top"><span class="source-num">40</span> <strong>DGT · Incidencias de tráfico</strong> <span class="status-tag">Movilidad y Entorno</span></div><p class="caption" style="margin: 0px;">Incidencias y cortes de carretera informados por la DGT a nivel estatal.</p><div class="source-route-bar"><a class="mono-route" href="https://www.dgt.es/conoce-el-estado-del-trafico/informacion-e-incidencias-de-trafico/" target="_blank" rel="noopener noreferrer">https://www.dgt.es/conoce-el-estado-del-trafico/informacion-e-incidencias-de-trafico/</a><button type="button" class="button--secondary button--small" onclick="copyRouteText('https://www.dgt.es/conoce-el-estado-del-trafico/informacion-e-incidencias-de-trafico/', '40')">Copiar ruta</button></div></div><div class="source-row"><div class="source-row__top"><span class="source-num">41</span> <strong>DGT · Mapa de tráfico eTraffic</strong> <span class="status-tag">Movilidad y Entorno</span></div><p class="caption" style="margin: 0px;">Mapa interactivo de la DGT con cortes, retenciones y estado de las carreteras en tiempo real.</p><div class="source-route-bar"><a class="mono-route" href="https://etraffic.dgt.es/etrafficWEB/" target="_blank" rel="noopener noreferrer">https://etraffic.dgt.es/etrafficWEB/</a><button type="button" class="button--secondary button--small" onclick="copyRouteText('https://etraffic.dgt.es/etrafficWEB/', '41')">Copiar ruta</button></div></div><div class="source-row"><div class="source-row__top"><span class="source-num">42</span> <strong>Salvamento Marítimo</strong> <span class="status-tag">Movilidad y Entorno</span></div><p class="caption" style="margin: 0px;">Organismo estatal de rescate en la mar: relevante en temporales de levante sobre el litoral.</p><div class="source-route-bar"><a class="mono-route" href="https://www.salvamentomaritimo.es" target="_blank" rel="noopener noreferrer">https://www.salvamentomaritimo.es</a><button type="button" class="button--secondary button--small" onclick="copyRouteText('https://www.salvamentomaritimo.es', '42')">Copiar ruta</button></div></div><div class="source-row"><div class="source-row__top"><span class="source-num">43</span> <strong>Renfe · Cercanías Murcia / Alicante</strong> <span class="status-tag">Movilidad y Entorno</span></div><p class="caption" style="margin: 0px;">Estado del servicio de Cercanías Murcia-Alicante: interrupciones frecuentes en episodios de lluvia intensa.</p><div class="source-route-bar"><a class="mono-route" href="https://www.renfe.com/es/es/cercanias/cercanias-murcia-alicante" target="_blank" rel="noopener noreferrer">https://www.renfe.com/es/es/cercanias/cercanias-murcia-alicante</a><button type="button" class="button--secondary button--small" onclick="copyRouteText('https://www.renfe.com/es/es/cercanias/cercanias-murcia-alicante', '43')">Copiar ruta</button></div></div><div class="source-row"><div class="source-row__top"><span class="source-num">44</span> <strong>IGN · Catálogo de Terremotos</strong> <span class="status-tag">Movilidad y Entorno</span></div><p class="caption" style="margin: 0px;">Catálogo sísmico del Instituto Geográfico Nacional: actividad reciente en la Región de Murcia y el Mar Menor.</p><div class="source-route-bar"><a class="mono-route" href="https://www.ign.es/web/ign/portal/sis-catalogo-terremotos" target="_blank" rel="noopener noreferrer">https://www.ign.es/web/ign/portal/sis-catalogo-terremotos</a><button type="button" class="button--secondary button--small" onclick="copyRouteText('https://www.ign.es/web/ign/portal/sis-catalogo-terremotos', '44')">Copiar ruta</button></div></div><div class="source-row"><div class="source-row__top"><span class="source-num">45</span> <strong>CARM · Portal institucional</strong> <span class="status-tag">Movilidad y Entorno</span></div><p class="caption" style="margin: 0px;">Portal de la Comunidad Autónoma de la Región de Murcia: carreteras autonómicas, medio ambiente y comunicados.</p><div class="source-route-bar"><a class="mono-route" href="https://www.carm.es" target="_blank" rel="noopener noreferrer">https://www.carm.es</a><button type="button" class="button--secondary button--small" onclick="copyRouteText('https://www.carm.es', '45')">Copiar ruta</button></div></div><div class="source-row"><div class="source-row__top"><span class="source-num">46</span> <strong>SIAM / IMIDA · Sistema de Información Agraria de Murcia</strong> <span class="status-tag">Movilidad y Entorno</span></div><p class="caption" style="margin: 0px;">Red de estaciones agroclimáticas del IMIDA: lluvia, viento y humedad medidos en estaciones del Campo de Cartagena y el Mar Menor.</p><div class="source-route-bar"><a class="mono-route" href="https://www.imida.es/siam" target="_blank" rel="noopener noreferrer">https://www.imida.es/siam</a><button type="button" class="button--secondary button--small" onclick="copyRouteText('https://www.imida.es/siam', '46')">Copiar ruta</button></div></div><div class="source-row"><div class="source-row__top"><span class="source-num">47</span> <strong>Windy</strong> <span class="status-tag">Movilidad y Entorno</span></div><p class="caption" style="margin: 0px;">Visualización de modelos meteorológicos (ECMWF, GFS): lluvia y viento previstos a varios días vista, útil en el nivel 1 de vigilancia.</p><div class="source-route-bar"><a class="mono-route" href="https://www.windy.com" target="_blank" rel="noopener noreferrer">https://www.windy.com</a><button type="button" class="button--secondary button--small" onclick="copyRouteText('https://www.windy.com', '47')">Copiar ruta</button></div></div><div class="source-row"><div class="source-row__top"><span class="source-num">48</span> <strong>Puertos del Estado</strong> <span class="status-tag">Movilidad y Entorno</span></div><p class="caption" style="margin: 0px;">Red de boyas y mareógrafos de Puertos del Estado: oleaje y nivel del mar medidos frente a la costa.</p><div class="source-route-bar"><a class="mono-route" href="https://www.puertos.es" target="_blank" rel="noopener noreferrer">https://www.puertos.es</a><button type="button" class="button--secondary button--small" onclick="copyRouteText('https://www.puertos.es', '48')">Copiar ruta</button></div></div><div class="source-row"><div class="source-row__top"><span class="source-num">49</span> <strong>CEIS Murcia · Centro de Coordinación de Emergencias</strong> <span class="status-tag">Movilidad y Entorno</span></div><p class="caption" style="margin: 0px;">Centro de Coordinación de Emergencias e Información al Ciudadano de la Región de Murcia.</p><div class="source-route-bar"><a class="mono-route" href="https://www.ceismurcia.org/" target="_blank" rel="noopener noreferrer">https://www.ceismurcia.org/</a><button type="button" class="button--secondary button--small" onclick="copyRouteText('https://www.ceismurcia.org/', '49')">Copiar ruta</button></div></div><div class="source-row"><div class="source-row__top"><span class="source-num">50</span> <strong>Sinqlair · Calidad del aire</strong> <span class="status-tag">Movilidad y Entorno</span></div><p class="caption" style="margin: 0px;">Mapa de sensores de calidad del aire en la Región de Murcia: polvo en suspensión y condiciones ambientales durante y tras el episodio.</p><div class="source-route-bar"><a class="mono-route" href="https://sinqlair.carm.es/calidadaire/" target="_blank" rel="noopener noreferrer">https://sinqlair.carm.es/calidadaire/</a><button type="button" class="button--secondary button--small" onclick="copyRouteText('https://sinqlair.carm.es/calidadaire/', '50')">Copiar ruta</button></div></div></div></div>
+   </details>
+  </main>
+  <script data-api-capabilities="CgoBGQQICg4CAwYH">(function(){'use strict';/*
+
+ Copyright The Closure Library Authors.
+ SPDX-License-Identifier: Apache-2.0
+*/
+var aa=this||self;function ba(a){var b=typeof a;return b!="object"?b:a?Array.isArray(a)?"array":b:"null"}function ca(a){return a};function da(a){aa.setTimeout(()=>{throw a;},0)};var ea,fa;a:{for(var ha=["CLOSURE_FLAGS"],ia=aa,ja=0;ja<ha.length;ja++)if(ia=ia[ha[ja]],ia==null){fa=null;break a}fa=ia}var ka=fa&&fa[748402147];ea=ka!=null?ka:!0;var la=/[-_.]/g,ma={"-":"+",_:"/",".":"="};function na(a){return ma[a]||""}function oa(a){a=la.test(a)?a.replace(la,na):a;a=atob(a);var b=new Uint8Array(a.length);for(let c=0;c<a.length;c++)b[c]=a.charCodeAt(c);return b}var k={};var u=class{constructor(a,b){pa(b);this.h=a;if(a!=null&&a.length===0)throw Error("ByteString should be constructed with non-empty values");}},qa;function pa(a){if(a!==k)throw Error("illegal external caller");};function ra(a,b){a.__closure__error__context__984382||(a.__closure__error__context__984382={});a.__closure__error__context__984382.severity=b};var sa=void 0;function ta(a){a=Error(a);ra(a,"warning");return a}function ua(a,b){if(a!=null){var c=sa??={};var d=c[a]||0;d>=b||(c[a]=d+1,a=Error(),ra(a,"incident"),da(a))}};function v(a,b=!1){return b&&Symbol.for&&a?Symbol.for(a):a!=null?Symbol(a):Symbol()}var va=v(),wa=v(),w=v(),xa=v(),ya=v(),za=v("m_m",!0);var y=v("jas",!0),z,Aa=[];Aa[y]=7;z=Object.freeze(Aa);function A(a){a[y]|=34;return a}function Ba(a){a[y]|=8192;return a}function Ca(a){a[y]|=32;return a}function Da(a,b){2&b&&(a|=2);return a|1};var Ea={};function B(a){return a!=null&&a[za]===Ea}function E(a,b){return b===void 0?a.h!==F&&!!(2&(a.j[y]|0)):!!(2&b)&&a.h!==F}var F={};class Fa{constructor(a,b,c){this.h=a;this.i=b;this.l=c}next(){var a=this.h.next();a.done||(a.value=this.i.call(this.l,a.value));return a}[Symbol.iterator](){return this}}Object.freeze({});
+function Ga(a,b,c){var d=b&128?0:-1,e=a.length,f;if(f=!!e)f=a[e-1],f=f!=null&&typeof f==="object"&&f.constructor===Object;var g=e+(f?-1:0);for(b=b&128?1:0;b<g;b++)c(b-d,a[b]);if(f){a=a[e-1];for(let h in a)!isNaN(h)&&c(+h,a[h])}}var Ha={};function Ia(a){a.ba=!0;return a};var Ja=Ia(a=>typeof a==="number"),Ka=Ia(a=>typeof a==="string");function I(a){if(Ka(a)){if(!/^\s*(?:-?[1-9]\d*|0)?\s*$/.test(a))throw Error(String(a));}else if(Ja(a)&&!Number.isSafeInteger(a))throw Error(String(a));return BigInt(a)}var Na=Ia(a=>a>=La&&a<=Ma),La=BigInt(Number.MIN_SAFE_INTEGER),Ma=BigInt(Number.MAX_SAFE_INTEGER);function Oa(a,b){var c=a<0;c&&(a=0-a);var d=a>>>0;a=(a-d)/4294967296>>>0;c?(c=d,d=~a,c?c=~c+1:d+=1,b=b.call(void 0,c>>>0,d>>>0)):b=b.call(void 0,d,a);return b}function Pa(a,b){var c=b&2147483648;c&&(a=~a+1>>>0,b=~b>>>0,a==0&&(b=b+1>>>0));var d=b*4294967296+(a>>>0);a=Number.isSafeInteger(d)?d:Qa(a,b);return typeof a==="number"?c?-a:a:c?"-"+a:a}function Qa(a,b){b>>>=0;a>>>=0;var c;b<=2097151?c=""+(4294967296*b+a):c=""+(BigInt(b)<<BigInt(32)|BigInt(a));return c}
+function Ra(a,b){return b&2147483648?""+(BigInt(b|0)<<BigInt(32)|BigInt(a>>>0)):Qa(a,b)};var Sa=typeof BigInt==="function"?BigInt.asIntN:void 0,J=Number.isSafeInteger,K=Number.isFinite,Ta=Math.trunc;function Ua(a){if(a==null||typeof a==="number")return a;if(a==="NaN"||a==="Infinity"||a==="-Infinity")return Number(a)}var Va=/^-?([1-9][0-9]*|0)(\.[0-9]+)?$/;function Wa(a){switch(typeof a){case "bigint":return!0;case "number":return K(a);case "string":return Va.test(a);default:return!1}}function Xa(a){if(a!=null){if(!K(a))throw ta("enum");a|=0}return a}
+function Ya(a){return a==null?a:K(a)?a|0:void 0}function Za(a){if(a!=null){if(typeof a!=="number")throw ta("int32");if(!K(a))throw ta("int32");a|=0}return a}function $a(a){if(a==null)return a;if(typeof a==="string"&&a)a=+a;else if(typeof a!=="number")return;return K(a)?a|0:void 0}function ab(a){a=Ta(a);return J(a)?String(a):Oa(a,Ra)}function bb(a){var b=Ta(Number(a));if(J(b))return I(b);b=a.indexOf(".");b!==-1&&(a=a.substring(0,b));return I(Sa(64,BigInt(a)))}
+function cb(a){var b=typeof a;if(a==null)return a;if(b==="bigint")return I(Sa(64,a));if(Wa(a))return b==="string"?bb(a):I(J(a)?a:ab(a))}function db(a){return a==null||typeof a==="string"?a:void 0}function eb(a,b,c,d){if(B(a))return a;if(!Array.isArray(a))return c?d&2?b[va]||(b[va]=fb(b)):new b:void 0;c=a[y]|0;d=c|d&32|d&2;d!==c&&(a[y]=d);return new b(a)}function fb(a){a=new a;A(a.j);return a}function gb(a,b,c){if(b){if(typeof a!=="string")throw Error();}else a=db(a)??(c?"":void 0);return a};function hb(a){return a};var ib={},jb=(()=>class extends Map{constructor(){super()}})();function kb(a){return a}function lb(a){if(a.v&2)throw Error("Cannot mutate an immutable Map");}
+var L=class extends jb{constructor(a,b,c=kb,d=kb){super();this.v=a[y]|0;this.u=b;this.G=c;this.R=this.u?mb:d;for(let e=0;e<a.length;e++){let f=a[e],g=c(f[0],!1,!0),h=f[1];b?h===void 0&&(h=null):h=d(f[1],!1,!0,void 0,void 0,this.v);super.set(g,h)}}L(a){return Ba(Array.from(super.entries(),a))}clear(){lb(this);super.clear()}delete(a){lb(this);return super.delete(this.G(a,!0,!1))}entries(){if(this.u){var a=super.keys();a=new Fa(a,nb,this)}else a=super.entries();return a}values(){if(this.u){var a=super.keys();
+a=new Fa(a,L.prototype.get,this)}else a=super.values();return a}forEach(a,b){this.u?super.forEach((c,d,e)=>{a.call(b,e.get(d),d,e)}):super.forEach(a,b)}set(a,b){lb(this);a=this.G(a,!0,!1);return a==null?this:b==null?(super.delete(a),this):super.set(a,this.R(b,!0,!0,this.u,!1,this.v))}has(a){return super.has(this.G(a,!1,!1))}get(a){a=this.G(a,!1,!1);var b=super.get(a);if(b!==void 0){var c=this.u;return c?(c=this.R(b,!1,!0,c,this.U,this.v),c!==b&&super.set(a,c),c):b}}[Symbol.iterator](){return this.entries()}};
+L.prototype.toJSON=void 0;function mb(a,b,c,d,e,f){a=eb(a,d,c,f);e&&(a=ob(a));return a}function nb(a){return[a,this.get(a)]}var pb;function qb(){return pb||=new L(A([]),void 0,void 0,void 0,ib)};function rb(a){var b=ca(w);return b?a[b]:void 0}function sb(a,b){for(let c in a)!isNaN(c)&&b(a,+c,a[c])}function tb(a){var b=new ub;sb(a,(c,d,e)=>{b[d]=[...e]});b.h=a.h;return b}var ub=class{};function vb(a,b){b<100||ua(xa,1)};function wb(a,b,c,d){var e=d!==void 0;d=!!d;var f=ca(w),g;!e&&f&&(g=a[f])&&sb(g,vb);f=[];var h=a.length;g=4294967295;var m=!1,n=!!(b&64),l=n?b&128?0:-1:void 0;if(!(b&1)){var p=h&&a[h-1];p!=null&&typeof p==="object"&&p.constructor===Object?(h--,g=h):p=void 0;!n||b&128||e||(m=!0,g=(xb??hb)(g-l,l,a,p,void 0)+l)}b=void 0;for(var r=0;r<h;r++){let q=a[r];if(q!=null&&(q=c(q,d))!=null)if(n&&r>=g){let t=r-l;(b??={})[t]=q}else f[r]=q}if(p)for(let q in p){h=p[q];if(h==null||(h=c(h,d))==null)continue;r=+q;let t;
+n&&!Number.isNaN(r)&&(t=r+l)<g?f[t]=h:(b??={})[q]=h}b&&(m?f.push(b):f[g]=b);e&&(c=ca(w))&&(a=rb(a))&&a instanceof ub&&(f[c]=tb(a));return f}function yb(a){a[0]=zb(a[0]);a[1]=zb(a[1]);return a}
+function zb(a){switch(typeof a){case "number":return Number.isFinite(a)?a:""+a;case "bigint":return Na(a)?Number(a):""+a;case "boolean":return a?1:0;case "object":if(Array.isArray(a)){var b=a[y]|0;return a.length===0&&b&1?void 0:wb(a,b,zb)}if(B(a))return Ab(a);if(a instanceof u){b=a.h;if(b==null)a="";else if(typeof b==="string")a=b;else{let c="",d=0,e=b.length-10240;for(;d<e;)c+=String.fromCharCode.apply(null,b.subarray(d,d+=10240));c+=String.fromCharCode.apply(null,d?b.subarray(d):b);b=btoa(c);a=
+a.h=b}return a}if(a instanceof L)return a=a.size!==0?a.L(yb):void 0,a;return}return a}var xb;function Ab(a){a=a.j;return wb(a,a[y]|0,zb)};var Bb,Cb;function Db(a){switch(typeof a){case "boolean":return Bb||=[0,void 0,!0];case "number":return a>0?void 0:a===0?Cb||=[0,void 0]:[-a,void 0];case "string":return[0,a];case "object":return a}}function Eb(a,b){return Fb(a,b[0],b[1])}
+function Fb(a,b,c,d=0){if(a==null){var e=32;c?(a=[c],e|=128):a=[];b&&(e=e&-16760833|(b&1023)<<14)}else{if(!Array.isArray(a))throw Error("narr");e=a[y]|0;if(ea&&1&e)throw Error("rfarr");2048&e&&!(2&e)&&Gb();if(e&256)throw Error("farr");if(e&64)return(e|d)!==e&&(a[y]=e|d),a;if(c&&(e|=128,c!==a[0]))throw Error("mid");a:{c=a;e|=64;var f=c.length;if(f){var g=f-1;let m=c[g];if(m!=null&&typeof m==="object"&&m.constructor===Object){b=e&128?0:-1;g-=b;if(g>=1024)throw Error("pvtlmt");for(var h in m)if(f=+h,
+f<g)c[f+b]=m[h],delete m[h];else break;e=e&-16760833|(g&1023)<<14;break a}}if(b){h=Math.max(b,f-(e&128?0:-1));if(h>1024)throw Error("spvt");e=e&-16760833|(h&1023)<<14}}}a[y]=e|64|d;return a}function Gb(){if(ea)throw Error("carr");ua(ya,5)};function Hb(a,b){if(typeof a!=="object")return a;if(Array.isArray(a)){var c=a[y]|0;return a.length===0&&c&1?void 0:Ib(a,c,b)}if(B(a))return Jb(a);if(a instanceof L){b=a.v;if(b&2)return a;if(!a.size)return;c=A(a.L());if(a.u)for(a=0;a<c.length;a++){let d=c[a],e=d[1];e==null||typeof e!=="object"?e=void 0:B(e)?e=Jb(e):Array.isArray(e)?e=Ib(e,e[y]|0,!!(b&32)):e=void 0;d[1]=e}return c}if(a instanceof u)return a}
+function Ib(a,b,c){if(b&2)return a;!c||4096&b||16&b?a=Kb(a,b,!1,c&&!(b&16)):(a[y]|=34,b&4&&Object.freeze(a));return a}function Lb(a,b,c){a=new a.constructor(b);c&&(a.h=F);a.l=F;return a}function Jb(a){var b=a.j,c=b[y]|0;return E(a,c)?a:Mb(a,b,c)?Lb(a,b):Kb(b,c)}function Kb(a,b,c,d){d??=!!(34&b);a=wb(a,b,Hb,d);d=32;c&&(d|=2);b=b&16769217|d;a[y]=b;return a}function ob(a){var b=a.j,c=b[y]|0;if(E(a,c)){var d;Mb(a,b,c)?d=Lb(a,b,!0):d=new a.constructor(Kb(b,c,!1));a=d}return a}
+function Nb(a){if(a.h!==F)return!1;var b=a.j;b=Kb(b,b[y]|0);b[y]|=2048;a.j=b;a.h=void 0;a.l=void 0;return!0}function Ob(a){if(!Nb(a)&&E(a,a.j[y]|0))throw Error();}function M(a,b){b===void 0&&(b=a[y]|0);b&32&&!(b&4096)&&(a[y]=b|4096)}function Mb(a,b,c){return c&2?!0:c&32&&!(c&4096)?(b[y]=c|2,a.h=F,!0):!1};function N(a,b,c,d){a=O(a.j,b,c,d);if(a!==null)return a}function Pb(a,b,c){return O(a,b,void 0,c)}function O(a,b,c,d){if(b===-1)return null;var e=b+(c?0:-1),f=a.length-1;if(!(f<1+(c?0:-1))){if(e>=f){var g=a[f];if(g!=null&&typeof g==="object"&&g.constructor===Object){c=g[b];var h=!0}else if(e===f)c=g;else return}else c=a[e];if(d&&c!=null){d=d(c);if(d==null)return d;if(!Object.is(d,c))return h?g[b]=d:a[e]=d,d}return c}}function Qb(a,b,c){Ob(a);a=a.j;P(a,a[y]|0,b,c)}
+function P(a,b,c,d,e){var f=c+(e?0:-1),g=a.length-1;if(g>=1+(e?0:-1)&&f>=g){let h=a[g];if(h!=null&&typeof h==="object"&&h.constructor===Object)return h[c]=d,b}if(f<=g)return a[f]=d,b;d!==void 0&&(g=(b??=a[y]|0)>>14&1023||536870912,c>=g?d!=null&&(a[g+(e?0:-1)]={[c]:d}):a[f]=d);return b}function Rb(a){a=O(a.j,2);return B(a)||Array.isArray(a)}
+function Sb(a,b,c,d,e,f,g,h){var m=b,n=Tb(b);n&&f===2&&(a=[...a],m=0,b=Ub(b,d),d=P(c,d,e,a),n=!1);n||(f===1||(f!==4?0:2&b||!(16&b)&&32&d)?(b|=!a.length||g&&!(4096&b)||32&d&&!(4096&b||16&b)?2:256,b!==m&&(a[y]=b),Object.freeze(a)):(h||(b|=16),b!==m&&(a[y]=b)));2&b||!(4096&b||16&b)||M(c,d);return a}function Vb(a,b,c){a=O(a,b,c);return Array.isArray(a)?a:z}function Tb(a){return!!(2&a)&&!!(4&a)||!!(256&a)}
+function Wb(a){var b=Xb;var c=a.j;var d=c[y]|0;var e=E(a,d);a:{!e&&Nb(a)&&(c=a.j,d=c[y]|0);var f=O(c,1);a=!1;if(f==null){if(e){c=qb();break a}f=[]}else if(f.constructor===L)if(f.v&2&&!e)f=f.L();else{c=f;break a}else Array.isArray(f)?a=!!((f[y]|0)&2):f=[];if(e){if(!f.length){c=qb();break a}a||(a=!0,A(f))}else if(a){a=!1;Ba(f);f=[...f];for(let g=0;g<f.length;g++){let h=f[g]=[...f[g]];Array.isArray(h[1])&&(h[1]=A(h[1]))}f=Ba(f)}!a&&d&32&&Ca(f);f=new L(f,b,gb,void 0);d=P(c,d,1,f);a||M(c,d);c=f}!e&&b&&
+(c.U=!0);return c}function Q(a,b,c,d){Ob(a);var e=a.j;P(e,e[y]|0,b,(d==="0"?Number(c)===0:c===d)?void 0:c);return a}function Yb(a,b,c,d){Ob(a);var e=a.j,f=e[y]|0;if(d==null){var g=Zb(e);if($b(g,e,f,c)===b)g.set(c,0);else return a}else{g=Zb(e);let h=$b(g,e,f,c);h!==b&&(h&&(f=P(e,f,h)),g.set(c,b))}P(e,f,b,d);return a}function R(a,b,c){return ac(a.j,b)===c?c:-1}function ac(a,b){return $b(Zb(a),a,void 0,b)}function Zb(a){return a[wa]??(a[wa]=new Map)}
+function $b(a,b,c,d){var e=a.get(d);if(e!=null)return e;e=0;for(let f=0;f<d.length;f++){let g=d[f];O(b,g)!=null&&(e!==0&&(c=P(b,c,e)),e=g)}a.set(d,e);return e}function bc(a,b,c){var d=a[y]|0,e=d&128?Ha:void 0,f=O(a,c,e);if(B(f)){if(!E(f))return Nb(f),f.j;var g=f.j}else Array.isArray(f)&&(g=f,d&2&&A(g));if(g){let h=g[y]|0;h&2&&(g=Kb(g,h))}g=Eb(g,b);g!==f&&P(a,d,c,g,e);return g}
+function cc(a,b,c,d){var e=!1;d=Pb(a,d,f=>{var g=eb(f,c,!1,b);e=g!==f&&g!=null;return g});if(d!=null)return e&&!E(d)&&M(a,b),d}function dc(a){var b=ec;a=a.j;return cc(a,a[y]|0,b,2)||b[va]||(b[va]=fb(b))}function fc(a,b,c){var d=a.j,e=d[y]|0;b=cc(d,e,b,c);if(b==null)return b;e=d[y]|0;if(!E(a,e)){let f=ob(b);f!==b&&(Nb(a)&&(d=a.j,e=d[y]|0),b=f,e=P(d,e,c,b),M(d,e))}return b}
+function hc(a,b,c,d,e,f,g,h){f=f&&f!==4?f!==1&&(a?E(a,c):2&c)?1:f:4;g=!!g||f===3;var m=!!h&&!(a?E(a,c):2&c);(f===2||m)&&a&&Nb(a)&&(b=a.j,c=b[y]|0);a=Vb(b,e);var n=a===z?7:a[y]|0,l=Da(n,c);if(h=!(4&l)){var p=a,r=c;let q=!!(2&l);q&&(r|=2);let t=!q,G=!0,C=0,D=0;for(;C<p.length;C++){let H=eb(p[C],d,!1,r);if(H instanceof d){if(!q){let x=E(H);t&&=!x;G&&=x}p[D++]=H}}D<C&&(p.length=D);l|=4;l=G?l&-4097:l|4096;l=t?l|8:l&-9}l!==n&&(a[y]=l,2&l&&Object.freeze(a));if(m&&!(8&l||!a.length&&(f===1||(f!==4?0:2&l||
+!(16&l)&&32&c)))){Tb(l)&&(a=[...a],l=Ub(l,c),c=P(b,c,e,a));d=a;m=l;for(n=0;n<d.length;n++)p=d[n],l=ob(p),p!==l&&(d[n]=l);m|=8;l=m=d.length?m|4096:m&-4097;a[y]=l}return a=Sb(a,l,b,c,e,f,h,g)}function ic(a,b,c){var d=a.j;return hc(a,d,d[y]|0,b,c,void 0,!1,!0)}function jc(a){a==null&&(a=void 0);return a}function kc(a,b,c){c=jc(c);Qb(a,b,c);c&&!E(c)&&M(a.j);return a}function lc(a,b,c){var d=S;c=jc(c);Yb(a,b,d,c);c&&!E(c)&&M(a.j);return a}function Ub(a,b){return a=(2&b?a|2:a&-3)&-273}
+function mc(a,b,c,d,e,f){Ob(a);var g=a.j;a=hc(a,g,g[y]|0,c,b,2,!0);if(f){if(typeof e!=="number"||e<0||e>a.length)throw Error();}else d=d!=null?d:new c;e!=void 0?a.splice(e,f,d):a.push(d);e=c=a===z?7:a[y]|0;(d=E(d))?(c&=-9,a.length===1&&(c&=-4097)):c|=4096;c!==e&&(a[y]=c);d||M(g)};var T=class{constructor(a,b,c){this.buffer=a;if(c&&!b)throw Error();this.h=b}};
+function nc(a,b){if(typeof a==="string")return new T(oa(a),b);if(Array.isArray(a))return new T(new Uint8Array(a),b);if(a.constructor===Uint8Array)return new T(a,!1);if(a.constructor===ArrayBuffer)return a=new Uint8Array(a),new T(a,!1);if(a.constructor===u)return pa(k),b=a.h,b=b==null||b!=null&&b instanceof Uint8Array?b:typeof b==="string"?oa(b):null,b=(b==null?b:a.h=b)||new Uint8Array(0),new T(b,!0,a);if(a instanceof Uint8Array)return a=a.constructor===Uint8Array?a:new Uint8Array(a.buffer,a.byteOffset,
+a.byteLength),new T(a,!1);throw Error();};function U(a){var b=a.l,c=a.h,d=b[c++],e=d&127;if(d&128&&(d=b[c++],e|=(d&127)<<7,d&128&&(d=b[c++],e|=(d&127)<<14,d&128&&(d=b[c++],e|=(d&127)<<21,d&128&&(d=b[c++],e|=d<<28,d&128&&b[c++]&128&&b[c++]&128&&b[c++]&128&&b[c++]&128&&b[c++]&128)))))throw Error();oc(a,c);return e}function oc(a,b){a.h=b;if(b>a.i)throw Error();}
+var pc=class{constructor(a,b,c,d){this.l=null;this.o=!1;this.h=this.i=this.m=0;this.init(a,b,c,d)}init(a,b,c,{J:d=!1,M:e=!1}={}){this.J=d;this.M=e;a&&(a=nc(a,this.M),this.l=a.buffer,this.o=a.h,this.m=b||0,this.i=c!==void 0?this.m+c:this.l.length,this.h=this.m)}clear(){this.l=null;this.o=!1;this.h=this.i=this.m=0;this.J=!1}},qc=[];var V=0;function rc(a,b,c,d){if(sc.length){let e=sc.pop();tc(e,d);e.h.init(a,b,c,d);return e}return new uc(a,b,c,d)}function tc(a,{N:b=!1}={}){a.N=b}function vc(a){a.h.clear();a.l=-1;a.i=-1;sc.length<100&&sc.push(a)}function wc(a){var b=a.h;if(b.h==b.i)return!1;a.m=a.h.h;var c=U(a.h)>>>0;b=c>>>3;c&=7;if(!(c>=0&&c<=5))throw Error();if(b<1)throw Error();a.l=b;a.i=c;return!0}
+function xc(a){try{switch(a.i){case 0:if(a.i!=0)xc(a);else a:{var b=a.h;let h=b.h;a=h+10;let m=b.l;for(;h<a;)if((m[h++]&128)===0){oc(b,h);break a}throw Error();}break;case 1:var c=a.h;oc(c,c.h+8);break;case 2:if(a.i!=2)xc(a);else{var d=U(a.h)>>>0,e=a.h;oc(e,e.h+d)}break;case 5:var f=a.h;oc(f,f.h+4);break;case 3:yc();let g=a.l;try{do{if(!wc(a))throw Error();if(a.i==4){if(a.l!=g)throw Error();break}xc(a)}while(1)}catch(h){if(h instanceof RangeError)throw new SyntaxError;throw h;}finally{V>0&&V--}break;
+default:throw Error();}}catch(g){if(g instanceof RangeError)throw new SyntaxError;throw g;}}function yc(){if(V>=100)throw new SyntaxError;V++}function zc(a,b,c){var d=a.h.i,e=U(a.h)>>>0;e=a.h.h+e;var f=e-d;f<=0&&(a.h.i=e,c(b,a,void 0,void 0,void 0),f=e-a.h.h);if(f)throw Error();a.h.h=e;a.h.i=d}var uc=class{constructor(a,b,c,d){if(qc.length){let e=qc.pop();e.init(a,b,c,d);a=e}else a=new pc(a,b,c,d);this.h=a;this.m=this.h.h;this.i=this.l=-1;tc(this,d)}},sc=[];function Ac(){var a=class{constructor(){throw Error();}};Object.setPrototypeOf(a,a.prototype);return a}var Bc=Ac(),Cc=Ac();function Dc(a){return JSON.stringify(Ab(a))}var W=class{constructor(a){this.j=Fb(a,void 0,void 0,2048)}toJSON(){return Ab(this)}};W.prototype[za]=Ea;W.prototype.toString=function(){return this.j.toString()};var Ec=class{constructor(a,b){this.h=a;a=ca(Bc);this.i=!!a&&b===a||!1}},Fc=new Ec(function(a,b,c,d,e){if(a.i!==2)return!1;zc(a,bc(b,d,c),e);return!0},Bc),Gc=new Ec(function(a,b,c,d,e){if(a.i!==2)return!1;zc(a,bc(b,d,c),e);return!0},Bc),Hc=Symbol(),Ic=Symbol(),Jc=Symbol(),Kc,Lc;
+function Mc(a){var b=Nc,c=Oc,d=a[Hc];if(d)return d;d={};d.T=a;d.K=Db(a[0]);var e=a[1],f=1;e&&e.constructor===Object&&(d.extensions=e,e=a[++f],typeof e==="function"&&e.length>0&&(d.Y=!0,Kc??=e,Lc??=a[f+1],e=a[f+=2]));for(var g={};e&&Array.isArray(e)&&e.length&&typeof e[0]==="number"&&e[0]>0;){for(var h=0;h<e.length;h++)g[e[h]]=e;e=a[++f]}for(h=1;e!==void 0;){typeof e==="number"&&(h+=e,e=a[++f]);let l;var m=void 0;e instanceof Ec?l=e:(l=Fc,f--);if(l?.i){e=a[++f];m=a;var n=f;typeof e==="function"&&(e=
+e(),m[n]=e);m=e}e=a[++f];n=h+1;typeof e==="number"&&e<0&&(n-=e,e=a[++f]);for(;h<n;h++){let p=g[h];m?c(d,h,l,m,p):b(d,h,l,p)}}return a[Hc]=d};function Nc(a,b,c,d){var e=c.h;a[b]=d?(f,g,h)=>e(f,g,h,d):e}function Oc(a,b,c,d,e){var f=c.h,g,h;a[b]=(m,n,l)=>f(m,n,l,h||=Mc(d).K,g||=Pc(d),e)}
+function Pc(a){var b=a[Ic];if(b!=null)return b;var c=Mc(a);b=c.Y?(d,e)=>Kc(d,e,c):(d,e)=>{a:{yc();try{for(;wc(e)&&e.i!=4;){let G=e.l,C=c[G];if(C==null){let D=c.extensions;if(D){let H=D[G];if(H){let x=Qc(H);x!=null&&(C=c[G]=x)}}}if(C==null||!C(e,d,G)){var f=e;let D=f.m;xc(f);if(f.N)var g=void 0;else{let H=f.h.h-D;f.h.h=D;c:{var h=f.h;f=H;if(f==0){g=qa||=new u(null,k);break c}if(f<0)throw Error();let x=h.h;var m=x+f;if(m>h.i)throw Error();h.h=m;if(h.J&&h.o)var n=h.l.subarray(x,x+f);else{var l=h.l;m=
+x;f=x+f;n=m===f?new Uint8Array(0):l.slice(m,f)}f=n;g=f.length==0?qa||=new u(null,k):new u(f,k)}}f=void 0;m=d;var p=G,r=g;r&&((f=m[w]??(m[w]=new ub))[p]??(f[p]=[])).push(r)}}let t=rb(d);t&&(t.h=c.T[Jc]);var q=!0;break a}catch(t){if(t instanceof RangeError)throw new SyntaxError;throw t;}finally{V>0&&V--}q=void 0}return q};a[Ic]=b;a[Jc]=Rc.bind(a);return b}
+function Rc(a,b,c,d){var e=this[Hc],f=this[Ic],g=Eb(void 0,e.K),h=rb(a);if(h){var m=!1,n=e.extensions;if(n){e=(l,p,r)=>{if(r.length!==0)if(n[p])for(let q of r){l=rc(q);try{m=!0,f(g,l)}finally{vc(l)}}else d?.(a,p,r)};if(b==null)sb(h,e);else if(h!=null){let l=h[b];l&&e(h,b,l)}if(m){let l=a[y]|0;if(l&2&&l&2048&&!c?.da)throw Error();let p=l&128?Ha:void 0,r=(q,t)=>{if(O(a,q,p)!=null)switch(c?.ca){case 1:return;default:throw Error();}t!=null&&(l=P(a,l,q,t,p));delete h[q]};b==null?Ga(g,g[y]|0,(q,t)=>{r(q,
+t)}):r(b,O(g,b,p))}}}}function Qc(a){a=Array.isArray(a)?a[0]instanceof Ec?a:[Gc,a]:[a,void 0];var b=a[0].h;if(a=a[1]){let c=Pc(a),d=Mc(a).K;return(e,f,g)=>b(e,f,g,d,c)}return b};function Sc(a){return b=>{if(b==null||b=="")b=new a;else{b=JSON.parse(b);if(!Array.isArray(b))throw Error("dnarr");b=new a(Ca(b))}return b}};function Tc(a){var b=new Uc,c=Wb(b);for(let d in a){let e=a[d];e!==void 0&&c.set(d,Vc(e))}return b}function Wc(a){var b={};Wb(a).forEach(function(c,d){b[d]=Xc(c)});return b}var Uc=class extends W{},Yc=Sc(Uc);
+function Vc(a){var b=new Xb;switch(ba(a)){case "string":if(a!=null&&typeof a!=="string")throw Error();return Yb(b,3,S,a);case "number":if(a!=null&&typeof a!=="number")throw Error(`Value of float/double field must be a number, found ${typeof a}: ${a}`);return Yb(b,2,S,a);case "boolean":if(a!=null&&typeof a!=="boolean")throw Error(`Expected boolean but got ${ba(a)}: ${a}`);return Yb(b,4,S,a);case "null":return Yb(b,1,S,Xa(0));case "array":let e=new Zc;for(let f=0;f<a.length;f++){var c=e,d=Vc(a[f]);
+mc(c,1,Xb,d)}return lc(b,6,e);case "object":return a=Tc(a),lc(b,5,a);default:throw Error("Unexpected struct type.");}}
+function Xc(a){switch(ac(a.j,S)){case 1:return null;case 2:var b=R(a,S,2);return N(a,b,void 0,Ua)??0;case 3:return b=R(a,S,3),db(N(a,b))??"";case 4:return b=R(a,S,4),a=N(a,b),(a==null||typeof a==="boolean"?a:typeof a==="number"?!!a:void 0)??!1;case 5:return Wc(fc(a,Uc,R(a,S,5)));case 6:b=fc(a,Zc,R(a,S,6));a=[];b=ic(b,Xb,1);for(let c=0;c<b.length;c++)a[c]=Xc(b[c]);return a;default:throw Error("Unexpected struct type");}}var Xb=class extends W{},Zc=class extends W{},S=[1,2,3,4,5,6];var $c=class extends W{getAppState(){return fc(this,Uc,1)}setAppState(a){return kc(this,1,a)}};function ad(a){var b=Number;var c=N(a,1,void 0,cb),d=typeof c;c!=null&&(d==="bigint"?c=String(Sa(64,c)):Wa(c)?d==="string"?(d=Ta(Number(c)),J(d)?c=String(d):(d=c.indexOf("."),d!==-1&&(c=c.substring(0,d)),d=c.length,(c[0]==="-"?d<20||d===20&&c<="-9223372036854775808":d<19||d===19&&c<="9223372036854775807")||(c.length<16?c=Oa(Number(c),Ra):(c=BigInt(c),c=Ra.call(void 0,Number(c&BigInt(4294967295))>>>0,Number(c>>BigInt(32)&BigInt(4294967295))))))):(c=Ta(c),c=J(c)?c:Oa(c,Pa)):c=void 0);b=b(c??"0");a=
+$a(N(a,2))??0;return new Date(b*1E3+a/1E6)}function bd(a,b){Number.isFinite(b)||(b=0);var c=Math.floor(b/1E3);if(c!=null)a:{if(!Wa(c))throw ta("int64");switch(typeof c){case "string":c=bb(c);break a;case "bigint":c=I(Sa(64,c));break a;default:c=I(J(c)?c:ab(c))}}a=Q(a,1,c,"0");Q(a,2,Za((b%1E3+1E3)%1E3*1E6),0)}var ec=class extends W{};var cd=class extends W{i(){return Ya(N(this,1))??0}};var dd=class extends W{};function ed(a){return ic(a,dd,4)}function fd(a){var b=new gd;Ob(b);var c=b.j,d=c[y]|0;if(a==null)P(c,d,4);else{var e=a===z?7:a[y]|0,f=e,g=Tb(e),h=g||Object.isFrozen(a),m=!0,n=!0;for(let p=0;p<a.length;p++){var l=a[p];g||(l=E(l),m&&=!l,n&&=l)}g||(e=m?13:5,e=n?e&-4097:e|4096);h&&e===f||(a=[...a],f=0,e=Ub(e,d));e!==f&&(a[y]=e);d=P(c,d,4,a);2&e||!(4096&e||16&e)||M(c,d)}return b}var gd=class extends W{setScheduledNotificationConfigs(a,b){mc(this,4,dd,b,a,1);return this}},hd=Sc(gd),id=[1,2,3,6];function jd(a){a=a.j;var b=a[y]|0,c=Vb(a,1),d=c===z?7:c[y]|0,e=Da(d,b),f=!(4&e);if(f){let g=0,h=0;for(;g<c.length;g++){let m=Ya(c[g]);m!=null&&(c[h++]=m)}h<g&&(c.length=h);e=(e|4)&-513;e&=-1025;e&=-4097}e!==d&&(c[y]=e,2&e&&Object.freeze(c));return c=Sb(c,e,a,b,1,4,f,!1)}var kd=class extends W{};var ld=function(a,b){return(c,d)=>{a:{let f={M:!0};d&&Object.assign(f,d);c=rc(c,void 0,void 0,f);try{let g=new a,h=g.j;Pc(b)(h,c);var e=g;break a}catch(g){if(g instanceof RangeError)throw new SyntaxError;throw g;}finally{vc(c)}e=void 0}return e}}(kd,[0,new Ec(function(a,b,c){if(a.i!==0&&a.i!==2)return!1;var d=b[y]|0;if(d&2)throw Error();var e=d&128?Ha:void 0,f=Vb(b,c,e),g=f===z?7:f[y]|0,h=Da(g,d);if(2&h||Tb(h)||16&h)h===g||Tb(h)||(f[y]=h),f=[...f],g=0,h=Ub(h,d),P(b,d,c,f,e);h&=-13;h!==g&&(f[y]=h);
+b=f;if(a.i==2)for(c=U(a.h)>>>0,c=a.h.h+c;a.h.h<c;)b.push(U(a.h));else b.push(U(a.h));return!0},Cc)]);/*
+
+
+ Copyright (c) 2015-2018 Google, Inc., Netflix, Inc., Microsoft Corp. and contributors
+ Licensed under the Apache License, Version 2.0 (the "License");
+ you may not use this file except in compliance with the License.
+ You may obtain a copy of the License at
+     http://www.apache.org/licenses/LICENSE-2.0
+ Unless required by applicable law or agreed to in writing, software
+ distributed under the License is distributed on an "AS IS" BASIS,
+ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ See the License for the specific language governing permissions and
+ limitations under the License.
+*/
+var md=class extends Error{constructor(a){super(a?`${a.length} errors occurred during unsubscription:
+${a.map((b,c)=>`${c+1}) ${b.toString()}`).join("\n  ")}`:"");this.h=a;Object.setPrototypeOf(this,new.target.prototype);this.name="UnsubscriptionError"}};function nd(a,b){a&&(b=a.indexOf(b),0<=b&&a.splice(b,1))};function X(a){return typeof a==="function"};var Y=class{constructor(a){this.D=a;this.closed=!1;this.l=this.i=null}unsubscribe(){if(!this.closed){this.closed=!0;let c=this.i;if(Array.isArray(c))for(var a of c)a.remove(this);else c?.remove(this);a=this.D;if(X(a))try{a()}catch(e){var b=e instanceof md?e.h:[e]}let d=this.l;if(d){this.l=null;for(let e of d)try{X(e)?e():e.unsubscribe()}catch(f){b=b??[],f instanceof md?b=[...b,...f.h]:b.push(f)}}if(b)throw new md(b);}}add(a){if(a&&a!==this)if(this.closed)X(a)?a():a.unsubscribe();else{if(a instanceof
+Y){if(a.closed||a.H(this))return;a.m(this)}(this.l=this.l??[]).push(a)}}H(a){var b=this.i;return b===a||Array.isArray(b)&&b.includes(a)}m(a){var b=this.i;this.i=Array.isArray(b)?(b.push(a),b):b?[b,a]:a}C(a){var b=this.i;b===a?this.i=null:Array.isArray(b)&&nd(b,a)}remove(a){var b=this.l;b&&nd(b,a);a instanceof Y&&a.C(this)}},od=Y,pd=new Y;pd.closed=!0;od.h=pd;function qd(a){return a instanceof Y||a&&"closed"in a&&X(a.remove)&&X(a.add)&&X(a.unsubscribe)};function rd(a){setTimeout(()=>{throw a;})};var ud=class extends Y{static create(a,b,c){return new sd(a,b,c)}constructor(){super();this.h=!1;this.destination=new td({next:void 0});qd()&&(void 0).add(this)}next(a){this.h||this.I(a)}error(a){this.h||(this.h=!0,this.B(a))}complete(){this.h||(this.h=!0,this.o())}unsubscribe(){this.closed||(this.h=!0,super.unsubscribe())}I(a){this.destination.next(a)}B(a){this.destination.error(a);this.unsubscribe()}o(){this.destination.complete();this.unsubscribe()}};
+class td{constructor(a){this.h=a}next(a){var b=this.h;if(b.next)try{b.next(a)}catch(c){rd(c)}}error(a){var b=this.h;if(b.error)try{b.error(a)}catch(c){rd(c)}else rd(a)}complete(){var a=this.h;if(a.complete)try{a.complete()}catch(b){rd(b)}}}var sd=class extends ud{constructor(a,b,c){super();var d;X(a)||!a?d={next:a??void 0,error:b??void 0,complete:c??void 0}:d=a;this.destination=new td(d)}};var vd=typeof Symbol==="function"&&Symbol.observable||"@@observable";var wd=class{constructor(a){a&&(this.i=a)}subscribe(a,b,c){a=a&&a instanceof ud||a&&X(a.next)&&X(a.error)&&X(a.complete)&&qd(a)?a:new sd(a,b,c);b=this.aa;c=this.source;a.add(b?b.call(a,c):c?this.i(a):this.o(a));return a}o(a){try{return this.i(a)}catch(b){a.error(b)}}forEach(a,b){b=b??void 0??Promise;return new b((c,d)=>{var e=this.subscribe(f=>{try{a(f)}catch(g){d(g),e?.unsubscribe()}},d,c)})}i(a){return this.source?.subscribe(a)}[vd](){return this}};wd.create=a=>new wd(a);var xd=class extends Error{constructor(){super("object unsubscribed");Object.setPrototypeOf(this,new.target.prototype);this.name="ObjectUnsubscribedError"}};var yd=class extends wd{constructor(){super();this.m=[];this.B=this.h=this.closed=!1;this.D=null}l(){if(this.closed)throw new xd;}next(a){this.l();if(!this.h){let b=this.m.slice();for(let c of b)c.next(a)}}error(a){this.l();if(!this.h){this.B=this.h=!0;this.D=a;let b=this.m;for(;b.length;)b.shift().error(a)}}complete(){this.l();if(!this.h){this.h=!0;let a=this.m;for(;a.length;)a.shift().complete()}}unsubscribe(){this.h=this.closed=!0;this.m=null}o(a){this.l();return super.o(a)}i(a){this.l();this.I(a);
+return this.C(a)}C(a){var b=this.h,c=this.m;return this.B||b?Y.h:(c.push(a),new Y(()=>nd(this.m,a)))}I(a){var b=this.D,c=this.h;this.B?a.error(b):c&&a.complete()}};yd.create=(a,b)=>new zd(a,b);var zd=class extends yd{constructor(a,b){super();this.destination=a;this.source=b}next(a){this.destination?.next?.(a)}error(a){this.destination?.error?.(a)}complete(){this.destination?.complete?.()}i(a){return this.source?.subscribe(a)??Y.h}};function Ad(a){var b=a.H;a=a.buffer;b<Infinity&&b<a.length&&a.splice(0,a.length-b)}var Bd=class extends yd{constructor(){super();this.H=1;this.buffer=[];this.H=1}next(a){var b=this.buffer;this.h||b.push(a);Ad(this);super.next(a)}i(a){this.l();Ad(this);var b=this.C(a),c=this.buffer.slice();for(let d=0;d<c.length&&!a.closed;d+=1)a.next(c[d]);this.I(a);return b}};function Cd(a,b,c,d){var e=setTimeout(()=>{d(Error(`callModel timed out after 60000ms for request ID: ${b}`));a.F.delete(b)},6E4);a.F.set(b,{V:c,Z:e})}
+function Dd(a){window.addEventListener("message",b=>{if(b.source===window.parent){var c=b.data;b=c.action;c=c.payload;if(b==="ThemeChange"&&c&&(c==="light"||c==="dark"))a.P.next(c);else if(b==="AppDataChange"&&c)a.S?.next(c);else if(b==="RenderingModeChange"&&c&&(c==="embedded"||c==="standalone"))a.O.next(c);else if(b==="CallModelResponse"&&c){a:{try{var d=JSON.parse(c);if(!d||typeof d!=="object"){var e=null;break a}let f=d.requestId,g=d.text,h=d.isFinal;e=f&&typeof f==="string"&&g&&typeof g==="string"&&
+typeof h==="boolean"?{requestId:f,text:g,isFinal:h}:null;break a}catch(f){e=null;break a}e=void 0}if(e){if(d=a.F.get(e.requestId))d.V(e.text,e.isFinal),e.isFinal&&(clearTimeout(d.Z),a.F.delete(e.requestId))}else console.error("Failed to parse call model response: ",c)}}})}
+function Z(a,b,c,d,e,f){return new Promise((g,h)=>{var m=setTimeout(()=>{window.removeEventListener("message",n);h(Error(e))},d),n=l=>{l.source===window.parent&&l.data.action===c&&(clearTimeout(m),window.removeEventListener("message",n),g(l.data.payload||null))};window.addEventListener("message",n);a.sendMessage(b,f)})}
+function Ed(a){var b=hd(a);a={};var c=fc(b,$c,R(b,id,3))?.getAppState();c&&(a.appState=Wc(c));(b=ed(b))&&b.length>0&&(a.scheduledNotificationConfigs=b.map(d=>{var e={type:Fd(Ya(N(d,3))??0)};$a(N(d,1))!=null&&(e.intervalMinutes=$a(N(d,1))??0);Rb(d)&&(e.createTime=ad(dc(d)));return e}));return a}
+function Gd(a){return(a=ed(hd(a)))&&a.length!==0?{scheduledNotificationConfigs:a.map(b=>{var c={type:Fd(Ya(N(b,3))??0)};$a(N(b,1))!=null&&(c.intervalMinutes=$a(N(b,1))??0);Rb(b)&&(c.createTime=ad(dc(b)));c.schedulingStatus=Hd(fc(b,cd,4)?.i());return c})}:{scheduledNotificationConfigs:[]}}
+class Id{constructor(){this.A=Jd();this.API_VERSION="1.0";this.P=new yd;this.O=new Bd;this.F=new Map;this.X=(b,c,d,e,f)=>{this.notifyAppError(typeof b==="string"?b:f?.message||"Script execution error");return!0};this.W=b=>{b=b.reason;this.notifyAppError(typeof b==="string"?b:b?.message||"Unhandled promise rejection")};this.clientType="notebooklm-web";Dd(this);var a=jd(this.A);a.includes(10)&&(window.onerror=this.X,window.addEventListener("unhandledrejection",this.W));a.includes(6)&&a.includes(2)&&
+(this.openArtifactCustomizationDialogWithInitialPrompt=b=>{b=JSON.stringify(b);this.sendMessage("OpenArtifactCustomizationDialogWithInitialPrompt",b)});a.includes(7)&&(this.updateAppData=async(b,c)=>{try{this.sendMessage("UpdateAppData",JSON.stringify({appData:b,etag:c}))}catch(d){throw Error(`Failed to update app data: ${d}`);}});if(a.includes(8)){let b=new yd;this.addAppDataListener=c=>{b.subscribe(c)};this.S=b}a.includes(3)&&(this.askQuestion=b=>{this.sendMessage("AskQuestion",b)});a.includes(25)&&
+(this.dispatchStreamzEvent=b=>{this.sendMessage("DispatchStreamzEvent",JSON.stringify(b))});a.includes(9)&&(this.setScheduledNotificationConfigs=async b=>{try{let c=b.map(e=>{var f=new dd;f=Q(f,3,Xa(Kd(e.type)),0);e.intervalMinutes!=null&&Qb(f,1,Za(e.intervalMinutes));if(e.schedulingStatus!=null){var g=new cd;g=Q(g,1,Xa(Ld(e.schedulingStatus)),0);kc(f,4,g)}e.createTime!=null&&(g=new ec,bd(g,e.createTime.getTime()),kc(f,2,g));return f}),d=Dc(fd(c));this.sendMessage("SetScheduledNotificationConfigs",
+d)}catch(c){throw c instanceof Error?c:Error(`Error serializing configs: ${c}`);}},this.getArtifactUserState=async()=>{var b=await Z(this,"GetArtifactUserState","GetArtifactUserStateResponse",5E3,"getArtifactUserState timed out after 5000ms");if(b)try{return Ed(b)}catch(c){throw c instanceof Error?c:Error(String(c));}return null});a.includes(11)&&(this.updateScheduledNotificationConfig=async b=>{try{var c=new dd;var d=Q(c,3,Xa(Kd(b.type)),0);b.intervalMinutes!=null&&Qb(d,1,Za(b.intervalMinutes));
+if(b.schedulingStatus!=null){var e=new cd;var f=Q(e,1,Xa(Ld(b.schedulingStatus)),0);kc(d,4,f)}if(b.createTime!=null){let h=new ec;bd(h,b.createTime.getTime());kc(d,2,h)}let g=Dc(d);this.sendMessage("UpdateScheduledNotificationConfig",g)}catch(g){throw g instanceof Error?g:Error(`Error serializing config: ${g}`);}},this.listScheduledNotificationConfigs=async b=>{if(b=await Z(this,"ListScheduledNotificationConfigs","ListScheduledNotificationConfigsResponse",5E3,"listScheduledNotificationConfigs timed out after 5000ms",
+b))try{return Gd(b).scheduledNotificationConfigs??[]}catch(c){throw c instanceof Error?c:Error(String(c));}return[]});a.includes(12)&&(this.getSessionIntent=()=>Z(this,"GetSessionIntent","GetSessionIntentResponse",5E3,"getSessionIntent timed out after 5000ms"));a.includes(13)&&(this.checkNotificationPreference=async b=>{if(b==="unspecified")throw Error("Cannot check notification preference for UNKNOWN notification type.");return await Z(this,"CheckNotificationPreference","CheckNotificationPreferenceResponse",
+15E3,"checkNotificationPreference timed out after 15000ms",b)==="NOTIFICATION_ENABLED"},this.getNotificationPreferenceStatus=async b=>{if(b==="unspecified")throw Error("Cannot get notification preference status for UNKNOWN notification type.");return await Z(this,"GetNotificationPreferenceStatus","GetNotificationPreferenceStatusResponse",15E3,"getNotificationPreferenceStatus timed out after 15000ms",b)==="NOTIFICATION_ENABLED"});a.includes(14)&&(this.callModel=async(b,c)=>new Promise((d,e)=>{var f=
+crypto?.randomUUID?.()||Math.random().toString(36).substring(2),g=0;Cd(this,f,(h,m)=>{if(c&&h){let n=h.slice(g);g=h.length;n&&c(n)}m&&d(h||"")},e);this.sendMessage("CallModel",JSON.stringify({prompt:b,requestId:f}))}))}sendMessage(a,b){window.parent.postMessage({version:this.API_VERSION,action:a,payload:b??""},"*")}hasCapability(a){return a!==0&&jd(this.A).includes(a)}addThemeChangeListener(a,b){this.P.subscribe(a);b&&this.sendMessage("GetTheme","")}addRenderingModeChangeListener(a){this.O.subscribe(a)}notifyAppReady(){jd(this.A).includes(4)&&
+this.sendMessage("AppReady")}notifyAppError(a){jd(this.A).includes(10)&&this.sendMessage("AppError",a)}setAppState(a){try{let b=Tc(a);if(!b)return Promise.reject(Error("Failed to convert state to Struct"));let c=Dc(b);this.sendMessage("SetAppState",c);return Promise.resolve()}catch(b){return Promise.reject(b instanceof Error?b:Error(`Error serializing app state: ${b}`))}}async getAppState(){var a=await Z(this,"GetAppState","GetAppStateResponse",5E3,"getAppState timed out after 5000ms");if(a)try{return Wc(Yc(a))}catch(b){throw b instanceof
+Error?b:Error(String(b));}return null}triggerFileDownload(a){a=JSON.stringify(a);this.sendMessage("TriggerFileDownload",a)}dispatchLogEvent(a){jd(this.A).includes(1)&&this.sendMessage("DispatchLogEvent",a)}}function Kd(a){switch(a){case "study_reminder":return 1;case "fsrs_review_reminder":return 2;default:return 0}}function Fd(a){switch(a){case 1:return"study_reminder";case 2:return"fsrs_review_reminder";default:return"unspecified"}}
+function Hd(a){switch(a){case 1:return"pending";case 2:return"scheduled";
+case 3:return"failed";case 4:return"disabled";default:return"unspecified"}}function Ld(a){switch(a){case "pending":return 1;case "scheduled":return 2;case "failed":return 3;case "disabled":return 4;default:return 0}}
+function Jd(){var a=document.querySelector("script[data-api-capabilities]")?.getAttribute("data-api-capabilities");if(!a)return new kd;try{let b=atob(a),c=new Uint8Array(b.length);for(a=0;a<b.length;a++)c[a]=b.charCodeAt(a);if(c)return ld(c)}catch(b){console.error("Failed to decode client capabilities:",b)}return new kd};window.notebookAppApi=new class extends Id{};}).call(this);</script>
+  <script>
+    const LEVELS_DATA = {
+      1: {
+        tag: `Nivel 1 · Vigilancia (3–7 días)`,
+        heading: `Mapas probabilísticos de AEMET`,
+        desc: `En este horizonte todavía no existen avisos oficiales Meteoalerta. Se vigila la probabilidad de superar umbrales de lluvia intensa o viento para anticipar posibles episodios de DANA.`,
+        route: `www.aemet.es/es/eltiempo/prediccion/mapas_probabilisticos`,
+        action: `Revisar la tendencia diaria, limpiar bajantes y comprobar el botiquín y la lista de preparación familiar.`
+      },
+      2: {
+        tag: `Nivel 2 · Episodio en formación (2–5 días)`,
+        heading: `Avisos especiales de fenómenos adversos de AEMET`,
+        desc: `Cuando la borrasca aislada en niveles altos (DANA) presenta señal consistente, AEMET emite notas o avisos especiales describiendo las áreas mediterráneas con mayor riesgo potencial.`,
+        route: `Avisos especiales AEMET (portal nacional de predicción y notas informativas)`,
+        action: `Confirmar teléfonos municipales (112 y 968 570 880 en San Javier), revisar puntos de encuentro y planificar movilidad evitando desplazamientos innecesarios.`
+      },
+      3: {
+        tag: `Nivel 3 · Aviso oficial (24–60 h)`,
+        heading: `Avisos AEMET Región de Murcia y RSS · Zona 733005`,
+        desc: `Ventana operativa real de Meteoalerta («Mi aviso a 48 h», máx. 48–60 h). Umbrales en Campo de Cartagena y Mazarrón (733005): lluvia 12h (60 / 100 / 180 mm), lluvia 1h (15 / 30 / 60 mm) y rachas de viento (70 / 90 / 130 km/h).`,
+        route: `www.aemet.es/documentos/es/eltiempo/prediccion/avisos/plan_meteoalerta/METEOALERTA_ANX1_Umbrales_y_niveles_de_aviso.pdf`,
+        action: `Activar medidas preventivas según color (Amarillo, Naranja o Rojo), preparar documentación, medicinas y radio a pilas, y evitar aparcar en ramblas.`
+      },
+      4: {
+        tag: `Nivel 4 · Episodio en curso (tiempo real)`,
+        heading: `SAIH CHS, radar AEMET, Plan INUNMUR y 112`,
+        desc: `Seguimiento minuto a minuto de lluvia horaria real en la cuenca del Segura (SAIH e iVisor CHS), ecos de radar AEMET, activación del Plan INUNMUR (Región de Murcia) o 112CV (Vega Baja) y cortes en DGT eTraffic.`,
+        route: `www.chsegura.es/es/cuenca/redes-de-control/saih/informe-horario-de-precipitaciones/`,
+        action: `Confinamiento preventivo si lo indican las autoridades, desconectar luz/gas ante riesgo de agua, no cruzar ramblas (como la del Albujón) y llamar al 112 solo ante emergencia real.`
+      }
+    };
+
+    const CHECKLIST_ITEMS = [
+      {
+        id: `chk_01`,
+        cat: `alertas`,
+        catLabel: `Alertas y contactos`,
+        text: `Guardar en el móvil el 112 y el Centro de Seguridad de San Javier (968 570 880) o el de tu municipio`
+      },
+      {
+        id: `chk_02`,
+        cat: `alertas`,
+        catLabel: `Alertas y contactos`,
+        text: `Conocer los umbrales de la zona 733005 (60/100/180 mm en 12h y 15/30/60 mm en 1h)`
+      },
+      {
+        id: `chk_03`,
+        cat: `alertas`,
+        catLabel: `Alertas y contactos`,
+        text: `Configurar consulta de avisos AEMET (ventana 48–60 h) y mapas probabilísticos (3–7 días)`
+      },
+      {
+        id: `chk_04`,
+        cat: `alertas`,
+        catLabel: `Alertas y contactos`,
+        text: `Instalar la App 112 Región de Murcia (y/o App COPLA en litoral) o seguir 112CV en Vega Baja`
+      },
+      {
+        id: `chk_05`,
+        cat: `hogar`,
+        catLabel: `Hogar y suministros`,
+        text: `Preparar documentación personal y medicinas esenciales en una bolsa de fácil acceso`
+      },
+      {
+        id: `chk_06`,
+        cat: `hogar`,
+        catLabel: `Hogar y suministros`,
+        text: `Disponer de radio a pilas y linterna con pilas cargadas para escuchar emisoras locales`
+      },
+      {
+        id: `chk_07`,
+        cat: `hogar`,
+        catLabel: `Hogar y suministros`,
+        text: `Revisar botiquín de primeros auxilios según las guías de Protección Civil`
+      },
+      {
+        id: `chk_08`,
+        cat: `hogar`,
+        catLabel: `Hogar y suministros`,
+        text: `Localizar llaves de corte de gas y cuadro eléctrico para desconectar ante riesgo de inundación`
+      },
+      {
+        id: `chk_09`,
+        cat: `hogar`,
+        catLabel: `Hogar y suministros`,
+        text: `Limpiar imbornales, terrazas y bajantes y comprobar cierre estanco de puertas y persianas`
+      },
+      {
+        id: `chk_10`,
+        cat: `evacuacion`,
+        catLabel: `Evacuación y movilidad`,
+        text: `Acordar un Plan Familiar de Emergencia e identificar el Punto de Encuentro municipal`
+      },
+      {
+        id: `chk_11`,
+        cat: `evacuacion`,
+        catLabel: `Evacuación y movilidad`,
+        text: `Identificar rutas alternativas libres de ramblas (evitar cruce de Rambla del Albujón, N-332 y RM-F35)`
+      },
+      {
+        id: `chk_12`,
+        cat: `evacuacion`,
+        catLabel: `Evacuación y movilidad`,
+        text: `Recordar que en evacuación oficial no se deben usar vehículos propios y se aplica el método PAS`
+      }
+    ];
+
+    const SOURCES_50 = [
+      { n: `01`, cat: `Emergencias`, title: `Chuleta DANA · Santiago de la Ribera (San Javier)`, route: `2-Chuleta DANA Santiago de la Ribera-4b4e29bb.pdf`, info: `Ficha operativa del cuaderno con teléfonos 112 y 968 570 880, umbrales AEMET zona 733005 y pasos de actuación. Es un documento subido al cuaderno, no una web.` },
+      { n: `02`, cat: `AEMET`, title: `AEMET · Avisos Región de Murcia`, route: `https://www.aemet.es/es/eltiempo/prediccion/avisos?w=murcia`, info: `Mapa oficial de avisos vigentes (amarillo, naranja, rojo) para la Región de Murcia. La referencia del nivel 3 de la escalera.` },
+      { n: `03`, cat: `AEMET`, title: `AEMET · Canal RSS de avisos de Murcia`, route: `https://www.aemet.es/es/rss_info/avisos/mur`, info: `Canal RSS con los avisos de la Región de Murcia en cuanto AEMET los publica; útil para alertas automáticas.` },
+      { n: `04`, cat: `AEMET`, title: `AEMET · Avisos provincia de Alicante`, route: `https://www.aemet.es/es/eltiempo/prediccion/avisos?w=alicante`, info: `Avisos vigentes para Alicante: cubre la Vega Baja (Torrevieja, Guardamar, Pilar de la Horadada, Orihuela).` },
+      { n: `05`, cat: `AEMET`, title: `AEMET · Canal RSS de avisos de la Comunitat Valenciana`, route: `https://www.aemet.es/es/rss_info/avisos/val`, info: `Canal RSS con los avisos de la Comunitat Valenciana en cuanto AEMET los publica.` },
+      { n: `06`, cat: `AEMET`, title: `AEMET · Mapa nacional de avisos`, route: `https://www.aemet.es/es/eltiempo/prediccion/avisos`, info: `Vista nacional de avisos activos y avisos especiales de fenómenos meteorológicos adversos.` },
+      { n: `07`, cat: `AEMET`, title: `AEMET · Predicción municipal de San Javier`, route: `https://www.aemet.es/es/eltiempo/prediccion/municipios/san-javier-id30035`, info: `Predicción a 7 días para San Javier: lluvia prevista, viento y probabilidad de precipitación por tramos.` },
+      { n: `08`, cat: `AEMET`, title: `AEMET · Predicción municipal de Torrevieja`, route: `https://www.aemet.es/es/eltiempo/prediccion/municipios/torrevieja-id03133`, info: `Predicción a 7 días para Torrevieja: lluvia prevista, viento y probabilidad de precipitación por tramos.` },
+      { n: `09`, cat: `AEMET`, title: `AEMET · Radar meteorológico`, route: `https://www.aemet.es/es/eltiempo/observacion/radar`, info: `Radar de precipitación en tiempo casi real: muestra dónde está lloviendo ahora y hacia dónde se mueven las tormentas.` },
+      { n: `10`, cat: `AEMET`, title: `AEMET · Predicción marítima · Costa de Valencia y Murcia`, route: `https://www.aemet.es/es/eltiempo/prediccion/maritima?area=val1&opc1=0&opc3=1`, info: `Predicción marítima oficial para el litoral de Valencia y Murcia: viento, estado de la mar y avisos costeros.` },
+      { n: `11`, cat: `AEMET`, title: `AEMET · Anexo 1 Meteoalerta: umbrales y niveles de aviso`, route: `https://www.aemet.es/documentos/es/eltiempo/prediccion/avisos/plan_meteoalerta/METEOALERTA_ANX1_Umbrales_y_niveles_de_aviso.pdf`, info: `Documento oficial con los umbrales exactos por zona (lluvia 1 h y 12 h, racha, nieve, costeros). Base de los umbrales 733005 de esta guía.` },
+      { n: `12`, cat: `Emergencias`, title: `112 Región de Murcia · Portal institucional`, route: `https://www.112rmurcia.es/`, info: `Portal del servicio de emergencias de la Región de Murcia: planes activos, consejos de autoprotección y difusión en episodios.` },
+      { n: `13`, cat: `Emergencias`, title: `112 Región de Murcia · Plan INUNMUR`, route: `https://www.112rmurcia.es/articulo/inunmur`, info: `Plan Especial de Emergencias por Inundación de la Región de Murcia: fases (preemergencia, emergencia) y medidas por fase.` },
+      { n: `14`, cat: `Emergencias`, title: `CARM · Planificación de Emergencias de Protección Civil`, route: `https://www.carm.es/web/pagina?IDCONTENIDO=897&IDTIPO=100&RASTRO=c363%24m`, info: `Página de la Comunidad Autónoma con los planes autonómicos vigentes (INUNMUR, PLATEMUR, METEOMUR, COPLA y sectoriales).` },
+      { n: `15`, cat: `Emergencias`, title: `Protección Civil · Ministerio del Interior`, route: `https://www.proteccioncivil.es/`, info: `Portal estatal de Protección Civil: alertas, consejos de autoprotección y seguimiento de emergencias de ámbito nacional.` },
+      { n: `16`, cat: `Emergencias`, title: `112CV · Emergencias Generalitat Valenciana`, route: `https://www.112cv.gva.es`, info: `Portal del 112 de la Comunitat Valenciana: avisos y situación de emergencias para la Vega Baja.` },
+      { n: `17`, cat: `Emergencias`, title: `112CV · Emergencias activas`, route: `https://www.112cv.gva.es/es/emergencias`, info: `Listado en directo de las emergencias activas gestionadas por el 112 valenciano.` },
+      { n: `18`, cat: `Emergencias`, title: `Cruz Roja Española · Emergencias`, route: `https://www2.cruzroja.es/emergencias`, info: `Actuación de Cruz Roja en emergencias: albergues, apoyo a evacuados y ayuda humanitaria en episodios DANA.` },
+      { n: `19`, cat: `Emergencias`, title: `Unidad Militar de Emergencias (UME)`, route: `https://ume.defensa.gob.es/`, info: `Unidad de las Fuerzas Armadas para emergencias graves: interviene en inundaciones cuando se activa su apoyo.` },
+      { n: `20`, cat: `Emergencias`, title: `Delegación del Gobierno en la Región de Murcia`, route: `https://mptmd.gob.es/portal/delegaciones_gobierno/delegaciones/murcia`, info: `Portal de la Delegación del Gobierno en Murcia: coordinación estatal y declaraciones en episodios de emergencia.` },
+      { n: `21`, cat: `Hidrología`, title: `CHS · Informe horario de precipitaciones (SAIH)`, route: `https://www.chsegura.es/es/cuenca/redes-de-control/saih/informe-horario-de-precipitaciones/`, info: `Lluvia medida hora a hora por las estaciones del SAIH del Segura: el dato real acumulado en Rambla Salada, Albujón y Mar Menor.` },
+      { n: `22`, cat: `Hidrología`, title: `CHS · iVisor hidrológico`, route: `https://www.chsegura.es/es/cuenca/redes-de-control/saih/ivisor/`, info: `Visor con niveles de ríos y ramblas, caudales y estado de embalses en tiempo real; clave para ver la respuesta de las ramblas.` },
+      { n: `23`, cat: `Hidrología`, title: `Confederación Hidrográfica del Segura · Portal`, route: `https://www.chsegura.es`, info: `Portal de la CHS: comunicados oficiales, desembalses y estado hidrológico de la cuenca.` },
+      { n: `24`, cat: `Hidrología`, title: `Canal Mar Menor (CARM)`, route: `https://canalmarmenor.carm.es/`, info: `Canal oficial de la Comunidad Autónoma sobre el Mar Menor: estado de la laguna, actuaciones y comunicados en episodios de lluvia.` },
+      { n: `25`, cat: `Municipios`, title: `Ayuntamiento de San Javier · Servicio de Emergencias Municipal (SEM)`, route: `https://www.sanjavier.es/es/seccion-44-112-servicio-de-emergencias-municipal-sem`, info: `Servicio municipal de emergencias de San Javier: activaciones, consejos locales y canales de aviso para Santiago de la Ribera.` },
+      { n: `26`, cat: `Municipios`, title: `Ayuntamiento de San Javier · Portal`, route: `https://www.sanjavier.es`, info: `Portal municipal: noticias y bandos durante episodios de lluvia (cortes de calles, cierres de paseos).` },
+      { n: `27`, cat: `Municipios`, title: `Ayuntamiento de San Pedro del Pinatar · Protección Civil`, route: `https://www.sanpedrodelpinatar.es/concejalias/proteccion-civil/`, info: `Protección Civil de San Pedro del Pinatar: avisos locales para la ribera norte del Mar Menor.` },
+      { n: `28`, cat: `Municipios`, title: `Ayuntamiento de Los Alcázares · Protección Civil`, route: `https://losalcazares.es/proteccion-civil/`, info: `Protección Civil de Los Alcázares, municipio con historial de inundaciones por ramblas en episodios DANA.` },
+      { n: `29`, cat: `Municipios`, title: `Ayuntamiento de Cartagena · Bomberos`, route: `https://www.cartagena.es/bomberos.asp`, info: `Servicio de bomberos de Cartagena: actuaciones e información operativa en episodios de lluvia en el Campo de Cartagena.` },
+      { n: `30`, cat: `Municipios`, title: `Cartagena · Plan de Emergencia Municipal por Inundaciones (PDF)`, route: `https://www.cartagena.es/gestion/documentos/90418.pdf`, info: `Documento del plan municipal de inundaciones de Cartagena: zonas de riesgo y protocolo de actuación.` },
+      { n: `31`, cat: `Municipios`, title: `Ayuntamiento de Murcia · Portal`, route: `https://web.murcia.es`, info: `Portal del Ayuntamiento de Murcia: avisos y servicios municipales durante episodios adversos.` },
+      { n: `32`, cat: `Municipios`, title: `Sede electrónica de Murcia · Protección Civil`, route: `https://sede.murcia.es/ficha-categoria/10022`, info: `Trámites e información de Protección Civil del municipio de Murcia en su sede electrónica.` },
+      { n: `33`, cat: `Municipios`, title: `Ayuntamiento de Pilar de la Horadada · Sede electrónica`, route: `https://sede.pilardelahoradada.org`, info: `Sede electrónica de Pilar de la Horadada: bandos y avisos municipales en episodios de lluvia.` },
+      { n: `34`, cat: `Municipios`, title: `Ayuntamiento de Orihuela · Portal`, route: `https://www.orihuela.es`, info: `Portal del Ayuntamiento de Orihuela: comunicados en episodios que afectan a la costa y la vega.` },
+      { n: `35`, cat: `Municipios`, title: `Orihuela · Protección Civil`, route: `https://www.orihuela.es/presidencia-y-direccion/proteccion-civil/`, info: `Protección Civil de Orihuela: avisos y actuación municipal en episodios DANA.` },
+      { n: `36`, cat: `Municipios`, title: `Ayuntamiento de La Unión · Contactos`, route: `https://www.ayto-launion.org/atencion-ciudadana/directorio-de-contactos/`, info: `Directorio de contactos del Ayuntamiento de La Unión, municipio del entorno minero del Mar Menor.` },
+      { n: `37`, cat: `Municipios`, title: `Fuente Álamo · Seguridad Ciudadana`, route: `https://ayto-fuentealamo.es/seguridad-ciudadana/direcciones-utiles-de-seguridad-ciudadana/`, info: `Direcciones y teléfonos útiles de seguridad ciudadana de Fuente Álamo.` },
+      { n: `38`, cat: `Municipios`, title: `Guardamar del Segura · Plan Territorial de Emergencias`, route: `https://www.guardamardelsegura.es/plan-territorial-de-emergencias-guardamar-del-segura/`, info: `Plan territorial de emergencias de Guardamar: desembocadura del Segura, con historial de riadas.` },
+      { n: `39`, cat: `Municipios`, title: `Torrevieja · Protección Civil`, route: `https://torrevieja.es/es/seguridad-ciudadana/Proteccion-civil`, info: `Protección Civil de Torrevieja: avisos locales y autoprotección para la zona sur de la Vega Baja.` },
+      { n: `40`, cat: `Movilidad y Entorno`, title: `DGT · Incidencias de tráfico`, route: `https://www.dgt.es/conoce-el-estado-del-trafico/informacion-e-incidencias-de-trafico/`, info: `Incidencias y cortes de carretera informados por la DGT a nivel estatal.` },
+      { n: `41`, cat: `Movilidad y Entorno`, title: `DGT · Mapa de tráfico eTraffic`, route: `https://etraffic.dgt.es/etrafficWEB/`, info: `Mapa interactivo de la DGT con cortes, retenciones y estado de las carreteras en tiempo real.` },
+      { n: `42`, cat: `Movilidad y Entorno`, title: `Salvamento Marítimo`, route: `https://www.salvamentomaritimo.es`, info: `Organismo estatal de rescate en la mar: relevante en temporales de levante sobre el litoral.` },
+      { n: `43`, cat: `Movilidad y Entorno`, title: `Renfe · Cercanías Murcia / Alicante`, route: `https://www.renfe.com/es/es/cercanias/cercanias-murcia-alicante`, info: `Estado del servicio de Cercanías Murcia-Alicante: interrupciones frecuentes en episodios de lluvia intensa.` },
+      { n: `44`, cat: `Movilidad y Entorno`, title: `IGN · Catálogo de Terremotos`, route: `https://www.ign.es/web/ign/portal/sis-catalogo-terremotos`, info: `Catálogo sísmico del Instituto Geográfico Nacional: actividad reciente en la Región de Murcia y el Mar Menor.` },
+      { n: `45`, cat: `Movilidad y Entorno`, title: `CARM · Portal institucional`, route: `https://www.carm.es`, info: `Portal de la Comunidad Autónoma de la Región de Murcia: carreteras autonómicas, medio ambiente y comunicados.` },
+      { n: `46`, cat: `Movilidad y Entorno`, title: `SIAM / IMIDA · Sistema de Información Agraria de Murcia`, route: `https://www.imida.es/siam`, info: `Red de estaciones agroclimáticas del IMIDA: lluvia, viento y humedad medidos en estaciones del Campo de Cartagena y el Mar Menor.` },
+      { n: `47`, cat: `Movilidad y Entorno`, title: `Windy`, route: `https://www.windy.com`, info: `Visualización de modelos meteorológicos (ECMWF, GFS): lluvia y viento previstos a varios días vista, útil en el nivel 1 de vigilancia.` },
+      { n: `48`, cat: `Movilidad y Entorno`, title: `Puertos del Estado`, route: `https://www.puertos.es`, info: `Red de boyas y mareógrafos de Puertos del Estado: oleaje y nivel del mar medidos frente a la costa.` },
+      { n: `49`, cat: `Movilidad y Entorno`, title: `CEIS Murcia · Centro de Coordinación de Emergencias`, route: `https://www.ceismurcia.org/`, info: `Centro de Coordinación de Emergencias e Información al Ciudadano de la Región de Murcia.` },
+      { n: `50`, cat: `Movilidad y Entorno`, title: `Sinqlair · Calidad del aire`, route: `https://sinqlair.carm.es/calidadaire/`, info: `Mapa de sensores de calidad del aire en la Región de Murcia: polvo en suspensión y condiciones ambientales durante y tras el episodio.` },
+    ];
+
+    let appState = {
+      selectedLevel: 1,
+      rain12: 35,
+      rain1: 10,
+      wind: 45,
+      checkedIds: [],
+      checklistFilter: `all`,
+      muniFilter: `all`,
+      sourceFilter: `all`
+    };
+
+    function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        window.notebookAppApi.setAppState(appState).catch(function() {});
+      }
+    }
+
+    function openSection(sectionId) {
+      const el = document.getElementById(sectionId);
+      if (el && el.tagName === `DETAILS`) {
+        el.open = true;
+      }
+    }
+
+    function toggleAllSections(shouldOpen) {
+      const allDetails = document.querySelectorAll(`details.handbook-section`);
+      for (let i = 0; i < allDetails.length; i++) {
+        allDetails[i].open = shouldOpen;
+      }
+    }
+
+    function selectLevel(lvl) {
+      const data = LEVELS_DATA[lvl];
+      if (!data) return;
+      appState.selectedLevel = lvl;
+
+      for (let i = 1; i <= 4; i++) {
+        const btn = document.getElementById(`tab-lvl-` + i);
+        if (btn) {
+          const active = i === lvl;
+          btn.classList.toggle(`is-active`, active);
+          btn.setAttribute(`aria-selected`, active ? `true` : `false`);
+        }
+      }
+
+      const tagEl = document.getElementById(`lvl-tag`);
+      const headEl = document.getElementById(`lvl-heading`);
+      const descEl = document.getElementById(`lvl-desc`);
+      const routeEl = document.getElementById(`lvl-route`);
+      const actEl = document.getElementById(`lvl-action`);
+
+      if (tagEl) {
+        tagEl.textContent = data.tag;
+        tagEl.className = `status-tag`;
+        if (lvl === 2) tagEl.classList.add(`status-tag--yellow`);
+        if (lvl === 3) tagEl.classList.add(`status-tag--orange`);
+        if (lvl === 4) tagEl.classList.add(`status-tag--red`);
+      }
+      if (headEl) headEl.textContent = data.heading;
+      if (descEl) descEl.textContent = data.desc;
+      if (routeEl) routeEl.textContent = data.route;
+      if (actEl) actEl.innerHTML = `<strong>Qué hacer:</strong> ` + data.action;
+
+      saveState();
+    }
+
+    function clampNum(val, min, max) {
+      const n = Number(val);
+      if (isNaN(n)) return min;
+      return Math.max(min, Math.min(max, n));
+    }
+
+    function syncRain12FromSlider(val) {
+      const v = clampNum(val, 0, 240);
+      const numEl = document.getElementById(`sim-rain12-num`);
+      if (numEl) numEl.value = v;
+      appState.rain12 = v;
+      evaluateThresholds();
+      saveState();
+    }
+
+    function syncRain12FromNumber(val) {
+      const v = clampNum(val, 0, 240);
+      const rangeEl = document.getElementById(`sim-rain12-range`);
+      if (rangeEl) rangeEl.value = v;
+      appState.rain12 = v;
+      evaluateThresholds();
+      saveState();
+    }
+
+    function syncRain1FromSlider(val) {
+      const v = clampNum(val, 0, 90);
+      const numEl = document.getElementById(`sim-rain1-num`);
+      if (numEl) numEl.value = v;
+      appState.rain1 = v;
+      evaluateThresholds();
+      saveState();
+    }
+
+    function syncRain1FromNumber(val) {
+      const v = clampNum(val, 0, 90);
+      const rangeEl = document.getElementById(`sim-rain1-range`);
+      if (rangeEl) rangeEl.value = v;
+      appState.rain1 = v;
+      evaluateThresholds();
+      saveState();
+    }
+
+    function syncWindFromSlider(val) {
+      const v = clampNum(val, 0, 160);
+      const numEl = document.getElementById(`sim-wind-num`);
+      if (numEl) numEl.value = v;
+      appState.wind = v;
+      evaluateThresholds();
+      saveState();
+    }
+
+    function syncWindFromNumber(val) {
+      const v = clampNum(val, 0, 160);
+      const rangeEl = document.getElementById(`sim-wind-range`);
+      if (rangeEl) rangeEl.value = v;
+      appState.wind = v;
+      evaluateThresholds();
+      saveState();
+    }
+
+    function applySimPreset(r12, r1, w) {
+      appState.rain12 = r12;
+      appState.rain1 = r1;
+      appState.wind = w;
+      const r12s = document.getElementById(`sim-rain12-range`);
+      const r12n = document.getElementById(`sim-rain12-num`);
+      const r1s = document.getElementById(`sim-rain1-range`);
+      const r1n = document.getElementById(`sim-rain1-num`);
+      const ws = document.getElementById(`sim-wind-range`);
+      const wn = document.getElementById(`sim-wind-num`);
+      if (r12s) r12s.value = r12;
+      if (r12n) r12n.value = r12;
+      if (r1s) r1s.value = r1;
+      if (r1n) r1n.value = r1;
+      if (ws) ws.value = w;
+      if (wn) wn.value = w;
+      evaluateThresholds();
+      saveState();
+    }
+
+    function updateThresholdBar(barId, val, max, y, o, r) {
+      const bar = document.getElementById(barId);
+      if (!bar) return;
+      const pct = Math.min(100, Math.round((val / max) * 100));
+      bar.style.width = pct + `%`;
+      bar.className = `threshold-bar__fill`;
+      if (val >= r) {
+        bar.classList.add(`threshold-bar__fill--red`);
+      } else if (val >= o) {
+        bar.classList.add(`threshold-bar__fill--orange`);
+      } else if (val >= y) {
+        bar.classList.add(`threshold-bar__fill--yellow`);
+      }
+    }
+
+    function evaluateThresholds() {
+      const r12 = appState.rain12;
+      const r1 = appState.rain1;
+      const w = appState.wind;
+
+      updateThresholdBar(`bar-rain12`, r12, 240, 60, 100, 180);
+      updateThresholdBar(`bar-rain1`, r1, 90, 15, 30, 60);
+      updateThresholdBar(`bar-wind`, w, 160, 70, 90, 130);
+
+      let severity = 0; // 0 none, 1 yellow, 2 orange, 3 red
+      const triggers = [];
+
+      if (r12 >= 180) { severity = Math.max(severity, 3); triggers.push(`Lluvia 12h (${r12} mm ≥ 180 mm Rojo)`); }
+      else if (r12 >= 100) { severity = Math.max(severity, 2); triggers.push(`Lluvia 12h (${r12} mm ≥ 100 mm Naranja)`); }
+      else if (r12 >= 60) { severity = Math.max(severity, 1); triggers.push(`Lluvia 12h (${r12} mm ≥ 60 mm Amarillo)`); }
+
+      if (r1 >= 60) { severity = Math.max(severity, 3); triggers.push(`Lluvia 1h (${r1} mm ≥ 60 mm Rojo)`); }
+      else if (r1 >= 30) { severity = Math.max(severity, 2); triggers.push(`Lluvia 1h (${r1} mm ≥ 30 mm Naranja)`); }
+      else if (r1 >= 15) { severity = Math.max(severity, 1); triggers.push(`Lluvia 1h (${r1} mm ≥ 15 mm Amarillo)`); }
+
+      if (w >= 130) { severity = Math.max(severity, 3); triggers.push(`Rachas (${w} km/h ≥ 130 km/h Rojo)`); }
+      else if (w >= 90) { severity = Math.max(severity, 2); triggers.push(`Rachas (${w} km/h ≥ 90 km/h Naranja)`); }
+      else if (w >= 70) { severity = Math.max(severity, 1); triggers.push(`Rachas (${w} km/h ≥ 70 km/h Amarillo)`); }
+
+      const badge = document.getElementById(`sim-badge`);
+      const summary = document.getElementById(`sim-summary`);
+      const box = document.getElementById(`sim-result`);
+      if (!badge || !summary || !box) return;
+
+      box.className = `inset`;
+      badge.className = `status-tag`;
+
+      if (severity === 0) {
+        badge.classList.add(`status-tag--positive`);
+        box.classList.add(`inset--positive`);
+        badge.textContent = `Sin aviso oficial`;
+        summary.textContent = `Los valores simulados no superan los umbrales Meteoalerta para la zona 733005. Mantener vigilancia en Nivel 1 o 2 según horizonte.`;
+      } else if (severity === 1) {
+        badge.classList.add(`status-tag--yellow`);
+        badge.textContent = `Aviso Amarillo (Zona 733005)`;
+        summary.textContent = `Umbral superado por: ` + triggers.join(`; `) + `. Precaución en desplazamientos y seguimiento de Nivel 3 (AEMET 24–60 h) y SAIH CHS.`;
+      } else if (severity === 2) {
+        badge.classList.add(`status-tag--orange`);
+        badge.textContent = `Aviso Naranja · Riesgo importante (Zona 733005)`;
+        summary.textContent = `Umbral superado por: ` + triggers.join(`; `) + `. Evitar ramblas y zonas inundables, revisar eTraffic DGT y seguir indicaciones de 112 / INUNMUR.`;
+      } else {
+        badge.classList.add(`status-tag--red`);
+        box.classList.add(`inset--urgent`);
+        badge.textContent = `Aviso Rojo · Riesgo extremo (Zona 733005)`;
+        summary.textContent = `Umbral superado por: ` + triggers.join(`; `) + `. Peligro extraordinario: permanecer en lugar seguro, evitar todo desplazamiento y atender al 112 y Protección Civil.`;
+      }
+    }
+
+    function setActiveFilterBtn(btn) {
+      if (!btn || !btn.parentElement) return;
+      const siblings = btn.parentElement.querySelectorAll(`.button--filter`);
+      for (let i = 0; i < siblings.length; i++) {
+        siblings[i].classList.remove(`is-active`);
+      }
+      btn.classList.add(`is-active`);
+    }
+
+    function filterMunicipalities(area, btn) {
+      appState.muniFilter = area;
+      if (btn) setActiveFilterBtn(btn);
+      const cards = document.querySelectorAll(`#muni-list .muni-card`);
+      for (let i = 0; i < cards.length; i++) {
+        const cardArea = cards[i].getAttribute(`data-area`);
+        const show = area === `all` || cardArea === area;
+        cards[i].classList.toggle(`is-hidden`, !show);
+      }
+      saveState();
+    }
+
+    function filterAdvice(phase, btn) {
+      if (btn) setActiveFilterBtn(btn);
+      const blocks = document.querySelectorAll(`#advice-blocks [data-phase]`);
+      for (let i = 0; i < blocks.length; i++) {
+        const p = blocks[i].getAttribute(`data-phase`);
+        const show = phase === `all` || p === phase;
+        blocks[i].classList.toggle(`is-hidden`, !show);
+      }
+    }
+
+    function renderChecklist() {
+      const listEl = document.getElementById(`checklist-list`);
+      if (!listEl) return;
+      listEl.innerHTML = ``;
+
+      const filter = appState.checklistFilter || `all`;
+      for (let i = 0; i < CHECKLIST_ITEMS.length; i++) {
+        const item = CHECKLIST_ITEMS[i];
+        if (filter !== `all` && item.cat !== filter) continue;
+
+        const isChecked = appState.checkedIds.indexOf(item.id) !== -1;
+        const li = document.createElement(`li`);
+        li.className = `checklist-item` + (isChecked ? ` is-done` : ``);
+
+        const label = document.createElement(`label`);
+        label.className = `checklist-label`;
+
+        const cb = document.createElement(`input`);
+        cb.type = `checkbox`;
+        cb.checked = isChecked;
+        cb.setAttribute(`data-id`, item.id);
+        cb.onchange = function() {
+          toggleChecklistItem(item.id, this.checked);
+        };
+
+        const textWrap = document.createElement(`span`);
+        const catSpan = document.createElement(`span`);
+        catSpan.className = `checklist-cat`;
+        catSpan.textContent = item.catLabel;
+
+        const titleSpan = document.createElement(`span`);
+        titleSpan.className = `checklist-title`;
+        titleSpan.textContent = item.text;
+
+        textWrap.appendChild(catSpan);
+        textWrap.appendChild(titleSpan);
+        label.appendChild(cb);
+        label.appendChild(textWrap);
+        li.appendChild(label);
+        listEl.appendChild(li);
+      }
+
+      updateChecklistProgress();
+    }
+
+    function toggleChecklistItem(id, checked) {
+      const idx = appState.checkedIds.indexOf(id);
+      if (checked && idx === -1) {
+        appState.checkedIds.push(id);
+      } else if (!checked && idx !== -1) {
+        appState.checkedIds.splice(idx, 1);
+      }
+      renderChecklist();
+      saveState();
+    }
+
+    function filterChecklist(cat, btn) {
+      appState.checklistFilter = cat;
+      if (btn) setActiveFilterBtn(btn);
+      renderChecklist();
+      saveState();
+    }
+
+    function updateChecklistProgress() {
+      const total = CHECKLIST_ITEMS.length;
+      const done = appState.checkedIds.length;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+      const counterEl = document.getElementById(`checklist-counter`);
+      const fillEl = document.getElementById(`checklist-fill`);
+      const barEl = document.getElementById(`checklist-progressbar`);
+
+      if (counterEl) {
+        counterEl.textContent = done + ` / ` + total + ` acciones · ` + pct + `%`;
+      }
+      if (fillEl) {
+        fillEl.style.width = pct + `%`;
+      }
+      if (barEl) {
+        barEl.setAttribute(`aria-valuenow`, String(pct));
+      }
+    }
+
+    function resetChecklist(btn) {
+      const msgEl = document.getElementById(`checklist-feedback`);
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Pulsa otra vez para reiniciar`;
+        if (msgEl) msgEl.textContent = `Confirmación pendiente: pulsa de nuevo «Pulsa otra vez para reiniciar» para borrar todas las marcas.`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reiniciar lista`;
+      }
+      appState.checkedIds = [];
+      renderChecklist();
+      saveState();
+      if (msgEl) msgEl.textContent = `Lista de preparación reiniciada (0 / 12 acciones).`;
+    }
+
+    function exportChecklist() {
+      const lines = [`LISTA DE PREPARACIÓN ANTE DANA (MAR MENOR Y VEGA BAJA)`, ``];
+      for (let i = 0; i < CHECKLIST_ITEMS.length; i++) {
+        const item = CHECKLIST_ITEMS[i];
+        const mark = appState.checkedIds.indexOf(item.id) !== -1 ? `[X]` : `[ ]`;
+        lines.push(mark + ` ` + item.text + ` (` + item.catLabel + `)`);
+      }
+      const total = CHECKLIST_ITEMS.length;
+      const done = appState.checkedIds.length;
+      const pct = Math.round((done / total) * 100);
+      lines.push(``);
+      lines.push(`Progreso: ` + done + ` / ` + total + ` acciones (` + pct + `%)`);
+
+      const msgEl = document.getElementById(`checklist-feedback`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: lines.join(`\n`),
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `checklist-dana-mar-menor.txt`
+        });
+        if (msgEl) msgEl.textContent = `Lista exportada como checklist-dana-mar-menor.txt.`;
+      } else {
+        if (msgEl) msgEl.textContent = `Exportación preparada (` + done + ` / ` + total + ` acciones).`;
+      }
+    }
+
+    function renderSources(filterCat, searchQuery) {
+      const container = document.getElementById(`sources-container`);
+      const statusEl = document.getElementById(`sources-count-status`);
+      if (!container) return;
+      container.innerHTML = ``;
+
+      const q = (searchQuery || ``).trim().toLowerCase();
+      let shown = 0;
+
+      for (let i = 0; i < SOURCES_50.length; i++) {
+        const s = SOURCES_50[i];
+        const catMatch = !filterCat || filterCat === `all` || s.cat === filterCat;
+        const textBlob = (s.n + ` ` + s.cat + ` ` + s.title + ` ` + s.route + ` ` + s.info).toLowerCase();
+        const searchMatch = !q || textBlob.indexOf(q) !== -1;
+
+        if (!catMatch || !searchMatch) continue;
+        shown++;
+
+        const row = document.createElement(`div`);
+        row.className = `source-row`;
+
+        const top = document.createElement(`div`);
+        top.className = `source-row__top`;
+
+        const num = document.createElement(`span`);
+        num.className = `source-num`;
+        num.textContent = s.n;
+
+        const title = document.createElement(`strong`);
+        title.textContent = s.title;
+
+        const tag = document.createElement(`span`);
+        tag.className = `status-tag`;
+        tag.textContent = s.cat;
+
+        top.appendChild(num);
+        top.appendChild(title);
+        top.appendChild(tag);
+
+        const info = document.createElement(`p`);
+        info.className = `caption`;
+        info.style.margin = `0`;
+        info.textContent = s.info;
+
+        const routeBar = document.createElement(`div`);
+        routeBar.className = `source-route-bar`;
+
+        let routeEl;
+        if (s.route.indexOf(`http`) === 0) {
+          routeEl = document.createElement(`a`);
+          routeEl.href = s.route;
+          routeEl.target = `_blank`;
+          routeEl.rel = `noopener noreferrer`;
+        } else {
+          routeEl = document.createElement(`span`);
+        }
+        routeEl.className = `mono-route`;
+        routeEl.textContent = s.route;
+        routeBar.appendChild(routeEl);
+
+        if (s.route.indexOf(`http`) === 0) {
+          const copyBtn = document.createElement(`button`);
+          copyBtn.type = `button`;
+          copyBtn.className = `button--secondary button--small`;
+          copyBtn.textContent = `Copiar ruta`;
+          copyBtn.onclick = function() {
+            copyRouteText(s.route, s.n);
+          };
+          routeBar.appendChild(copyBtn);
+        }
+
+        row.appendChild(top);
+        row.appendChild(info);
+        row.appendChild(routeBar);
+        container.appendChild(row);
+      }
+
+      if (statusEl) {
+        statusEl.textContent = `Mostrando ` + shown + ` de 50 fuentes.`;
+      }
+    }
+
+    function filterSources(cat, btn) {
+      appState.sourceFilter = cat;
+      if (btn) setActiveFilterBtn(btn);
+      const searchInput = document.getElementById(`global-search`);
+      const q = searchInput ? searchInput.value : ``;
+      renderSources(cat, q);
+      saveState();
+    }
+
+    function copyRouteText(route, num) {
+      const fb = document.getElementById(`copy-feedback`);
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+        navigator.clipboard.writeText(route).then(function() {
+          if (fb) fb.textContent = `Ruta de la fuente ` + num + ` copiada al portapapeles.`;
+        }).catch(function() {
+          if (fb) fb.textContent = `Ruta fuente ` + num + `: ` + route;
+        });
+      } else {
+        if (fb) fb.textContent = `Ruta fuente ` + num + `: ` + route;
+      }
+    }
+
+    function handleSearch(query) {
+      const q = (query || ``).trim().toLowerCase();
+      const statusEl = document.getElementById(`search-status`);
+      const sections = document.querySelectorAll(`details.handbook-section`);
+      const muniCards = document.querySelectorAll(`#muni-list .muni-card`);
+      let matches = 0;
+
+      if (!q) {
+        for (let i = 0; i < sections.length; i++) {
+          sections[i].classList.remove(`search-highlight`);
+          sections[i].classList.remove(`is-hidden`);
+        }
+        for (let j = 0; j < muniCards.length; j++) {
+          muniCards[j].classList.remove(`search-highlight`);
+        }
+        filterMunicipalities(appState.muniFilter || `all`, null);
+        renderSources(appState.sourceFilter || `all`, ``);
+        if (statusEl) statusEl.textContent = `Mostrando toda la guía y las 50 fuentes del cuaderno.`;
+        return;
+      }
+
+      for (let i = 0; i < sections.length; i++) {
+        const sec = sections[i];
+        const secText = (sec.textContent + ` ` + (sec.getAttribute(`data-searchable`) || ``)).toLowerCase();
+        const hit = secText.indexOf(q) !== -1;
+        sec.classList.toggle(`is-hidden`, !hit);
+        sec.classList.toggle(`search-highlight`, hit);
+        if (hit) {
+          sec.open = true;
+          matches++;
+        }
+      }
+
+      for (let j = 0; j < muniCards.length; j++) {
+        const card = muniCards[j];
+        const cardText = (card.textContent + ` ` + (card.getAttribute(`data-searchable`) || ``)).toLowerCase();
+        const hit = cardText.indexOf(q) !== -1;
+        card.classList.toggle(`is-hidden`, !hit);
+        card.classList.toggle(`search-highlight`, hit);
+      }
+
+      renderSources(`all`, q);
+
+      if (statusEl) {
+        statusEl.textContent = matches > 0
+          ? matches + ` sección(es) con coincidencias para «` + query.trim() + `».`
+          : `Sin coincidencias para «` + query.trim() + `». Prueba con otro municipio, vía o sigla (p. ej. 733005, Albujón, Orihuela, SAIH).`;
+      }
+    }
+
+    function clearSearch() {
+      const input = document.getElementById(`global-search`);
+      if (input) input.value = ``;
+      handleSearch(``);
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.selectedLevel === `number`) appState.selectedLevel = saved.selectedLevel;
+            if (typeof saved.rain12 === `number`) appState.rain12 = saved.rain12;
+            if (typeof saved.rain1 === `number`) appState.rain1 = saved.rain1;
+            if (typeof saved.wind === `number`) appState.wind = saved.wind;
+            if (Array.isArray(saved.checkedIds)) appState.checkedIds = saved.checkedIds;
+            if (typeof saved.checklistFilter === `string`) appState.checklistFilter = saved.checklistFilter;
+            if (typeof saved.muniFilter === `string`) appState.muniFilter = saved.muniFilter;
+            if (typeof saved.sourceFilter === `string`) appState.sourceFilter = saved.sourceFilter;
+          }
+        }
+      } catch (e) {
+        // Fallback to default state
+      }
+
+      selectLevel(appState.selectedLevel);
+      applySimPreset(appState.rain12, appState.rain1, appState.wind);
+
+      const muniBtn = document.querySelector(`#sec-municipios .button--filter[data-area="` + appState.muniFilter + `"]`);
+      filterMunicipalities(appState.muniFilter, muniBtn);
+
+      const chkBtns = document.querySelectorAll(`#sec-checklist .button--filter`);
+      for (let i = 0; i < chkBtns.length; i++) {
+        const oc = chkBtns[i].getAttribute(`onclick`) || ``;
+        if (oc.indexOf(`'` + appState.checklistFilter + `'`) !== -1) {
+          setActiveFilterBtn(chkBtns[i]);
+        }
+      }
+      renderChecklist();
+
+      const srcBtns = document.querySelectorAll(`#sec-fuentes .button--filter`);
+      for (let i = 0; i < srcBtns.length; i++) {
+        const oc = srcBtns[i].getAttribute(`onclick`) || ``;
+        if (oc.indexOf(`'` + appState.sourceFilter + `'`) !== -1) {
+          setActiveFilterBtn(srcBtns[i]);
+        }
+      }
+      renderSources(appState.sourceFilter, ``);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+ 
+</body></html>
