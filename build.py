@@ -44,7 +44,7 @@ def detail(n):
 fetched = 0
 for i in biz[:300]:
     if i["n"] in cache: continue
-    if fetched >= int(os.environ.get("FETCHMAX", "150")): break
+    if fetched >= int(os.environ.get("FETCHMAX", "300")): break
     fetched += 1
     try:
         d = detail(i["n"])
@@ -56,6 +56,13 @@ keep = set(i["n"] for i in items)
 cache = {k: v for k, v in cache.items() if k in keep}
 json.dump(cache, open(CACHE, "w"))
 for i in items: i["x"] = cache.get(i["n"])
+# Solo convocatorias reales: concurrencia competitiva, con plazo de solicitud conocido y no vencido; sin convenios ni subvenciones nominativas (decision 06/12).
+NOREAL = re.compile(r"convenio|nominativ", re.I)
+def real(i):
+    x = i.get("x")
+    return bool(x) and "Concurrencia" in (x.get("tipo") or "") and bool(x.get("fin")) and x["fin"] >= today.isoformat() and not NOREAL.search(i["d"])
+items = [i for i in items if real(i)]
+biz = [i for i in biz if real(i)]
 PROVS = ["A Coruña", "Albacete", "Alicante / Alacant", "Almería", "Araba/Álava", "Asturias", "Badajoz", "Barcelona", "Bizkaia", "Burgos", "Cantabria", "Castellón / Castelló", "Ceuta", "Ciudad Real", "Cuenca", "Cáceres", "Cádiz", "Córdoba", "Eivissa y Formentera", "El Hierro", "Fuerteventura", "Gipuzkoa", "Girona", "Gran Canaria", "Granada", "Guadalajara", "Huelva", "Huesca", "Jaén", "La Gomera", "La Palma", "La Rioja", "Lanzarote", "León", "Lleida", "Lugo", "Madrid", "Mallorca", "Melilla", "Menorca", "Murcia", "Málaga", "Navarra", "Ourense", "Palencia", "Pontevedra", "Salamanca", "Segovia", "Sevilla", "Soria", "Tarragona", "Tenerife", "Teruel", "Toledo", "Valencia / València", "Valladolid", "Zamora", "Zaragoza", "Ávila"]
 def eur(v): return (f"{v:,.0f} €".replace(",", ".")) if v else "importe no indicado"
 def xinfo(i):
@@ -109,7 +116,7 @@ sectlinks = "".join(f'<li><a href="{SITE}/s/{slug(k)}.html">{html.escape(k)}</a>
 latest = "".join(li(i) for i in biz[:12])
 idx = head("Radar de ayudas para pymes y autónomos: lista de espera", "Te avisaremos de las subvenciones nuevas para tu negocio, por provincia y sector. Alerta semanal en pausa de momento.", "") + f'''
 <div class="hero"><div class="w"><h1>No pierdas ninguna ayuda para tu negocio</h1><p>Puede que haya una ayuda abierta para tu negocio. Mira las convocatorias nuevas, con plazo y enlace oficial. Cada día salen decenas de convocatorias de subvenciones. Nosotros las leemos y te avisaremos solo de las que encajen con tu provincia y tu sector.</p><p><a class="b" href="#alerta">Sobre la alerta semanal</a> &nbsp; <a class="b o" href="#planes">Ver planes</a></p>
-<div class="st"><div><b>{f"{nrows:,}".replace(",", ".")}</b>últimas convocatorias de la BDNS</div><div><b>{nbiz}</b>relevantes para empresas según nuestro filtro</div><div><b>{today.strftime("%d/%m/%Y")}</b>actualizado a diario con la BDNS</div></div></div></div>
+<div class="st"><div><b>{f"{nrows:,}".replace(",", ".")}</b>convocatorias con plazo de solicitud abierto</div><div><b>BDNS</b>fuente oficial del Estado</div><div><b>{today.strftime("%d/%m/%Y")}</b>actualizado a diario con la BDNS</div></div></div></div>
 <section><div class="w"><h2>Cómo funciona</h2><div class="g"><div class="c"><h3>1. Nos dices tu perfil</h3><p>Provincia y sector. Un minuto, solo tu email.</p></div><div class="c"><h3>2. Leemos la BDNS por ti</h3><p>Revisamos la Base de Datos Nacional de Subvenciones, la fuente oficial.</p></div><div class="c"><h3>3. Te avisaremos (cuando empecemos)</h3><p>Un correo con las ayudas nuevas que encajen, con plazo y enlace oficial.</p></div></div></div></section>
 <section style="background:#f7faf8"><div class="w" id="alerta"><h2>Alerta semanal: en pausa</h2><p>Todavía no enviamos alertas. La idea es un email por semana con las ayudas nuevas de tu provincia y sector, sin coste. De momento está en pausa.</p>{formblock("f1")}</div></section>
 <section id="planes"><div class="w"><h2>Planes</h2><p class="bd">Estamos empezando. Los planes de pago abren en cuanto haya suficiente lista de espera: de momento no hay planes de pago abiertos ni se cobra nada.</p><br>
@@ -215,6 +222,13 @@ plans = '<div class="g"><div class="p"><h3>Básico</h3><div class="pr">15 €<sm
 SELX = '<select name="interes" required><option value="">Me interesa</option><option>Básico (15 €/mes)</option><option>Profesional (30 €/mes)</option><option>Aún no lo sé</option></select>'
 write("ayudas/pymes/index.html", head("Aviso de ayudas por sector y provincia | Lista de espera", "Aviso por sector y provincia de las ayudas y subvenciones que encajan con tu negocio. Lista de espera.", "ayudas/pymes/") + f'<section><div class="w"><h1>Que no se te escape ninguna ayuda para tu negocio</h1><p>Cada semana se publican cientos de convocatorias. Te enviaremos solo las de tu sector y tu provincia, con plazo, presupuesto y enlace oficial.</p><p><a class="b" href="{SITE}/ayudas/informe-semanal/">Ver informe de ejemplo real</a></p></div></section><section style="background:#f7faf8"><div class="w"><h2>Planes</h2><p class="bd">Los planes aún no están abiertos y no se cobra nada. No se cobra nada y no hay fecha de apertura.</p>{plans}</div></section><section><div class="w" id="espera"><h2>Avisos por email</h2>{formblock("f3", "Lista de espera: radar de ayudas pymes", SELX)}</div></section><section style="background:#f7faf8"><div class="w"><h2>Por provincia</h2><p>{provlinks}</p><p class="bd">Todavía no tenemos opiniones de clientes porque estamos empezando. Los datos se actualizan solos cada día; el informe de ejemplo es real. El email de aviso aún no se envía automáticamente: de momento recogemos la lista de espera.</p></div></section>' + foot)
 pages += ["ayudas/pymes/"]
+# Borra paginas antiguas ya no vigentes (convenios, nominativas, plazos vencidos)
+_keep = set(pages)
+for _d in ("a", "t", "s", "provincias"):
+    if os.path.isdir(_d):
+        for _f in os.listdir(_d):
+            if _f.endswith(".html") and f"{_d}/{_f}" not in _keep:
+                os.remove(os.path.join(_d, _f))
 urls = "".join(f"<url><loc>{SITE}/{p if p!='index.html' else ''}</loc><lastmod>{today.isoformat()}</lastmod></url>" for p in pages)
 urls += "".join(f"<url><loc>{SITE}/{p}/</loc><lastmod>{today.isoformat()}</lastmod></url>" for p in ["opositores","ayudas/pymes","ayudas/informe-semanal","navidad","reyes","amigo-invisible","nochevieja","mi-ano","adviento","papa-noel","cuenta-atras","bingo-navidad","felicitacion-empresa","presupuesto-navidad","reto-ahorro-52-semanas","compra-navidad","menu-navidad","suscripciones","licitaciones","contador","finiquito","cuota-autonomos","cuota-autonomos-2027","propositos-2027","plazos-autonomo-2027","checklist-ia","cuadrante-turnos","gastos-escolares","control-horas","gastos-compartidos","regalos-reyes","recetario","prueba-tu-idea","informes-bajo-demanda","servicios","recursos","contestalo"])
 urls += "".join(f"<url><loc>{SITE}/{p}</loc><lastmod>{today.isoformat()}</lastmod></url>" for p in ["listas/bolsa-hospital-parto.html","listas/mudanza.html","listas/vacaciones-con-ninos.html","listas/viaje-en-coche.html","listas/viaje-en-familia.html"])
