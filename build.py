@@ -222,6 +222,11 @@ if os.path.exists("sitemap_extra.txt"):
         _f = _f + "index.html" if _f.endswith("/") else _f
         if _l not in _have and os.path.exists(_f):
             urls += f"<url><loc>{_l}</loc><lastmod>{today.isoformat()}</lastmod></url>"
+_seen = set(); _u = []
+for _m in re.finditer(r"<url>.*?</url>", urls):
+    _k = re.search(r"<loc>(.*?)</loc>", _m.group(0)).group(1)
+    if _k not in _seen: _seen.add(_k); _u.append(_m.group(0))
+urls = "".join(_u)
 write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
 write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\nSitemap: {SITE}/licitaciones/sitemap.xml\n")
 print("ok", len(pages), "pages", nrows, nbiz)
