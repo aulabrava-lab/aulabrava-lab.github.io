@@ -181,6 +181,7 @@ CAT.insert(0, ["Autónomo en España 2026: la guía completa (PDF)", "Alta paso 
 CAT.insert(0, ["Calculadora de finiquito orientativa", "Días del mes, pagas extra y vacaciones pendientes al dejar un trabajo. Fórmulas a la vista y fuentes oficiales. Gratis.", "finiquito/", "Dinero"])
 CAT.insert(0, ["Contador en directo", "Los días, horas y segundos que lleva tu momento, en vivo. Con celebración en cada hito. Gratis, sin registro.", "contador/", "Negocio"])
 CAT.insert(0, ["Checklist gratis: por qué la IA no recomienda tu web", "12 comprobaciones para que Google y las IA lean y citen tu web. PDF gratis, sin registros.", "checklist-ia/", "Tienda"])
+CAT.insert(0, ["Cobra tu factura: mensajes listos para copiar", "Mensajes para reclamar una factura impagada, por email o WhatsApp, en tono amable, formal o firme. Gratis, sin registro.", "cobra-tu-factura/", "Dinero"])
 CAT.insert(0, ["Agenda de hábitos y gastos (PDF)", "Agenda imprimible para hábitos y gasto diario.", "https://aulabrava.gumroad.com/l/agenda-habitos-gastos", "Tienda"])
 CAT.insert(2, ["Planificador de oposiciones", "Calcula el ritmo semanal de estudio hasta tu examen.", "opositores/", "Estudio"])
 CAT.insert(0, ["Propósitos de Año Nuevo 2027", "Lista imprimible y plan por meses para tus propósitos de 2027. Gratis, sin registro.", "propositos-2027/", "Navidad"])
