@@ -12,6 +12,8 @@ TXT_IA = "Sin registro. La búsqueda con IA envía lo que escribes a un servicio
 TXT_IA_LS = "Sin registro. Tus marcas se guardan en este navegador. La búsqueda con IA envía lo que escribes a un servicio de IA nuestro para responderte."
 TXT_CONT = "Sin registro. Tus ajustes se guardan en este navegador; la clave solo si marcas «recordar». Al generar, tu texto y tu clave se envían al proveedor de IA que elijas."
 TXT_SERV = "Sin registro. No guardamos nada: el mensaje se prepara en tu navegador y solo sale si lo envías tú por correo."
+TXT_SHARE = "Sin registro: nada sale de tu navegador salvo lo que compartes tú."
+LIST_SHARE = {"navidad","reyes","amigo-invisible","menu-navidad","papa-noel","cuenta-atras","mi-ano","contador","felicitacion-empresa"}  # Calidad 06/12: paginas con boton de compartir
 LIST_A = {"finiquito","presupuesto-navidad","reto-ahorro-52-semanas","compra-navidad","propositos-2027","adviento","cuadrante-turnos","gastos-escolares","control-horas","gastos-compartidos","regalos-reyes"}
 LIST_B = {"navidad","reyes","felicitacion-empresa","menu-navidad","papa-noel","cuenta-atras","bingo-navidad","mi-ano","suscripciones","cobra-tu-factura","cuota-autonomos","contador","prueba-tu-idea","menu-aleatorio","calculadora-raciones","amigo-invisible"}
 WORKER = re.compile(r"todolisto-ia\.marcos-iatools\.workers\.dev")
@@ -22,6 +24,7 @@ def base_text(path, s):
     top = rel.split("/")[0]
     if rel.startswith("contestalo/herramienta"): return TXT_CONT
     if top == "servicios": return TXT_SERV
+    if top in LIST_SHARE: return TXT_SHARE
     if top in LIST_B: return TXT_B
     if top in LIST_A: return TXT_A
     ls = "localStorage" in s or "sessionStorage" in s
