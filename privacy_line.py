@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Anade una linea de privacidad al pie de cada pagina publica. Idempotente."""
+"""Pie de privacidad en cada pagina publica y limpieza de precios en los recuadros a la tienda. Idempotente."""
 import os, re
 KEY = "Sin registro: lo que escribes se queda en tu navegador."
 GC = " Visitas contadas de forma anónima (GoatCounter, sin cookies)."
+# Orden 06/12: el recuadro de la Agenda (producto publicado) se queda sin precio.
+PRECIO = re.compile(r"(Agenda imprimible con planificador semanal, hábitos y gastos), por 5 €\.")
 def block(s):
     txt = KEY + (GC if "goatcounter" in s else "")
     return f'<div class="pvl" style="text-align:center;padding:12px 16px;font-size:.9rem;line-height:1.5">{txt}</div>'
-n = skipped = 0
+n = m = skipped = 0
 for dp, dn, fn in os.walk("."):
     dn[:] = [d for d in dn if d != ".git"]
     for f in fn:
@@ -14,16 +16,18 @@ for dp, dn, fn in os.walk("."):
             continue
         p = os.path.join(dp, f)
         s = open(p, encoding="utf-8", errors="surrogateescape", newline="").read()
-        if KEY in s or "</body>" not in s or "noindex" in s or 'http-equiv="refresh"' in s.lower():
+        o = s
+        s2 = PRECIO.sub(r"\1.", s)
+        if s2 != s:
+            m += 1
+            s = s2
+        if not (KEY in s or "</body>" not in s or "noindex" in s or 'http-equiv="refresh"' in s.lower()):
+            i = s.rfind("</footer>")
+            i = i + len("</footer>") if i >= 0 else s.rfind("</body>")
+            s = s[:i] + block(s) + s[i:]
+            n += 1
+        elif s == o:
             skipped += 1
-            continue
-        b = block(s)
-        i = s.rfind("</footer>")
-        if i >= 0:
-            i += len("</footer>")
-        else:
-            i = s.rfind("</body>")
-        s = s[:i] + b + s[i:]
-        open(p, "w", encoding="utf-8", errors="surrogateescape", newline="").write(s)
-        n += 1
-print(f"linea de privacidad: {n} paginas actualizadas, {skipped} sin cambios")
+        if s != o:
+            open(p, "w", encoding="utf-8", errors="surrogateescape", newline="").write(s)
+print(f"linea de privacidad: {n} paginas; precios limpiados: {m}; sin cambios: {skipped}")
