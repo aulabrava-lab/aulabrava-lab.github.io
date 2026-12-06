@@ -27,8 +27,8 @@ def check(url):
         errs.append("sin canonical")
     elif m.group(1) != url:
         errs.append(f"canonical distinto: {m.group(1)}")
-    if "privacidad" not in html and not url.endswith("privacidad.html"):
-        errs.append("aviso: sin enlace de privacidad")
+    if "Sin registro: lo que escribes se queda en tu navegador." not in html and not url.endswith("privacidad.html"):
+        errs.append("sin linea de privacidad en el pie")
     ph = PLACEHOLDER.findall(html)
     if ph:
         errs.append("marcador sin rellenar: " + ph[0])
