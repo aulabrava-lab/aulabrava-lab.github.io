@@ -31,7 +31,7 @@ footer{font-size:.8rem;color:#9db0d8;padding:20px 0}
 <h1 style="font-size:2rem">El reto de las 12 uvas</h1><p class="sub">Caen 12 uvas. Pulsa cada una antes de que llegue abajo. ¿Cuántas te comes?</p>
 <div class="game" id="gm"><div class="hud" id="hud">Uvas: 0 / 12</div><div class="mouth"></div><div class="res" id="rs"><h2 id="rh"></h2><p id="rr" style="font-size:1.1rem"></p><a class="btn g" id="wa" target="_blank" rel="noopener">Retar por WhatsApp</a><button onclick="start()">Jugar otra vez</button></div></div>
 <button onclick="start()" style="margin-top:12px" id="sb">▶ Empezar</button>
-<footer>Gratis y sin registro. Aviso: es un juego; en la vida real, con 12 uvas pequeñas y sin prisa.</footer><div class="pvl" style="text-align:center;padding:12px 16px;font-size:.9rem;line-height:1.5">Sin registro: lo que escribes se queda en tu navegador. Visitas contadas de forma anónima (GoatCounter, sin cookies).</div></div>
+<footer>Gratis y sin registro. Aviso: es un juego; en la vida real, con 12 uvas pequeñas y sin prisa.</footer><div class="pvl" style="text-align:center;padding:12px 16px;font-size:.9rem;line-height:1.5">Sin registro. Visitas contadas de forma anónima (GoatCounter, sin cookies).</div></div>
 <script>
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));const dec=h=>JSON.parse(decodeURIComponent(escape(atob(h))));
