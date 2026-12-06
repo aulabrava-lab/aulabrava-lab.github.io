@@ -5,6 +5,7 @@ KEY = "Sin registro: lo que escribes se queda en tu navegador."
 GC = " Visitas contadas de forma anónima (GoatCounter, sin cookies)."
 # Orden 06/12: el recuadro de la Agenda (producto publicado) se queda sin precio.
 PRECIO = re.compile(r"(Agenda imprimible con planificador semanal, hábitos y gastos), por 5 €\.")
+PRECIO2 = re.compile(r"(PDF imprimible con soluciones), por 4,49 €\.")
 def block(s):
     txt = KEY + (GC if "goatcounter" in s else "")
     return f'<div class="pvl" style="text-align:center;padding:12px 16px;font-size:.9rem;line-height:1.5">{txt}</div>'
@@ -17,7 +18,7 @@ for dp, dn, fn in os.walk("."):
         p = os.path.join(dp, f)
         s = open(p, encoding="utf-8", errors="surrogateescape", newline="").read()
         o = s
-        s2 = PRECIO.sub(r"\1.", s)
+        s2 = PRECIO2.sub(r"\1.", PRECIO.sub(r"\1.", s))
         if s2 != s:
             m += 1
             s = s2
