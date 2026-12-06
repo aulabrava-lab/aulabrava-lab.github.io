@@ -2,6 +2,7 @@
 """Pie de privacidad en cada pagina publica y limpieza de precios en los recuadros a la tienda. Idempotente."""
 import os, re
 KEY = "Sin registro: lo que escribes se queda en tu navegador."
+ALT = "Sin registro: nada sale de tu navegador."  # Orden 06/12 Calidad: /amigo-invisible/
 GC = " Visitas contadas de forma anónima (GoatCounter, sin cookies)."
 # Orden 06/12: el recuadro de la Agenda (producto publicado) se queda sin precio.
 PRECIO = re.compile(r"(Agenda imprimible con planificador semanal, hábitos y gastos), por 5 €\.")
@@ -28,7 +29,7 @@ for dp, dn, fn in os.walk("."):
         if s2 != s:
             m += 1
             s = s2
-        if not (KEY in s or "</body>" not in s or "noindex" in s or 'http-equiv="refresh"' in s.lower()):
+        if not (KEY in s or ALT in s or "</body>" not in s or "noindex" in s or 'http-equiv="refresh"' in s.lower()):
             i = s.rfind("</footer>")
             i = i + len("</footer>") if i >= 0 else s.rfind("</body>")
             s = s[:i] + block(s) + s[i:]
