@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Reto Europa · El gran juego del mapa físico</title>
+<style>
+:root{
+  --navy:#0e2a47; --navy2:#16406b; --azul:#1e6fd9; --azul2:#4da3ff;
+  --crema:#fdf6e9; --dorado:#e8b23a; --verde:#2e9e5b; --rojo:#d64545;
+  --gris:#5b6b7d; --blanco:#ffffff;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;
+  background:linear-gradient(160deg,#0e2a47 0%,#16406b 55%,#1e6fd9 130%);
+  color:var(--crema); min-height:100vh; font-size:16px;
+}
+#app{max-width:560px;margin:0 auto;padding:14px 14px 40px;}
+.pantalla{animation:aparecer .35s ease;}
+@keyframes aparecer{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+h1{font-size:1.7rem;margin:.3em 0;line-height:1.2;}
+h2{font-size:1.25rem;margin:.2em 0 .5em;}
+p{line-height:1.45;}
+.centro{text-align:center;}
+.sub{color:#bcd6f5;font-size:.95rem;}
+.tarjeta{
+  background:var(--blanco);color:var(--navy);border-radius:18px;
+  padding:18px;margin:14px 0;box-shadow:0 6px 18px rgba(0,0,0,.25);
+}
+.boton{
+  display:block;width:100%;min-height:52px;margin:10px 0;padding:14px 16px;
+  font-size:1.05rem;font-weight:700;border:none;border-radius:14px;cursor:pointer;
+  background:var(--azul);color:#fff;box-shadow:0 4px 0 #1754a8;
+  transition:transform .08s, box-shadow .08s; text-align:center;
+}
+.boton:active{transform:translateY(3px);box-shadow:0 1px 0 #1754a8;}
+.boton.dorado{background:var(--dorado);color:var(--navy);box-shadow:0 4px 0 #b5882a;}
+.boton.dorado:active{box-shadow:0 1px 0 #b5882a;}
+.boton.verde{background:var(--verde);box-shadow:0 4px 0 #1f7a42;}
+.boton.verde:active{box-shadow:0 1px 0 #1f7a42;}
+.boton.suave{background:#e8f0fa;color:var(--navy);box-shadow:0 4px 0 #c3d4ea;}
+.boton.suave:active{box-shadow:0 1px 0 #c3d4ea;}
+.boton.peq{width:auto;display:inline-block;min-height:46px;padding:10px 18px;font-size:.95rem;margin:6px 6px 0 0;}
+.opcion{
+  display:block;width:100%;min-height:54px;margin:9px 0;padding:13px 14px;text-align:left;
+  font-size:1.02rem;font-weight:600;border:3px solid #d7e3f2;border-radius:14px;
+  background:#f6f9fd;color:var(--navy);cursor:pointer;
+}
+.opcion:active{background:#e3eefb;}
+.opcion.correcta{background:#dcf5e5;border-color:var(--verde);color:#14532d;}
+.opcion.mala{background:#fbdede;border-color:var(--rojo);color:#7a1a1a;}
+.opcion.apagada{opacity:.55;}
+.fila{display:flex;gap:10px;flex-wrap:wrap;}
+.fila .boton{flex:1;width:auto;min-width:120px;}
+.etiqueta{display:inline-block;background:var(--dorado);color:var(--navy);font-weight:800;
+  font-size:.78rem;padding:4px 10px;border-radius:999px;letter-spacing:.5px;text-transform:uppercase;}
+.etiqueta.extra{background:#7c3aed;color:#fff;}
+.barra-progreso{height:14px;background:#d7e3f2;border-radius:999px;overflow:hidden;margin:6px 0;}
+.barra-progreso>div{height:100%;background:linear-gradient(90deg,var(--dorado),#f5cf6b);width:0%;transition:width .4s;}
+.marcador{display:flex;justify-content:space-between;align-items:center;font-weight:800;
+  background:rgba(255,255,255,.12);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:1rem;}
+.puntos{color:var(--dorado);}
+.racha{color:#ffb0b0;}
+input[type=text]{
+  width:100%;min-height:52px;padding:12px 14px;font-size:1.1rem;border-radius:12px;
+  border:3px solid #bcd6f5;margin:8px 0;color:var(--navy);
+}
+.flashcard{
+  background:linear-gradient(150deg,#ffffff,#eef5ff);border-radius:18px;padding:24px 18px;
+  min-height:230px;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer;color:var(--navy);
+}
+.flashcard .emoji{font-size:3rem;margin-bottom:8px;}
+.flashcard .nombre{font-size:1.5rem;font-weight:800;}
+.flashcard .dato{margin-top:12px;font-size:1rem;color:var(--gris);line-height:1.5;}
+.dato-curioso{background:#fff8e6;border-left:6px solid var(--dorado);border-radius:10px;
+  padding:12px 14px;margin:12px 0;font-size:.98rem;color:#5a4a12;}
+.resultado-grande{font-size:3.2rem;font-weight:900;margin:6px 0;}
+.estrellas{font-size:2.2rem;letter-spacing:6px;margin:8px 0;}
+.logro{background:#fff3d6;color:#6b4e00;border-radius:12px;padding:10px 12px;margin:8px 0;font-weight:700;}
+.grid-cat{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0;}
+.cat-card{
+  background:var(--blanco);color:var(--navy);border-radius:16px;padding:16px 12px;text-align:center;
+  cursor:pointer;box-shadow:0 5px 14px rgba(0,0,0,.25);min-height:110px;
+  display:flex;flex-direction:column;justify-content:center;gap:6px;border:none;font-size:1rem;font-weight:700;
+}
+.cat-card .emoji{font-size:2.2rem;}
+.cat-card small{font-weight:600;color:var(--gris);}
+.cat-card:active{transform:scale(.97);}
+.medalla{font-size:1.1rem;}
+.pie{font-size:.8rem;color:#9db8d6;margin-top:26px;line-height:1.5;}
+.timer{font-size:1.3rem;font-weight:900;color:#ffd28a;}
+.vf-botones .boton{font-size:1.3rem;min-height:64px;}
+.confetti{position:fixed;top:-10px;width:10px;height:16px;z-index:99;animation:caer linear forwards;}
+@keyframes caer{to{transform:translateY(105vh) rotate(720deg);opacity:.7;}}
+.pulso{animation:pulso .5s;}
+@keyframes pulso{0%{transform:scale(1);}50%{transform:scale(1.06);}100%{transform:scale(1);}}
+.nivel-barra{margin:10px 0 4px;}
+.aviso-duelo{background:#e8f0fa;border-radius:12px;padding:14px;margin:12px 0;color:var(--navy);font-weight:600;}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ================= DATOS DEL MAPA =================
+   Contenido basado en el mapa físico de Europa que estudia el alumno
+   (lo marcado a mano: océanos, mares, penínsulas, islas, ríos, montes).
+   Categoría EXTRA (países y capitales) añadida como ampliación. */
+
+const CATS = {
+  oceanos:{nombre:"Océanos y mares",emoji:"🌊",color:"#1e6fd9"},
+  peninsulas:{nombre:"Penínsulas e islas",emoji:"🏝️",color:"#0e9e8e"},
+  rios:{nombre:"Ríos",emoji:"🏞️",color:"#2e9e5b"},
+  montes:{nombre:"Montes y llanuras",emoji:"⛰️",color:"#b4712a"},
+  extra:{nombre:"EXTRA: países y capitales",emoji:"⭐",color:"#7c3aed",extra:true}
+};
+
+/* Tarjetas de estudio: nombre + dato breve */
+const FICHAS = {
+oceanos:[
+ ["Océano Atlántico","🌊","Baña la costa oeste de Europa: Portugal, España (Galicia), Francia, Irlanda. Es el segundo océano más grande del mundo."],
+ ["Océano Glacial Ártico","🧊","Está al norte de Europa. Es el océano más pequeño y frío, y gran parte está cubierto de hielo."],
+ ["Mar de Noruega","🇳🇴","Está entre Noruega e Islandia, en el norte de Europa."],
+ ["Mar del Norte","⚓","Está entre Gran Bretaña y el continente europeo (Noruega, Dinamarca, Alemania, Países Bajos)."],
+ ["Mar Báltico","🧂","Casi cerrado, rodeado por Suecia, Finlandia, Polonia y los países bálticos. Su agua tiene poca sal."],
+ ["Mar de Barents","🧭","Al norte de Noruega y de Rusia. Lleva el nombre del navegante Willem Barents."],
+ ["Mar Cantábrico","⛰️","Está al norte de España, entre Galicia y el País Vasco."],
+ ["Mar Mediterráneo","🏖️","Separa Europa de África y baña el sur y el este de España. Se comunica con el Atlántico por el estrecho de Gibraltar."],
+ ["Estrecho de Gibraltar","🌉","Une el Mediterráneo con el Atlántico y separa España de Marruecos. En su punto más estrecho mide unos 14 km."],
+ ["Mar Adriático","🛶","Está entre la península Itálica y la península Balcánica."],
+ ["Mar Negro","⚫","Al sureste de Europa. En él desemboca el Danubio."],
+ ["Mar Caspio","🌍","Aunque se llama mar, es el lago más grande del mundo. En él desembocan el Volga y el Ural."],
+ ["Cabo Finisterre","🧭","En Galicia. Los romanos creían que era «el fin de la tierra»: de ahí su nombre."],
+ ["Cabo de San Vicente","🗺️","En Portugal. Es el punto más al suroeste de la Europa continental."]
+],
+peninsulas:[
+ ["Península Ibérica","🇪🇸","La forman España y Portugal, en el suroeste de Europa."],
+ ["Península Itálica","🇮🇹","Tiene forma de bota. En ella está Italia."],
+ ["Península Balcánica","🏛️","Está en el sureste: Grecia, Albania, Bulgaria y más países."],
+ ["Península Escandinava","🦌","La forman Noruega y Suecia. Es la península más grande de Europa."],
+ ["Península de Jutlandia","🇩🇰","La ocupa Dinamarca, entre el mar del Norte y el Báltico."],
+ ["Islandia","🌋","Gran isla del Atlántico norte, cerca del círculo polar ártico. Tiene volcanes y glaciares."],
+ ["Irlanda","☘️","Isla situada al oeste de Gran Bretaña."],
+ ["Gran Bretaña","🇬🇧","Es la isla más grande de Europa. En ella están Inglaterra, Escocia y Gales."],
+ ["Islas Baleares","🏝️","Islas españolas del Mediterráneo: Mallorca, Menorca, Ibiza y Formentera."],
+ ["Córcega","🇫🇷","Isla del Mediterráneo que pertenece a Francia."],
+ ["Cerdeña","🇮🇹","Isla del Mediterráneo que pertenece a Italia."],
+ ["Sicilia","🌋","La isla más grande del Mediterráneo. En ella está el volcán Etna."],
+ ["Malta","🏰","Pequeño país-isla al sur de Sicilia."],
+ ["Creta","🇬🇷","La isla más grande de Grecia, al sur del mar Egeo."],
+ ["Chipre","☀️","Isla del extremo este del Mediterráneo."]
+],
+rios:[
+ ["Volga","🥇","El río más largo de Europa: unos 3.690 km. Desemboca en el mar Caspio."],
+ ["Danubio","🥈","El segundo río más largo de Europa (unos 2.860 km). Nace en la Selva Negra (Alemania), pasa por 10 países y desemboca en el mar Negro."],
+ ["Ural","🌏","Marca, junto con los montes Urales, la frontera natural entre Europa y Asia. Desemboca en el mar Caspio."],
+ ["Dniéper","🇺🇦","Recorre Ucrania y desemboca en el mar Negro."],
+ ["Don","🇷🇺","Río ruso que desemboca en el mar de Azov, junto al mar Negro."],
+ ["Dvina Occidental","🇱🇻","Desemboca en el golfo de Riga, en el mar Báltico."],
+ ["Vístula","🇵🇱","El río más largo de Polonia. Pasa por Varsovia y desemboca en el Báltico."],
+ ["Oder","🌉","En su curso bajo forma parte de la frontera entre Alemania y Polonia. Desemboca en el Báltico."],
+ ["Rin","🏰","Nace en los Alpes suizos y desemboca en el mar del Norte. Es uno de los ríos más importantes y navegados de Europa."],
+ ["Ródano","🇫🇷","Nace en los Alpes suizos, cruza Francia y desemboca en el Mediterráneo (golfo del León)."],
+ ["Po","🇮🇹","El río más largo de Italia. Desemboca en el mar Adriático."]
+],
+montes:[
+ ["Pirineos","🧱","Cordillera que separa España de Francia, una frontera natural."],
+ ["Los Alpes","🏔️","La cordillera más alta de Europa occidental. Su techo es el Mont Blanc (4.808 m)."],
+ ["Montes Escandinavos","🦌","Recorren la península Escandinava, sobre todo Noruega."],
+ ["Cordillera de los Vosgos","🌲","Montañas de Francia, cerca del río Rin."],
+ ["Macizo Central","🇫🇷","Una gran meseta montañosa y muy antigua en el centro de Francia."],
+ ["Selva Negra","🌲","Región montañosa del suroeste de Alemania, famosa por sus bosques densos. En ella nace el Danubio."],
+ ["Apeninos","🇮🇹","Recorren Italia de norte a sur, como el espinazo de la bota."],
+ ["Cárpatos","🌙","Forman un gran arco en Europa del Este: Polonia, Eslovaquia, Ucrania y Rumanía."],
+ ["Montes Balcanes","🏛️","Cruzan Bulgaria y dan nombre a la península Balcánica."],
+ ["Montes Urales","🌏","En Rusia. Marcan la frontera natural entre Europa y Asia."],
+ ["Montes Cáucaso","🏆","Entre el mar Negro y el mar Caspio. Aquí está el Elbrús (5.642 m), la montaña más alta de Europa."],
+ ["Meseta Central","🇪🇸","El interior elevado de la península Ibérica, donde está Madrid."],
+ ["Gran Llanura Europea","🌾","Una llanura enorme que se extiende desde Francia hasta Rusia."]
+]};
+/* Banco de preguntas tipo test: q=pregunta, o=opciones, c=índice correcto, f=dato final */
+const PREG = {
+oceanos:[
+ {q:"¿Qué océano baña la costa oeste de Europa?",o:["Océano Atlántico","Océano Índico","Océano Glacial Ártico","Mar Mediterráneo"],c:0,f:"El Atlántico baña Portugal, Galicia, Francia e Irlanda. Es el segundo océano más grande del mundo."},
+ {q:"¿Qué océano está al norte de Europa y está casi siempre helado?",o:["Océano Atlántico","Océano Glacial Ártico","Mar de Barents","Mar del Norte"],c:1,f:"El Glacial Ártico es el océano más pequeño y frío de todos."},
+ {q:"¿Qué mar está al norte de España?",o:["Mar Mediterráneo","Mar Cantábrico","Mar del Norte","Mar Báltico"],c:1,f:"El Cantábrico va de Galicia al País Vasco y es famoso por sus olas."},
+ {q:"¿Qué mar separa Europa de África y baña el sur de España?",o:["Mar Cantábrico","Mar Negro","Mar Mediterráneo","Mar Caspio"],c:2,f:"El Mediterráneo es un mar casi cerrado que se comunica con el Atlántico por Gibraltar."},
+ {q:"¿Qué mar está entre Italia y la península Balcánica?",o:["Mar Tirreno","Mar Adriático","Mar Egeo","Mar Negro"],c:1,f:"En el Adriático están ciudades famosas como Venecia."},
+ {q:"¿Qué mar está entre Gran Bretaña y el continente europeo?",o:["Mar del Norte","Mar Báltico","Mar de Noruega","Mar Cantábrico"],c:0,f:"El mar del Norte baña también Noruega, Dinamarca, Alemania y Países Bajos."},
+ {q:"¿Qué mar casi cerrado está rodeado por Suecia, Finlandia y Polonia?",o:["Mar de Barents","Mar del Norte","Mar Báltico","Mar Negro"],c:2,f:"El Báltico tiene poca sal porque recibe muchos ríos y casi no se mezcla con el océano."},
+ {q:"¿Qué mar está entre Noruega e Islandia?",o:["Mar de Barents","Mar de Noruega","Mar del Norte","Mar Báltico"],c:1,f:"El mar de Noruega es famoso por sus fiordos en la costa."},
+ {q:"¿Qué mar está al norte de Noruega y Rusia y debe su nombre a un navegante?",o:["Mar de Barents","Mar Caspio","Mar Báltico","Mar Negro"],c:0,f:"Willem Barents fue un explorador neerlandés del Ártico."},
+ {q:"¿Qué «mar» es en realidad el lago más grande del mundo?",o:["Mar Negro","Mar Caspio","Mar Báltico","Mar Mediterráneo"],c:1,f:"El Caspio es tan grande que parece un mar, pero no tiene salida al océano."},
+ {q:"¿Qué estrecho une el Mediterráneo con el Atlántico?",o:["Estrecho de Gibraltar","Canal de la Mancha","Bósforo","Estrecho de Mesina"],c:0,f:"Por Gibraltar separa España de Marruecos; en su punto más estrecho mide unos 14 km."},
+ {q:"¿En qué mar desemboca el río Danubio?",o:["Mar Mediterráneo","Mar Negro","Mar Caspio","Mar Báltico"],c:1,f:"El Danubio termina en Rumanía, formando un enorme delta en el mar Negro."},
+ {q:"¿Qué cabo de Galicia era «el fin de la tierra» para los romanos?",o:["Cabo de San Vicente","Cabo Finisterre","Cabo de Gata","Cabo Norte"],c:1,f:"«Finis terrae» en latín significa fin de la tierra."},
+ {q:"¿Qué cabo portugués es el punto más al suroeste de Europa?",o:["Cabo Finisterre","Cabo de San Vicente","Cabo Norte","Cabo de Roca"],c:1,f:"El cabo de San Vicente está en el Algarve, al sur de Portugal."}
+],
+peninsulas:[
+ {q:"¿Qué península forman España y Portugal?",o:["Itálica","Ibérica","Balcánica","Escandinava"],c:1,f:"La península Ibérica está en el suroeste de Europa, entre el Atlántico y el Mediterráneo."},
+ {q:"¿Qué península tiene forma de bota?",o:["Balcánica","Jutlandia","Itálica","Ibérica"],c:2,f:"La península Itálica es famosa por su forma de bota que «patea» Sicilia."},
+ {q:"¿Qué península está en el sureste de Europa, con Grecia y Bulgaria?",o:["Balcánica","Ibérica","Escandinava","Jutlandia"],c:0,f:"Los montes Balcanes le dan nombre."},
+ {q:"¿Cuál es la península más grande de Europa?",o:["Ibérica","Itálica","Escandinava","Balcánica"],c:2,f:"La Escandinava la forman Noruega y Suecia."},
+ {q:"¿Qué península ocupa Dinamarca?",o:["Jutlandia","Escandinava","Balcánica","Crimea"],c:0,f:"Jutlandia une Dinamarca con Alemania por tierra."},
+ {q:"¿Cuál es la isla más grande de Europa?",o:["Islandia","Irlanda","Gran Bretaña","Sicilia"],c:2,f:"En Gran Bretaña están Inglaterra, Escocia y Gales."},
+ {q:"¿Qué isla del norte tiene volcanes y glaciares a la vez?",o:["Irlanda","Córcega","Islandia","Malta"],c:2,f:"Islandia está cerca del círculo polar ártico y la llaman «la tierra de hielo y fuego»."},
+ {q:"¿Cuál es la isla más grande del Mediterráneo?",o:["Cerdeña","Creta","Sicilia","Chipre"],c:2,f:"En Sicilia está el volcán Etna, uno de los más activos de Europa."},
+ {q:"¿Qué isla es la más grande de Grecia?",o:["Chipre","Creta","Malta","Córcega"],c:1,f:"Creta fue la cuna de la civilización minoica, una de las más antiguas de Europa."},
+ {q:"¿Qué islas españolas están en el mar Mediterráneo?",o:["Canarias","Baleares","Azores","Madeira"],c:1,f:"Las Baleares son Mallorca, Menorca, Ibiza y Formentera."},
+ {q:"Córcega y Cerdeña son dos islas vecinas del Mediterráneo. ¿A quién pertenece Córcega?",o:["Italia","España","Francia","Grecia"],c:2,f:"Córcega es francesa y Cerdeña es italiana. Fíjate bien, son fáciles de liar."},
+ {q:"¿Qué pequeño país-isla está al sur de Sicilia?",o:["Chipre","Malta","Creta","Cerdeña"],c:1,f:"Malta es uno de los países más pequeños de Europa."},
+ {q:"¿Qué isla está al oeste de Gran Bretaña?",o:["Islandia","Irlanda","Córcega","Sicilia"],c:1,f:"Irlanda es famosa por sus paisajes verdes: la llaman la isla esmeralda."},
+ {q:"¿Qué isla está en el extremo este del Mediterráneo?",o:["Malta","Creta","Chipre","Baleares"],c:2,f:"Chipre está tan al este que ya está muy cerca de Asia."}
+],
+rios:[
+ {q:"¿Cuál es el río más largo de Europa?",o:["Danubio","Volga","Rin","Dniéper"],c:1,f:"El Volga mide unos 3.690 km y desemboca en el mar Caspio."},
+ {q:"¿Cuál es el segundo río más largo de Europa?",o:["Volga","Ural","Danubio","Don"],c:2,f:"El Danubio mide unos 2.860 km, desde la Selva Negra hasta el mar Negro."},
+ {q:"¿Qué río pasa por 10 países, más que ningún otro del mundo?",o:["Rin","Danubio","Volga","Ródano"],c:1,f:"El Danubio cruza o toca 10 países, entre ellos Alemania, Austria, Hungría y Rumanía."},
+ {q:"¿En qué mar desemboca el Volga?",o:["Mar Negro","Mar Caspio","Mar Báltico","Mar de Azov"],c:1,f:"Volga y Ural terminan en el mar Caspio."},
+ {q:"¿Qué río marca, con sus montes, la frontera entre Europa y Asia?",o:["Don","Dniéper","Ural","Volga"],c:2,f:"El río Ural y los montes Urales son la frontera natural entre los dos continentes."},
+ {q:"¿Qué río nace en los Alpes suizos y desemboca en el mar del Norte?",o:["Ródano","Danubio","Po","Rin"],c:3,f:"El Rin es una autopista fluvial: lo navegan barcazas enormes cargadas de mercancías."},
+ {q:"¿Qué río cruza Francia y desemboca en el Mediterráneo?",o:["Ródano","Rin","Sena","Loira"],c:0,f:"El Ródano nace en un glaciar de los Alpes suizos."},
+ {q:"¿Cuál es el río más largo de Italia?",o:["Tíber","Po","Arno","Adigio"],c:1,f:"El Po cruza el norte de Italia y desemboca en el Adriático."},
+ {q:"¿Qué río es el más largo de Polonia y pasa por Varsovia?",o:["Oder","Vístula","Dniéper","Dvina Occidental"],c:1,f:"El Vístula desemboca en el mar Báltico."},
+ {q:"¿Qué río forma parte de la frontera entre Alemania y Polonia?",o:["Oder","Rin","Vístula","Danubio"],c:0,f:"El Oder también desemboca en el Báltico."},
+ {q:"¿Qué río recorre Ucrania y desemboca en el mar Negro?",o:["Don","Volga","Dniéper","Ural"],c:2,f:"El Dniéper pasa por Kiev, la capital de Ucrania."},
+ {q:"¿Qué río ruso desemboca en el mar de Azov, junto al mar Negro?",o:["Don","Volga","Dvina Occidental","Ural"],c:0,f:"El Don es el quinto río más largo de Europa."},
+ {q:"¿Qué río desemboca en el golfo de Riga, en el mar Báltico?",o:["Vístula","Oder","Dvina Occidental","Dniéper"],c:2,f:"El golfo de Riga está junto a Letonia, y su capital, Riga, debe el nombre al río."},
+ {q:"¿En qué región montañosa de Alemania nace el Danubio?",o:["En los Alpes","En la Selva Negra","En los Cárpatos","En los Vosgos"],c:1,f:"El Danubio nace en la Selva Negra, al suroeste de Alemania."}
+],
+montes:[
+ {q:"¿Qué cordillera separa España de Francia?",o:["Alpes","Pirineos","Apeninos","Cárpatos"],c:1,f:"Los Pirineos son una frontera natural de unos 430 km."},
+ {q:"¿Cuál es la cordillera más alta de Europa occidental?",o:["Pirineos","Cárpatos","Los Alpes","Apeninos"],c:2,f:"Los Alpes cruzan Francia, Suiza, Italia, Austria y más países."},
+ {q:"¿Cuál es la montaña más alta de Europa?",o:["Mont Blanc","Elbrús","Mulhacén","Teide"],c:1,f:"El Elbrús (5.642 m) está en los montes Cáucaso. El Mont Blanc (4.808 m) es el techo de Europa occidental."},
+ {q:"¿Cuál es el pico más alto de los Alpes?",o:["Elbrús","Mont Blanc","Monte Rosa","Cervino"],c:1,f:"El Mont Blanc mide 4.808 m y está entre Francia e Italia."},
+ {q:"¿Qué montes recorren Italia de norte a sur?",o:["Alpes","Apeninos","Pirineos","Balcanes"],c:1,f:"Los Apeninos son como el espinazo de la bota italiana."},
+ {q:"¿Qué montes marcan la frontera natural entre Europa y Asia?",o:["Cáucaso","Cárpatos","Urales","Balcanes"],c:2,f:"Los montes Urales están en Rusia y se extienden de norte a sur."},
+ {q:"¿Qué cordillera está entre el mar Negro y el mar Caspio?",o:["Cáucaso","Urales","Cárpatos","Alpes"],c:0,f:"En el Cáucaso están las montañas más altas de Europa, con el Elbrús a la cabeza."},
+ {q:"¿Qué montes forman un gran arco en Europa del Este?",o:["Balcanes","Cárpatos","Vosgos","Apeninos"],c:1,f:"Los Cárpatos pasan por Polonia, Eslovaquia, Ucrania y Rumanía."},
+ {q:"¿Qué montes dan nombre a la península Balcánica?",o:["Cárpatos","Alpes Dináricos","Montes Balcanes","Pirineos"],c:2,f:"Los montes Balcanes cruzan Bulgaria de oeste a este."},
+ {q:"¿Qué montes ocupan gran parte de Noruega?",o:["Urales","Montes Escandinavos","Cárpatos","Vosgos"],c:1,f:"Los Montes Escandinavos son muy antiguos y por eso están redondeados y gastados."},
+ {q:"¿Qué cordillera francesa está junto al río Rin?",o:["Macizo Central","Los Vosgos","Alpes","Jura"],c:1,f:"Los Vosgos están al oeste del Rin, en el este de Francia."},
+ {q:"¿Qué gran relieve antiguo ocupa el centro de Francia?",o:["Meseta Central","Macizo Central","Selva Negra","Gran Llanura Europea"],c:1,f:"El Macizo Central francés tiene volcanes apagados desde hace miles de años."},
+ {q:"¿Qué región montañosa alemana es famosa por sus densos bosques?",o:["Selva Negra","Harz","Balcanes","Tatras"],c:0,f:"De la Selva Negra salen también los famosos relojes de cuco."},
+ {q:"¿Cómo se llama el interior elevado de la península Ibérica?",o:["Gran Llanura Europea","Macizo Central","Meseta Central","Altiplanicia Balcánica"],c:2,f:"La Meseta Central está a unos 600-700 metros de altura; Madrid está sobre ella."},
+ {q:"¿Qué enorme llanura se extiende desde Francia hasta Rusia?",o:["Llanura del Po","Gran Llanura Europea","Puszta","Llanura Manchega"],c:1,f:"La Gran Llanura Europea es tan llana que la recorren muchos de los grandes ríos."}
+]};
+/* EXTRA: países y capitales (ampliación, no entra en el examen del mapa) */
+const PAISES=[
+ ["España","Madrid"],["Portugal","Lisboa"],["Francia","París"],["Italia","Roma"],
+ ["Alemania","Berlín"],["Reino Unido","Londres"],["Irlanda","Dublín"],
+ ["Países Bajos","Ámsterdam"],["Bélgica","Bruselas"],["Suiza","Berna"],
+ ["Austria","Viena"],["Polonia","Varsovia"],["Chequia","Praga"],
+ ["Eslovaquia","Bratislava"],["Hungría","Budapest"],["Rumanía","Bucarest"],
+ ["Bulgaria","Sofía"],["Grecia","Atenas"],["Croacia","Zagreb"],
+ ["Eslovenia","Liubliana"],["Serbia","Belgrado"],["Albania","Tirana"],
+ ["Ucrania","Kiev"],["Bielorrusia","Minsk"],["Rusia","Moscú"],
+ ["Noruega","Oslo"],["Suecia","Estocolmo"],["Finlandia","Helsinki"],
+ ["Dinamarca","Copenhague"],["Islandia","Reikiavik"],["Estonia","Tallin"],
+ ["Letonia","Riga"],["Lituania","Vilna"],["Malta","La Valeta"],
+ ["Chipre","Nicosia"],["Andorra","Andorra la Vella"],["Mónaco","Mónaco"],
+ ["Luxemburgo","Luxemburgo"],["San Marino","San Marino"],["Liechtenstein","Vaduz"]
+];
+
+/* Verdadero/Falso: a=afirmación, v=true/false, f=explicación */
+const VF=[
+ {a:"El Volga es el río más largo de Europa.",v:true,f:"Mide unos 3.690 km y desemboca en el mar Caspio."},
+ {a:"El mar Caspio es en realidad el lago más grande del mundo.",v:true,f:"Se le llama mar, pero no tiene salida al océano."},
+ {a:"La península Itálica tiene forma de bota.",v:true,f:"Y parece que «patea» la isla de Sicilia."},
+ {a:"Los Pirineos separan España de Portugal.",v:false,f:"Separan España de Francia. Portugal está dentro de la península Ibérica, al oeste."},
+ {a:"El estrecho de Gibraltar separa Europa de África.",v:true,f:"Separa España de Marruecos y une el Mediterráneo con el Atlántico."},
+ {a:"El Danubio desemboca en el mar Mediterráneo.",v:false,f:"Desemboca en el mar Negro, en Rumanía."},
+ {a:"Gran Bretaña es la isla más grande de Europa.",v:true,f:"En ella están Inglaterra, Escocia y Gales."},
+ {a:"Los montes Urales marcan la frontera entre Europa y Asia.",v:true,f:"También la marca el río Ural."},
+ {a:"El Mont Blanc es la montaña más alta de Europa.",v:false,f:"La más alta es el Elbrús (5.642 m), en el Cáucaso. El Mont Blanc (4.808 m) es la más alta de los Alpes."},
+ {a:"El mar Cantábrico está al sur de España.",v:false,f:"Está al norte. Al sur está el Mediterráneo."},
+ {a:"Dinamarca está en la península de Jutlandia.",v:true,f:"Jutlandia es la península que une Dinamarca con Alemania."},
+ {a:"El Rin desemboca en el mar del Norte.",v:true,f:"Nace en los Alpes suizos y termina en el mar del Norte."},
+ {a:"Islandia es un país con volcanes y glaciares.",v:true,f:"La llaman «la tierra de hielo y fuego»."},
+ {a:"El mar Báltico tiene agua muy salada.",v:false,f:"Tiene poca sal porque recibe muchos ríos y casi no se mezcla con el océano."},
+ {a:"Los Apeninos recorren Italia de norte a sur.",v:true,f:"Son el «espinazo» de la bota italiana."},
+ {a:"La Meseta Central está en el interior de la península Ibérica.",v:true,f:"Madrid está sobre ella, a más de 600 m de altura."},
+ {a:"El Vístula es el río más largo de Polonia.",v:true,f:"Pasa por Varsovia y desemboca en el Báltico."},
+ {a:"El cabo Finisterre está en Portugal.",v:false,f:"Está en Galicia (España). El cabo de San Vicente sí está en Portugal."},
+ {a:"Córcega pertenece a Francia y Cerdeña a Italia.",v:true,f:"Son dos islas vecinas, fáciles de confundir."},
+ {a:"Los Cárpatos están en Europa del Este.",v:true,f:"Forman un gran arco por Polonia, Eslovaquia, Ucrania y Rumanía."},
+ {a:"El mar de Noruega está entre Noruega e Islandia.",v:true,f:"Su costa noruega está llena de fiordos."},
+ {a:"El río Po es el más largo de Italia.",v:true,f:"Desemboca en el mar Adriático."},
+ {a:"La península Escandinava la forman Noruega y Suecia.",v:true,f:"Es la península más grande de Europa."},
+ {a:"Sicilia es la isla más grande del Mediterráneo.",v:true,f:"En ella está el volcán Etna."},
+ {a:"El Danubio nace en los Alpes suizos.",v:false,f:"Nace en la Selva Negra, en Alemania. El que nace en los Alpes suizos es el Rin (y el Ródano)."},
+ {a:"El mar de Barents lleva el nombre de un navegante.",v:true,f:"Willem Barents exploró el Ártico en el siglo XVI."},
+ {a:"La Gran Llanura Europea llega desde Francia hasta Rusia.",v:true,f:"Es la llanura más extensa del continente."},
+ {a:"Creta es la isla más grande de Grecia.",v:true,f:"Fue la cuna de la antigua civilización minoica."},
+ {a:"El Dniéper recorre Ucrania.",v:true,f:"Pasa por Kiev y desemboca en el mar Negro."},
+ {a:"La Selva Negra está en Francia.",v:false,f:"Está en Alemania. En ella nace el Danubio."},
+ {a:"El cabo de San Vicente es el punto más al suroeste de Europa.",v:true,f:"Está en el sur de Portugal."},
+ {a:"El mar Adriático está entre Italia y la península Balcánica.",v:true,f:"En su costa italiana está Venecia."}
+];
+
+const ANIMO_ACIERTO=["¡Correcto! 🎯","¡Muy bien! 💪","¡Exacto! ⭐","¡Lo sabías! 🧠","¡Genial! 🚀","¡Perfecto! ✅","¡Eso es! 🏆"];
+const ANIMO_FALLO=["Casi... ¡la próxima! 💡","No pasa nada, así se aprende 📖","¡Apunta este dato! ✏️","Uy, fallo bueno: ahora no lo olvidarás 😉"];
+const FRASES_FINAL=[
+ [0,"Todo gran explorador empieza con un primer mapa. Repasa las tarjetas y vuelve a intentarlo. ¡Tú puedes!"],
+ [40,"¡Buen comienzo! Ya dominas una parte del mapa. Un repaso más y lo bordas."],
+ [60,"¡Muy bien! Conoces Europa casi como un capitán. Un poco más y llegas a lo más alto."],
+ [80,"¡Impresionante! Dominas el mapa físico de Europa. Nivel experto."],
+ [95,"¡LEYENDA DEL MAPA! Puntuación de campeonato. Tu profe va a flipar. 🏆"]
+];
+
+/* Logros */
+const LOGROS={
+ primera:{n:"Primera expedición",d:"Completar tu primera partida",e:"🧭"},
+ racha5:{n:"En racha",d:"Encadenar 5 aciertos seguidos",e:"🔥"},
+ perfecta:{n:"Sin un rasguño",d:"Completar una ronda sin fallos",e:"💎"},
+ oro:{n:"Medalla de oro",d:"Conseguir oro en una categoría",e:"🥇"},
+ explorador:{n:"Explorador total",d:"Jugar a las 4 categorías del mapa",e:"🗺️"},
+ duelo:{n:"Duelo de titanes",d:"Jugar un duelo de 2 jugadores",e:"⚔️"},
+ mil:{n:"Club de los 1.000",d:"Llegar a 1.000 puntos totales",e:"💯"},
+ extra10:{n:"Más allá del mapa",d:"Acertar 10 preguntas EXTRA",e:"⭐"}
+};
+/* ================= MOTOR DEL JUEGO ================= */
+const S = {nombre:"", xp:0, mejor:{}, logros:{}, catsJugadas:{}, extraAciertos:0, rachaMax:0, partidas:0};
+function cargar(){try{const s=JSON.parse(localStorage.getItem("retoEuropa")||"{}");Object.assign(S,s);}catch(e){}}
+function guardar(){try{localStorage.setItem("retoEuropa",JSON.stringify(S));}catch(e){}}
+cargar();
+
+const app=document.getElementById("app");
+function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function barajar(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function azar(a){return a[Math.floor(Math.random()*a.length)];}
+function confetti(){
+  const colores=["#e8b23a","#4da3ff","#2e9e5b","#d64545","#ffffff","#7c3aed"];
+  for(let i=0;i<60;i++){const d=document.createElement("div");d.className="confetti";
+    d.style.left=Math.random()*100+"vw";d.style.background=azar(colores);
+    d.style.animationDuration=(1.6+Math.random()*1.8)+"s";d.style.animationDelay=(Math.random()*.5)+"s";
+    document.body.appendChild(d);setTimeout(()=>d.remove(),4200);}
+}
+function nivel(){
+  const x=S.xp;
+  if(x>=1500)return["Leyenda del mapa","🌟",1500,1500];
+  if(x>=700)return["Maestro de mapas","🧭",700,1500];
+  if(x>=300)return["Capitán","⚓",300,700];
+  if(x>=100)return["Explorador","🗺️",100,300];
+  return["Aprendiz","🌱",0,100];
+}
+function nivelHTML(){
+  const[n,e,min,max]=nivel();
+  const p=max>min?Math.round(100*(S.xp-min)/(max-min)):100;
+  return `<div class="tarjeta"><div class="fila" style="justify-content:space-between;align-items:center">
+    <div><b>${e} Nivel: ${n}</b><br><small>${S.xp} puntos de explorador</small></div>
+    <div style="font-size:1.8rem">${e}</div></div>
+    <div class="barra-progreso nivel-barra"><div style="width:${p}%"></div></div>
+    ${max>min?`<small>Te faltan ${max-S.xp} puntos para el siguiente nivel</small>`:`<small>¡Nivel máximo!</small>`}</div>`;
+}
+function darLogro(id){
+  if(S.logros[id])return null;
+  S.logros[id]=true;guardar();return LOGROS[id];
+}
+function medallaDe(pct){ if(pct>=90)return["🥇","Oro"]; if(pct>=75)return["🥈","Plata"]; if(pct>=60)return["🥉","Bronce"]; return null; }
+
+/* ---------- PANTALLAS ---------- */
+function home(){
+  app.innerHTML=`<div class="pantalla centro">
+    <div style="font-size:3.4rem;margin-top:18px">🗺️🌍🧭</div>
+    <h1>RETO EUROPA</h1>
+    <p class="sub">El gran juego del mapa físico: océanos, mares, penínsulas, islas, ríos y montes.</p>
+    ${nivelHTML()}
+    ${S.nombre?`<p class="centro">Hola, <b>${esc(S.nombre)}</b> 👋 <a href="#" id="cambiarNombre" style="color:#9fc6ff;font-size:.85rem">cambiar</a></p>`
+    :`<div class="tarjeta"><b>¿Cómo te llamas, explorador?</b>
+      <input type="text" id="nombre" maxlength="20" placeholder="Escribe tu nombre o mote">
+      <small class="sub" style="display:block;margin:.3rem 0 .6rem">🔒 Tu nombre se guarda solo en este dispositivo.</small>
+      <button class="boton dorado" id="btnNombre">Guardar y entrar ➜</button></div>`}
+    <button class="boton dorado" id="btnJugar">🎮 Jugar por categorías</button>
+    <button class="boton" id="btnExamen">📝 Examen final (20 preguntas)</button>
+    <button class="boton" id="btnVF">⚡ Verdadero o falso relámpago</button>
+    <button class="boton verde" id="btnEstudiar">📚 Estudiar con tarjetas</button>
+    <button class="boton" id="btnDuelo">⚔️ Duelo: reta a alguien (2 jugadores)</button>
+    <button class="boton suave" id="btnLogros">🏅 Mis logros</button>
+    <p class="pie">Hecho para repasar el mapa físico de Europa de clase. Las preguntas salen de lo marcado en ese mapa; la categoría ⭐EXTRA (países y capitales) es ampliación voluntaria.
+    Fuentes de verificación: Fundación Aquae (ríos), Atlas Nacional de España – IGN (cimas) y Wikipedia. Funciona sin internet.</p>
+  </div>`;
+  const bn=document.getElementById("btnNombre");
+  if(bn)bn.onclick=()=>{const v=document.getElementById("nombre").value.trim();if(v){S.nombre=v;guardar();home();}};
+  const cn=document.getElementById("cambiarNombre");
+  if(cn)cn.onclick=e=>{e.preventDefault();S.nombre="";guardar();home();};
+  document.getElementById("btnJugar").onclick=menu;
+  document.getElementById("btnExamen").onclick=()=>iniciarExamen();
+  document.getElementById("btnVF").onclick=()=>iniciarVF();
+  document.getElementById("btnEstudiar").onclick=()=>estudiar("oceanos");
+  document.getElementById("btnDuelo").onclick=setupDuelo;
+  document.getElementById("btnLogros").onclick=pantallaLogros;
+}
+
+function menu(){
+  const cards=Object.keys(CATS).map(id=>{
+    const c=CATS[id];
+    const m=S.mejor[id]?medallaDe(S.mejor[id]):null;
+    return `<button class="cat-card" data-cat="${id}">
+      <span class="emoji">${c.emoji}</span>${c.nombre}
+      ${c.extra?`<span class="etiqueta extra">Extra · voluntario</span>`:""}
+      ${m?`<span class="medalla">${m[0]} mejor: ${S.mejor[id]}%</span>`:"<small>Sin medalla aún</small>"}
+    </button>`;}).join("");
+  app.innerHTML=`<div class="pantalla">
+    <button class="boton peq suave" id="volver">← Inicio</button>
+    <h2 class="centro">Elige tu reto</h2>
+    <div class="grid-cat">${cards}</div>
+    <button class="boton dorado" id="btnExamen">📝 Examen final: 20 preguntas de todo el mapa</button>
+  </div>`;
+  document.getElementById("volver").onclick=home;
+  document.getElementById("btnExamen").onclick=()=>iniciarExamen();
+  app.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>menuModo(b.dataset.cat));
+}
+
+function menuModo(cat){
+  const c=CATS[cat];
+  app.innerHTML=`<div class="pantalla">
+    <button class="boton peq suave" id="volver">← Categorías</button>
+    <h2 class="centro">${c.emoji} ${c.nombre}</h2>
+    ${c.extra?`<p class="centro sub">Ampliación voluntaria: no entra en lo que tenéis que saber del mapa, ¡pero suma puntos!</p>`:""}
+    <button class="boton dorado" id="m1">🧭 Modo Explorador · 10 preguntas sin prisa</button>
+    <button class="boton" id="m2">⏱️ Contrarreloj · 60 segundos, +10 / −5</button>
+    <button class="boton verde" id="m3">📚 Estudiar tarjetas primero</button>
+  </div>`;
+  document.getElementById("volver").onclick=menu;
+  document.getElementById("m1").onclick=()=>iniciarQuiz(cat,"explorador");
+  document.getElementById("m2").onclick=()=>iniciarQuiz(cat,"reloj");
+  document.getElementById("m3").onclick=()=>estudiar(cat);
+}
+/* ---------- GENERADOR DE PREGUNTAS ---------- */
+function preguntasCat(cat,n){
+  if(cat==="extra"){
+    const sel=barajar(PAISES).slice(0,n);
+    return sel.map(p=>{
+      const dir=Math.random()<0.5;
+      const malas=barajar(PAISES.filter(x=>x[0]!==p[0])).slice(0,3);
+      if(dir){
+        const ops=barajar([p[1],...malas.map(m=>m[1])]);
+        return {q:`¿Cuál es la capital de ${p[0]}?`,o:ops,c:ops.indexOf(p[1]),
+          f:`${p[1]} es la capital de ${p[0]}.`};
+      }
+      const ops=barajar([p[0],...malas.map(m=>m[0])]);
+      return {q:`${p[1]} es la capital de...`,o:ops,c:ops.indexOf(p[0]),
+        f:`${p[1]} es la capital de ${p[0]}.`};
+    });
+  }
+  return barajar(PREG[cat]).slice(0,n).map(p=>({q:p.q,o:p.o.slice(),c:p.c,f:p.f}));
+}
+function preguntasExamen(n){
+  const cats=["oceanos","peninsulas","rios","montes"];
+  let todas=[];
+  cats.forEach(c=>{todas=todas.concat(preguntasCat(c,99).map(p=>({...p,cat:c})));});
+  return barajar(todas).slice(0,n);
+}
+
+/* ---------- QUIZ ---------- */
+let Q=null;
+function iniciarQuiz(cat,modo){
+  const n=10;
+  Q={cat,modo,lista:preguntasCat(cat,modo==="reloj"?99:n),i:0,puntos:0,racha:0,aciertos:0,fallos:[],hechas:0,limite:n};
+  if(modo==="reloj"){Q.fin=Date.now()+60000;}
+  pintarPregunta();
+}
+function iniciarExamen(){
+  Q={cat:"examen",modo:"examen",lista:preguntasExamen(20),i:0,puntos:0,racha:0,aciertos:0,fallos:[],hechas:0,limite:20};
+  pintarPregunta();
+}
+function iniciarVF(){
+  const lista=barajar(VF).slice(0,10);
+  Q={cat:"vf",modo:"vf",lista:lista.map(v=>({q:"¿Verdadero o falso? — "+v.a,o:["Verdadero","Falso"],c:v.v?0:1,f:v.f})),
+     i:0,puntos:0,racha:0,aciertos:0,fallos:[],hechas:0,limite:10};
+  pintarPregunta();
+}
+function marcadorHTML(){
+  let t=`<div class="marcador"><span class="puntos">⭐ ${Q.puntos} pts</span>`;
+  if(Q.modo==="reloj")t+=`<span class="timer" id="timer">⏱️</span>`;
+  t+=`<span class="racha">${Q.racha>=3?"🔥 Racha x"+Q.racha:"&nbsp;"}</span>
+      <span>${Math.min(Q.hechas+1,Q.limite)}/${Q.limite}</span></div>`;
+  return t;
+}
+function pintarPregunta(){
+  if(Q.modo==="reloj"&&Date.now()>=Q.fin){return finRonda();}
+  if(Q.i>=Q.lista.length||Q.hechas>=Q.limite){return finRonda();}
+  const p=Q.lista[Q.i];
+  const titCat=Q.cat==="examen"?CATS[p.cat].emoji+" "+CATS[p.cat].nombre:(Q.cat==="vf"?"⚡ Verdadero o falso":CATS[Q.cat].emoji+" "+CATS[Q.cat].nombre);
+  app.innerHTML=`<div class="pantalla">
+    ${marcadorHTML()}
+    <div class="tarjeta">
+      <span class="etiqueta ${Q.cat==="extra"?"extra":""}">${esc(titCat)}</span>
+      <h2 style="margin-top:10px">${esc(p.q)}</h2>
+      <div id="ops">${p.o.map((o,ix)=>`<button class="opcion" data-i="${ix}">${esc(o)}</button>`).join("")}</div>
+      <div id="feedback"></div>
+    </div>
+    <button class="boton peq suave" id="salir">✖ Abandonar</button>
+  </div>`;
+  if(Q.modo==="reloj"){
+    const el=document.getElementById("timer");
+    Q.int=setInterval(()=>{const s=Math.max(0,Math.ceil((Q.fin-Date.now())/1000));
+      if(el)el.textContent="⏱️ "+s+" s";
+      if(s<=0){clearInterval(Q.int);finRonda();}},250);
+    const s0=Math.ceil((Q.fin-Date.now())/1000);if(el)el.textContent="⏱️ "+s0+" s";
+  }
+  document.getElementById("salir").onclick=()=>{if(Q.int)clearInterval(Q.int);Q.cat==="examen"||Q.cat==="vf"?home():menuModo(Q.cat);};
+  app.querySelectorAll(".opcion").forEach(b=>b.onclick=()=>responder(parseInt(b.dataset.i)));
+}
+function responder(ix){
+  const p=Q.lista[Q.i];
+  const ok=ix===p.c;
+  Q.hechas++;
+  const botones=app.querySelectorAll(".opcion");
+  botones.forEach((b,bx)=>{
+    b.style.pointerEvents="none";
+    if(bx===p.c)b.classList.add("correcta");
+    else if(bx===ix)b.classList.add("mala");
+    else b.classList.add("apagada");
+  });
+  if(ok){
+    Q.aciertos++;Q.racha++;
+    const bonus=Q.racha>=3?5:0;
+    Q.puntos+=10+bonus;
+    if(Q.cat==="extra")S.extraAciertos++;
+    if(Q.racha>S.rachaMax)S.rachaMax=Q.racha;
+  }else{
+    Q.racha=0;
+    if(Q.modo==="reloj")Q.puntos=Math.max(0,Q.puntos-5);
+    Q.fallos.push(p);
+  }
+  const msg=ok?(azar(ANIMO_ACIERTO)+(Q.racha>=3?" 🔥 Racha x"+Q.racha+" (+5 extra)":"")):azar(ANIMO_FALLO);
+  document.getElementById("feedback").innerHTML=
+    `<p style="font-weight:800;color:${ok?"#14532d":"#7a1a1a"}">${msg}</p>
+     <div class="dato-curioso">💡 ${esc(p.f)}</div>
+     <button class="boton ${ok?"verde":"dorado"}" id="sig">${Q.modo==="reloj"?"Siguiente ➜":"Siguiente pregunta ➜"}</button>`;
+  const marcador=app.querySelector(".marcador");if(marcador){marcador.classList.add("pulso");
+    marcador.querySelector(".puntos").textContent="⭐ "+Q.puntos+" pts";}
+  document.getElementById("sig").onclick=()=>{Q.i++;pintarPregunta();};
+  if(Q.modo==="reloj"&&Date.now()>=Q.fin){document.getElementById("sig").onclick=()=>finRonda();}
+}
+/* ---------- FIN DE RONDA ---------- */
+function finRonda(){
+  if(Q.int)clearInterval(Q.int);
+  const total=Q.hechas||1;
+  const pct=Math.round(100*Q.aciertos/total);
+  S.xp+=Q.puntos;S.partidas++;
+  if(Q.cat!=="examen"&&Q.cat!=="vf")S.catsJugadas[Q.cat]=true;
+  let medallaTxt="";
+  if(Q.cat!=="vf"&&Q.cat!=="examen"&&Q.modo==="explorador"){
+    if(!S.mejor[Q.cat]||pct>S.mejor[Q.cat])S.mejor[Q.cat]=pct;
+    const m=medallaDe(pct);
+    if(m)medallaTxt=`<div class="logro">${m[0]} ¡Medalla de ${m[1]} en ${CATS[Q.cat].nombre}!</div>`;
+  }
+  const nuevos=[];
+  if(darLogro("primera"))nuevos.push(LOGROS.primera);
+  if(S.rachaMax>=5&&darLogro("racha5"))nuevos.push(LOGROS.racha5);
+  if(Q.hechas>=10&&Q.fallos.length===0&&darLogro("perfecta"))nuevos.push(LOGROS.perfecta);
+  if(Object.values(S.mejor).some(v=>v>=90)&&darLogro("oro"))nuevos.push(LOGROS.oro);
+  if(["oceanos","peninsulas","rios","montes"].every(c=>S.catsJugadas[c])&&darLogro("explorador"))nuevos.push(LOGROS.explorador);
+  if(S.xp>=1000&&darLogro("mil"))nuevos.push(LOGROS.mil);
+  if(S.extraAciertos>=10&&darLogro("extra10"))nuevos.push(LOGROS.extra10);
+  guardar();
+  const frase=FRASES_FINAL.slice().reverse().find(f=>pct>=f[0])[1];
+  const estrellas=pct>=90?"⭐⭐⭐":pct>=70?"⭐⭐":pct>=50?"⭐":"💪";
+  if(pct>=70)confetti();
+  const repaso=Q.fallos.length?`
+    <div class="tarjeta"><h2>✏️ Repasa estos ${Q.fallos.length}</h2>
+    ${Q.fallos.slice(0,8).map(p=>`<p><b>${esc(p.q)}</b><br>✅ ${esc(p.o[p.c])}<br><small style="color:#5b6b7d">${esc(p.f)}</small></p>`).join("")}
+    </div>`:`<div class="logro">💎 ¡Ronda perfecta, sin ni un fallo!</div>`;
+  app.innerHTML=`<div class="pantalla centro">
+    <h1>¡Ronda completada!</h1>
+    <div class="tarjeta">
+      <div class="estrellas">${estrellas}</div>
+      <div class="resultado-grande">${Q.aciertos}/${Q.hechas}</div>
+      <p><b>+${Q.puntos} puntos</b> · Total: ${S.xp} puntos de explorador</p>
+      <p>${esc(frase)}</p>
+      ${medallaTxt}
+      ${nuevos.map(l=>`<div class="logro">${l.e} <b>Logro desbloqueado: ${l.n}</b> — ${l.d}</div>`).join("")}
+    </div>
+    ${repaso}
+    <button class="boton dorado" id="otra">🔁 Otra ronda</button>
+    <button class="boton" id="menu">🗂️ Categorías</button>
+    <button class="boton suave" id="inicio">🏠 Inicio</button>
+  </div>`;
+  document.getElementById("otra").onclick=()=>{
+    if(Q.cat==="examen")iniciarExamen();
+    else if(Q.cat==="vf")iniciarVF();
+    else iniciarQuiz(Q.cat,Q.modo);
+  };
+  document.getElementById("menu").onclick=menu;
+  document.getElementById("inicio").onclick=home;
+}
+
+/* ---------- TARJETAS DE ESTUDIO ---------- */
+function estudiar(cat){
+  let i=0,volteada=false;
+  const fichas=FICHAS[cat];
+  function pintar(){
+    const f=fichas[i];
+    app.innerHTML=`<div class="pantalla">
+      <button class="boton peq suave" id="volver">← Volver</button>
+      <h2 class="centro">📚 ${CATS[cat].nombre} <small class="sub">(${i+1}/${fichas.length})</small></h2>
+      <div class="barra-progreso"><div style="width:${Math.round(100*(i+1)/fichas.length)}%"></div></div>
+      <div class="flashcard" id="carta">
+        <div class="emoji">${f[1]}</div>
+        <div class="nombre">${esc(f[0])}</div>
+        ${volteada?`<div class="dato">${esc(f[2])}</div>`:`<div class="dato" style="color:#7fa3cc">Toca la tarjeta para ver el dato 👆</div>`}
+      </div>
+      <div class="fila">
+        <button class="boton suave" id="ant" ${i===0?"disabled":""}>← Anterior</button>
+        <button class="boton" id="sig2">${i===fichas.length-1?"✅ Terminar repaso":"Siguiente ➜"}</button>
+      </div>
+      <button class="boton dorado" id="quiz">🎮 Ya me lo sé: ¡a por el quiz!</button>
+    </div>`;
+    document.getElementById("volver").onclick=()=>menuModo(cat);
+    document.getElementById("carta").onclick=()=>{volteada=!volteada;pintar();};
+    const ant=document.getElementById("ant");
+    if(ant&&i>0)ant.onclick=()=>{i--;volteada=false;pintar();};
+    document.getElementById("sig2").onclick=()=>{
+      if(i===fichas.length-1){menuModo(cat);}else{i++;volteada=false;pintar();}};
+    document.getElementById("quiz").onclick=()=>iniciarQuiz(cat,"explorador");
+  }
+  pintar();
+}
+/* ---------- DUELO 2 JUGADORES (mismo dispositivo) ---------- */
+let D=null;
+function setupDuelo(){
+  app.innerHTML=`<div class="pantalla">
+    <button class="boton peq suave" id="volver">← Inicio</button>
+    <div class="tarjeta">
+      <h2>⚔️ Duelo de exploradores</h2>
+      <p>Dos jugadores, mismo móvil, 10 preguntas cada uno por turnos. Preguntas de todo el mapa (sin EXTRA). ¡A ver quién es el jefe del mapa!</p>
+      <b>Jugador 1</b>
+      <input type="text" id="j1" maxlength="15" placeholder="Nombre 1" value="${esc(S.nombre||"")}">
+      <b>Jugador 2</b>
+      <input type="text" id="j2" maxlength="15" placeholder="Nombre 2">
+      <button class="boton dorado" id="empezar">⚔️ Empezar duelo</button>
+    </div></div>`;
+  document.getElementById("volver").onclick=home;
+  document.getElementById("empezar").onclick=()=>{
+    const n1=document.getElementById("j1").value.trim()||"Jugador 1";
+    const n2=document.getElementById("j2").value.trim()||"Jugador 2";
+    D={jug:[{n:n1,ac:0},{n:n2,ac:0}],turno:0,lista1:preguntasExamen(10),lista2:preguntasExamen(10),i:0};
+    turnoDuelo(true);
+  };
+}
+function turnoDuelo(aviso){
+  const j=D.jug[D.turno];
+  const lista=D.turno===0?D.lista1:D.lista2;
+  if(D.i>=lista.length){
+    if(D.turno===0){D.turno=1;D.i=0;return turnoDuelo(true);}
+    return finDuelo();
+  }
+  if(aviso){
+    app.innerHTML=`<div class="pantalla centro">
+      <div style="font-size:3rem;margin-top:30px">⚔️</div>
+      <div class="tarjeta"><h2>Turno de ${esc(j.n)}</h2>
+      <p>Pasa el móvil a <b>${esc(j.n)}</b>.<br>10 preguntas: ${esc(j.n)} responde solo/a, sin ayudas. 😇</p>
+      <button class="boton dorado" id="listo">¡Soy ${esc(j.n)}, listo/a! ➜</button></div></div>`;
+    document.getElementById("listo").onclick=()=>turnoDuelo(false);
+    return;
+  }
+  const p=lista[D.i];
+  app.innerHTML=`<div class="pantalla">
+    <div class="marcador"><span>⚔️ ${esc(j.n)}</span><span>${D.i+1}/${lista.length}</span></div>
+    <div class="tarjeta"><h2>${esc(p.q)}</h2>
+      <div id="ops">${p.o.map((o,ix)=>`<button class="opcion" data-i="${ix}">${esc(o)}</button>`).join("")}</div>
+      <div id="feedback"></div>
+    </div>
+    <button class="boton peq suave" id="abandonar">✖ Terminar duelo</button>
+  </div>`;
+  document.getElementById("abandonar").onclick=finDuelo;
+  app.querySelectorAll(".opcion").forEach(b=>b.onclick=()=>{
+    const ix=parseInt(b.dataset.i);const ok=ix===p.c;
+    app.querySelectorAll(".opcion").forEach((x,bx)=>{x.style.pointerEvents="none";
+      if(bx===p.c)x.classList.add("correcta");else if(bx===ix)x.classList.add("mala");else x.classList.add("apagada");});
+    if(ok)j.ac++;
+    document.getElementById("feedback").innerHTML=
+      `<div class="dato-curioso">💡 ${esc(p.f)}</div>
+       <button class="boton" id="sigD">Siguiente ➜</button>`;
+    document.getElementById("sigD").onclick=()=>{D.i++;turnoDuelo(false);};
+  });
+}
+function finDuelo(){
+  const[a,b]=D.jug;
+  const empate=a.ac===b.ac;
+  const ganador=a.ac>b.ac?a:b;
+  S.partidas++;guardar();
+  const l=darLogro("duelo");
+  if(!empate)confetti();
+  app.innerHTML=`<div class="pantalla centro">
+    <h1>⚔️ Fin del duelo</h1>
+    <div class="tarjeta">
+      <div style="font-size:2.6rem">${empate?"🤝":"🏆"}</div>
+      <div class="resultado-grande" style="font-size:2.2rem">${esc(a.n)} ${a.ac} — ${b.ac} ${esc(b.n)}</div>
+      <p><b>${empate?"¡Empate! Hay que desempatar 😄":"¡Gana "+esc(ganador.n)+"! Enhorabuena 🎉"}</b></p>
+      <p class="sub" style="color:#5b6b7d">${empate?"Los dos conocéis Europa igual de bien.":"Al perdedor le toca un repaso con las tarjetas 😜"}</p>
+      ${l?`<div class="logro">${l.e} <b>Logro desbloqueado: ${l.n}</b> — ${l.d}</div>`:""}
+    </div>
+    <button class="boton dorado" id="revancha">🔁 Revancha</button>
+    <button class="boton suave" id="inicio">🏠 Inicio</button>
+  </div>`;
+  document.getElementById("revancha").onclick=setupDuelo;
+  document.getElementById("inicio").onclick=home;
+}
+
+/* ---------- LOGROS ---------- */
+function pantallaLogros(){
+  const[n]=nivel();
+  app.innerHTML=`<div class="pantalla">
+    <button class="boton peq suave" id="volver">← Inicio</button>
+    <h2 class="centro">🏅 Tus logros</h2>
+    ${nivelHTML()}
+    <div class="tarjeta">
+      <p>🏆 Mejor racha de aciertos: <b>${S.rachaMax}</b></p>
+      <p>🎮 Partidas jugadas: <b>${S.partidas}</b></p>
+    </div>
+    ${Object.keys(LOGROS).map(id=>{
+      const l=LOGROS[id];const t=S.logros[id];
+      return `<div class="logro" style="${t?"":"opacity:.45;filter:grayscale(1)"}">
+        ${l.e} <b>${l.n}</b> — ${l.d} ${t?"✅":"(bloqueado)"}</div>`;}).join("")}
+  </div>`;
+  document.getElementById("volver").onclick=home;
+}
+
+/* ---------- ARRANQUE ---------- */
+home();
+
+/* Demo por hash (para pruebas) */
+if(location.hash.startsWith("#demo=")){
+  const d=location.hash.slice(6);
+  if(d==="menu")menu();
+  else if(d==="quiz")iniciarQuiz("oceanos","explorador");
+  else if(d==="vf")iniciarVF();
+  else if(d==="study")estudiar("rios");
+  else if(d==="result"){Q={cat:"rios",modo:"explorador",lista:preguntasCat("rios",10),i:9,puntos:95,racha:6,aciertos:9,fallos:preguntasCat("montes",2),hechas:10,limite:10};finRonda();}
+  else if(d==="duel")setupDuelo();
+  else if(d==="logros")pantallaLogros();
+  else if(d==="resp"){iniciarQuiz("rios","explorador");responder(Q.lista[0].c);}
+}
+</script>
+</body>
+</html>
