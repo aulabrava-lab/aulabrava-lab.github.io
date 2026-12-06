@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cobra tu factura: mensajes listos para copiar | Aulabrava</title>
+<meta name="description" content="Mensajes para reclamar una factura impagada, por email o WhatsApp, en tono amable, formal o firme. Rellenas cuatro datos y copias. Gratis, sin registro, todo en tu navegador.">
+<link rel="canonical" href="https://aulabrava-lab.github.io/cobra-tu-factura/">
+<meta property="og:title" content="Cobra tu factura: mensajes listos para copiar | Aulabrava">
+<meta property="og:description" content="Mensajes para reclamar una factura impagada, por email o WhatsApp. Gratis, sin registro, todo en tu navegador.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://aulabrava-lab.github.io/cobra-tu-factura/"><meta property="og:locale" content="es_ES">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0e0c09;color:#efe9db;font:18px/1.6 Georgia,'Times New Roman',serif}
+.w{max-width:720px;margin:0 auto;padding:0 22px 40px}
+a{color:#e8c872}
+.brand{padding:26px 0 0;font:700 13px/1 Arial,sans-serif;letter-spacing:.28em;color:#c9a227}
+.brand a{color:#c9a227;text-decoration:none}
+h1{font-weight:400;font-size:clamp(28px,6vw,42px);line-height:1.12;margin:18px 0 10px}
+h2{font-weight:400;font-size:22px;color:#e8c872;border-bottom:1px solid #2a2d35;padding-bottom:6px;margin:30px 0 12px}
+p{margin:8px 0}.note{font:14.5px/1.5 Arial,sans-serif;color:#b5ad98}
+form{background:#1a1712;border:1px solid #3a3426;border-radius:8px;padding:16px;margin:18px 0;font:17px/1.4 Arial,sans-serif}
+label{display:block;margin:12px 0 6px;font-weight:700}label span{font-weight:400;color:#b5ad98}
+input[type=text],input[type=number]{width:100%;min-height:48px;padding:10px;font-size:18px;border-radius:6px;border:1px solid #6a6350;background:#0e0c09;color:#efe9db}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{margin:0;font-weight:400}
+.opts input{position:absolute;opacity:0}
+.opts span{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border:1px solid #6a6350;border-radius:24px;background:#0e0c09;color:#efe9db;cursor:pointer}
+.opts input:checked+span{background:#e8c872;color:#1a1200;border-color:#e8c872;font-weight:700}
+.opts input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+input:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.msg{background:#1a1d24;border:1px solid #2f3340;border-radius:8px;padding:14px;margin:14px 0;font:17px/1.55 Arial,sans-serif}
+.msg h3{margin:0 0 8px;font-size:15px;color:#e8c872;font-weight:700}
+.msg .as{color:#b5ad98;margin:0 0 8px}.msg .as b{color:#efe9db}
+.msg .tx{white-space:pre-wrap;margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+button{min-height:48px;padding:0 18px;font:700 16px Arial,sans-serif;border-radius:8px;border:1px solid #e8c872;background:#e8c872;color:#1a1200;cursor:pointer}
+button.s{background:transparent;color:#e8c872}
+.ok{font:15px Arial,sans-serif;color:#9be3a8;align-self:center;min-height:22px}
+ul.l{padding-left:20px}ul.l li{margin:8px 0}
+footer{margin-top:36px;border-top:1px solid #2a2d35;padding:20px 0;font:14.5px/1.5 Arial,sans-serif;color:#b5ad98}
+@media print{body{background:#fff;color:#000}.w>*:not(#pr){display:none!important}#pr{display:block!important;white-space:pre-wrap;font:14pt/1.5 Georgia,serif;color:#000}}
+#pr{display:none}
+</style></head><body>
+<div class="w">
+<div class="brand"><a href="/">AULABRAVA</a></div>
+<h1>Cobra tu factura: mensajes listos para copiar</h1>
+<p>Rellena cuatro datos y copia el mensaje que mejor te encaje, por email o por WhatsApp. Todo se escribe en tu navegador: no hay cuenta ni registro, y lo que escribes no sale de tu dispositivo.</p>
+<form id="f" onsubmit="return false" aria-label="Datos de la factura">
+<label for="imp">Importe de la factura, en euros</label>
+<input id="imp" type="text" inputmode="decimal" autocomplete="off" value="" placeholder="Por ejemplo 1.200 o 850,50" aria-describedby="himp">
+<span class="note" id="himp">Vale con puntos de miles y coma decimal: 1.200 o 850,50.</span>
+<label for="fac">Número de factura <span>(opcional)</span></label>
+<input id="fac" type="text" maxlength="30" placeholder="Por ejemplo 2026-045" autocomplete="off">
+<label for="dia">Días de retraso</label>
+<input id="dia" type="number" inputmode="numeric" min="1" step="1" value="30">
+<label for="cli">Nombre del cliente <span>(opcional)</span></label>
+<input id="cli" type="text" maxlength="60" placeholder="Si lo dejas vacío, el mensaje empieza con «Hola:»" autocomplete="off">
+<fieldset style="border:0;padding:0;margin:14px 0 0"><legend style="font-weight:700;padding:0 0 6px">Tono</legend>
+<div class="opts" id="tono"><label><input type="radio" name="t" value="amable" checked><span>Amable (primer recordatorio)</span></label><label><input type="radio" name="t" value="formal"><span>Formal (segundo recordatorio)</span></label><label><input type="radio" name="t" value="firme"><span>Firme (último aviso)</span></label></div></fieldset>
+<fieldset style="border:0;padding:0;margin:14px 0 0"><legend style="font-weight:700;padding:0 0 6px">Canal</legend>
+<div class="opts" id="canal"><label><input type="radio" name="c" value="email" checked><span>Email (con asunto)</span></label><label><input type="radio" name="c" value="wa"><span>WhatsApp</span></label></div></fieldset>
+</form>
+<div id="out" aria-live="polite"></div>
+<div id="pr"></div>
+<h2>Cómo usarlos</h2>
+<ul class="l"><li>Empieza por el tono amable. Pasa al formal y al firme solo si no hay respuesta.</li>
+<li>Revisa el texto antes de enviarlo y cámbialo si tu relación con el cliente lo pide.</li>
+<li>Guarda siempre la factura, la fecha de vencimiento y tus mensajes enviados.</li>
+<li>La Ley de Morosidad contempla intereses de demora. Para cifras y plazos concretos, mira la fuente oficial.</li></ul>
+<h2>Más herramientas para autónomos</h2>
+<ul class="l"><li><a href="/cuota-autonomos/">Calculadora de cuota de autónomos</a></li><li><a href="/plazos-autonomo-2027/">Plazos del autónomo 2027</a></li><li><a href="/control-horas/">Control de horas</a></li></ul>
+<footer>Hecho por Aulabrava. Plantillas de texto orientativas, no son asesoría jurídica. El resultado de un cobro depende de cada cliente y de cada caso.</footer>
+</div>
+<script data-goatcounter="https://aulabrava-marcos.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+(function(){
+var T={
+email:{
+amable:[["Factura {factura} pendiente","Hola {cliente}: te escribo por la factura {factura}, de {importe}, que lleva {dias} pendiente. Si ya la has pagado, disculpa y olvida este correo. Si no, ¿me confirmas cuándo puedo esperar el ingreso? Gracias y un saludo."],
+["¿Revisamos la factura {factura}?","Hola {cliente}: repasando mis cobros veo que la factura {factura}, de {importe}, sigue pendiente desde hace {dias}. ¿Le falta algo por tu parte (dato, documento, conformidad)? Dímelo y lo resuelvo hoy mismo. Un saludo."],
+["Recordatorio amable: {importe} pendientes","Hola {cliente}: solo un recordatorio de que la factura {factura}, de {importe}, venció hace {dias}. Si te viene mejor otro medio o fecha de pago, lo hablamos sin problema. Gracias por responder."]],
+formal:[["Segundo recordatorio: factura {factura}","Estimado/a {cliente}: es la segunda vez que me dirijo a usted por la factura {factura}, de {importe}, vencida hace {dias}. Le agradeceré regularizar el pago esta semana o indicarme una fecha concreta. Quedo a la espera de su respuesta."],
+["Pendiente de cobro: {importe} (factura {factura})","Estimado/a {cliente}: la factura {factura}, de {importe}, acumula {dias} de retraso. Por orden interno debo cerrar el cobro en los próximos días; le ruego me confirme la fecha de pago antes del viernes."],
+["Factura {factura}: solicito fecha de pago","Estimado/a {cliente}: pese al primer recordatorio, la factura {factura} ({importe}) continúa pendiente tras {dias}. Le pido una respuesta con fecha de pago en un plazo breve para no tener que escalar la gestión del cobro."]],
+firme:[["Último aviso: factura {factura}, {importe}","Estimado/a {cliente}: tras dos recordatorios sin respuesta, la factura {factura}, de {importe}, lleva {dias} vencida. Si no recibo el pago o una propuesta concreta en 7 días, iniciaré los pasos previstos para recuperar el importe, incluidos los intereses que contempla la Ley de Morosidad. Espero no tener que hacerlo."],
+["Requerimiento de pago: factura {factura}","Estimado/a {cliente}: por la presente le requiero el pago de la factura {factura}, de {importe}, con {dias} de retraso. A falta de pago en 7 días naturales, daré traslado de la deuda para su reclamación por los cauces oportunos. Le insto a resolverlo de forma amistosa."],
+["Factura {factura}: cierre de plazo","Estimado/a {cliente}: la deuda de {importe} (factura {factura}) sigue viva tras {dias} y varios avisos. Este es el último recordatorio informal: sin respuesta en 7 días, continuaré la reclamación por la vía que corresponda. Prefiero cerrarlo entre nosotros."]]},
+wa:{
+amable:[["","Hola {cliente}, ¿qué tal? Te escribo por la factura {factura} ({importe}), que lleva {dias} pendiente. Si ya está pagada, ignora el mensaje. ¿Me dices cuándo la puedo esperar? ¡Gracias!"],
+["","Hola {cliente}, revisando cobros veo la factura {factura} de {importe} pendiente desde hace {dias}. ¿Le falta algo? Te lo mando de nuevo si hace falta."],
+["","¡Hola {cliente}! Un recordatorio rápido: quedan por cobrar {importe} de la factura {factura} ({dias}). Si te viene mejor otra fecha, lo hablamos."]],
+formal:[["","Hola {cliente}, es el segundo aviso sobre la factura {factura} ({importe}), vencida hace {dias}. Agradecería el pago esta semana o una fecha concreta. Un saludo."],
+["","Hola {cliente}, la factura {factura} por {importe} acumula {dias} de retraso. Necesito cerrar el cobro en los próximos días: ¿me confirmas fecha de pago?"],
+["","Hola {cliente}, pese al primer aviso sigue pendiente la factura {factura} ({importe}, {dias}). Te pido respuesta con fecha de pago en plazo breve."]],
+firme:[["","Hola {cliente}, tras dos avisos sin respuesta, la factura {factura} ({importe}) lleva {dias} vencida. Sin pago o propuesta en 7 días, iniciaré los pasos para recuperar el importe. Espero no tener que hacerlo."],
+["","Hola {cliente}, te requiero formalmente el pago de {importe} (factura {factura}, {dias} de retraso). A falta de pago en 7 días, daré traslado de la deuda para su reclamación."],
+["","Hola {cliente}, último aviso informal: {importe} de la factura {factura} siguen pendientes tras {dias}. Sin respuesta en 7 días, seguiré la reclamación por la vía que corresponda."]]}};
+var $=function(i){return document.getElementById(i)},cur=null;
+function eur(v){var n=Math.round(v*100)/100,neg=n<0;n=Math.abs(n);var p=n.toFixed(2).split("."),e=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?"-":"")+e+","+p[1]+" €"}
+function fill(s,d){
+ if(!d.fac){s=s.split("factura {factura}, de {importe},").join("factura de {importe}").split("factura {factura}, de ").join("factura de ").split("factura {factura} ({importe})").join("factura de {importe}").split("factura {factura} por ").join("factura por ").split(" {factura}").join("")}
+ if(!d.cli){s=s.split("Hola {cliente}:").join("Hola:").split("Hola {cliente},").join("Hola,").split("¡Hola {cliente}!").join("¡Hola!").split("Estimado/a {cliente}:").join("Estimado/a cliente:")}
+ return s.split("{cliente}").join(d.cli).split("{importe}").join(d.imp).split("{factura}").join(d.fac).split("{dias}").join(d.dia)}
+function num(r){r=String(r).replace(/[€\s]/g,"");if(!/^\d[\d.,]*$/.test(r))return NaN;
+ if(r.indexOf(",")>-1){if(r.split(",").length>2||r.slice(r.indexOf(",")).indexOf(".")>-1)return NaN;r=r.split(".").join("").replace(",",".")}
+ else if(/^\d{1,3}(\.\d{3})+$/.test(r)){r=r.split(".").join("")}
+ return /^\d+(\.\d+)?$/.test(r)?parseFloat(r):NaN}
+function val(n){var c=document.querySelector('input[name="'+n+'"]:checked');return c?c.value:""}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function ev(n){try{window.goatcounter&&window.goatcounter.count({path:n,title:n,event:true})}catch(e){}}
+function render(){
+ var i=num($("imp").value),d=parseInt($("dia").value,10);
+ if(!isFinite(i)||i<=0||!isFinite(d)||d<1){$("out").innerHTML='<p class="note">Escribe el importe y los días de retraso para ver los mensajes.</p>';return}
+ var D={imp:eur(i),fac:$("fac").value.trim(),dia:d===1?"1 día":d+" días",cli:$("cli").value.trim()};
+ var set=T[val("c")][val("t")],h="";
+ cur=set.map(function(m){return{a:m[0]?fill(m[0],D):"",b:fill(m[1],D)}});
+ cur.forEach(function(m,k){h+='<div class="msg"><h3>Variante '+(k+1)+'</h3>'+(m.a?'<p class="as"><b>Asunto:</b> '+esc(m.a)+'</p>':'')+'<p class="tx" id="t'+k+'">'+esc(m.b)+'</p><div class="btns"><button type="button" data-k="'+k+'" data-a="c">Copiar</button><button type="button" class="s" data-k="'+k+'" data-a="p">Descargar PDF de este mensaje</button><span class="ok" role="status"></span></div></div>'});
+ $("out").innerHTML=h}
+$("out").addEventListener("click",function(e){var b=e.target.closest("button");if(!b||!cur)return;var m=cur[+b.dataset.k],txt=(m.a?"Asunto: "+m.a+"\n\n":"")+m.b,ok=b.parentNode.querySelector(".ok");
+ if(b.dataset.a==="c"){var done=function(){ok.textContent="Copiado";ev("cobro-copiar-"+val("c")+"-"+val("t"));setTimeout(function(){ok.textContent=""},2500)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fb()})}else fb();
+  function fb(){var t=document.createElement("textarea");t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand("copy");done()}catch(x){ok.textContent="Selecciona el texto y cópialo a mano"}document.body.removeChild(t)}}
+ else{$("pr").textContent=txt;ev("cobro-pdf");window.print()}});
+["imp","fac","dia","cli"].forEach(function(i){$(i).addEventListener("input",render)});
+document.querySelectorAll('input[type=radio]').forEach(function(r){r.addEventListener("change",render)});
+render();
+})();
+</script>
+</body></html>
