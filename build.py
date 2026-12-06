@@ -61,8 +61,31 @@ NOREAL = re.compile(r"convenio|nominativ", re.I)
 def real(i):
     x = i.get("x")
     return bool(x) and "Concurrencia" in (x.get("tipo") or "") and bool(x.get("fin")) and x["fin"] >= today.isoformat() and not NOREAL.search(i["d"])
-items = [i for i in items if real(i)]
-biz = [i for i in biz if real(i)]
+NOEST = re.compile(r"\bbecas?\b|ayudas? al estudio|estudiantes|alumnado|matr[ií]cula|universitari", re.I)
+def ben_emp(i):
+    return any(("EMPRESA" in b.upper() or "PYME" in b.upper() or ("DESARROLLAN ACTIVIDAD" in b.upper() and "NO DESARROLLAN" not in b.upper()) or "AUT" in b.upper() and "NOMO" in b.upper()) for b in i["x"].get("ben", []))
+def gallego(d): return bool(re.search(r"\b(pola|polo|polas|polos|do|da|das|subvenci[oó]ns|axudas|conv[oó]c(a|anse)n?)\b", d, re.I)) and not re.search(r"\b(la que|por la)\b", d, re.I)
+def dfin(f): return f"{f[8:10]}/{f[5:7]}/{f[0:4]}" if f else "ver bases"
+def trunc(d, n):
+    if len(d) <= n: return d
+    c = d[:n]
+    c = c[:c.rfind(" ")] if d[n] != " " and " " in c else c
+    return c.rstrip(" ,;:.-") + "…"
+def selecc(L):
+    L = [i for i in L if real(i) and ben_emp(i) and not NOEST.search(i["d"])]
+    L.sort(key=lambda i: (gallego(i["d"]), i["n"]))
+    seen = set(); out = []
+    for i in L:
+        k1 = (i["l3"] or i["l2"], i["x"]["fin"], tuple(sorted(i["x"].get("sec", []))))
+        k2 = (i["l3"] or i["l2"], re.sub(r"\W+", " ", i["d"].lower()).strip())
+        if k1 in seen or k2 in seen: continue
+        seen.add(k1); seen.add(k2); out.append(i)
+    out.sort(key=lambda i: (i["x"]["fin"], i["n"]))
+    return out
+items = selecc(items)
+_ok = set(i["n"] for i in items)
+biz = [i for i in biz if i["n"] in _ok]
+biz.sort(key=lambda i: (i["x"]["fin"], i["n"]))
 PROVS = ["A Coruña", "Albacete", "Alicante / Alacant", "Almería", "Araba/Álava", "Asturias", "Badajoz", "Barcelona", "Bizkaia", "Burgos", "Cantabria", "Castellón / Castelló", "Ceuta", "Ciudad Real", "Cuenca", "Cáceres", "Cádiz", "Córdoba", "Eivissa y Formentera", "El Hierro", "Fuerteventura", "Gipuzkoa", "Girona", "Gran Canaria", "Granada", "Guadalajara", "Huelva", "Huesca", "Jaén", "La Gomera", "La Palma", "La Rioja", "Lanzarote", "León", "Lleida", "Lugo", "Madrid", "Mallorca", "Melilla", "Menorca", "Murcia", "Málaga", "Navarra", "Ourense", "Palencia", "Pontevedra", "Salamanca", "Segovia", "Sevilla", "Soria", "Tarragona", "Tenerife", "Teruel", "Toledo", "Valencia / València", "Valladolid", "Zamora", "Zaragoza", "Ávila"]
 def eur(v): return (f"{v:,.0f} €".replace(",", ".")) if v else "importe no indicado"
 def xinfo(i):
@@ -95,7 +118,7 @@ def formblock(fid, plan="Lista de espera: alerta semanal gratis", extra=""):
 <input type="email" name="email" placeholder="Tu email" required><input name="provincia" placeholder="Provincia (ej. Alicante)" required><select name="sector" required><option value="">Tu sector</option>{secs}<option>Otro</option></select>
 <label class="k"><input type="checkbox" required style="width:auto"> Acepto recibir este servicio por email y la <a href="{SITE}/privacidad.html">política de privacidad</a>. Puedes darte de baja cuando quieras.</label><button class="b" type="submit">{ "Apuntarme" if "gratis" in plan else "Entrar en la lista de espera" }</button></form>'''
 def li(i):
-    return f'<li><b><a href="{SITE}/a/{i["n"]}.html">{html.escape(i["d"][:180])}</a></b><br><small>{html.escape(i["l2"])} · publicada {i["f"]}</small></li>'
+    return f'<li><b><a href="{SITE}/a/{i["n"]}.html">{html.escape(trunc(i["d"], 180))}</a></b><br><small>{html.escape(i["l2"])} · <b>plazo hasta {dfin(i["x"]["fin"])}</b> · publicada {i["f"]}</small></li>'
 foot = f'<footer><div class="w"><p>Radar de ayudas es un servicio informativo independiente. Origen de los datos: Intervención General de la Administración del Estado, Base de Datos Nacional de Subvenciones (<a href="https://www.infosubvenciones.es">infosubvenciones.es</a>). Datos descargados el {today.isoformat()}. Este servicio es independiente y no está respaldado por la IGAE. No es una web oficial ni tramitamos ayudas: comprueba siempre las bases en el enlace oficial antes de solicitar.</p><p>Más herramientas: <a href="{SITE}/licitaciones/">Radar de licitaciones</a> · <a href="{SITE}/suscripciones/">Detector de suscripciones</a> · <a href="{SITE}/navidad/">Felicitación de Navidad</a> · <a href="{SITE}/reyes/">Carta a los Reyes</a> · <a href="{SITE}/amigo-invisible/">Amigo invisible</a> · <a href="{SITE}/nochevieja/">Juego de las 12 uvas</a></p><p><a href="{SITE}/privacidad.html">Privacidad</a> · Actualizado {today.isoformat()}</p></div></footer><script data-goatcounter="https://aulabrava-marcos.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>'
 def write(path, content):
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
@@ -205,7 +228,7 @@ for i in biz[:300]:
 withx = [i for i in biz if i.get("x")]
 def prow(i):
     x = i["x"]
-    return f'<li><b><a href="{SITE}/a/{i["n"]}.html">{html.escape(i["d"][:170])}</a></b><br><small>{html.escape(i["l2"])} · {eur(x["pres"])} · fin de solicitudes: {x["fin"] or "ver bases"}</small></li>'
+    return f'<li><b><a href="{SITE}/a/{i["n"]}.html">{html.escape(trunc(i["d"], 170))}</a></b><br><small>{html.escape(i["l2"])} · {eur(x["pres"])} · <b>plazo hasta {dfin(x["fin"])}</b></small></li>'
 prov_map = collections.defaultdict(list)
 for i in withx:
     for pv in set(i["x"]["prov"]): prov_map[pv].append(i)
