@@ -113,3 +113,26 @@ write("licitaciones/pymes/index.html", head("Licitaciones para pymes: aviso sema
 urls = "".join(f"<url><loc>{SITE}/{p}</loc></url>" for p in pages if p.endswith("/") or p.endswith(".html"))
 write("licitaciones/sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
 print("ok", len(items), "licitaciones", len(pages), "pages")
+
+# PAUSA de recogida de emails (decision 06/12): neutraliza tambien paginas antiguas ya generadas (a/, provincias/, m/alerta-ayudas...).
+if PAUSA:
+    import re as _re, os as _os
+    _note = '<p class="bd"><b>Lista de espera en pausa.</b> De momento no recogemos emails ni enviamos avisos. Los datos de esta web se actualizan cada día.</p>'
+    _fre = _re.compile(r'<form action="https://api\.web3forms\.com/submit".*?</form>', _re.S)
+    _n = 0
+    for _root, _d, _fs in _os.walk("."):
+        if _root.startswith("./.git") or _root.startswith("./.github"):
+            continue
+        for _f in _fs:
+            if not _f.endswith(".html"):
+                continue
+            _p = _os.path.join(_root, _f)
+            _s = open(_p, encoding="utf-8").read()
+            def _rep(m):
+                return _note if ("Radar" in m.group(0) or "alerta-ayudas" in m.group(0)) else m.group(0)
+            _t = _fre.sub(_rep, _s)
+            for _a, _b in (("<h2>¿Te avisamos de ayudas parecidas?</h2>", "<h2>Avisos por email</h2>"),):
+                _t = _t.replace(_a, _b)
+            if _t != _s:
+                open(_p, "w", encoding="utf-8").write(_t); _n += 1
+    print("pausa: paginas neutralizadas", _n)
