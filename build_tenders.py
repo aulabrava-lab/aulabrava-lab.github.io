@@ -129,9 +129,15 @@ if PAUSA:
             _p = _os.path.join(_root, _f)
             _s = open(_p, encoding="utf-8").read()
             def _rep(m):
-                return _note if ("Radar" in m.group(0) or "alerta-ayudas" in m.group(0)) else m.group(0)
+                return _note
             _t = _fre.sub(_rep, _s)
-            for _a, _b in (("<h2>¿Te avisamos de ayudas parecidas?</h2>", "<h2>Avisos por email</h2>"),):
+            for _a, _b in (("<h2>¿Te avisamos de ayudas parecidas?</h2>", "<h2>Avisos por email</h2>"),
+                           ("Apúntate a la lista de espera y te avisamos una vez cuando esté lista.", "De momento la lista de espera está en pausa."),
+                           ("Si te interesaría, cuéntame cuál y te aviso si lo hago.", "De momento no recogemos correos."),
+                           ("<h2>Pide el tuyo</h2>", "<h2>Pedidos en pausa</h2>"),
+                           ("Sin pago ahora. Te contestamos por email si podemos prepararlo y cuándo.", "De momento no aceptamos pedidos."),
+                           ("Apúntate y te avisamos cuando esté listo; sin compromiso de compra.", "De momento en pausa y sin fecha."),
+                           ("<h2>Avisos de recetas nuevas (opcional)</h2>", "<h2>Avisos de recetas nuevas</h2>")):
                 _t = _t.replace(_a, _b)
             if _t != _s:
                 open(_p, "w", encoding="utf-8").write(_t); _n += 1
