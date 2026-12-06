@@ -27,5 +27,11 @@ jobs:
         if: steps.audit.outcome == 'failure'
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
-          gh issue create --title "Auditor - errores en el sitio $(date -u +%F)" --body-file resumen.txt
+          n=$(gh issue list --state open --search "Auditor - errores en el sitio in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$n" ]; then
+            gh issue comment "$n" --body-file resumen.txt
+          else
+            gh issue create --title "Auditor - errores en el sitio" --body-file resumen.txt
+          fi
